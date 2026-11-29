@@ -11736,16 +11736,33 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     }else fallback();
   }
 
+  function a4BodyFrom(txt, title){
+    var lines = String(txt || '').split('\n');
+    if(lines[0] && lines[0].indexOf('[초곡샬레어린이집]') === 0){
+      var cut = -1;
+      for(var i = 0; i < Math.min(lines.length, 6); i++){
+        if(/^■\s/.test(lines[i])){ cut = i; break; }
+      }
+      lines = (cut >= 0) ? lines.slice(cut + 1) : lines.slice(2);
+    }
+    return lines.join('\n').replace(/^\s*\n+/, '').trim();
+  }
+
   function publishA4(o, txt){
+    var inner = a4BodyFrom(txt, o.title) || o.body || '';
     var body = '<div class="a4-section-title">' + esc(o.title) + '</div>'
       + '<table class="a4-tbl"><tbody><tr><td class="box" style="font-size:9.5pt;line-height:1.85">'
-      + esc(txt).replace(/\n/g, '<br>') + '</td></tr></tbody></table>';
+      + esc(inner).replace(/\n/g, '<br>') + '</td></tr></tbody></table>';
     closeOverlay();
     setTimeout(function(){
       if(o.kind === 'meal'){
         var b = document.getElementById('mealPrint');
         if(b){ b.click(); return; }
       }
+      var oldTitle = document.title;
+      var day = String(o.meta || '').split(' · ')[0].replace(/[^0-9]/g, '');
+      document.title = (o.kind === 'letter' ? '가정통신문' : '공지사항') + (day ? '_' + day : '');
+      setTimeout(function(){ document.title = oldTitle; }, 4000);
       if(window.DOCS_A4 && window.DOCS_A4.a4){
         window.DOCS_A4.a4({ title: o.kind === 'letter' ? '가정통신문' : '공지사항', sub: esc(o.meta || ''), a1: esc(o.who || ''), a2: '예시 원장', body: body });
       }else{
@@ -11858,7 +11875,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 
-  window.V9 = { backup: openBackup, publish: openPublish, agg: agg, exportBackup: doExport, refresh: function(){ paintTodo(); refreshBackup(); renderChips(); } };
+  window.V9 = { backup: openBackup, publish: openPublish, agg: agg, exportBackup: doExport, a4Body: a4BodyFrom, refresh: function(){ paintTodo(); refreshBackup(); renderChips(); } };
 })();
 
 </script>
