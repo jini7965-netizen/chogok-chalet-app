@@ -11161,6 +11161,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     lsSet(BK_LAST, new Date().toISOString());
     refreshBackup();
     toastMsg('백업 파일을 내보냈습니다 · ' + name);
+    if(pub.open === 'backup') openBackup();
   }
 
   function keyOf(x){
@@ -11839,7 +11840,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     });
     setInterval(function(){
       var home = document.getElementById('view-home');
-      if(home && home.classList.contains('is-active')) paintTodo();
+      if(home && home.classList.contains('is-active')){ paintTodo(); refreshBackup(); }
     }, 12000);
     document.addEventListener('visibilitychange', function(){
       if(!document.hidden){ paintTodo(); refreshBackup(); }
