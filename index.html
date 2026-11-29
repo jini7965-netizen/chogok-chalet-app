@@ -1826,7 +1826,7 @@ body.print-a4.a4-preview #a4Print{display:block!important}
 }
 </style>
 
-<style id="v9-style">
+<style id="v10-style">
 /* ================= v9 — 공개 샘플 1단계 5가지 ================= */
 .v9-mode{
   margin-left:auto;display:inline-flex;align-items:center;gap:7px;
@@ -1981,6 +1981,30 @@ body.print-a4.a4-preview #a4Print{display:block!important}
   body.print-a4 .v9-modal,
   body.print-a4 #v9HomeTop,
   body.print-a4 .v9-docchips{display:none !important}
+}
+
+/* ================= v10 — 복원 키 화이트리스트 · 12자 이상 암호화 백업 ================= */
+.v10-enc{margin-top:12px;background:#fff;border:1px solid #E4DBC9;border-radius:12px;padding:11px 12px}
+.v10-enc-on{display:flex;align-items:flex-start;gap:9px;font-size:12px;line-height:1.55;color:#4C4A42;font-weight:600;cursor:pointer}
+.v10-enc-on input{margin-top:2px;width:16px;height:16px;accent-color:var(--terra)}
+.v10-enc-on b{color:var(--navy);font-weight:800}
+.v10-enc-on em{font-style:normal;color:var(--muted-2);font-weight:700}
+.v10-enc-body{margin-top:10px}
+.v10-enc-body[hidden]{display:none}
+.v10-pw{
+  width:100%;font:inherit;font-size:12.5px;color:var(--ink);background:#FDFBF6;
+  border:1px solid #E4DBC9;border-radius:11px;padding:10px 12px;letter-spacing:.04em;
+}
+.v10-pw:focus{outline:none;border-color:var(--sage);background:#fff;box-shadow:0 0 0 3px rgba(120,140,110,.14)}
+.v10-pwmsg{margin-top:7px;font-size:11.3px;line-height:1.6;font-weight:700;color:var(--muted)}
+.v10-pwmsg.warn{color:var(--terra-deep)}
+.v10-pwmsg[hidden]{display:none}
+.v10-pwrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.v10-pwrow .v10-pw{flex:1 1 190px;width:auto}
+.v10-pwrow .btn{flex:none}
+@media (max-width:700px){
+  .v10-enc{padding:10px 11px}
+  .v10-pwrow .btn{width:100%}
 }
 
 </style>
@@ -3767,8 +3791,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         + '<div id="mealBody"></div>',
       after:function(root){
         var ym = '2026-12';
-        /* V9_PATCH: 학부모 공유용 발행에서 식단 자료를 읽는다 */
-        window.__V9_MEAL = { ym:function(){ return ym; }, dec:MEAL26_DEC, nov:MEAL26_NOV, allergy:MEAL26_ALLERGY, circled:MEAL26_CIRCLED, origin:MEAL26_ORIGIN };
+        /* V10_PATCH: 학부모 공유용 발행에서 식단 자료를 읽는다 */
+        window.__V10_MEAL = { ym:function(){ return ym; }, dec:MEAL26_DEC, nov:MEAL26_NOV, allergy:MEAL26_ALLERGY, circled:MEAL26_CIRCLED, origin:MEAL26_ORIGIN };
         function paint(){
           var body = document.getElementById('mealBody');
           if(!body) return;
@@ -11068,12 +11092,14 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   set('homeTodayChip','오늘 '+m+'/'+dd);
 })();
 </script>
-<script id="v9-app">
+<script id="v10-app">
 /* ============================================================
-   초곡샬레 공개 샘플 v9 — 1단계 5가지 기능
+   초곡샬레 공개 샘플 v10 — v9 1단계 5가지 + 보안 2건
    ① 샘플 모드 배지·PIN 안내(마크업) ② 전체 백업·복원
    ③ 서류 즐겨찾기·최근 연 서식 ④ 역할별 오늘 할 일
    ⑤ 학부모 공유용 발행
+   ⑥ v10 — applyRestore 키 화이트리스트('chogok.' 키만 반영, __proto__ 등 차단)
+   ⑦ v10 — 12자 이상 암호화 백업·복원(PBKDF2-HMAC-SHA256 200,000회 → AES-256-GCM)
    ============================================================ */
 (function(){
   'use strict';
@@ -11138,30 +11164,147 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     return t ? Math.floor((Date.now() - t) / 86400000) : null;
   }
 
-  function doExport(){
-    var keys = platformKeys();
-    if(!keys.length){ toastMsg('내보낼 기록이 아직 없습니다'); return; }
-    var data = {
-      app: 'chogok-chalet', kind: 'full-backup', version: 'v9',
-      exportedAt: new Date().toISOString(),
-      notes: '초곡샬레어린이집 플랫폼 전체 기록 백업. 실데이터 사용 시 개인정보가 포함될 수 있으므로 단톡방·공개 폴더에 올리지 마세요.',
-      keys: {}
-    };
-    keys.forEach(function(k){ data.keys[k] = LS.getItem(k); });
-    var d = new Date();
-    var name = '초곡샬레_백업_' + dateKey(d).replace(/-/g, '') + '_' + two(d.getHours()) + two(d.getMinutes()) + '.json';
+  /* ============================================================
+     v10 ⑦ 암호화 백업 — PBKDF2-HMAC-SHA256 200,000회 → AES-256-GCM
+     ============================================================ */
+  var ENC = { KDF: 'PBKDF2-SHA256', ITER: 200000, SALT_BYTES: 16, IV_BYTES: 12, MIN_PW: 12 };
+
+  function hasCrypto(){
+    return !!(window.crypto && window.crypto.subtle && window.crypto.getRandomValues
+      && window.TextEncoder && window.TextDecoder);
+  }
+  function bytesToB64(bytes){
+    var s = '', i;
+    for(i = 0; i < bytes.length; i++){ s += String.fromCharCode(bytes[i]); }
+    return btoa(s);
+  }
+  function b64ToBytes(b64){
+    var bin = atob(String(b64 || '')), out = new Uint8Array(bin.length), i;
+    for(i = 0; i < bin.length; i++){ out[i] = bin.charCodeAt(i); }
+    return out;
+  }
+  function randomBytes(n){
+    var b = new Uint8Array(n);
+    window.crypto.getRandomValues(b);
+    return b;
+  }
+  function deriveAesKey(password, salt, iterations){
+    return window.crypto.subtle
+      .importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey'])
+      .then(function(base){
+        return window.crypto.subtle.deriveKey(
+          { name: 'PBKDF2', salt: salt, iterations: iterations, hash: 'SHA-256' },
+          base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+      });
+  }
+  function encryptPayload(payload, password){
+    var salt = randomBytes(ENC.SALT_BYTES), iv = randomBytes(ENC.IV_BYTES);
+    return deriveAesKey(password, salt, ENC.ITER).then(function(key){
+      return window.crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv, tagLength: 128 },
+        key, new TextEncoder().encode(JSON.stringify(payload)));
+    }).then(function(buf){
+      return {
+        app: 'chogok-chalet', kind: 'full-backup', version: 'v10',
+        encrypted: true, kdf: ENC.KDF, iter: ENC.ITER,
+        salt: bytesToB64(salt), iv: bytesToB64(iv),
+        data: bytesToB64(new Uint8Array(buf)),
+        exportedAt: payload.exportedAt
+      };
+    });
+  }
+  function decryptEnvelope(env, password){
+    var iter = Number(env && env.iter) || ENC.ITER;
+    if(!(iter >= 10000 && iter <= 1000000)){ return Promise.reject(new Error('kdf-iter')); }
+    var salt, iv, ct;
     try{
-      var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      salt = b64ToBytes(env.salt); iv = b64ToBytes(env.iv); ct = b64ToBytes(env.data);
+    }catch(e){ return Promise.reject(new Error('kdf-fields')); }
+    if(salt.length < 8 || iv.length !== 12 || !ct.length){ return Promise.reject(new Error('kdf-fields')); }
+    return deriveAesKey(password, salt, iter).then(function(key){
+      return window.crypto.subtle.decrypt({ name: 'AES-GCM', iv: iv, tagLength: 128 }, key, ct);
+    }).then(function(buf){
+      return JSON.parse(new TextDecoder('utf-8').decode(buf));
+    });
+  }
+  function downloadJSON(obj, name){
+    try{
+      var blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
       var url = URL.createObjectURL(blob);
       var a = document.createElement('a');
       a.href = url; a.download = name; a.style.display = 'none';
       document.body.appendChild(a); a.click();
       setTimeout(function(){ try{ URL.revokeObjectURL(url); }catch(e){} if(a.parentNode) a.parentNode.removeChild(a); }, 1600);
-    }catch(e){ toastMsg('파일을 만들지 못했습니다'); return; }
-    lsSet(BK_LAST, new Date().toISOString());
-    refreshBackup();
-    toastMsg('백업 파일을 내보냈습니다 · ' + name);
-    if(pub.open === 'backup') openBackup();
+      return true;
+    }catch(e){ return false; }
+  }
+  function backupPayload(){
+    var keys = platformKeys();
+    if(!keys.length) return null;
+    var data = {
+      app: 'chogok-chalet', kind: 'full-backup', version: 'v10',
+      exportedAt: new Date().toISOString(),
+      notes: '초곡샬레어린이집 플랫폼 전체 기록 백업. 실데이터 사용 시 개인정보가 포함될 수 있으므로 단톡방·공개 폴더에 올리지 마세요.',
+      keys: {}
+    };
+    keys.forEach(function(k){ data.keys[k] = LS.getItem(k); });
+    return data;
+  }
+  function backupFileName(encrypted){
+    var d = new Date();
+    return '초곡샬레_백업_' + dateKey(d).replace(/-/g, '') + '_' + two(d.getHours()) + two(d.getMinutes())
+      + (encrypted ? '_암호화' : '') + '.json';
+  }
+  function pwMsg(text, warn){
+    var box = $('#v9BkPwMsg');
+    if(!box) return;
+    box.className = warn ? 'v10-pwmsg warn' : 'v10-pwmsg';
+    box.textContent = text;
+  }
+
+  function doExport(){
+    var data = backupPayload();
+    if(!data){ toastMsg('내보낼 기록이 아직 없습니다'); return; }
+    var encOn = $('#v9BkEncOn');
+    var wantEnc = !!(encOn && encOn.checked);
+    var pwField = $('#v9BkPw');
+    var btn = $('#v9BkExport');
+
+    if(!wantEnc){
+      var name = backupFileName(false);
+      if(!downloadJSON(data, name)){ toastMsg('파일을 만들지 못했습니다'); return; }
+      lsSet(BK_LAST, new Date().toISOString());
+      refreshBackup();
+      toastMsg('백업 파일을 내보냈습니다 · ' + name);
+      if(pub.open === 'backup') openBackup();
+      return;
+    }
+
+    var password = pwField ? String(pwField.value || '') : '';
+    if(!hasCrypto()){
+      pwMsg('이 브라우저에서는 암호화를 쓸 수 없습니다. 다른 브라우저에서 시도해 주세요.', true);
+      toastMsg('이 브라우저에서는 암호화를 쓸 수 없습니다');
+      return;
+    }
+    if(password.length < ENC.MIN_PW){
+      pwMsg('보안을 위해 12자 이상 입력하세요. (현재 ' + password.length + '자)', true);
+      toastMsg('보안을 위해 12자 이상 입력하세요');
+      if(pwField) pwField.focus();
+      return;
+    }
+    if(btn){ btn.disabled = true; btn.textContent = '🔒 암호화하는 중…'; }
+    encryptPayload(data, password).then(function(env){
+      var ok = downloadJSON(env, backupFileName(true));
+      if(btn){ btn.disabled = false; btn.textContent = '🔒 암호화해서 내보내기'; }
+      if(!ok){ pwMsg('파일을 만들지 못했습니다.', true); toastMsg('파일을 만들지 못했습니다'); return; }
+      lsSet(BK_LAST, new Date().toISOString());
+      toastMsg('암호화 백업을 내보냈습니다 · 비밀번호는 파일과 따로 보관하세요');
+      if(pwField) pwField.value = '';
+      if(pub.open === 'backup') openBackup();
+    }).catch(function(){
+      if(btn){ btn.disabled = false; btn.textContent = '🔒 암호화해서 내보내기'; }
+      pwMsg('암호화에 실패했습니다. 다시 시도해 주세요.', true);
+      toastMsg('암호화에 실패했습니다');
+    });
   }
 
   function keyOf(x){
@@ -11173,30 +11316,66 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     }
     return JSON.stringify(x);
   }
+  /* 병합 결과 객체에 프로토타입을 건드리는 키가 들어가지 않게 한다 */
+  function safeSet(o, k, v){
+    if(k === '__proto__' || k === 'constructor' || k === 'prototype') return;
+    o[k] = v;
+  }
   function mergeVal(a, b){
     if(a == null) return b;
     if(Array.isArray(a) && Array.isArray(b)){
-      var out = a.slice(), seen = {};
+      var out = a.slice(), seen = Object.create(null);
       a.forEach(function(x){ seen[keyOf(x)] = 1; });
       b.forEach(function(x){ var k = keyOf(x); if(!seen[k]){ seen[k] = 1; out.push(x); } });
       return out;
     }
     if(a && b && typeof a === 'object' && typeof b === 'object'){
       var o = {};
-      Object.keys(b).forEach(function(k){ o[k] = b[k]; });
-      Object.keys(a).forEach(function(k){ o[k] = a[k]; });
+      Object.keys(b).forEach(function(k){ safeSet(o, k, b[k]); });
+      Object.keys(a).forEach(function(k){ safeSet(o, k, a[k]); });
       return o;
     }
     return a;
   }
+
+  /* ============================================================
+     v10 ⑥ 복원 키 화이트리스트 — 자기 소유 프로퍼티이면서 'chogok.'로 시작하는 키만
+     ============================================================ */
+  var BLOCKED_KEYS = ['__proto__', 'constructor', 'prototype'];
+
+  function isRestorableKey(key, box){
+    if(typeof key !== 'string' || !key) return false;
+    if(BLOCKED_KEYS.indexOf(key) !== -1) return false;
+    if(key.indexOf('chogok.') !== 0) return false;
+    if(!Object.prototype.hasOwnProperty.call(box, key)) return false;
+    return true;
+  }
+  function receivable(data){
+    var box = (data && data.keys && typeof data.keys === 'object' && !Array.isArray(data.keys)) ? data.keys : {};
+    var keys = [], blocked = [], badValue = 0, all = Object.keys(box);
+    all.forEach(function(k){
+      if(!isRestorableKey(k, box)){ blocked.push(String(k)); return; }
+      if(typeof box[k] !== 'string'){ badValue++; return; }
+      keys.push(k);
+    });
+    return { keys: keys, blocked: blocked, badValue: badValue, total: all.length };
+  }
+  function shortKeys(list){
+    var show = list.slice(0, 5).map(function(k){ return '“' + esc(k) + '”'; }).join(', ');
+    return show + (list.length > 5 ? ' 외 ' + (list.length - 5) + '개' : '');
+  }
+
   function applyRestore(data, mode){
-    var keys = Object.keys(data.keys || {}), n = 0;
+    var r = receivable(data);
+    if(!r.keys.length){
+      return { n: 0, blocked: r.blocked, badValue: r.badValue, refused: true, reason: 'no-valid-keys' };
+    }
     if(mode === 'overwrite'){
       platformKeys().forEach(function(k){ try{ LS.removeItem(k); }catch(e){} });
     }
-    keys.forEach(function(k){
+    var n = 0;
+    r.keys.forEach(function(k){
       var raw = data.keys[k];
-      if(typeof raw !== 'string') return;
       try{
         if(mode === 'merge' && LS.getItem(k) != null){
           var cur = LS.getItem(k), a, b;
@@ -11208,7 +11387,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         n++;
       }catch(e){}
     });
-    return n;
+    return { n: n, blocked: r.blocked, badValue: r.badValue, refused: false };
   }
 
   var pub = { open: null };
@@ -11224,6 +11403,14 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       + '<h4>내보내기</h4>'
       + '<div class="v9-bk-bar"><button class="btn primary" type="button" id="v9BkExport">💾 JSON 파일로 내보내기</button>'
       +   '<span class="v9-note" style="margin:0">파일 1개로 저장됩니다 · 다른 기기·브라우저로 옮길 때 사용하세요</span></div>'
+      + '<div class="v10-enc">'
+      +   '<label class="v10-enc-on" for="v9BkEncOn"><input type="checkbox" id="v9BkEncOn">'
+      +     '<span><b>🔒 비밀번호로 암호화해서 내보내기</b> <em>(12자 이상, 실데이터용 권장)</em></span></label>'
+      +   '<div class="v10-enc-body" id="v9BkEncBody" hidden>'
+      +     '<input type="password" id="v9BkPw" class="v10-pw" autocomplete="new-password" spellcheck="false" placeholder="12자 이상 비밀번호">'
+      +     '<div class="v10-pwmsg" id="v9BkPwMsg">12자 이상 입력하면 파일이 암호화되어 저장됩니다.</div>'
+      +   '</div>'
+      + '</div>'
       + '<div class="v9-warn"><span aria-hidden="true">⚠️</span><span><b>백업 파일에는 개인정보가 그대로 담깁니다.</b> '
       +   '샘플 시험용은 괜찮지만, 추후 실데이터 백업 파일에는 원아·교직원 개인정보가 그대로 포함됩니다. '
       +   '반드시 <b>소유자 단독 비공개 폴더에만 보관</b>하고, '
@@ -11232,8 +11419,9 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       + '<div class="v9-bk-bar"><label class="v9-file">📥 백업 파일 선택<input type="file" id="v9BkFile" accept=".json,application/json"></label>'
       +   '<span class="v9-note" style="margin:0" id="v9BkFileName">아직 선택한 파일이 없습니다</span></div>'
       + '<div id="v9BkLoad"></div>'
+      + '<div id="v9BkPick"></div>'
       + '<div class="v9-warn"><span aria-hidden="true">⚠️</span><span><b>복원할 파일도 같은 주의가 필요합니다.</b> 남에게 받은 백업 파일은 출처를 확인한 뒤 복원하고, 복원 뒤에는 이 기기의 기록이 백업 파일 내용으로 바뀌는 점을 확인해 주세요. 백업 파일은 <b>이 기기 보관용</b>이지 공유용 파일이 아닙니다.</span></div>'
-      + '<div class="v9-note"><b>비밀번호 안내</b> · 추후 실데이터 모드에서 암호화 백업을 사용할 때는 4자리 PIN이 아닌 <b>12자 이상의 긴 비밀번호</b>를 사용해야 합니다. 짧은 PIN은 파일이 유출되면 쉽게 풀리기 때문입니다.</div>'
+      + '<div class="v9-note"><b>암호화 백업 안내</b> · 암호화는 이 브라우저 안에서 PBKDF2-SHA256 200,000회 → AES-256-GCM(무작위 솔트·IV)으로 처리하고, 비밀번호는 어디에도 저장·전송되지 않습니다. <b>비밀번호를 잊으면 복원할 수 없으니</b> 파일과 따로 안전하게 보관해 주세요. 복원할 때는 <b>chogok.</b>로 시작하는 플랫폼 기록만 반영되고, 그 밖의 키는 모두 무시됩니다.</div>'
       + '<div class="v9-note">이 저장소는 <b>이 브라우저 안에서만</b> 동작합니다. 브라우저 기록을 지우거나 기기를 바꾸면 기록이 사라지므로, 7일에 한 번은 백업해 두세요.</div>';
   }
 
@@ -11249,9 +11437,147 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   }
 
   var picked = null;
+
+  function fileError(msg){
+    var box = $('#v9BkLoad');
+    if(box) box.innerHTML = '<div class="v9-scan warn" style="margin-top:10px">' + msg + '</div>';
+  }
+  function adecMsg(text, warn){
+    var box = $('#v9BkDecMsg');
+    if(!box) return;
+    box.className = warn ? 'v10-pwmsg warn' : 'v10-pwmsg';
+    box.hidden = false;
+    box.textContent = text;
+  }
+
+  /* 복원 후보 요약 + 병합/덮어쓰기 선택 (평문·복호화 모두 같은 검사를 거친다) */
+  function showRestore(data){
+    var r = receivable(data);
+    var when = data.exportedAt ? (kdate(data.exportedAt) + ' ' + String(data.exportedAt).slice(11, 16)) : '-';
+    var head = '백업 확인 · 복원 대상 <b>' + r.keys.length + '개 항목</b> · 내보낸 시각 ' + esc(when);
+    if(r.blocked.length){
+      head += '<br>허용되지 않은 키 <b>' + r.blocked.length + '개</b> 제외 — ' + shortKeys(r.blocked);
+    }
+    if(r.badValue){ head += '<br>형식이 맞지 않는 항목 <b>' + r.badValue + '개</b> 제외'; }
+    if(!r.keys.length){
+      picked = null;
+      $('#v9BkPick').innerHTML = '<div class="v9-scan warn" style="margin-top:10px">' + head
+        + '<br><b>복원할 수 있는 기록(chogok. 키)이 없어 복원을 진행할 수 없습니다.</b></div>';
+      return;
+    }
+    picked = data;
+    $('#v9BkPick').innerHTML = '<div class="v9-scan ok" style="margin-top:10px">' + head + '</div>'
+      + '<div class="v9-radio"><input type="radio" name="v9bkmode" id="v9BkMerge" value="merge" checked><label for="v9BkMerge"><b>병합</b> — 지금 기록은 그대로 두고, 백업에만 있는 기록을 더합니다.</label></div>'
+      + '<div class="v9-radio"><input type="radio" name="v9bkmode" id="v9BkOver" value="overwrite"><label for="v9BkOver"><b>덮어쓰기</b> — 이 기기의 플랫폼 기록을 모두 지우고 백업 파일 상태로 되돌립니다.</label></div>'
+      + '<div class="f-actions"><button class="btn primary" type="button" id="v9BkDo">이 백업으로 복원</button>'
+      +   '<button class="btn ghost" type="button" id="v9BkCancel">취소</button></div>';
+    bindRestore();
+  }
+
+  function bindRestore(){
+    var cancel = $('#v9BkCancel');
+    if(cancel) cancel.addEventListener('click', function(){ $('#v9BkPick').innerHTML = ''; picked = null; });
+    var go = $('#v9BkDo');
+    if(!go) return;
+    go.addEventListener('click', function(){
+      if(!picked){ fileError('복원할 백업이 선택되지 않았습니다.'); return; }
+      var mode = ($('#v9BkOver') && $('#v9BkOver').checked) ? 'overwrite' : 'merge';
+      if(mode === 'overwrite' && !window.confirm('이 기기의 플랫폼 기록을 모두 지우고 백업 파일 상태로 되돌립니다. 계속할까요?')) return;
+      var res = applyRestore(picked, mode);
+      if(res.refused){
+        $('#v9BkPick').innerHTML = '<div class="v9-scan warn" style="margin-top:10px">허용된 기록(chogok. 키)이 없어 복원을 <b>취소</b>했습니다. 이 기기의 기록은 그대로입니다.'
+          + (res.blocked.length ? '<br>차단한 키: ' + shortKeys(res.blocked) : '') + '</div>';
+        toastMsg('복원할 기록이 없어 취소했습니다');
+        return;
+      }
+      var summary = res.n + '개 항목을 복원했습니다';
+      if(res.blocked.length){ summary += ' · 허용되지 않은 키 ' + res.blocked.length + '개 제외'; }
+      if(res.badValue){ summary += ' · 형식 오류 ' + res.badValue + '개 제외'; }
+      $('#v9BkPick').innerHTML = '<div class="v9-scan ok" style="margin-top:10px">' + summary + '. 화면을 새로 고칩니다…'
+        + (res.blocked.length ? '<br>제외한 키: ' + shortKeys(res.blocked) : '') + '</div>';
+      toastMsg(summary);
+      setTimeout(function(){ location.reload(); }, 1200);
+    });
+  }
+
+  /* 암호화된 백업 → 비밀번호 입력 → 복호화 → 동일한 화이트리스트 검사 */
+  function promptDecrypt(env){
+    picked = null;
+    $('#v9BkPick').innerHTML = '';
+    var iter = Number(env.iter) || 0;
+    $('#v9BkLoad').innerHTML =
+      '<div class="v9-scan ok" style="margin-top:10px">🔒 <b>암호화된 백업 파일</b>입니다 · ' + esc(env.kdf || ENC.KDF)
+      + (iter ? (' · ' + iter.toLocaleString('ko-KR') + '회') : '')
+      + '<br>백업을 만들 때 정한 비밀번호를 입력해 주세요.</div>'
+      + '<div class="v10-pwrow"><input type="password" id="v9BkPw2" class="v10-pw" autocomplete="current-password" placeholder="백업 비밀번호">'
+      + '<button class="btn primary" type="button" id="v9BkDec">복호화</button></div>'
+      + '<div class="v10-pwmsg warn" id="v9BkDecMsg" hidden></div>';
+
+    var run = function(){
+      var pw = $('#v9BkPw2'), btn = $('#v9BkDec');
+      var password = pw ? String(pw.value || '') : '';
+      if(!password){ adecMsg('비밀번호를 입력해 주세요.', true); return; }
+      if(!hasCrypto()){ adecMsg('이 브라우저에서는 복호화를 할 수 없습니다.', true); return; }
+      if(btn){ btn.disabled = true; btn.textContent = '복호화 중…'; }
+      decryptEnvelope(env, password).then(function(payload){
+        if(btn){ btn.disabled = false; btn.textContent = '복호화'; }
+        if(!payload || typeof payload !== 'object' || payload.app !== 'chogok-chalet'
+          || !payload.keys || typeof payload.keys !== 'object'){
+          adecMsg('복호화는 되었지만 이 플랫폼의 백업 파일 형식이 아닙니다.', true);
+          return;
+        }
+        $('#v9BkLoad').innerHTML = '<div class="v9-scan ok" style="margin-top:10px">🔓 비밀번호가 맞습니다. 암호를 풀었습니다 — 아래에서 복원 방식을 고르세요.</div>';
+        showRestore(payload);
+      }).catch(function(){
+        if(btn){ btn.disabled = false; btn.textContent = '복호화'; }
+        adecMsg('비밀번호가 맞지 않습니다. 다시 확인해 주세요.', true);
+      });
+    };
+    var dec = $('#v9BkDec');
+    if(dec) dec.addEventListener('click', run);
+    var pw2 = $('#v9BkPw2');
+    if(pw2){
+      pw2.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); run(); } });
+      setTimeout(function(){ try{ pw2.focus(); }catch(e){} }, 40);
+    }
+  }
+
+  function onBackupParsed(data){
+    picked = null;
+    $('#v9BkLoad').innerHTML = '';
+    $('#v9BkPick').innerHTML = '';
+    if(!data || typeof data !== 'object' || Array.isArray(data)){
+      fileError('이 파일은 초곡샬레 플랫폼 백업 파일이 아닙니다.');
+      return;
+    }
+    if(data.encrypted === true){ promptDecrypt(data); return; }
+    if(data.app !== 'chogok-chalet' || !data.keys || typeof data.keys !== 'object' || Array.isArray(data.keys)){
+      fileError('이 파일은 초곡샬레 플랫폼 백업 파일이 아닙니다.');
+      return;
+    }
+    showRestore(data);
+  }
+
   function bindBackup(){
     var ex = $('#v9BkExport');
     if(ex) ex.addEventListener('click', doExport);
+
+    var encOn = $('#v9BkEncOn'), encBody = $('#v9BkEncBody'), exportBtn = $('#v9BkExport');
+    var syncEnc = function(){
+      var on = !!(encOn && encOn.checked);
+      if(encBody) encBody.hidden = !on;
+      if(exportBtn) exportBtn.textContent = on ? '🔒 암호화해서 내보내기' : '💾 JSON 파일로 내보내기';
+      if(on){ setTimeout(function(){ var p = $('#v9BkPw'); if(p) p.focus(); }, 40); }
+    };
+    if(encOn) encOn.addEventListener('change', syncEnc);
+    var pwIn = $('#v9BkPw');
+    if(pwIn) pwIn.addEventListener('input', function(){
+      var n = String(pwIn.value || '').length;
+      if(n === 0){ pwMsg('12자 이상 입력하면 파일이 암호화되어 저장됩니다.', false); }
+      else if(n < ENC.MIN_PW){ pwMsg('보안을 위해 12자 이상 입력하세요. (현재 ' + n + '자)', true); }
+      else { pwMsg('좋습니다. 이 비밀번호를 파일과 따로 안전하게 보관하세요. (' + n + '자)', false); }
+    });
+
     var fi = $('#v9BkFile');
     if(fi){
       fi.addEventListener('change', function(){
@@ -11259,32 +11585,14 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         var f = fi.files && fi.files[0];
         $('#v9BkFileName').textContent = f ? (f.name + ' · ' + Math.max(1, Math.round(f.size / 1024)) + 'KB') : '아직 선택한 파일이 없습니다';
         $('#v9BkLoad').innerHTML = '';
+        $('#v9BkPick').innerHTML = '';
         if(!f) return;
         var fr = new FileReader();
         fr.onload = function(){
           var data;
-          try{ data = JSON.parse(String(fr.result)); }catch(e){ $('#v9BkLoad').innerHTML = '<div class="v9-scan warn" style="margin-top:10px">이 파일은 플랫폼 백업 파일이 아닙니다(형식 오류).</div>'; return; }
-          if(!data || data.app !== 'chogok-chalet' || !data.keys || typeof data.keys !== 'object'){
-            $('#v9BkLoad').innerHTML = '<div class="v9-scan warn" style="margin-top:10px">이 파일은 초곡샬레 플랫폼 백업 파일이 아닙니다.</div>';
-            return;
-          }
-          picked = data;
-          var n = Object.keys(data.keys).length;
-          var when = data.exportedAt ? (kdate(data.exportedAt) + ' ' + data.exportedAt.slice(11, 16)) : '-';
-          $('#v9BkLoad').innerHTML = '<div class="v9-scan ok" style="margin-top:10px">백업 확인 · <b>' + n + '개 항목</b> · 내보낸 시각 ' + esc(when) + '</div>'
-            + '<div class="v9-radio"><input type="radio" name="v9bkmode" id="v9BkMerge" value="merge" checked><label for="v9BkMerge"><b>병합</b> — 지금 기록은 그대로 두고, 백업에만 있는 기록을 더합니다.</label></div>'
-            + '<div class="v9-radio"><input type="radio" name="v9bkmode" id="v9BkOver" value="overwrite"><label for="v9BkOver"><b>덮어쓰기</b> — 이 기기의 플랫폼 기록을 모두 지우고 백업 파일 상태로 되돌립니다.</label></div>'
-            + '<div class="f-actions"><button class="btn primary" type="button" id="v9BkDo">이 백업으로 복원</button>'
-            +   '<button class="btn ghost" type="button" id="v9BkCancel">취소</button></div>';
-          $('#v9BkCancel').addEventListener('click', function(){ $('#v9BkLoad').innerHTML = ''; picked = null; });
-          $('#v9BkDo').addEventListener('click', function(){
-            var mode = ($('#v9BkOver') && $('#v9BkOver').checked) ? 'overwrite' : 'merge';
-            if(mode === 'overwrite' && !window.confirm('이 기기의 플랫폼 기록을 모두 지우고 백업 파일 상태로 되돌립니다. 계속할까요?')) return;
-            var done = applyRestore(picked, mode);
-            $('#v9BkLoad').innerHTML = '<div class="v9-scan ok" style="margin-top:10px">' + done + '개 항목을 복원했습니다. 화면을 새로 고칩니다…</div>';
-            toastMsg(done + '개 항목을 복원했습니다');
-            setTimeout(function(){ location.reload(); }, 1200);
-          });
+          try{ data = JSON.parse(String(fr.result)); }
+          catch(e){ fileError('이 파일은 플랫폼 백업 파일이 아닙니다(형식 오류).'); return; }
+          onBackupParsed(data);
         };
         fr.readAsText(f);
       });
@@ -11640,7 +11948,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     return { kind:'letter', title:title, meta:meta, body:body, who:from, text:text };
   }
   function pubMeal(){
-    var M = window.__V9_MEAL;
+    var M = window.__V10_MEAL || window.__V9_MEAL;
     if(!M) return null;
     var ym = M.ym();
     var lines = [], title = '', sub = '';
@@ -11876,6 +12184,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   else start();
 
   window.V9 = { backup: openBackup, publish: openPublish, agg: agg, exportBackup: doExport, a4Body: a4BodyFrom, refresh: function(){ paintTodo(); refreshBackup(); renderChips(); } };
+  window.V10 = { backup: openBackup, exportBackup: doExport, payload: backupPayload, encrypt: encryptPayload, decrypt: decryptEnvelope, receivable: receivable, keyOk: isRestorableKey, applyRestore: applyRestore, iter: ENC.ITER, minPw: ENC.MIN_PW };
 })();
 
 </script>
