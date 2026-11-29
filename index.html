@@ -1826,6 +1826,164 @@ body.print-a4.a4-preview #a4Print{display:block!important}
 }
 </style>
 
+<style id="v9-style">
+/* ================= v9 — 공개 샘플 1단계 5가지 ================= */
+.v9-mode{
+  margin-left:auto;display:inline-flex;align-items:center;gap:7px;
+  font-size:11px;font-weight:800;letter-spacing:.01em;color:#8A5A2B;
+  background:#FDF1DE;border:1px solid #EFD8B0;border-radius:999px;padding:5px 11px;
+  white-space:nowrap;
+}
+.v9-mode i{width:7px;height:7px;border-radius:50%;background:#D08A3A;box-shadow:0 0 0 3px rgba(208,138,58,.16)}
+.v9-mode .v9-mode-short{display:none}
+@media (max-width:700px){.v9-mode{margin-left:0}}
+.v9-mode + .modes{margin-left:10px}
+
+.v9-veil-note{
+  max-width:310px;margin:9px auto 0;font-size:11.5px;line-height:1.6;color:var(--terra-deep);
+  background:var(--terra-soft);border:1px solid #F0D8CB;border-radius:10px;padding:9px 11px;
+}
+
+.v9-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:15px 17px;margin-top:16px;
+}
+.v9-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:11px}
+.v9-card-head h2{font-size:16.5px;letter-spacing:-.03em}
+.v9-card-head .sub{font-size:11.5px;color:var(--muted-2);font-weight:600;margin-top:3px}
+.v9-seg{display:inline-flex;padding:3px;border-radius:11px;background:#F1EBDD;border:1px solid #E6DCC9;gap:2px}
+.v9-seg button{
+  border:0;background:transparent;cursor:pointer;font:inherit;font-size:11.5px;font-weight:800;
+  color:#6E6A5D;padding:6px 12px;border-radius:8px;
+}
+.v9-seg button[aria-pressed="true"]{background:#fff;color:var(--navy);box-shadow:0 2px 7px -5px rgba(36,48,60,.9)}
+
+.v9-todo{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px}
+.v9-trow{
+  display:flex;align-items:center;gap:10px;text-align:left;width:100%;
+  border:1px solid var(--line-soft);background:#FDFBF6;border-radius:13px;padding:11px 12px;
+  cursor:pointer;font:inherit;transition:border-color .15s,background .15s,transform .15s;
+}
+.v9-trow:hover{border-color:#DED2BB;background:#fff;transform:translateY(-1px)}
+.v9-trow .ti{
+  flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;
+  font-size:16px;background:var(--sage-soft);
+}
+.v9-trow[data-tone="terra"] .ti{background:var(--terra-soft)}
+.v9-trow[data-tone="navy"] .ti{background:#E8EDF2}
+.v9-trow .tc{min-width:0;flex:1}
+.v9-trow .tc b{display:block;font-size:12.5px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+.v9-trow .tc span{display:block;font-size:11px;color:var(--muted-2);font-weight:600;margin-top:1px}
+.v9-trow .tv{flex:none;font-size:15px;font-weight:800;color:var(--sage-deep);letter-spacing:-.03em}
+.v9-trow .tv[data-zero="1"]{color:#B9B2A2}
+.v9-trow .tv[data-warn="1"]{color:var(--terra-deep)}
+.v9-trow .tv small{font-size:10.5px;font-weight:800;margin-left:1px}
+
+.v9-warn{
+  display:flex;align-items:flex-start;gap:9px;margin-top:11px;
+  background:#FDF2E4;border:1px solid #F1D5AC;border-radius:12px;padding:10px 12px;
+  font-size:11.8px;line-height:1.6;color:#8A5A2B;font-weight:700;
+}
+.v9-warn b{color:#7A4C20}
+.v9-ok{
+  display:flex;align-items:center;gap:8px;margin-top:10px;font-size:11.8px;font-weight:700;color:var(--sage-deep);
+}
+.v9-ok i{width:7px;height:7px;border-radius:50%;background:var(--sage)}
+
+.v9-bkstatus{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11.8px;color:var(--muted);font-weight:600}
+.v9-bkstatus b{color:var(--navy);font-weight:800}
+
+/* 서류 찾기 — 즐겨찾기 · 최근 */
+.v9-docchips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 0}
+.v9-chip{
+  display:inline-flex;align-items:center;gap:5px;max-width:100%;
+  font:inherit;font-size:11.5px;font-weight:800;letter-spacing:-.01em;
+  color:var(--navy);background:#fff;border:1px solid #E4DBC9;border-radius:999px;
+  padding:6px 11px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.v9-chip:hover{border-color:#D3C6AE;color:var(--terra-deep)}
+.v9-chip b{color:var(--terra-deep);font-weight:800}
+.v9-chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.v9-chip[aria-pressed="true"] b{color:#F7D9A8}
+.v9-chips-label{font-size:11px;font-weight:800;color:var(--muted-2);letter-spacing:.02em;margin-left:4px}
+.v9-chips-empty{font-size:11.2px;color:var(--muted-2);font-weight:600}
+
+.v9-star{
+  flex:none;margin-left:6px;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;
+  font-size:12px;color:#C3BAA6;cursor:pointer;line-height:1;
+}
+.v9-star:hover{background:#FBF2E6;color:var(--terra)}
+.v9-star[data-on="1"]{color:#D08A3A}
+.dm-item .v9-star{position:relative;z-index:1}
+.v9-favbtn{
+  font:inherit;font-size:11.5px;font-weight:800;border:1px solid #E4DBC9;background:#fff;color:#8A8375;
+  border-radius:10px;padding:8px 11px;cursor:pointer;white-space:nowrap;
+}
+.v9-favbtn[aria-pressed="true"]{background:#FDF1DE;border-color:#EFD8B0;color:#8A5A2B}
+
+/* 학부모 공유용 발행 */
+.v9-modal{
+  position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:18px;
+  background:rgba(30,36,42,.42);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+}
+.v9-modal.show{display:flex}
+.v9-modal-card{
+  width:100%;max-width:620px;max-height:min(88vh,860px);display:flex;flex-direction:column;
+  background:var(--cream);border-radius:20px;box-shadow:0 30px 70px -30px rgba(20,26,32,.6);overflow:hidden;
+}
+.v9-modal-head{
+  display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);
+  background:#fff;
+}
+.v9-modal-head b{font-size:15px;font-weight:800;color:var(--navy);letter-spacing:-.03em;flex:1}
+.v9-modal-head .v9-x{
+  border:1px solid #E6DDCB;background:#fff;color:#6E6A5D;width:30px;height:30px;border-radius:10px;
+  font-size:16px;line-height:1;cursor:pointer;
+}
+.v9-modal-body{padding:16px 18px 20px;overflow:auto;-webkit-overflow-scrolling:touch}
+.v9-modal-body h4{font-size:12.5px;font-weight:800;color:var(--navy);margin:16px 0 8px;letter-spacing:-.02em}
+.v9-modal-body h4:first-child{margin-top:0}
+.v9-pub-preview{
+  width:100%;min-height:190px;resize:vertical;font:inherit;font-size:12.5px;line-height:1.75;
+  color:var(--ink);background:#fff;border:1px solid #E4DBC9;border-radius:12px;padding:12px 13px;
+}
+.v9-pub-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.v9-check{
+  display:flex;align-items:flex-start;gap:9px;margin-top:12px;padding:11px 12px;
+  background:#fff;border:1px solid #E4DBC9;border-radius:12px;font-size:12px;line-height:1.6;color:#4C4A42;font-weight:600;
+}
+.v9-check input{margin-top:2px;width:16px;height:16px;accent-color:var(--sage)}
+.v9-scan{padding:11px 12px;border-radius:12px;font-size:12px;line-height:1.65;font-weight:700}
+.v9-scan.ok{background:#EEF4EA;border:1px solid #D7E5CE;color:#3F5B41}
+.v9-scan.warn{background:#FDF2E4;border:1px solid #F1D5AC;color:#8A5A2B}
+.v9-note{font-size:11.3px;line-height:1.65;color:var(--muted);margin-top:10px;font-weight:600}
+.v9-note b{color:var(--navy)}
+.v9-bk-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.v9-bk-list{font-size:11.5px;color:var(--muted);line-height:1.8;margin-top:8px}
+.v9-bk-list b{color:var(--navy)}
+.v9-radio{display:flex;align-items:flex-start;gap:9px;font-size:12px;line-height:1.6;color:#4C4A42;font-weight:600;margin-top:8px}
+.v9-radio input{margin-top:2px;accent-color:var(--terra)}
+.v9-file{
+  display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:var(--navy);
+  background:#fff;border:1px dashed #D8CCB6;border-radius:11px;padding:9px 13px;cursor:pointer;
+}
+.v9-file input{display:none}
+
+@media (max-width:700px){
+  .v9-mode{padding:4px 9px;font-size:10px}
+  .v9-mode .v9-mode-short{display:none}
+  .v9-card{padding:13px 14px;border-radius:16px}
+  .v9-todo{grid-template-columns:1fr}
+  .v9-modal{padding:0;align-items:flex-end}
+  .v9-modal-card{max-height:92vh;border-radius:18px 18px 0 0}
+}
+@media print{
+  body.print-a4 .v9-modal,
+  body.print-a4 #v9HomeTop,
+  body.print-a4 .v9-docchips{display:none !important}
+}
+
+</style>
 </head>
 <style id="vault-style">
 /* ================= 📁 25년 이전 한그루 보관함 ================= */
@@ -1974,6 +2132,7 @@ body.print-a4.a4-preview #a4Print{display:block!important}
           <span>○○ · 8학급 · 샘플 화면 · 원 운영 플랫폼</span>
         </span>
       </a>
+      <span class="v9-mode" title="이 화면은 개인정보가 없는 공개 샘플입니다"><i aria-hidden="true"></i><b class="v9-mode-full">샘플 데이터 모드</b><b class="v9-mode-short">샘플</b></span>
       <nav class="modes" role="tablist" aria-label="화면 전환">
         <button class="mode" role="tab" id="tab-home" aria-selected="true" aria-controls="view-home" data-view="home">
           <span class="ico" aria-hidden="true">🏠</span><span class="lbl-full">원 홈</span><span class="lbl-short">홈</span>
@@ -2037,6 +2196,8 @@ body.print-a4.a4-preview #a4Print{display:block!important}
           </button>
         </div>
       </div>
+
+      <div id="v9HomeTop"></div>
 
       <div class="dock-card">
         <div class="dock-head">
@@ -2318,7 +2479,7 @@ body.print-a4.a4-preview #a4Print{display:block!important}
                 <button class="ops-btn primary" type="button" id="attPinOk">확인</button>
                 <button class="ops-btn ghost" type="button" id="attPinCancel">취소</button>
                 <span class="msg" id="attPinMsg"></span>
-                <span class="tip" id="attPinTip">샘플 PIN은 <b>0000</b>입니다. 해제한 뒤 [PIN 변경]에서 바꿀 수 있습니다. 이 잠금은 화면 잠금이며, 수정 권한을 화면에서 숨기는 장치입니다.</span>
+                <span class="tip" id="attPinTip"><b>화면 PIN은 기기 내 보조 잠금용이며, 실데이터를 공개 주소에 배포하지 마세요.</b> 샘플 PIN은 <b>0000</b>이고, 해제한 뒤 [PIN 변경]에서 바꿀 수 있습니다. 이 잠금은 화면에서 수정 권한을 가리는 보조 장치입니다.</span>
               </div>
 
               <div class="att-pin" id="attPinChangeBox" hidden>
@@ -2484,6 +2645,8 @@ body.print-a4.a4-preview #a4Print{display:block!important}
 
   <div class="docs-tabs" id="docsTabs" role="tablist" aria-label="6개 대분류"></div>
 
+  <div class="v9-docchips" id="v9DocChips" aria-label="즐겨찾기 · 최근 연 서식"></div>
+
   <div class="docs-bar">
     <label class="docs-search">🔎<input id="docsQ" type="search" placeholder="서류·메뉴·내용 검색 (예: 연차, 김장, 미세먼지)" aria-label="서류 검색" autocomplete="off"></label>
     <div class="docs-stats" id="docsStats"></div>
@@ -2585,7 +2748,7 @@ body.print-a4.a4-preview #a4Print{display:block!important}
           <div class="lock-card">
             <div class="lci" aria-hidden="true">🔒</div>
             <b>교사 전용 화면입니다</b>
-            <p>학부모용 화면에서는 보이지 않습니다.<br>데모에서는 아무 숫자 4자리를 입력하면 열립니다.</p>
+            <p>학부모용 화면에서는 보이지 않습니다.<br>데모에서는 아무 숫자 4자리를 입력하면 열립니다.</p><p class="v9-veil-note">이 화면 PIN은 기기 안에서만 쓰는 보조 잠금입니다. 원아·교직원 실제 정보가 담긴 파일은 공개 주소에 올리지 마세요.</p>
             <form class="pin-row" id="pinForm">
               <input type="password" id="pinInput" inputmode="numeric" maxlength="4" placeholder="••••" aria-label="교사 PIN 4자리">
               <button class="btn primary" type="submit">열기</button>
@@ -3604,6 +3767,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         + '<div id="mealBody"></div>',
       after:function(root){
         var ym = '2026-12';
+        /* V9_PATCH: 학부모 공유용 발행에서 식단 자료를 읽는다 */
+        window.__V9_MEAL = { ym:function(){ return ym; }, dec:MEAL26_DEC, nov:MEAL26_NOV, allergy:MEAL26_ALLERGY, circled:MEAL26_CIRCLED, origin:MEAL26_ORIGIN };
         function paint(){
           var body = document.getElementById('mealBody');
           if(!body) return;
@@ -4600,7 +4765,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       var SEED = [
         {id:'pk1', child:'예시 원아 1', name:'보호자 A', rel:'모', tel:'010-****-0000', date:'2026-03-02'},
         {id:'pk2', child:'예시 원아 2', name:'보호자 B', rel:'부', tel:'010-****-0000', date:'2026-03-02'},
-        {id:'pk3', child:'권온', name:'권○○', rel:'모', tel:'010-****-5510', date:'2026-04-14'}
+        {id:'pk3', child:'예시 원아 3', name:'보호자 C', rel:'모', tel:'010-****-0000', date:'2026-04-14'}
       ];
       function load(){ var v = store.get(KEY, null); if(!Array.isArray(v)){ store.set(KEY, SEED); return SEED.slice(); } return v; }
       return {
@@ -10902,6 +11067,799 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   set('parentToday',m+'월 '+dd+'일 '+w+'요일');
   set('homeTodayChip','오늘 '+m+'/'+dd);
 })();
+</script>
+<script id="v9-app">
+/* ============================================================
+   초곡샬레 공개 샘플 v9 — 1단계 5가지 기능
+   ① 샘플 모드 배지·PIN 안내(마크업) ② 전체 백업·복원
+   ③ 서류 즐겨찾기·최근 연 서식 ④ 역할별 오늘 할 일
+   ⑤ 학부모 공유용 발행
+   ============================================================ */
+(function(){
+  'use strict';
+
+  var LS = window.localStorage;
+  window.__v9errs = [];
+  window.addEventListener('error', function(e){ try{ window.__v9errs.push(String(e.message || e.error)); }catch(_e){} });
+  window.addEventListener('unhandledrejection', function(e){ try{ window.__v9errs.push('promise: ' + String(e.reason)); }catch(_e){} });
+
+  function $(s, r){ return (r || document).querySelector(s); }
+  function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function two(n){ return n < 10 ? '0' + n : '' + n; }
+  function dateKey(d){ return d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate()); }
+  function todayK(){ return dateKey(new Date()); }
+  function lsGet(k, d){ try{ var r = LS.getItem(k); return r ? JSON.parse(r) : d; }catch(e){ return d; } }
+  function lsSet(k, v){ try{ LS.setItem(k, JSON.stringify(v)); return true; }catch(e){ return false; } }
+  var tt;
+  function toastMsg(m){
+    var t = document.getElementById('toast');
+    if(!t){ return; }
+    t.textContent = m; t.classList.add('show');
+    clearTimeout(tt); tt = setTimeout(function(){ t.classList.remove('show'); }, 2600);
+  }
+  function kdate(iso){
+    var p = String(iso || '').slice(0, 10).split('-');
+    return p.length === 3 ? (+p[1]) + '월 ' + (+p[2]) + '일' : String(iso || '');
+  }
+  function ago(ts){
+    var n = Math.floor((Date.now() - ts) / 86400000);
+    return n <= 0 ? '오늘' : (n === 1 ? '어제' : n + '일 전');
+  }
+
+  /* ============================================================
+     ② 전체 백업 · 복원
+     ============================================================ */
+  var BK_LAST = 'chogok.v9.backup.last';
+
+  function platformKeys(){
+    var out = [];
+    try{
+      for(var i = 0; i < LS.length; i++){
+        var k = LS.key(i);
+        if(k && /^chogok\./.test(k)) out.push(k);
+      }
+    }catch(e){}
+    return out.sort();
+  }
+  function backupSize(){
+    var keys = platformKeys(), bytes = 0;
+    keys.forEach(function(k){ bytes += (LS.getItem(k) || '').length; });
+    return { n: keys.length, kb: Math.max(1, Math.round(bytes / 1024)) };
+  }
+  function lastBackup(){
+    var s = lsGet(BK_LAST, null);
+    if(!s) return null;
+    var t = Date.parse(s);
+    return isNaN(t) ? null : t;
+  }
+  function backupDays(){
+    var t = lastBackup();
+    return t ? Math.floor((Date.now() - t) / 86400000) : null;
+  }
+
+  function doExport(){
+    var keys = platformKeys();
+    if(!keys.length){ toastMsg('내보낼 기록이 아직 없습니다'); return; }
+    var data = {
+      app: 'chogok-chalet', kind: 'full-backup', version: 'v9',
+      exportedAt: new Date().toISOString(),
+      notes: '초곡샬레어린이집 플랫폼 전체 기록 백업. 실데이터 사용 시 개인정보가 포함될 수 있으므로 단톡방·공개 폴더에 올리지 마세요.',
+      keys: {}
+    };
+    keys.forEach(function(k){ data.keys[k] = LS.getItem(k); });
+    var d = new Date();
+    var name = '초곡샬레_백업_' + dateKey(d).replace(/-/g, '') + '_' + two(d.getHours()) + two(d.getMinutes()) + '.json';
+    try{
+      var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = name; a.style.display = 'none';
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ try{ URL.revokeObjectURL(url); }catch(e){} if(a.parentNode) a.parentNode.removeChild(a); }, 1600);
+    }catch(e){ toastMsg('파일을 만들지 못했습니다'); return; }
+    lsSet(BK_LAST, new Date().toISOString());
+    refreshBackup();
+    toastMsg('백업 파일을 내보냈습니다 · ' + name);
+  }
+
+  function keyOf(x){
+    if(x && typeof x === 'object'){
+      if(x.id != null) return String(x.id);
+      if(x.at != null) return 'at' + x.at;
+      if(x.date != null) return 'd' + x.date;
+      return JSON.stringify(x);
+    }
+    return JSON.stringify(x);
+  }
+  function mergeVal(a, b){
+    if(a == null) return b;
+    if(Array.isArray(a) && Array.isArray(b)){
+      var out = a.slice(), seen = {};
+      a.forEach(function(x){ seen[keyOf(x)] = 1; });
+      b.forEach(function(x){ var k = keyOf(x); if(!seen[k]){ seen[k] = 1; out.push(x); } });
+      return out;
+    }
+    if(a && b && typeof a === 'object' && typeof b === 'object'){
+      var o = {};
+      Object.keys(b).forEach(function(k){ o[k] = b[k]; });
+      Object.keys(a).forEach(function(k){ o[k] = a[k]; });
+      return o;
+    }
+    return a;
+  }
+  function applyRestore(data, mode){
+    var keys = Object.keys(data.keys || {}), n = 0;
+    if(mode === 'overwrite'){
+      platformKeys().forEach(function(k){ try{ LS.removeItem(k); }catch(e){} });
+    }
+    keys.forEach(function(k){
+      var raw = data.keys[k];
+      if(typeof raw !== 'string') return;
+      try{
+        if(mode === 'merge' && LS.getItem(k) != null){
+          var cur = LS.getItem(k), a, b;
+          try{ a = JSON.parse(cur); b = JSON.parse(raw); }catch(e){ return; }
+          LS.setItem(k, JSON.stringify(mergeVal(a, b)));
+        }else{
+          LS.setItem(k, raw);
+        }
+        n++;
+      }catch(e){}
+    });
+    return n;
+  }
+
+  var pub = { open: null };
+
+  function backupModalHTML(){
+    var s = backupSize(), t = lastBackup(), days = backupDays();
+    var last = t ? (kdate(new Date(t).toISOString()) + ' ' + two(new Date(t).getHours()) + ':' + two(new Date(t).getMinutes()) + ' · ' + ago(t)) : '없음';
+    return ''
+      + '<h4>이 기기에 저장된 기록</h4>'
+      + '<div class="v9-bk-list">' + (s.n ? ('항목 <b>' + s.n + '개</b> · 약 <b>' + s.kb + 'KB</b>') : '아직 저장된 기록이 없습니다 · 화면을 쓰면 여기에 쌓입니다') + '<br>'
+      +   '출퇴근·휴가·알림장·운영일지·공지·서류 작성분·식단·즐겨찾기 등 이 브라우저에 쌓인 플랫폼 기록 전체입니다.<br>'
+      +   '마지막 백업 <b>' + last + '</b></div>'
+      + '<h4>내보내기</h4>'
+      + '<div class="v9-bk-bar"><button class="btn primary" type="button" id="v9BkExport">💾 JSON 파일로 내보내기</button>'
+      +   '<span class="v9-note" style="margin:0">파일 1개로 저장됩니다 · 다른 기기·브라우저로 옮길 때 사용하세요</span></div>'
+      + '<div class="v9-warn"><span aria-hidden="true">⚠️</span><span><b>백업 파일에는 개인정보가 그대로 담깁니다.</b> '
+      +   '샘플 시험용은 괜찮지만, 추후 실데이터 백업 파일에는 원아·교직원 개인정보가 그대로 포함됩니다. '
+      +   '반드시 <b>소유자 단독 비공개 폴더에만 보관</b>하고, '
+      +   '<b>카톡·메일로 전송하거나 공개 저장소에 올리지 마세요.</b></span></div>'
+      + '<h4>복원</h4>'
+      + '<div class="v9-bk-bar"><label class="v9-file">📥 백업 파일 선택<input type="file" id="v9BkFile" accept=".json,application/json"></label>'
+      +   '<span class="v9-note" style="margin:0" id="v9BkFileName">아직 선택한 파일이 없습니다</span></div>'
+      + '<div id="v9BkLoad"></div>'
+      + '<div class="v9-warn"><span aria-hidden="true">⚠️</span><span><b>복원할 파일도 같은 주의가 필요합니다.</b> 남에게 받은 백업 파일은 출처를 확인한 뒤 복원하고, 복원 뒤에는 이 기기의 기록이 백업 파일 내용으로 바뀌는 점을 확인해 주세요. 백업 파일은 <b>이 기기 보관용</b>이지 공유용 파일이 아닙니다.</span></div>'
+      + '<div class="v9-note"><b>비밀번호 안내</b> · 추후 실데이터 모드에서 암호화 백업을 사용할 때는 4자리 PIN이 아닌 <b>12자 이상의 긴 비밀번호</b>를 사용해야 합니다. 짧은 PIN은 파일이 유출되면 쉽게 풀리기 때문입니다.</div>'
+      + '<div class="v9-note">이 저장소는 <b>이 브라우저 안에서만</b> 동작합니다. 브라우저 기록을 지우거나 기기를 바꾸면 기록이 사라지므로, 7일에 한 번은 백업해 두세요.</div>';
+  }
+
+  function openBackup(){
+    if(!pub.open) buildOverlay();
+    pub.open = 'backup';
+    var m = $('#v9Overlay');
+    $('#v9OvTitle').textContent = '💾 전체 백업 · 복원';
+    $('#v9OvBody').innerHTML = backupModalHTML();
+    m.classList.add('show');
+    document.body.style.overflow = 'hidden';
+    bindBackup();
+  }
+
+  var picked = null;
+  function bindBackup(){
+    var ex = $('#v9BkExport');
+    if(ex) ex.addEventListener('click', doExport);
+    var fi = $('#v9BkFile');
+    if(fi){
+      fi.addEventListener('change', function(){
+        picked = null;
+        var f = fi.files && fi.files[0];
+        $('#v9BkFileName').textContent = f ? (f.name + ' · ' + Math.max(1, Math.round(f.size / 1024)) + 'KB') : '아직 선택한 파일이 없습니다';
+        $('#v9BkLoad').innerHTML = '';
+        if(!f) return;
+        var fr = new FileReader();
+        fr.onload = function(){
+          var data;
+          try{ data = JSON.parse(String(fr.result)); }catch(e){ $('#v9BkLoad').innerHTML = '<div class="v9-scan warn" style="margin-top:10px">이 파일은 플랫폼 백업 파일이 아닙니다(형식 오류).</div>'; return; }
+          if(!data || data.app !== 'chogok-chalet' || !data.keys || typeof data.keys !== 'object'){
+            $('#v9BkLoad').innerHTML = '<div class="v9-scan warn" style="margin-top:10px">이 파일은 초곡샬레 플랫폼 백업 파일이 아닙니다.</div>';
+            return;
+          }
+          picked = data;
+          var n = Object.keys(data.keys).length;
+          var when = data.exportedAt ? (kdate(data.exportedAt) + ' ' + data.exportedAt.slice(11, 16)) : '-';
+          $('#v9BkLoad').innerHTML = '<div class="v9-scan ok" style="margin-top:10px">백업 확인 · <b>' + n + '개 항목</b> · 내보낸 시각 ' + esc(when) + '</div>'
+            + '<div class="v9-radio"><input type="radio" name="v9bkmode" id="v9BkMerge" value="merge" checked><label for="v9BkMerge"><b>병합</b> — 지금 기록은 그대로 두고, 백업에만 있는 기록을 더합니다.</label></div>'
+            + '<div class="v9-radio"><input type="radio" name="v9bkmode" id="v9BkOver" value="overwrite"><label for="v9BkOver"><b>덮어쓰기</b> — 이 기기의 플랫폼 기록을 모두 지우고 백업 파일 상태로 되돌립니다.</label></div>'
+            + '<div class="f-actions"><button class="btn primary" type="button" id="v9BkDo">이 백업으로 복원</button>'
+            +   '<button class="btn ghost" type="button" id="v9BkCancel">취소</button></div>';
+          $('#v9BkCancel').addEventListener('click', function(){ $('#v9BkLoad').innerHTML = ''; picked = null; });
+          $('#v9BkDo').addEventListener('click', function(){
+            var mode = ($('#v9BkOver') && $('#v9BkOver').checked) ? 'overwrite' : 'merge';
+            if(mode === 'overwrite' && !window.confirm('이 기기의 플랫폼 기록을 모두 지우고 백업 파일 상태로 되돌립니다. 계속할까요?')) return;
+            var done = applyRestore(picked, mode);
+            $('#v9BkLoad').innerHTML = '<div class="v9-scan ok" style="margin-top:10px">' + done + '개 항목을 복원했습니다. 화면을 새로 고칩니다…</div>';
+            toastMsg(done + '개 항목을 복원했습니다');
+            setTimeout(function(){ location.reload(); }, 1200);
+          });
+        };
+        fr.readAsText(f);
+      });
+    }
+  }
+
+  function refreshBackup(){
+    var st = $('#v9BkStatus'), warn = $('#v9BkWarn');
+    var t = lastBackup(), days = backupDays(), size = backupSize();
+    if(st){
+      st.innerHTML = (size.n ? '기록 <b>' + size.n + '개 항목 · ' + size.kb + 'KB</b>' : '아직 저장된 기록이 없습니다')
+        + '<span>마지막 백업 <b>' + (t ? kdate(new Date(t).toISOString()) + ' (' + ago(t) + ')' : '이력 없음') + '</b></span>';
+    }
+    if(warn){
+      if(days == null){
+        warn.innerHTML = '<div class="v9-warn"><span aria-hidden="true">⚠️</span><span><b>아직 백업한 적이 없습니다.</b> 기기를 바꾸거나 브라우저 기록을 지우면 작성한 기록이 모두 사라집니다. 오늘 한 번 백업해 두세요.</span></div>';
+      }else if(days >= 7){
+        warn.innerHTML = '<div class="v9-warn"><span aria-hidden="true">⚠️</span><span><b>마지막 백업에서 ' + days + '일 지났습니다.</b> 새로 작성한 기록이 백업에 들어 있지 않습니다. 지금 백업해 두세요.</span></div>';
+      }else{
+        warn.innerHTML = '<div class="v9-ok"><i></i>최근 백업이 되어 있습니다 · 마지막 백업 ' + ago(t) + '</div>';
+      }
+    }
+  }
+
+  /* ============================================================
+     ④ 역할별 오늘 할 일
+     ============================================================ */
+  var ROLE_KEY = 'chogok.v9.todo.role';
+
+  function agg(){
+    var t = todayK();
+    var leave = lsGet('chogok.leave.v1', []);
+    if(!Array.isArray(leave)) leave = [];
+    var meds = lsGet('chogok.meds.v1', []);
+    if(!Array.isArray(meds)) meds = [];
+    var pks = lsGet('chogok.pickup.v1', null);
+    if(!Array.isArray(pks)) pks = [{}, {}, {}]; /* 아직 열지 않았을 때의 기본 등록 보호자 3명(샘플) */
+    var nb = lsGet('chogok.notebook.v2', []);
+    if(!Array.isArray(nb)) nb = [];
+    var medToday = meds.filter(function(m){
+      if(!m || !m.at) return false;
+      return dateKey(new Date(m.at)) === t;
+    });
+    var nbToday = nb.filter(function(x){ return x && String(x.date || '').slice(0, 10) === t; });
+    return {
+      pend: leave.filter(function(a){ return a && a.status === '대기'; }).length,
+      leaveAll: leave.length,
+      medToday: medToday.length,
+      medAll: meds.length,
+      pickup: pks.length,
+      nbToday: nbToday.length,
+      nbAll: nb.length
+    };
+  }
+
+  function todos(role){
+    var a = agg(), days = backupDays();
+    var bkValue = days == null ? '없음' : (days === 0 ? '오늘' : days + '일 전');
+    var bkWarn = (days == null || days >= 7) ? '1' : '0';
+    var rows = [];
+    if(role === 'won'){
+      rows.push({ act:'leave', ico:'🗓', tone:'navy', label:'휴가 · 결재 대기', sub:'출퇴근부 · 휴가 승인', v:a.pend, unit:'건' });
+      rows.push({ act:'med', ico:'💊', tone:'terra', label:'오늘 투약의뢰 접수', sub:'투약의뢰서 · 보호자 동의', v:a.medToday, unit:'건' });
+      rows.push({ act:'pickup', ico:'🏠', tone:'', label:'귀가동의 등록 보호자', sub:'등·하원 인계 명부', v:a.pickup, unit:'명' });
+      rows.push({ act:'backup', ico:'💾', tone:'navy', label:'전체 백업', sub:'7일마다 한 번', v:bkValue, warn:bkWarn });
+    }else{
+      rows.push({ act:'notebook', ico:'📝', tone:'', label:'오늘 알림장', sub:'반 알림장 작성', v:a.nbToday, unit:'건', zeroText:'아직' });
+      rows.push({ act:'med', ico:'💊', tone:'terra', label:'오늘 투약의뢰 확인', sub:'투약 시간 · 용량 확인', v:a.medToday, unit:'건' });
+      rows.push({ act:'pickup', ico:'🏠', tone:'', label:'귀가동의 확인', sub:'등록 보호자에게만 인계', v:a.pickup, unit:'명' });
+      rows.push({ act:'backup', ico:'💾', tone:'navy', label:'전체 백업', sub:'기록 보관 상태', v:bkValue, warn:bkWarn });
+    }
+    return rows;
+  }
+
+  function paintTodo(){
+    var list = $('#v9TodoList');
+    if(!list) return;
+    var role = lsGet(ROLE_KEY, 'won') === 'teacher' ? 'teacher' : 'won';
+    $$('#v9TodoCard [data-v9-role]').forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-v9-role') === role ? 'true' : 'false');
+    });
+    var d = new Date();
+    var dows = ['일','월','화','수','목','금','토'];
+    var head = $('#v9TodoDate');
+    if(head) head.textContent = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + dows[d.getDay()] + '요일';
+    list.innerHTML = todos(role).map(function(r){
+      var val = (typeof r.v === 'number') ? (r.v > 0 ? String(r.v) : (r.zeroText || '0')) : String(r.v);
+      var zero = (typeof r.v === 'number' && r.v === 0) ? '1' : '0';
+      return '<button class="v9-trow" type="button" data-v9-act="' + r.act + '"' + (r.tone ? ' data-tone="' + r.tone + '"' : '') + '>'
+        + '<span class="ti" aria-hidden="true">' + r.ico + '</span>'
+        + '<span class="tc"><b>' + esc(r.label) + '</b><span>' + esc(r.sub) + '</span></span>'
+        + '<span class="tv"' + (zero === '1' ? ' data-zero="1"' : '') + (r.warn === '1' ? ' data-warn="1"' : '') + '>'
+        + esc(val) + (r.unit && typeof r.v === 'number' && r.v > 0 ? '<small>' + r.unit + '</small>' : '') + '</span>'
+        + '</button>';
+    }).join('');
+  }
+
+  function goAttTab(tab){
+    if(window.__goto) window.__goto('teacher:sec-att');
+    setTimeout(function(){
+      var b = document.querySelector('[data-att-tab="' + tab + '"]');
+      if(b) b.click();
+    }, 120);
+  }
+  function openModalKey(k){
+    if(typeof window.__openModal === 'function') window.__openModal(k);
+  }
+
+  /* ============================================================
+     홈 카드 붙이기
+     ============================================================ */
+  function buildHome(){
+    var host = document.getElementById('v9HomeTop');
+    if(!host || host.getAttribute('data-built') === '1') return;
+    host.setAttribute('data-built', '1');
+    host.innerHTML = ''
+      + '<div class="v9-card" id="v9TodoCard">'
+      +   '<div class="v9-card-head">'
+      +     '<div><span class="eyebrow">오늘 할 일</span>'
+      +       '<h2>✅ 오늘 할 일 <span id="v9TodoDate" style="font-size:12px;font-weight:700;color:var(--muted-2);letter-spacing:0"></span></h2>'
+      +       '<div class="sub">저장된 기록에서 지금 바로 챙길 일만 모았습니다 · 누르면 그 화면으로 갑니다</div></div>'
+      +     '<div class="v9-seg" role="group" aria-label="역할 선택">'
+      +       '<button type="button" data-v9-role="won" aria-pressed="true">원장</button>'
+      +       '<button type="button" data-v9-role="teacher" aria-pressed="false">교사</button>'
+      +     '</div>'
+      +   '</div>'
+      +   '<div class="v9-todo" id="v9TodoList"></div>'
+      + '</div>'
+      + '<div class="v9-card" id="v9BackupCard">'
+      +   '<div class="v9-card-head">'
+      +     '<div><span class="eyebrow terra">기록 보관</span>'
+      +       '<h2>💾 전체 백업 · 복원</h2>'
+      +       '<div class="sub">출퇴근·휴가·알림장·운영일지·서류 작성분·즐겨찾기까지 이 기기의 기록을 JSON 파일 하나로 보관하고 복원합니다.</div></div>'
+      +     '<button class="btn primary" type="button" id="v9BackupOpen">백업 · 복원 열기</button>'
+      +   '</div>'
+      +   '<div class="v9-bkstatus" id="v9BkStatus"></div>'
+      +   '<div id="v9BkWarn"></div>'
+      + '</div>';
+    $('#v9BackupOpen').addEventListener('click', openBackup);
+    paintTodo();
+    refreshBackup();
+  }
+
+  /* ============================================================
+     ③ 서류 즐겨찾기 · 최근 연 서식
+     ============================================================ */
+  var FAV_KEY = 'chogok.v9.docs.fav';
+  var REC_KEY = 'chogok.v9.docs.recent';
+  var favOnly = false;
+
+  function favArr(){ var v = lsGet(FAV_KEY, []); return Array.isArray(v) ? v : []; }
+  function recArr(){ var v = lsGet(REC_KEY, []); return Array.isArray(v) ? v : []; }
+  function isFav(n){ return favArr().indexOf(n) >= 0; }
+
+  function nameOfId(id){
+    var cats = (window.DOCS_A4 && window.DOCS_A4.cats) || [];
+    for(var i = 0; i < cats.length; i++){
+      var ms = cats[i].menus || [];
+      for(var j = 0; j < ms.length; j++){ if(ms[j].id === id) return ms[j].name; }
+    }
+    return '';
+  }
+  function curSelName(){
+    var st = window.DOCS_A4 && window.DOCS_A4.state;
+    return st ? nameOfId(st.sel) : '';
+  }
+  function openDocName(n){
+    if(!n) return;
+    if(window.DOCS_A4 && window.DOCS_A4.openName){ window.DOCS_A4.openName(n); }
+    var sec = document.getElementById('sec-docs');
+    if(sec) sec.scrollIntoView({ behavior:'smooth', block:'start' });
+  }
+  function pushRecent(n){
+    if(!n) return;
+    var a = recArr().filter(function(x){ return x !== n; });
+    a.unshift(n);
+    lsSet(REC_KEY, a.slice(0, 5));
+    renderChips();
+  }
+  function toggleFav(n){
+    if(!n) return;
+    var a = favArr(), i = a.indexOf(n);
+    if(i >= 0){ a.splice(i, 1); toastMsg('즐겨찾기에서 뺐습니다 · ' + n); }
+    else { a.unshift(n); toastMsg('즐겨찾기에 담았습니다 · ' + n); }
+    lsSet(FAV_KEY, a);
+    renderChips(); paintStars(); paintHeadStar();
+  }
+
+  function renderChips(){
+    var box = document.getElementById('v9DocChips');
+    if(!box) return;
+    var favs = favArr(), recs = recArr();
+    var h = '<button class="v9-chip" type="button" data-v9-favonly aria-pressed="' + (favOnly ? 'true' : 'false') + '">⭐ 즐겨찾기 서류 <b>' + favs.length + '</b></button>';
+    h += '<span class="v9-chips-label">🕒 최근 연 서식</span>';
+    if(recs.length){
+      h += recs.map(function(n){
+        var label = n.length > 14 ? n.slice(0, 13) + '…' : n;
+        return '<button class="v9-chip" type="button" data-v9-open="' + esc(n) + '" title="' + esc(n) + '">' + esc(label) + '</button>';
+      }).join('');
+    }else{
+      h += '<span class="v9-chips-empty">아직 없습니다 · 서류를 열면 여기에 남습니다</span>';
+    }
+    box.innerHTML = h;
+  }
+
+  function paintStars(){
+    var menu = document.getElementById('docsMenu');
+    if(!menu) return;
+    $$('.dm-item', menu).forEach(function(b){
+      var nm = nameOfId(b.getAttribute('data-id'));
+      if(!nm) return;
+      var s = b.querySelector('.v9-star');
+      if(!s){
+        s = document.createElement('span');
+        s.className = 'v9-star';
+        s.setAttribute('role', 'button');
+        s.setAttribute('aria-label', '즐겨찾기');
+        b.appendChild(s);
+      }
+      if(s.getAttribute('data-v9-star') !== nm) s.setAttribute('data-v9-star', nm);
+      var on = isFav(nm) ? '1' : '0';
+      if(s.getAttribute('data-on') !== on){
+        s.setAttribute('data-on', on);
+        s.setAttribute('aria-pressed', on === '1' ? 'true' : 'false');
+        s.textContent = on === '1' ? '★' : '☆';
+      }
+    });
+    applyFavFilter();
+  }
+
+  function applyFavFilter(){
+    var menu = document.getElementById('docsMenu');
+    if(!menu) return;
+    var items = $$('.dm-item', menu);
+    if(!favOnly){
+      items.forEach(function(b){ b.style.display = ''; });
+      $$('.dm-group', menu).forEach(function(g){ g.style.display = ''; });
+      return;
+    }
+    var favs = favArr();
+    items.forEach(function(b){
+      var nm = nameOfId(b.getAttribute('data-id'));
+      b.style.display = favs.indexOf(nm) >= 0 ? '' : 'none';
+    });
+    $$('.dm-group', menu).forEach(function(g){
+      var n = g.nextElementSibling, any = false;
+      while(n && !n.classList.contains('dm-group')){
+        if(n.classList.contains('dm-item') && n.style.display !== 'none'){ any = true; break; }
+        n = n.nextElementSibling;
+      }
+      g.style.display = any ? '' : 'none';
+    });
+  }
+
+  function paintHeadStar(){
+    var head = document.getElementById('docsDHead');
+    if(!head) return;
+    var acts = head.querySelector('.acts');
+    if(!acts) return;
+    var nm = curSelName();
+    if(!nm) return;
+    var b = acts.querySelector('[data-v9-fav]');
+    if(!b){
+      b = document.createElement('button');
+      b.type = 'button'; b.className = 'v9-favbtn';
+      acts.appendChild(b);
+    }
+    if(b.getAttribute('data-v9-fav') !== nm) b.setAttribute('data-v9-fav', nm);
+    var on = isFav(nm) ? '1' : '0';
+    if(b.getAttribute('data-fav-on') !== on){
+      b.setAttribute('data-fav-on', on);
+      b.setAttribute('aria-pressed', on === '1' ? 'true' : 'false');
+      b.textContent = on === '1' ? '★ 즐겨찾기' : '☆ 즐겨찾기';
+    }
+  }
+
+  function wireDocs(){
+    var busyMenu = false, busyHead = false;
+    var chips = document.getElementById('v9DocChips');
+    if(chips){
+      chips.addEventListener('click', function(e){
+        var t = e.target.closest('[data-v9-favonly]');
+        if(t){
+          favOnly = !favOnly;
+          renderChips();
+          applyFavFilter();
+          return;
+        }
+        var o = e.target.closest('[data-v9-open]');
+        if(o){ openDocName(o.getAttribute('data-v9-open')); }
+      });
+    }
+    var menu = document.getElementById('docsMenu');
+    if(menu){
+      menu.addEventListener('click', function(e){
+        var s = e.target.closest ? e.target.closest('.v9-star') : null;
+        if(s){ e.preventDefault(); e.stopPropagation(); toggleFav(s.getAttribute('data-v9-star')); }
+      }, true);
+      menu.addEventListener('click', function(e){
+        var b = e.target.closest('[data-id]');
+        if(b && !(e.target.closest && e.target.closest('.v9-star'))) pushRecent(nameOfId(b.getAttribute('data-id')));
+      });
+      new MutationObserver(function(){ if(busyMenu) return; busyMenu = true; try{ paintStars(); }finally{ busyMenu = false; } }).observe(menu, { childList:true, subtree:true, characterData:true });
+    }
+    var head = document.getElementById('docsDHead');
+    if(head){
+      new MutationObserver(function(){ if(busyHead) return; busyHead = true; try{ paintHeadStar(); }finally{ busyHead = false; } }).observe(head, { childList:true, subtree:true });
+    }
+    document.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('[data-v9-fav]') : null;
+      if(b){ e.preventDefault(); toggleFav(b.getAttribute('data-v9-fav')); }
+    }, true);
+    // 첫 화면에 이미 서류가 열려 있으면 최근 목록에 남긴다
+    var nm0 = curSelName();
+    if(nm0 && recArr().indexOf(nm0) < 0) pushRecent(nm0);
+    renderChips(); paintStars(); paintHeadStar();
+  }
+
+  /* ============================================================
+     ⑤ 학부모 공유용 발행
+     ============================================================ */
+  function cleanTxt(s){ return String(s == null ? '' : s).replace(/\u00a0/g, ' ').replace(/[ \t]+/g, ' ').trim(); }
+
+  function pubNotice(){
+    var d = document.querySelector('#ntDetail .nt-detail');
+    if(!d) return null;
+    var title = cleanTxt((d.querySelector('h3') || {}).textContent);
+    var bodyEl = d.querySelector('.nt-body');
+    var body = bodyEl ? cleanTxt(bodyEl.innerText) : '';
+    var meta = $$('.nt-meta span', d).map(function(s){ return cleanTxt(s.textContent); });
+    var cls = meta[0] || '전체', who = meta[1] || '', date = meta[2] || '';
+    if(!title) return null;
+    var text = '[초곡샬레어린이집] 공지사항\n' + date + ' · ' + cls + '\n\n■ ' + title + '\n\n' + body + '\n\n- 초곡샬레어린이집';
+    return { kind:'notice', title:title, meta:date + ' · ' + cls, body:body, who:who, text:text };
+  }
+  function pubLetter(){
+    var rec = document.querySelector('#modalBody .rec');
+    if(!rec || !document.getElementById('backLetters')) return null;
+    var parts = rec.children;
+    if(!parts.length) return null;
+    var header = parts[0];
+    var fromEl = parts[parts.length - 1];
+    var title = cleanTxt(header.children[1] ? header.children[1].textContent : '');
+    var meta = cleanTxt(header.children[2] ? header.children[2].textContent : '');
+    var paras = [];
+    for(var i = 1; i < parts.length - 1; i++){
+      if(parts[i].tagName === 'P') paras.push(cleanTxt(parts[i].textContent));
+    }
+    if(!title) return null;
+    var body = paras.join('\n\n');
+    var from = cleanTxt(fromEl.textContent);
+    var text = '[초곡샬레어린이집] 가정통신문\n' + meta + '\n\n■ ' + title + '\n\n' + body + (from ? '\n\n' + from : '');
+    return { kind:'letter', title:title, meta:meta, body:body, who:from, text:text };
+  }
+  function pubMeal(){
+    var M = window.__V9_MEAL;
+    if(!M) return null;
+    var ym = M.ym();
+    var lines = [], title = '', sub = '';
+    if(ym === '2026-12'){
+      title = '2026년 12월 식단표'; sub = M.dec.sub;
+      M.dec.weeks.forEach(function(w){
+        lines.push('■ ' + w.label + ' (' + w.range + ')');
+        (w.days || []).forEach(function(d){
+          if(!d) return;
+          if(d.off){ lines.push('· ' + d.d + '(' + d.w + ') — ' + (d.off || '급식 없음')); return; }
+          lines.push('· ' + d.d + '(' + d.w + ')  오전 ' + cleanTxt(d.am) + ' / 점심 ' + (d.lunch || []).join(' · ') + ' / 오후 ' + cleanTxt(d.pm).replace(/ \/ /g, ' · '));
+        });
+        lines.push('');
+      });
+    }else{
+      title = '2026년 11월 넷째 주 식단표'; sub = M.nov.sub;
+      (M.nov.days || []).forEach(function(d){
+        lines.push('· ' + d.d + '  오전 ' + cleanTxt(d.am) + ' / 점심 ' + (d.lunch || []).join(' · ') + ' / 오후 ' + cleanTxt(d.pm).replace(/ \/ /g, ' · '));
+      });
+      lines.push('');
+    }
+    var allergy = (M.allergy || []).map(function(n, i){ return String(M.circled || '').charAt(i) + n; }).join(' ');
+    var text = '[초곡샬레어린이집] ' + title + '\n' + sub + '\n\n' + lines.join('\n').replace(/\n{3,}/g, '\n\n')
+      + '\n※ 알레르기 유발식품 ' + allergy
+      + '\n※ 식단은 사정에 따라 변경될 수 있습니다.';
+    return { kind:'meal', title:title, meta:sub, body:lines.join('\n'), who:'', text:text };
+  }
+
+  function scanPrivate(txt){
+    var hits = [];
+    var tel = txt.match(/01[016789][-\s]?\d{3,4}[-\s]?\d{4}/g);
+    if(tel) hits.push('휴대전화 번호로 보이는 숫자 ' + tel.length + '건 (' + tel.slice(0, 2).join(', ') + (tel.length > 2 ? ' 외' : '') + ')');
+    var rrn = txt.match(/\d{6}[-\s]?[1-4]\d{6}/g);
+    if(rrn) hits.push('주민등록번호 형태 ' + rrn.length + '건');
+    var mail = txt.match(/[\w.+-]+@[\w-]+\.[\w.-]+/g);
+    if(mail) hits.push('메일 주소 ' + mail.length + '건 (' + mail.slice(0, 2).join(', ') + ')');
+    var sample = (txt.match(/예시 원아/g) || []).length;
+    if(sample) hits.push('가명 표기 ‘예시 원아’ ' + sample + '건');
+    return hits;
+  }
+
+  function pubHTMLFor(o){
+    var hits = scanPrivate(o.text);
+    var risky = hits.filter(function(h){ return h.indexOf('예시 원아') < 0; });
+    var scan = risky.length
+      ? '<div class="v9-scan warn">⚠️ 개인정보로 보이는 내용이 있습니다.<br>' + esc(risky.join(' · ')) + '<br>학부모에게 나가기 전에 지우거나 가려 주세요.</div>'
+      : '<div class="v9-scan ok">✅ 휴대전화·주민등록번호·메일 주소 형태의 개인정보를 찾지 못했습니다.' + (hits.length ? '<br><span style="font-weight:600">(' + esc(hits.join(' · ')) + ' — 공개 샘플의 가명입니다)</span>' : '') + '</div>';
+    return ''
+      + '<h4>발행 내용 미리보기 <span style="font-weight:600;color:var(--muted-2);font-size:11px">(카톡·단톡방에 붙여넣을 글 · 고쳐서 보내도 됩니다)</span></h4>'
+      + '<textarea class="v9-pub-preview" id="v9PubText" spellcheck="false">' + esc(o.text) + '</textarea>'
+      + '<h4>개인정보 확인</h4>'
+      + scan
+      + '<label class="v9-check"><input type="checkbox" id="v9PubAgree"><span>원아 실명·연락처 등 <b>개인정보가 없음</b>을 확인했습니다. (아이의 사진·이름이 들어 있으면 보내지 마세요)</span></label>'
+      + '<div class="v9-pub-acts">'
+      +   '<button class="btn primary" type="button" id="v9PubCopy" disabled>📋 텍스트 복사 (카톡·단톡방)</button>'
+      +   '<button class="btn" type="button" id="v9PubA4" disabled>🖨️ A4 인쇄 · PDF 저장</button>'
+      + '</div>'
+      + '<div class="v9-note">A4 인쇄에서 아이폰은 인쇄 미리보기의 <b>공유 → 파일에 저장(PDF)</b>으로 PDF가 됩니다. 발행 글은 학부모님께 그대로 전달되니 이름·연락처가 없는지 한 번 더 확인해 주세요.</div>';
+  }
+
+  function openPublish(kind){
+    var o = kind === 'notice' ? pubNotice() : kind === 'letter' ? pubLetter() : pubMeal();
+    if(!o){ toastMsg('발행할 내용을 찾지 못했습니다 · 내용을 먼저 열어 주세요'); return; }
+    if(!pub.open) buildOverlay();
+    pub.open = 'publish';
+    var m = $('#v9Overlay');
+    $('#v9OvTitle').textContent = '📤 학부모 공유용 발행 · ' + (kind === 'notice' ? '공지사항' : kind === 'letter' ? '가정통신문' : '식단표');
+    $('#v9OvBody').innerHTML = pubHTMLFor(o);
+    m.classList.add('show');
+    document.body.style.overflow = 'hidden';
+    var agree = $('#v9PubAgree'), cp = $('#v9PubCopy'), a4 = $('#v9PubA4'), ta = $('#v9PubText');
+    agree.addEventListener('change', function(){
+      cp.disabled = !agree.checked; a4.disabled = !agree.checked;
+    });
+    cp.addEventListener('click', function(){ copyText(ta.value); });
+    a4.addEventListener('click', function(){ publishA4(o, ta.value); });
+  }
+
+  function copyText(txt){
+    function fallback(){
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = txt;
+        ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.focus(); ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        toastMsg(ok ? '복사했습니다 · 카톡에 붙여넣기 하세요' : '복사가 막혔습니다 · 미리보기 글을 길게 눌러 복사해 주세요');
+      }catch(e){ toastMsg('복사가 막혔습니다 · 미리보기 글을 길게 눌러 복사해 주세요'); }
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ toastMsg('복사했습니다 · 카톡에 붙여넣기 하세요'); }, fallback);
+    }else fallback();
+  }
+
+  function publishA4(o, txt){
+    var body = '<div class="a4-section-title">' + esc(o.title) + '</div>'
+      + '<table class="a4-tbl"><tbody><tr><td class="box" style="font-size:9.5pt;line-height:1.85">'
+      + esc(txt).replace(/\n/g, '<br>') + '</td></tr></tbody></table>';
+    closeOverlay();
+    setTimeout(function(){
+      if(o.kind === 'meal'){
+        var b = document.getElementById('mealPrint');
+        if(b){ b.click(); return; }
+      }
+      if(window.DOCS_A4 && window.DOCS_A4.a4){
+        window.DOCS_A4.a4({ title: o.kind === 'letter' ? '가정통신문' : '공지사항', sub: esc(o.meta || ''), a1: esc(o.who || ''), a2: '예시 원장', body: body });
+      }else{
+        toastMsg('A4 인쇄기를 불러오지 못했습니다');
+      }
+    }, 260);
+  }
+
+  /* 발행 버튼을 공지·가정통신문·식단표 화면에 붙인다 */
+  function decorateModal(){
+    var body = document.getElementById('modalBody');
+    if(!body) return;
+    var f = body.querySelector('#ntDetail .f-actions');
+    if(f && !f.querySelector('[data-v9-publish]')){
+      var b1 = document.createElement('button');
+      b1.type = 'button'; b1.className = 'btn'; b1.setAttribute('data-v9-publish', 'notice');
+      b1.textContent = '📤 학부모 공유용 발행';
+      b1.addEventListener('click', function(){ openPublish('notice'); });
+      f.insertBefore(b1, f.firstChild);
+    }
+    var lf = body.querySelector('.f-actions');
+    if(lf && document.getElementById('backLetters') && !lf.querySelector('[data-v9-publish]')){
+      var b2 = document.createElement('button');
+      b2.type = 'button'; b2.className = 'btn primary'; b2.setAttribute('data-v9-publish', 'letter');
+      b2.textContent = '📤 학부모 공유용 발행';
+      b2.addEventListener('click', function(){ openPublish('letter'); });
+      lf.insertBefore(b2, lf.firstChild);
+    }
+    var mealActs = body.querySelector('.meal-bar .meal-acts');
+    if(mealActs && !mealActs.querySelector('[data-v9-publish]')){
+      var b3 = document.createElement('button');
+      b3.type = 'button'; b3.className = 'btn'; b3.setAttribute('data-v9-publish', 'meal');
+      b3.textContent = '📤 학부모 공유용 발행';
+      b3.addEventListener('click', function(){ openPublish('meal'); });
+      mealActs.appendChild(b3);
+    }
+  }
+
+  /* ============================================================
+     공통 오버레이
+     ============================================================ */
+  function buildOverlay(){
+    if(document.getElementById('v9Overlay')) return;
+    var d = document.createElement('div');
+    d.className = 'v9-modal';
+    d.id = 'v9Overlay';
+    d.setAttribute('role', 'dialog');
+    d.setAttribute('aria-modal', 'true');
+    d.innerHTML = '<div class="v9-modal-card"><div class="v9-modal-head"><b id="v9OvTitle"></b>'
+      + '<button class="v9-x" type="button" id="v9OvClose" aria-label="닫기">×</button></div>'
+      + '<div class="v9-modal-body" id="v9OvBody"></div></div>';
+    document.body.appendChild(d);
+    d.addEventListener('click', function(e){ if(e.target === d) closeOverlay(); });
+    document.getElementById('v9OvClose').addEventListener('click', closeOverlay);
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && d.classList.contains('show')) closeOverlay(); });
+  }
+  function closeOverlay(){
+    var m = document.getElementById('v9Overlay');
+    if(m) m.classList.remove('show');
+    document.body.style.overflow = '';
+    pub.open = null;
+  }
+
+  /* ============================================================
+     시작
+     ============================================================ */
+  function start(){
+    buildHome();
+    wireDocs();
+    var mb = document.getElementById('modalBody');
+    if(mb){
+      new MutationObserver(function(){ decorateModal(); }).observe(mb, { childList:true, subtree:true });
+      decorateModal();
+    }
+    document.addEventListener('click', function(e){
+      var t = e.target.closest ? e.target.closest('[data-v9-publish]') : null;
+      if(!t) return;
+      e.preventDefault(); e.stopPropagation();
+      openPublish(t.getAttribute('data-v9-publish'));
+    }, true);
+    document.addEventListener('click', function(e){
+      var r = e.target.closest ? e.target.closest('[data-v9-role]') : null;
+      if(r){ lsSet(ROLE_KEY, r.getAttribute('data-v9-role')); paintTodo(); return; }
+      var a = e.target.closest ? e.target.closest('[data-v9-act]') : null;
+      if(!a) return;
+      var act = a.getAttribute('data-v9-act');
+      if(act === 'leave') goAttTab('leave');
+      else if(act === 'med') openModalKey('med');
+      else if(act === 'pickup') openModalKey('pickup');
+      else if(act === 'notebook') openModalKey('notebook');
+      else if(act === 'backup') openBackup();
+    });
+    setInterval(function(){
+      var home = document.getElementById('view-home');
+      if(home && home.classList.contains('is-active')) paintTodo();
+    }, 12000);
+    document.addEventListener('visibilitychange', function(){
+      if(!document.hidden){ paintTodo(); refreshBackup(); }
+    });
+    /* 서류 작성·투약 접수·휴가 신청처럼 다른 화면에서 기록이 바뀌면 홈 카드 숫자를 따라 갱신 */
+    var modalEl = document.getElementById('modal');
+    if(modalEl){
+      new MutationObserver(function(){
+        if(modalEl.classList.contains('show')) return;
+        setTimeout(function(){ paintTodo(); refreshBackup(); }, 250);
+      }).observe(modalEl, { attributes:true, attributeFilter:['class'] });
+    }
+  }
+
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+
+  window.V9 = { backup: openBackup, publish: openPublish, agg: agg, exportBackup: doExport, refresh: function(){ paintTodo(); refreshBackup(); renderChips(); } };
+})();
+
 </script>
 </body>
 </html>
