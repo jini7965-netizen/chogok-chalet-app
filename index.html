@@ -5430,7 +5430,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
               var ph = safeUrl(photoOf(x));
               return '<tr'+(x.s === '점검필요' ? ' class="is-check"' : '')+'>'
                 + '<td class="col-photo">'+(ph
-                    ? '<button type="button" class="lg-thumb" data-photo="'+esc(x.id)+'" aria-label="'+esc(x.n)+' 사진 크게 보기"><img src="'+ph+'" alt="" loading="lazy"></button>'
+                    ? '<button type="button" class="lg-thumb" data-photo="'+esc(x.id)+'" aria-label="'+esc(x.n)+' 사진 크게 보기"><img src="'+esc(ph)+'" alt="" loading="lazy"></button>'
                     : (photoOf(x) ? urlBadHtml('사진 주소 차단') : '<span class="lg-nophoto" aria-label="사진 없음">없음</span>'))+'</td>'
                 + '<td class="nm"><b>'+esc(x.n)+'</b>'+(x.m ? '<span>'+esc(x.m)+'</span>' : '')+(x.memo ? '<span class="lg-memo">'+esc(x.memo)+'</span>' : '')+'</td>'
                 + '<td><span class="badge'+(x.l === '비품' ? '' : (x.l === '교재교구' ? ' navy' : (x.l === '소모품' ? ' terra' : ' gray')))+'">'+esc(x.l)+'</span></td>'
