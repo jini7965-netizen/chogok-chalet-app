@@ -1826,7 +1826,7 @@ body.print-a4.a4-preview #a4Print{display:block!important}
 }
 </style>
 
-<style id="v12-style">
+<style id="v13-style">
 /* ================= v9 — 공개 샘플 1단계 5가지 ================= */
 .v9-mode{
   margin-left:auto;display:inline-flex;align-items:center;gap:7px;
@@ -2028,6 +2028,14 @@ body.print-a4.a4-preview #a4Print{display:block!important}
 .nb-thumb .v12-urlbad,.nb-mini .v12-urlbad{margin:2px 0}
 .nb-vwrap .v12-urlbad{margin:6px}
 
+/* ================= v13 — 덮어쓰기 확인창 보강 ================= */
+.v13-bk-hint{
+  display:inline-block;margin-top:4px;
+  font-size:11.2px;font-weight:700;line-height:1.55;color:var(--terra-deep);
+  background:#FDF2EC;border:1px dashed #E3BBA5;border-radius:8px;padding:3px 7px;
+  word-break:keep-all;
+}
+
 </style>
 </head>
 <style id="vault-style">
@@ -2160,8 +2168,8 @@ body.print-a4.a4-preview #a4Print{display:block!important}
 #view-vault .vd-flag{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;color:#A9573E;background:#FBE8E0;border:1px solid #F0D4C4;border-radius:999px;padding:3px 9px;margin-bottom:8px}
 </style>
 <body>
-<script id="v12-safe">
-/* V12_PATCH — 링크·열기·미디어 주소 허용 목록(safeUrl). app.js의 같은 구현을 먼저 정의한다. */
+<script id="v13-safe">
+/* V13_PATCH — 링크·열기·미디어 주소 허용 목록(safeUrl). app.js의 같은 구현을 먼저 정의한다. */
 (function(){
   'use strict';
 
@@ -11203,9 +11211,9 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   set('homeTodayChip','오늘 '+m+'/'+dd);
 })();
 </script>
-<script id="v12-app">
+<script id="v13-app">
 /* ============================================================
-   초곡샬레 공개 샘플 v12 — v9 1단계 5가지 + 보안 11건
+   초곡샬레 공개 샘플 v13 — v9 1단계 5가지 + 보안 점검·확인창 보강
    ① 샘플 모드 배지·PIN 안내(마크업) ② 전체 백업·복원
    ③ 서류 즐겨찾기·최근 연 서식 ④ 역할별 오늘 할 일
    ⑤ 학부모 공유용 발행
@@ -11219,7 +11227,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   ⑬ v12 — 자동 백업 파일 저장에 실패하면 덮어쓰기 중단 + 2단계 확인(autoSaved 확인)
   ⑭ v12 — 덮어쓰기 때 형식 오류로 제외된 키(bad)의 기존 기록은 지우지 않고 유지
   ⑮ v12 — 링크·열기·미디어 주소 허용 목록 safeUrl() (href·src·복원 값 검증에 적용)
-  ⑯ v12 — 비밀번호 예시 문구에 주의 문구 추가 + 예시 문장 그대로 입력하면 약한 비밀번호 경고
+  ⑰ v13 — 덮어쓰기 확인창에 「자동 백업 파일이 저장됐는지 '파일' 앱의 다운로드 폴더에서 먼저 확인하세요.」 안내 보강
+  ⑱ v13 — 저장된 값이 들어갈 수 있는 7가지 경로(window.open·location.href/assign/replace·href·iframe·srcdoc·formaction·CSS url()) 전수 점검
    ============================================================ */
 (function(){
   'use strict';
@@ -11360,7 +11369,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         key, new TextEncoder().encode(JSON.stringify(payload)));
     }).then(function(buf){
       return {
-        app: 'chogok-chalet', kind: 'full-backup', version: 'v12',
+        app: 'chogok-chalet', kind: 'full-backup', version: 'v13',
         encrypted: true, kdf: ENC.KDF, iter: ENC.ITER,
         salt: bytesToB64(salt), iv: bytesToB64(iv),
         data: bytesToB64(new Uint8Array(buf)),
@@ -11416,7 +11425,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var keys = platformKeys();
     if(!keys.length) return null;
     var data = {
-      app: 'chogok-chalet', kind: 'full-backup', version: 'v12',
+      app: 'chogok-chalet', kind: 'full-backup', version: 'v13',
       exportedAt: new Date().toISOString(),
       notes: '초곡샬레어린이집 플랫폼 전체 기록 백업. 실데이터 사용 시 개인정보가 포함될 수 있으므로 단톡방·공개 폴더에 올리지 마세요.',
       keys: {}
@@ -11807,6 +11816,13 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     box.textContent = text;
   }
 
+  /* v13 ⑰ — 덮어쓰기 확인창 문구를 한 곳에 모아 두고 확인창·화면에서 같이 쓴다 */
+  var BK_CHECK_HINT = "자동 백업 파일이 저장됐는지 '파일' 앱의 다운로드 폴더에서 먼저 확인하세요.";
+  var BK_CONFIRM_OVERWRITE = '이 기기의 플랫폼 기록을 모두 지우고 백업 파일 상태로 되돌립니다. 직전 기록은 자동 백업 파일로 먼저 저장됩니다.\n\n'
+    + BK_CHECK_HINT + '\n\n계속할까요?';
+  var BK_CONFIRM_NOAUTO = '자동 백업 파일 저장에 실패했습니다. 그래도 덮어쓰기를 진행할까요?\n\n'
+    + BK_CHECK_HINT + '\n\n취소를 누르면 이 기기의 기록을 그대로 둔 채 중단합니다.';
+
   /* 복원 후보 요약 + 병합/덮어쓰기 선택 (평문·복호화 모두 같은 검사를 거친다) */
   function showRestore(data){
     var r = receivable(data);
@@ -11825,7 +11841,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     picked = data;
     $('#v9BkPick').innerHTML = '<div class="v9-scan ok" style="margin-top:10px">' + head + '</div>'
       + '<div class="v9-radio"><input type="radio" name="v9bkmode" id="v9BkMerge" value="merge" checked><label for="v9BkMerge"><b>병합</b> — 지금 기록은 그대로 두고, 백업에만 있는 기록을 더합니다.</label></div>'
-      + '<div class="v9-radio"><input type="radio" name="v9bkmode" id="v9BkOver" value="overwrite"><label for="v9BkOver"><b>덮어쓰기</b> — 이 기기의 플랫폼 기록을 모두 지우고 백업 파일 상태로 되돌립니다. <span style="font-weight:700">직전 기록은 자동 백업 파일로 먼저 저장됩니다.</span></label></div>'
+      + '<div class="v9-radio"><input type="radio" name="v9bkmode" id="v9BkOver" value="overwrite"><label for="v9BkOver"><b>덮어쓰기</b> — 이 기기의 플랫폼 기록을 모두 지우고 백업 파일 상태로 되돌립니다. <span style="font-weight:700">직전 기록은 자동 백업 파일로 먼저 저장됩니다.</span> <span class="v13-bk-hint">' + esc(BK_CHECK_HINT) + '</span></label></div>'
       + '<div id="v9BkNote"></div>'
       + '<div class="f-actions"><button class="btn primary" type="button" id="v9BkDo">이 백업으로 복원</button>'
       +   '<button class="btn ghost" type="button" id="v9BkCancel">취소</button></div>';
@@ -11842,11 +11858,12 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       var note = $('#v9BkNote');
       if(note) note.innerHTML = '';
       var mode = ($('#v9BkOver') && $('#v9BkOver').checked) ? 'overwrite' : 'merge';
-      if(mode === 'overwrite' && !window.confirm('이 기기의 플랫폼 기록을 모두 지우고 백업 파일 상태로 되돌립니다. 직전 기록은 자동 백업 파일로 먼저 저장됩니다. 계속할까요?')) return;
+      /* v13 ⑰ — 자동 백업 파일을 어디서 확인하는지 확인창에서 먼저 알린다 */
+      if(mode === 'overwrite' && !window.confirm(BK_CONFIRM_OVERWRITE)) return;
       var res = applyRestore(picked, mode);
       /* v12 ⑬ — 자동 백업 파일을 만들지 못했으면 바로 덮어쓰지 않고 한 번 더 묻는다 */
       if(res.refused && res.reason === 'auto-backup-failed'){
-        var goOn = window.confirm('자동 백업 파일 저장에 실패했습니다. 그래도 덮어쓰기를 진행할까요?\n\n취소를 누르면 이 기기의 기록을 그대로 둔 채 중단합니다.');
+        var goOn = window.confirm(BK_CONFIRM_NOAUTO);
         if(!goOn){
           if(note) note.innerHTML = '<div class="v9-scan warn" style="margin-top:10px">' +
             '<b>자동 백업 파일 저장에 실패해 덮어쓰기를 중단했습니다.</b> 이 기기의 기록은 그대로입니다.<br>' +
@@ -12590,6 +12607,12 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     iter: ENC.ITER, minPw: ENC.MIN_PW, weakness: pwWeakness, valueCheck: valueCheck, keyTypes: KEY_TYPES,
     snapshot: snapshotKeys, autoBackupName: autoBackupName, restoreSnapshot: restoreSnapshot, decMsg: DEC_MSG,
     safeUrl: safeUrl, badUrlScheme: badUrlScheme, urlBadFields: urlBadFields, urlKeyRe: URL_KEY_RE, pwExample: PW_EXAMPLE };
+  window.V13 = { backup: openBackup, exportBackup: doExport, payload: backupPayload, encrypt: encryptPayload,
+    decrypt: decryptEnvelope, receivable: receivable, keyOk: isRestorableKey, applyRestore: applyRestore,
+    iter: ENC.ITER, minPw: ENC.MIN_PW, weakness: pwWeakness, valueCheck: valueCheck, keyTypes: KEY_TYPES,
+    snapshot: snapshotKeys, autoBackupName: autoBackupName, restoreSnapshot: restoreSnapshot, decMsg: DEC_MSG,
+    safeUrl: safeUrl, badUrlScheme: badUrlScheme, urlBadFields: urlBadFields, urlKeyRe: URL_KEY_RE, pwExample: PW_EXAMPLE,
+    bkCheckHint: BK_CHECK_HINT, confirmOverwrite: BK_CONFIRM_OVERWRITE, confirmNoAuto: BK_CONFIRM_NOAUTO };
 })();
 
 </script>
