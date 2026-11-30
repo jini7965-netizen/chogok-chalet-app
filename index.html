@@ -2036,6 +2036,13 @@ body.print-a4.a4-preview #a4Print{display:block!important}
   word-break:keep-all;
 }
 
+/* v14 ㉒ — 저장 상태 안내(백업 화면) */
+.v14-store{display:flex;gap:6px;align-items:flex-start;margin:0 0 10px;padding:9px 11px;border:1px solid #E3DCCB;border-radius:10px;background:#FFFDF8;font-size:12px;line-height:1.6;color:#4B5548}
+.v14-store b{font-weight:800;color:#3F4A3C}
+.v14-store.warn{border-color:#E7C98B;background:#FFF7E6;color:#7A5A16}
+.v14-store.warn b{color:#7A5A16}
+.v14-store-pend{display:block;margin-top:4px;font-weight:700}
+
 </style>
 </head>
 <style id="vault-style">
@@ -2252,6 +2259,263 @@ body.print-a4.a4-preview #a4Print{display:block!important}
   window.urlKeyRe = URL_KEY_RE;
   window.urlBadHtml = urlBadHtml;
 })();
+</script>
+
+<script id="v14-store">
+/* ============================================================
+   초곡샬레 공개 샘플 v14 — 저장 어댑터 (Store)
+   앱의 모든 저장 접근이 이 모듈 하나를 지난다.
+     · load(key, fallback) · save(key, value) · list(prefix) · remove(key)
+     · upsert(key, id, record) · removeRecord(key, id)
+     · 상태: status('idle'|'pending'|'synced'|'error') · pendingCount · getStatus()
+   1단계는 지금과 같이 물리 키 'chogok.*' + 동기 localStorage 저장 그대로다.
+   2단계(서버)에서는 init()으로 메모리 미러를 채우고 save()가 전송 큐에 넣는 구조로
+   이 모듈 안만 바꾸면 된다(호출부는 그대로).
+   ※ 저장소(sessionStorage·indexedDB·쿠키)는 쓰지 않는다. 이 블록 밖에는 localStorage 접근이 없다.
+   ============================================================ */
+(function(){
+  'use strict';
+
+  var KEY_PREFIX = 'chogok.';
+  var PIN_KEY = 'chogok.att.pin.v1';
+  var MEM = Object.create(null);      /* 저장소를 쓸 수 없을 때의 임시 보관(탭을 닫으면 사라짐) */
+  var QUEUE = Object.create(null);    /* 저장하지 못한 값(원문 문자열) — flush()로 다시 시도한다 */
+
+  function probe(name){
+    try{
+      window.localStorage.setItem(name, '1');
+      window.localStorage.removeItem(name);
+      return true;
+    }catch(e){ return false; }
+  }
+  var AVAIL = probe('__ck_t') && probe('__att_t');
+
+  /* ---------- 저장 상태 ---------- */
+  var st = { status: 'idle', pendingCount: 0, lastError: '', lastKey: '' };
+
+  function note(text){
+    try{
+      var t = document.getElementById('toast');
+      if(!t) return;
+      t.textContent = text;
+      t.classList.add('show');
+      setTimeout(function(){ t.classList.remove('show'); }, 2600);
+    }catch(e){}
+  }
+  function touch(){
+    st.pendingCount = Object.keys(QUEUE).length;
+    /* 저장하지 못한 건이 남아 있으면 완료라고 말하지 않는다 */
+    st.status = st.pendingCount ? 'error' : 'synced';
+    return st.status;
+  }
+  function fail(key, why, rawText){
+    if(rawText != null) QUEUE[key] = rawText;
+    st.status = 'error';
+    st.lastError = why === 'quota' ? '용량 초과' : (why === 'json' ? 'JSON 변환 실패' : String(why || '저장 실패'));
+    st.lastKey = key || '';
+    st.pendingCount = Object.keys(QUEUE).length;
+    note('저장하지 못했습니다 · ' + st.lastError + (why === 'quota' ? ' — 사진이 많은 기록은 백업 후 정리해 주세요' : ''));
+    return false;
+  }
+
+  /* ---------- 원문(read/write) ---------- */
+  function raw(key){
+    try{
+      if(AVAIL) return window.localStorage.getItem(key);
+      return Object.prototype.hasOwnProperty.call(MEM, key) ? MEM[key] : null;
+    }catch(e){ return null; }
+  }
+  function write(key, s){
+    try{
+      if(AVAIL) window.localStorage.setItem(key, s);
+      else MEM[key] = s;
+      return true;
+    }catch(e){ return false; }
+  }
+  function drop(key){
+    try{
+      if(AVAIL) window.localStorage.removeItem(key);
+      else delete MEM[key];
+      return true;
+    }catch(e){ return false; }
+  }
+
+  /* ---------- ③ id·updatedAt·updatedBy 자동 부여 ---------- */
+  var MIGRATE = [
+    'chogok.notebook.v2', 'chogok.notices.v1', 'chogok.daylog.v1', 'chogok.notice.v3',
+    'chogok.consult.v1', 'chogok.meds.v1', 'chogok.pickup.v1', 'chogok.leave.v1',
+    'chogok.ledger.v2', 'chogok.logs.v1'
+  ];
+  function sig(s){
+    /* 내용이 같으면 언제 계산해도 같은 값(멱등성) */
+    var h = 2166136261, i;
+    for(i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = (h * 16777619) >>> 0; }
+    return h.toString(36);
+  }
+  function stampOf(rec){
+    if(rec.at && /^\d{4}-\d{2}-\d{2}/.test(String(rec.at))) return String(rec.at);
+    if(rec.date && /^\d{4}-\d{2}-\d{2}/.test(String(rec.date))) return String(rec.date) + 'T00:00:00.000Z';
+    return new Date().toISOString();
+  }
+  function migrate(key, arr){
+    var changed = false;
+    var out = arr.map(function(rec, i){
+      if(!rec || typeof rec !== 'object' || Array.isArray(rec)) return rec;
+      var o = rec, copy = false;
+      function edit(){ if(!copy){ o = {}; Object.keys(rec).forEach(function(k){ o[k] = rec[k]; }); copy = true; } }
+      if(o.id == null || o.id === ''){ edit(); o.id = 'mig-' + (i + 1) + '-' + sig(JSON.stringify(rec)); }
+      if(o.updatedAt == null || o.updatedAt === ''){ edit(); o.updatedAt = stampOf(rec); }
+      if(o.updatedBy == null || o.updatedBy === ''){ edit(); o.updatedBy = rec.who || rec.author || '이관'; }
+      if(copy) changed = true;
+      return o;
+    });
+    /* 부여한 값을 바로 저장한다 — 두 번째 실행부터는 저장된 id를 그대로 읽으므로 결과가 같다 */
+    if(changed) save(key, out);
+    return out;
+  }
+
+  /* ---------- ⑤ 키별 민감도(일반 / 개인정보 포함 / 원장 전용) ---------- */
+  var META = {
+    'chogok.v9.backup.last': 'normal', 'chogok.v9.todo.role': 'normal',
+    'chogok.v9.docs.fav': 'normal', 'chogok.v9.docs.recent': 'normal',
+    'chogok.att.rows.v1': 'personal', 'chogok.leave.v1': 'personal',
+    'chogok.att.pin.v1': 'won', 'chogok.att.me.v1': 'normal',
+    'chogok.ops.v1': 'personal', 'chogok.law.v1': 'personal',
+    'chogok.checklist.v1': 'normal', 'chogok.logs.v1': 'normal',
+    'chogok.attend.v1': 'personal', 'chogok.bus.v1': 'personal',
+    'chogok.meds.v1': 'personal', 'chogok.pickup.v1': 'personal',
+    'chogok.notebook.v2': 'personal', 'chogok.notice.v3': 'personal',
+    'chogok.notices.v1': 'personal', 'chogok.daylog.v1': 'personal',
+    'chogok.consult.v1': 'personal',
+    'chogok.ledger.v2': 'normal', 'chogok.food.v1': 'normal'
+  };
+  function sensitivity(key){ return META[key] || 'normal'; }
+
+  /* ---------- 공개 인터페이스 ---------- */
+  function load(key, fallback){
+    var r = raw(key);
+    if(r == null || r === '') return fallback;
+    var v;
+    try{ v = JSON.parse(r); }catch(e){ return fallback; }
+    if(MIGRATE.indexOf(key) !== -1 && Array.isArray(v)) return migrate(key, v);
+    return v;
+  }
+  function save(key, value){
+    var s;
+    try{ s = JSON.stringify(value); }catch(e){ return fail(key, 'json'); }
+    if(s === undefined) return fail(key, 'json');
+    if(!write(key, s)) return fail(key, 'quota', s);
+    delete QUEUE[key];
+    st.lastKey = key; st.lastError = '';
+    touch();
+    return true;
+  }
+  /* 백업·복원은 원문 문자열을 그대로 옮긴다(형식 손실 없음) */
+  function setRaw(key, s){
+    if(typeof s !== 'string') return fail(key, 'raw');
+    if(!write(key, s)) return fail(key, 'quota', s);
+    delete QUEUE[key];
+    st.lastKey = key; st.lastError = '';
+    touch();
+    return true;
+  }
+  function remove(key){
+    if(!drop(key)) return fail(key, 'remove');
+    delete QUEUE[key];
+    st.lastKey = key;
+    touch();
+    return true;
+  }
+  function list(prefix){
+    prefix = prefix == null ? '' : String(prefix);
+    var out = [];
+    try{
+      if(AVAIL){
+        for(var i = 0; i < window.localStorage.length; i++){
+          var k = window.localStorage.key(i);
+          if(k && k.indexOf(prefix) === 0) out.push(k);
+        }
+      }else{
+        Object.keys(MEM).forEach(function(k){ if(k.indexOf(prefix) === 0) out.push(k); });
+      }
+    }catch(e){}
+    /* 사전순(문자 코드 오름차순) 고정 — 같은 저장소 상태면 언제나 같은 순서 */
+    out.sort();
+    return out;
+  }
+  function upsert(key, id, record){
+    var arr = load(key, []);
+    if(!Array.isArray(arr)) arr = [];
+    var rec = {};
+    Object.keys(record || {}).forEach(function(k){
+      if(k !== '__proto__' && k !== 'constructor' && k !== 'prototype') rec[k] = record[k];
+    });
+    var rid = (id != null && id !== '') ? id : rec.id;
+    if(rid == null || rid === '') rid = 'mig-' + (arr.length + 1) + '-' + sig(JSON.stringify(rec) + Date.now());
+    rec.id = rid;
+    rec.updatedAt = new Date().toISOString();
+    var i = -1;
+    for(var j = 0; j < arr.length; j++){
+      if(arr[j] && String(arr[j].id) === String(rid)){ i = j; break; }
+    }
+    if(i >= 0){
+      var merged = {};
+      Object.keys(arr[i]).forEach(function(k){ merged[k] = arr[i][k]; });
+      Object.keys(rec).forEach(function(k){ merged[k] = rec[k]; });
+      /* 수정할 때 updatedBy를 주지 않으면 마지막 작성자를 그대로 둔다 */
+      if(rec.updatedBy == null || rec.updatedBy === ''){ merged.updatedBy = arr[i].updatedBy || 'system'; }
+      arr[i] = merged;
+    }else{
+      if(rec.updatedBy == null || rec.updatedBy === '') rec.updatedBy = 'system';
+      arr.push(rec);
+    }
+    return save(key, arr) ? rec : false;
+  }
+  function removeRecord(key, id){
+    var arr = load(key, []);
+    if(!Array.isArray(arr)) return false;
+    var out = arr.filter(function(x){ return !(x && String(x.id) === String(id)); });
+    if(out.length === arr.length) return false;
+    return save(key, out);
+  }
+  function getStatus(){
+    return {
+      status: st.status, pendingCount: st.pendingCount, lastError: st.lastError, lastKey: st.lastKey,
+      pendingKeys: Object.keys(QUEUE).sort(),
+      backend: AVAIL ? 'local' : 'memory', available: AVAIL
+    };
+  }
+  function flush(){
+    var keys = Object.keys(QUEUE), n = 0;
+    keys.forEach(function(k){ if(write(k, QUEUE[k])){ delete QUEUE[k]; n++; } });
+    st.pendingCount = Object.keys(QUEUE).length;
+    st.status = st.pendingCount ? 'error' : (n ? 'synced' : st.status);
+    if(n) st.lastError = '';
+    return n;
+  }
+  /* 서버 모드(2단계) 로그아웃 규칙 — 개인정보 포함 키의 로컬 캐시를 지운다. */
+  function purgePersonal(){
+    var gone = [];
+    list(KEY_PREFIX).forEach(function(k){
+      if(sensitivity(k) === 'personal' && remove(k)) gone.push(k);
+    });
+    return gone;
+  }
+
+  window.Store = {
+    load: load, save: save, list: list, remove: remove,
+    upsert: upsert, removeRecord: removeRecord,
+    raw: raw, setRaw: setRaw,
+    getStatus: getStatus, flush: flush,
+    keys: function(){ return list(KEY_PREFIX); },
+    sensitivity: sensitivity, meta: META, purgePersonal: purgePersonal,
+    available: AVAIL, prefix: KEY_PREFIX, pinKey: PIN_KEY,
+    /* 기존 래퍼와 같은 뜻 — get/set은 load/save로 위임한다 */
+    get: function(k, d){ return load(k, d); },
+    set: function(k, v){ return save(k, v); }
+  };
+})();
+
 </script>
 
 <div class="app">
@@ -3161,28 +3425,11 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
 (function(){
   'use strict';
 
-  /* ---------- storage ---------- */
-  var memStore = {};
-  var LS_OK = (function(){
-    try{ localStorage.setItem('__ck_t','1'); localStorage.removeItem('__ck_t'); return true; }
-    catch(e){ return false; }
-  })();
+  /* ---------- storage (v14: Store 어댑터로 위임) ---------- */
   var store = {
-    get:function(k,d){
-      try{
-        var raw = LS_OK ? localStorage.getItem(k) : memStore[k];
-        if(!raw) return d;
-        return JSON.parse(raw);
-      }catch(e){ return d; }
-    },
-    set:function(k,v){
-      try{
-        var s = JSON.stringify(v);
-        if(LS_OK) localStorage.setItem(k,s); else memStore[k] = s;
-        return true;
-      }catch(e){ return false; }
-    },
-    remove:function(k){ try{ if(LS_OK) localStorage.removeItem(k); else delete memStore[k]; }catch(e){} }
+    get:function(k,d){ return Store.load(k, d); },
+    set:function(k,v){ return Store.save(k, v); },
+    remove:function(k){ return Store.remove(k); }
   };
 
   /* ---------- helpers ---------- */
@@ -5625,11 +5872,10 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
 
   var LS = 'chogok.ops.v1';
   function loadU(){
-    try{ var v = JSON.parse(localStorage.getItem(LS)||'{}'); return (v&&typeof v==='object')?v:{}; }catch(e){ return {}; }
+    var v = Store.load(LS, {});
+    return (v && typeof v === 'object' && !Array.isArray(v)) ? v : {};
   }
-  function saveU(){
-    try{ localStorage.setItem(LS, JSON.stringify(U)); }catch(e){}
-  }
+  function saveU(){ Store.save(LS, U); }
   var U = loadU();
   ['oplog','staff','committee','cctv','edu'].forEach(function(k){ if(!Array.isArray(U[k])) U[k]=[]; });
 
@@ -6510,7 +6756,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         var n = p.querySelector('input[id^="opsQ-"]'); if(n){ n.focus(); try{ n.setSelectionRange(pos,pos); }catch(e){} }
       });
     }
-    footEl.textContent = '이관 기준: 한그루 ERP 운영관리 · 키즈노트 전자문서+(2026-11-26 열람) · 새로 작성한 서류는 이 브라우저(localStorage)에 저장됩니다.';
+    footEl.textContent = '이관 기준: 한그루 ERP 운영관리 · 키즈노트 전자문서+(2026-11-26 열람) · 새로 작성한 서류는 이 브라우저 저장소에 저장됩니다.';
   }
 
   /* ---------- events ---------- */
@@ -8161,10 +8407,10 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
 
   /* ---------------- 저장소 ---------------- */
   function loadDB(){
-    try{ var raw = localStorage.getItem(KEY); DB = raw ? JSON.parse(raw) : {}; }catch(e){ DB = {}; }
+    DB = Store.load(KEY, {});
     if(!DB || typeof DB !== 'object' || DB instanceof Array) DB = {};
   }
-  function persist(){ try{ localStorage.setItem(KEY, JSON.stringify(DB)); }catch(e){} }
+  function persist(){ Store.save(KEY, DB); }
   function storeId(id){ var s = BY[id]; return (s && s.storeAs) ? s.storeAs : id; }
   function d(id){ id = storeId(id); if(!DB[id]) DB[id] = {v:{}, ts:0}; return DB[id]; }
   function gv(id,k){ var o=d(id).v; return o[k]==null?'':o[k]; }
@@ -9439,10 +9685,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(typeof window.__LEDGER_ITEMS === 'function'){
       try{ var v = window.__LEDGER_ITEMS(); if(Array.isArray(v) && v.length){ ledgerCache = v; return v; } }catch(e){}
     }
-    try{
-      var v2 = JSON.parse(localStorage.getItem('chogok.ledger.v2')||'null');
-      if(Array.isArray(v2) && v2.length){ ledgerCache = v2; return v2; }
-    }catch(e){}
+    var v2 = Store.load('chogok.ledger.v2', null);
+    if(Array.isArray(v2) && v2.length){ ledgerCache = v2; return v2; }
     return [];
   }
   function renderLedgerPane(){
@@ -9920,7 +10164,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   /* ---- 교직원교육 ---- */
   function a4Edu(){
     var U = {};
-    try{ U = JSON.parse(localStorage.getItem('chogok.ops.v1')||'{}'); }catch(e){}
+    U = Store.load('chogok.ops.v1', {});
     var list = Array.isArray(U.edu) ? U.edu : [];
     if(!list.length) return a4Blank({name:'교직원 교육 기록'});
     return {title:'교직원 교육 기록', sub:'원내 기록 '+list.length+'건 · '+todayLabel()+' 기준', a1:'', a2:'예시 원장',
@@ -10115,11 +10359,10 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   var PIN_KEY  = 'chogok.att.pin.v1';
   var LV_KEY   = 'chogok.leave.v1';
   var ME_KEY   = 'chogok.att.me.v1';
-  var mem = {};
-  var LS_OK = (function(){ try{ localStorage.setItem('__att_t','1'); localStorage.removeItem('__att_t'); return true; }catch(e){ return false; } })();
+  /* v14: 저장은 Store 어댑터로 위임한다 */
   var store = {
-    get:function(k,d){ try{ var raw = LS_OK ? localStorage.getItem(k) : mem[k]; return raw ? JSON.parse(raw) : d; }catch(e){ return d; } },
-    set:function(k,v){ try{ var s = JSON.stringify(v); if(LS_OK) localStorage.setItem(k,s); else mem[k]=s; return true; }catch(e){ return false; } }
+    get:function(k,d){ return Store.load(k, d); },
+    set:function(k,v){ return Store.save(k, v); }
   };
 
   /* ---------------- 기본 자료 (한그루 교직원 명부 이관 · 재직 10명) ---------------- */
@@ -11229,11 +11472,16 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   ⑮ v12 — 링크·열기·미디어 주소 허용 목록 safeUrl() (href·src·복원 값 검증에 적용)
   ⑰ v13 — 덮어쓰기 확인창에 「자동 백업 파일이 저장됐는지 '파일' 앱의 다운로드 폴더에서 먼저 확인하세요.」 안내 보강
   ⑱ v13 — 저장된 값이 들어갈 수 있는 7가지 경로(window.open·location.href/assign/replace·href·iframe·srcdoc·formaction·CSS url()) 전수 점검
+  ⑲ v14 — 저장 어댑터(Store) 분리: 모듈 저장 래퍼 5종·직접 호출 2곳·백업/복원이 모두 Store 한 곳을 지난다
+  ⑳ v14 — chogok.att.pin.v1 백업 내보내기 제외·복원 차단(평문 PIN 유출·변조 방지)
+  ㉑ v14 — id·updatedAt·updatedBy가 없는 배열 레코드 자동 부여(최초 load 시, 여러 번 실행해도 같은 결과)
+  ㉒ v14 — 저장 상태(status·pendingCount) 표시, 용량 초과(QuotaExceededError)는 save()가 false와 안내
    ============================================================ */
 (function(){
   'use strict';
 
-  var LS = window.localStorage;
+  /* v14 ⑲ — 저장은 모두 Store 어댑터를 지난다. 이 파일에는 저장소 직접 접근이 없다. */
+  var Store = window.Store;
   window.__v9errs = [];
   window.addEventListener('error', function(e){ try{ window.__v9errs.push(String(e.message || e.error)); }catch(_e){} });
   window.addEventListener('unhandledrejection', function(e){ try{ window.__v9errs.push('promise: ' + String(e.reason)); }catch(_e){} });
@@ -11244,8 +11492,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   function two(n){ return n < 10 ? '0' + n : '' + n; }
   function dateKey(d){ return d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate()); }
   function todayK(){ return dateKey(new Date()); }
-  function lsGet(k, d){ try{ var r = LS.getItem(k); return r ? JSON.parse(r) : d; }catch(e){ return d; } }
-  function lsSet(k, v){ try{ LS.setItem(k, JSON.stringify(v)); return true; }catch(e){ return false; } }
+  function lsGet(k, d){ return Store.load(k, d); }
+  function lsSet(k, v){ return Store.save(k, v); }
   var tt;
   function toastMsg(m){
     var t = document.getElementById('toast');
@@ -11266,20 +11514,16 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
      ② 전체 백업 · 복원
      ============================================================ */
   var BK_LAST = 'chogok.v9.backup.last';
+  /* v14 ⑳ — 원장 PIN은 백업 파일에 담지 않는다(평문 PIN이 파일로 새는 것을 막는다) */
+  var PIN_KEY = 'chogok.att.pin.v1';
 
+  /* v14 ⑲ — Store.list()가 사전순으로 정렬해 돌려준다(순서 고정). PIN은 백업 대상에서 뺀다. */
   function platformKeys(){
-    var out = [];
-    try{
-      for(var i = 0; i < LS.length; i++){
-        var k = LS.key(i);
-        if(k && /^chogok\./.test(k)) out.push(k);
-      }
-    }catch(e){}
-    return out.sort();
+    return Store.list('chogok.').filter(function(k){ return k !== PIN_KEY; });
   }
   function backupSize(){
     var keys = platformKeys(), bytes = 0;
-    keys.forEach(function(k){ bytes += (LS.getItem(k) || '').length; });
+    keys.forEach(function(k){ bytes += (Store.raw(k) || '').length; });
     return { n: keys.length, kb: Math.max(1, Math.round(bytes / 1024)) };
   }
   function lastBackup(){
@@ -11369,7 +11613,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         key, new TextEncoder().encode(JSON.stringify(payload)));
     }).then(function(buf){
       return {
-        app: 'chogok-chalet', kind: 'full-backup', version: 'v13',
+        /* v14 — 암호화 백업의 형식 버전은 v13 그대로 둔다(형식이 바뀌지 않았고 v13 이하에서도 열린다) */
+        app: 'chogok-chalet', kind: 'full-backup', version: 'v13', appVersion: 'v14',
         encrypted: true, kdf: ENC.KDF, iter: ENC.ITER,
         salt: bytesToB64(salt), iv: bytesToB64(iv),
         data: bytesToB64(new Uint8Array(buf)),
@@ -11425,12 +11670,12 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var keys = platformKeys();
     if(!keys.length) return null;
     var data = {
-      app: 'chogok-chalet', kind: 'full-backup', version: 'v13',
+      app: 'chogok-chalet', kind: 'full-backup', version: 'v14',
       exportedAt: new Date().toISOString(),
       notes: '초곡샬레어린이집 플랫폼 전체 기록 백업. 실데이터 사용 시 개인정보가 포함될 수 있으므로 단톡방·공개 폴더에 올리지 마세요.',
       keys: {}
     };
-    keys.forEach(function(k){ data.keys[k] = LS.getItem(k); });
+    keys.forEach(function(k){ data.keys[k] = Store.raw(k); });
     return data;
   }
   function backupFileName(encrypted){
@@ -11540,7 +11785,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   /* ============================================================
      v10 ⑥ 복원 키 화이트리스트 — 자기 소유 프로퍼티이면서 'chogok.'로 시작하는 키만
      ============================================================ */
-  var BLOCKED_KEYS = ['__proto__', 'constructor', 'prototype'];
+  /* v14 ⑳ — PIN은 복원으로 덮어쓸 수 없다. 화이트리스트 단계에서 막는다. */
+  var BLOCKED_KEYS = ['__proto__', 'constructor', 'prototype', 'chogok.att.pin.v1'];
 
   function isRestorableKey(key, box){
     if(typeof key !== 'string' || !key) return false;
@@ -11671,7 +11917,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
 
   function snapshotKeys(){
     var snap = {};
-    platformKeys().forEach(function(k){ snap[k] = LS.getItem(k); });
+    platformKeys().forEach(function(k){ snap[k] = Store.raw(k); });
     return snap;
   }
   function stamp(){
@@ -11689,10 +11935,10 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var fail = 0;
     try{
       platformKeys().forEach(function(k){
-        if(!Object.prototype.hasOwnProperty.call(snap, k)){ try{ LS.removeItem(k); }catch(e){ fail++; } }
+        if(!Object.prototype.hasOwnProperty.call(snap, k)){ if(!Store.remove(k)) fail++; }
       });
       Object.keys(snap).forEach(function(k){
-        try{ LS.removeItem(k); LS.setItem(k, snap[k]); }catch(e){ fail++; }
+        if(!Store.setRaw(k, snap[k])) fail++;
       });
     }catch(e){ fail++; }
     return { ok: fail === 0, fail: fail, keys: Object.keys(snap).length };
@@ -11723,9 +11969,12 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         Object.keys(snap).forEach(function(k){
           if(r.keys.indexOf(k) >= 0) return;
           if(Object.prototype.hasOwnProperty.call(badKeys, k)){ kept.push(k); return; }
-          LS.removeItem(k); removed++;
+          Store.remove(k); removed++;
         });
-        r.keys.forEach(function(k){ LS.setItem(k, data.keys[k]); n++; });
+        r.keys.forEach(function(k){
+          if(!Store.setRaw(k, data.keys[k])) throw new Error('store-write-failed');
+          n++;
+        });
       }catch(e){ err = e; }
       if(err){
         var rb = restoreSnapshot(snap);
@@ -11740,14 +11989,14 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     r.keys.forEach(function(k){
       var raw = data.keys[k];
       try{
-        var cur = LS.getItem(k);
+        var cur = Store.raw(k);
         if(cur != null){
           var a = null, b = null, ok = true;
           try{ a = JSON.parse(cur); }catch(e){ ok = false; }
           try{ b = JSON.parse(raw); }catch(e){ ok = false; }
-          LS.setItem(k, ok ? JSON.stringify(mergeVal(a, b)) : raw);
+          if(!Store.setRaw(k, ok ? JSON.stringify(mergeVal(a, b)) : raw)) throw new Error('store-write-failed');
         }else{
-          LS.setItem(k, raw);
+          if(!Store.setRaw(k, raw)) throw new Error('store-write-failed');
         }
         n2++;
       }catch(e){ failed++; }
@@ -11757,11 +12006,29 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
 
   var pub = { open: null };
 
+  /* v14 ㉒ — 저장 상태를 화면에 그대로 보여 준다(거짓으로 「저장됨」이라고 알리지 않는다) */
+  function storeStatusText(){
+    var st = Store.getStatus();
+    var where = st.backend === 'memory' ? '메모리 임시 저장(이 탭을 닫으면 사라짐)' : '이 브라우저 저장소';
+    if(st.status === 'error') return '<b>저장 실패</b> ' + st.pendingCount + '건 · ' + where + (st.lastError ? ' · ' + esc(st.lastError) : '');
+    if(st.status === 'pending') return '<b>전송 대기</b> ' + st.pendingCount + '건 · ' + where;
+    if(st.status === 'synced') return '<b>저장 완료</b> · ' + where;
+    return '<b>대기</b> · ' + where;
+  }
+  function storeStatusHTML(){
+    var st = Store.getStatus();
+    var warn = st.pendingCount > 0;
+    return '<div class="v14-store' + (warn ? ' warn' : '') + '" id="v14StoreStatus">'
+      + '<span aria-hidden="true">💾</span><span>저장 상태 — ' + storeStatusText() + '</span>'
+      + (warn ? '<span class="v14-store-pend">아직 저장되지 않은 기록 ' + st.pendingCount + '건이 있습니다. 백업 전에 다시 저장해 주세요.</span>' : '')
+      + '</div>';
+  }
   function backupModalHTML(){
     var s = backupSize(), t = lastBackup(), days = backupDays();
     var last = t ? (kdate(new Date(t).toISOString()) + ' ' + two(new Date(t).getHours()) + ':' + two(new Date(t).getMinutes()) + ' · ' + ago(t)) : '없음';
     return ''
       + '<h4>이 기기에 저장된 기록</h4>'
+      + storeStatusHTML()
       + '<div class="v9-bk-list">' + (s.n ? ('항목 <b>' + s.n + '개</b> · 약 <b>' + s.kb + 'KB</b>') : '아직 저장된 기록이 없습니다 · 화면을 쓰면 여기에 쌓입니다') + '<br>'
       +   '출퇴근·휴가·알림장·운영일지·공지·서류 작성분·식단·즐겨찾기 등 이 브라우저에 쌓인 플랫폼 기록 전체입니다.<br>'
       +   '마지막 백업 <b>' + last + '</b></div>'
@@ -12613,6 +12880,14 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     snapshot: snapshotKeys, autoBackupName: autoBackupName, restoreSnapshot: restoreSnapshot, decMsg: DEC_MSG,
     safeUrl: safeUrl, badUrlScheme: badUrlScheme, urlBadFields: urlBadFields, urlKeyRe: URL_KEY_RE, pwExample: PW_EXAMPLE,
     bkCheckHint: BK_CHECK_HINT, confirmOverwrite: BK_CONFIRM_OVERWRITE, confirmNoAuto: BK_CONFIRM_NOAUTO };
+  /* v14 ⑲~㉒ — 저장 어댑터·PIN 제외·마이그레이션·저장 상태 */
+  window.V14 = { backup: openBackup, exportBackup: doExport, payload: backupPayload, encrypt: encryptPayload,
+    decrypt: decryptEnvelope, receivable: receivable, keyOk: isRestorableKey, applyRestore: applyRestore,
+    iter: ENC.ITER, minPw: ENC.MIN_PW, weakness: pwWeakness, valueCheck: valueCheck, keyTypes: KEY_TYPES,
+    snapshot: snapshotKeys, autoBackupName: autoBackupName, restoreSnapshot: restoreSnapshot, decMsg: DEC_MSG,
+    safeUrl: safeUrl, badUrlScheme: badUrlScheme, urlBadFields: urlBadFields, urlKeyRe: URL_KEY_RE, pwExample: PW_EXAMPLE,
+    bkCheckHint: BK_CHECK_HINT, confirmOverwrite: BK_CONFIRM_OVERWRITE, confirmNoAuto: BK_CONFIRM_NOAUTO,
+    store: Store, platformKeys: platformKeys, pinKey: PIN_KEY, storeStatus: storeStatusText };
 })();
 
 </script>
