@@ -1826,7 +1826,7 @@ body.print-a4.a4-preview #a4Print{display:block!important}
 }
 </style>
 
-<style id="v11-style">
+<style id="v12-style">
 /* ================= v9 — 공개 샘플 1단계 5가지 ================= */
 .v9-mode{
   margin-left:auto;display:inline-flex;align-items:center;gap:7px;
@@ -2018,6 +2018,16 @@ body.print-a4.a4-preview #a4Print{display:block!important}
 .v10-pwbadge span{font-weight:600;color:#7A6459}
 .v9-scan .v11-bkname{display:block;margin-top:4px;font-weight:700;word-break:break-all}
 
+/* ================= v12 — 안전하지 않은 주소 차단 표시 ================= */
+.v12-urlbad{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:11px;font-weight:800;line-height:1.5;color:var(--terra-deep);
+  background:#FDF2EC;border:1px dashed #E3BBA5;border-radius:8px;padding:3px 7px;
+  vertical-align:middle;letter-spacing:0;
+}
+.nb-thumb .v12-urlbad,.nb-mini .v12-urlbad{margin:2px 0}
+.nb-vwrap .v12-urlbad{margin:6px}
+
 </style>
 </head>
 <style id="vault-style">
@@ -2150,6 +2160,92 @@ body.print-a4.a4-preview #a4Print{display:block!important}
 #view-vault .vd-flag{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;color:#A9573E;background:#FBE8E0;border:1px solid #F0D4C4;border-radius:999px;padding:3px 9px;margin-bottom:8px}
 </style>
 <body>
+<script id="v12-safe">
+/* V12_PATCH — 링크·열기·미디어 주소 허용 목록(safeUrl). app.js의 같은 구현을 먼저 정의한다. */
+(function(){
+  'use strict';
+
+  /* ============================================================
+     v12 ⑮ — 링크·열기·미디어 주소 허용 목록
+       허용: http:// · https:// · blob: · data:image/(png|jpeg|jpg|webp|gif) · 스킴 없는 안전 상대경로
+       차단: javascript: · vbscript: · data:text/html · data:image/svg+xml · 그 밖의 모든 스킴
+     ============================================================ */
+  function safeUrl(u){
+    var raw = String(u == null ? '' : u);
+    /* 브라우저는 스킴 안의 개행·탭·공백을 무시하므로 "java\nscript:" 같은 우회를 먼저 없애고 본다 */
+    var probe = raw.replace(/[\u0000-\u0020\u007f\u00a0]+/g, '');
+    if(!probe) return '';
+    var m = /^([a-z][a-z0-9+.\-]*):/i.exec(probe);
+    if(!m){
+      /* 스킴 없음 = 상대경로. '//'(프로토콜 상대 주소)와 ':'가 들어간 값은 허용하지 않는다 */
+      if(probe.indexOf('//') === 0 || probe.indexOf('\\\\') === 0 || probe.charAt(0) === ':') return '';
+      if(probe.indexOf(':') !== -1) return '';
+      return raw;
+    }
+    var scheme = m[1].toLowerCase(), rest = probe.slice(m[0].length).toLowerCase();
+    if(scheme === 'http' || scheme === 'https' || scheme === 'blob') return raw;
+    if(scheme === 'data'){
+      /* 이미지 데이터만 허용 — svg(스크립트 가능)는 제외 */
+      return /^image\/(png|jpe?g|webp|gif)[;,]/.test(rest) ? raw : '';
+    }
+    return '';
+  }
+  /* 주소 필드 이름 — 복원 값 검증에서 이 이름의 값은 주소로 본다 */
+  var URL_KEY_RE = /^(url|urls|href|src|link|links|photo|photos|img|imgs|image|images|video|videos|file|files|attach|attaches|attachments|thumb|thumbnail|dataurl|blob)$/i;
+  function badUrlScheme(s){
+    var probe = String(s == null ? '' : s).replace(/[\u0000-\u0020\u007f\u00a0]+/g, '');
+    if(!probe) return '';
+    var m = /^([a-z][a-z0-9+.\-]*):/i.exec(probe);
+    if(!m) return '';                      /* 스킴 없는 값(파일 이름·상대경로)은 주소 위험이 아니다 */
+    return safeUrl(probe) === '' ? m[1].toLowerCase() : '';
+  }
+  function urlStringsBad(v, path, hits, depth){
+    if(depth > 6 || hits.length > 20) return;
+    if(typeof v === 'string'){ if(badUrlScheme(v)) hits.push(path); return; }
+    if(Array.isArray(v)){
+      for(var i = 0; i < v.length; i++) urlStringsBad(v[i], path + '[' + i + ']', hits, depth + 1);
+      return;
+    }
+    if(!v || typeof v !== 'object') return;
+    Object.keys(v).forEach(function(k){
+      var val = v[k], p = path ? path + '.' + k : k;
+      if(typeof val === 'string'){ if(badUrlScheme(val)) hits.push(p); return; }
+      urlStringsBad(val, p, hits, depth + 1);
+    });
+  }
+  function urlHitsIn(v, path, depth, hits){
+    if(!hits) hits = [];
+    if(depth > 12 || hits.length > 20) return hits;
+    if(Array.isArray(v)){
+      for(var i = 0; i < v.length; i++) urlHitsIn(v[i], path + '[' + i + ']', depth + 1, hits);
+      return hits;
+    }
+    if(!v || typeof v !== 'object') return hits;
+    Object.keys(v).forEach(function(k){
+      var val = v[k], p = path ? path + '.' + k : k;
+      /* photos: ["data:…"] · imgs: [[이름, 주소]] · files: [{name, url}] — 주소 필드 안의 문자열을 모두 주소로 본다 */
+      if(URL_KEY_RE.test(k) && val != null && typeof val === 'object'){ urlStringsBad(val, p, hits, 0); return; }
+      if(typeof val === 'string'){ if(URL_KEY_RE.test(k) && badUrlScheme(val)) hits.push(p); return; }
+      urlHitsIn(val, p, depth + 1, hits);
+    });
+    return hits;
+  }
+  function urlBadFields(v){
+    try{ return urlHitsIn(v, '', 0, []); }catch(e){ return []; }
+  }
+  
+  function urlBadHtml(label){
+    return '<span class="v12-urlbad" title="javascript:·data:text/html·data:image/svg+xml 같은 위험한 주소는 열지 않습니다">' +
+      '⚠ ' + (label || '안전하지 않은 주소 차단') + '</span>';
+  }
+  window.safeUrl = safeUrl;
+  window.badUrlScheme = badUrlScheme;
+  window.urlBadFields = urlBadFields;
+  window.urlKeyRe = URL_KEY_RE;
+  window.urlBadHtml = urlBadHtml;
+})();
+</script>
+
 <div class="app">
 
   <!-- ================= APP BAR ================= -->
@@ -4029,16 +4125,18 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
           function paintPhotos(){
             var box = $('#nbPhotoList', root);
             box.innerHTML = media.photos.map(function(p, i){
-              return '<figure class="nb-thumb"><img src="'+esc(p.url)+'" alt="'+esc(p.name)+'"><button type="button" class="nb-x" data-kind="photos" data-i="'+i+'" aria-label="사진 제거">×</button><figcaption>'+esc(p.name)+'</figcaption></figure>';
+              var pu = safeUrl(p.url);
+              return '<figure class="nb-thumb">'+(pu ? '<img src="'+esc(pu)+'" alt="'+esc(p.name)+'">' : urlBadHtml('사진 주소 차단'))+'<button type="button" class="nb-x" data-kind="photos" data-i="'+i+'" aria-label="사진 제거">×</button><figcaption>'+esc(p.name)+'</figcaption></figure>';
             }).join('');
             bindRemove();
           }
           function paintVideos(){
             var box = $('#nbVideoList', root);
             box.innerHTML = media.videos.map(function(v, i){
-              return '<div class="nb-vwrap">' + (v.url
-                ? '<video src="'+esc(v.url)+'" controls playsinline preload="metadata"></video>'
-                : '<div class="nb-vnone">🎬 '+esc(v.name)+' · '+fmtSize(v.size)+'<br><span>1.5MB 초과 — 미리보기 없이 이름만 보관합니다</span></div>')
+              var vu = safeUrl(v.url);
+              return '<div class="nb-vwrap">' + (vu
+                ? '<video src="'+esc(vu)+'" controls playsinline preload="metadata"></video>'
+                : '<div class="nb-vnone">' + (v.url ? urlBadHtml('영상 주소 차단') + ' · ' + esc(v.name) : '🎬 '+esc(v.name)+' · '+fmtSize(v.size)+'<br><span>1.5MB 초과 — 미리보기 없이 이름만 보관합니다</span>') + '</div>')
                 + '<div class="nb-vcap"><span>'+esc(v.name)+'</span><button type="button" class="nb-x nb-xw" data-kind="videos" data-i="'+i+'">제거</button></div></div>';
             }).join('');
             bindRemove();
@@ -4047,7 +4145,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
             var box = $('#nbFileList', root);
             box.innerHTML = media.files.length ? '<ul class="nb-flist">' + media.files.map(function(f, i){
               return '<li><span class="nb-fname">📎 '+esc(f.name)+' <em>'+fmtSize(f.size)+'</em></span>'
-                + (f.url ? '<a class="nb-dl" href="'+esc(f.url)+'" download="'+esc(f.name)+'">내려받기</a>' : '<span class="nb-hint">용량 초과 · 이름만 보관</span>')
+                + (safeUrl(f.url) ? '<a class="nb-dl" href="'+esc(safeUrl(f.url))+'" download="'+esc(f.name)+'">내려받기</a>' : (f.url ? urlBadHtml('파일 주소 차단') : '<span class="nb-hint">용량 초과 · 이름만 보관</span>'))
                 + '<button type="button" class="nb-x nb-xw" data-kind="files" data-i="'+i+'">제거</button></li>';
             }).join('') + '</ul>' : '<div class="nb-hint">첨부한 파일이 없습니다.</div>';
             bindRemove();
@@ -4078,7 +4176,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
               ['투약', esc((n.life||{}).med || '-'), '식사', esc((n.life||{}).meal || '-')],
               ['수면', esc((n.life||{}).sleep || '-') + ((n.life||{}).sleepT ? ' (' + esc(n.life.sleepT) + ')' : ''), '배변', esc((n.life||{}).toilet || '-')]
             ];
-            var photos = (n.photos || []).filter(function(p){ return p.url; });
+            var photos = (n.photos || []).filter(function(p){ return safeUrl(p.url); });
             box.innerHTML = '<div class="nb-sheet">'
               + '<div class="nb-sheet-head"><h1>알림장</h1>'
               + '<table class="nb-sign"><tbody><tr><th rowspan="2">결<br>재</th><th>담당</th><th>원장</th></tr><tr><td></td><td></td></tr></tbody></table></div>'
@@ -4088,7 +4186,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
                   return '<tr><th>'+r[0]+'</th><td>'+r[1]+'</td><th>'+r[2]+'</th><td>'+r[3]+'</td></tr>';
                 }).join('') + '</tbody></table>'
               + (n.body ? '<div class="nb-sheet-body">'+esc(n.body).replace(/\n/g,'<br>')+'</div>' : '')
-              + (photos.length ? '<div class="nb-sheet-photos">' + photos.map(function(p){ return '<img src="'+esc(p.url)+'" alt="">'; }).join('') + '</div>' : '')
+              + (photos.length ? '<div class="nb-sheet-photos">' + photos.map(function(p){ return '<img src="'+esc(safeUrl(p.url))+'" alt="">'; }).join('') + '</div>' : '')
               + (((n.videos||[]).length || (n.files||[]).length)
                   ? '<div class="nb-sheet-files">첨부 · ' + (n.videos||[]).map(function(v){ return esc(v.name); }).concat((n.files||[]).map(function(f){ return esc(f.name); })).join(', ') + '</div>' : '')
               + '<div class="nb-sheet-foot">초곡샬레어린이집</div></div>';
@@ -4123,7 +4221,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
                       + '<span class="who">'+esc(lifeSummary(n.life))+'</span></div>'
                       + '<h4>'+esc(n.title)+'</h4>'
                       + (n.body ? '<p>'+esc(n.body).replace(/\n/g,'<br>')+'</p>' : '')
-                      + ((n.photos||[]).length ? '<div class="nb-mini">'+n.photos.map(function(p){ return p.url ? '<img src="'+esc(p.url)+'" alt="">' : ''; }).join('')+'</div>' : '')
+                      + ((n.photos||[]).length ? '<div class="nb-mini">'+n.photos.map(function(p){ return safeUrl(p.url) ? '<img src="'+esc(safeUrl(p.url))+'" alt="">' : ''; }).join('')+'</div>' : '')
                       + ((n.videos||[]).length || (n.files||[]).length ? '<div class="nb-att">'+media.join(' · ')+'</div>' : '')
                       + '<div class="foot"><span>'+esc(n.who || '담임교사')+'</span><span class="right">'
                       + '<button class="link-btn" type="button" data-print="'+esc(n.id)+'">A4 인쇄</button>'
@@ -4287,7 +4385,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
           var media = {imgs:[], files:[]};
           function paintAtt(){
             $('#ntThumbs', root).innerHTML = media.imgs.map(function(p,i){
-              return '<figure class="nb-thumb"><img src="'+p.url+'" alt=""><button type="button" class="nb-x" data-i="'+i+'">×</button><figcaption>'+esc(p.name)+'</figcaption></figure>';
+              var pu = safeUrl(p.url);
+              return '<figure class="nb-thumb">'+(pu ? '<img src="'+esc(pu)+'" alt="">' : urlBadHtml('사진 주소 차단'))+'<button type="button" class="nb-x" data-i="'+i+'">×</button><figcaption>'+esc(p.name)+'</figcaption></figure>';
             }).join('');
             $('#ntFiles', root).innerHTML = media.files.map(function(f,i){
               return '<li>📎 '+esc(f.name)+' <em>'+Math.max(1,Math.round(f.size/1024))+'KB</em><button type="button" class="nb-x nb-xw" data-fi="'+i+'">제거</button></li>';
@@ -4347,7 +4446,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
                  || ROWS.filter(function(x){ return String(x.id)===id; })[0];
             if(!r) return;
             st.open = r;
-            var imgs = r.imgs.map(function(im){ return '<img src="'+esc(im[1]||im[0])+'" alt="">'; }).join('');
+            var imgs = r.imgs.map(function(im){ var iu = safeUrl(im[1]||im[0]); return iu ? '<img src="'+esc(iu)+'" alt="">' : urlBadHtml('사진 주소 차단'); }).join('');
             $('#ntDetail', root).innerHTML = '<div class="nt-detail">'
               + '<div class="nt-meta"><span class="badge">'+esc(r.cls)+'</span><span>'+esc(r.author)+'</span><span>'+esc(r.date)+'</span>'
               + (r.pinned?'<span class="badge terra">중요</span>':'')+'</div>'
@@ -5075,11 +5174,11 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
             $('#fdRows', root).innerHTML = FOOD_ITEMS.map(function(it){
               var r = st.rows[it.name] || {};
               return '<tr><th style="width:auto">'+it.name+'</th><td>'+it.qty+'</td>'
-                + '<td><input type="date" data-f="exp" data-n="'+it.name+'" value="'+esc(r.exp||addDays(it.days))+'" style="font:inherit;font-size:11.5px;border:1px solid #E7DDCB;border-radius:8px;padding:4px 6px;background:#FDFBF6;color:var(--navy)"></td>'
+                + '<td><input type="date" data-f="exp" data-n="'+it.name+'" value="'+esc(r.exp||addDays(it.days))+' style="font:inherit;font-size:11.5px;border:1px solid #E7DDCB;border-radius:8px;padding:4px 6px;background:#FDFBF6;color:var(--navy)"></td>'
                 + '<td><select data-f="keep" data-n="'+it.name+'" style="font:inherit;font-size:11.5px;border:1px solid #E7DDCB;border-radius:8px;padding:4px 6px;background:#FDFBF6;color:var(--navy)">'
                 + ['냉장','냉동','상온'].map(function(k){ return '<option'+(k===(r.keep||it.keep)?' selected':'')+'>'+k+'</option>'; }).join('')
                 + '</select></td>'
-                + '<td><input type="text" data-f="temp" data-n="'+it.name+'" value="'+esc(r.temp||it.temp)+'" placeholder="'+(it.keep==='냉동'?'-18':'4')+'" style="width:56px;font:inherit;font-size:11.5px;border:1px solid #E7DDCB;border-radius:8px;padding:4px 6px;background:#FDFBF6;color:var(--navy)"></td>'
+                + '<td><input type="text" data-f="temp" data-n="'+it.name+'" value="'+esc(r.temp||it.temp)+' placeholder="'+(it.keep==='냉동'?'-18':'4')+'" style="width:56px;font:inherit;font-size:11.5px;border:1px solid #E7DDCB;border-radius:8px;padding:4px 6px;background:#FDFBF6;color:var(--navy)"></td>'
                 + '<td><select data-f="state" data-n="'+it.name+'" style="font:inherit;font-size:11.5px;border:1px solid #E7DDCB;border-radius:8px;padding:4px 6px;background:#FDFBF6;color:var(--navy)">'
                 + ['양호','주의','불량'].map(function(k){ return '<option'+(k===(r.state||'양호')?' selected':'')+'>'+k+'</option>'; }).join('')
                 + '</select></td></tr>';
@@ -5209,7 +5308,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       }
       function openPhoto(id){
         var it = load().filter(function(x){ return x.id === id; })[0];
-        var src = photoOf(it);
+        var src = it ? safeUrl(photoOf(it)) : '';
         if(!it || !src) return;
         var el = ensureLightbox();
         $('img', el).src = src;
@@ -5277,7 +5376,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
                 var cv = document.createElement('canvas'); cv.width = w; cv.height = h;
                 cv.getContext('2d').drawImage(img, 0, 0, w, h);
                 newPhoto = cv.toDataURL('image/jpeg', 0.8);
-                prev.innerHTML = '<img src="'+newPhoto+'" alt="선택한 물품 사진 미리보기">';
+                var np = safeUrl(newPhoto);
+                prev.innerHTML = np ? '<img src="'+esc(np)+'" alt="선택한 물품 사진 미리보기">' : urlBadHtml('사진 주소 차단');
                 prev.classList.add('has');
               };
               img.onerror = function(){ toast('이미지를 읽지 못했습니다'); };
@@ -5327,17 +5427,17 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
             $('#lgNext', root).disabled = (page >= pages);
 
             $('#lgRows', root).innerHTML = slice.length ? slice.map(function(x){
-              var ph = photoOf(x);
+              var ph = safeUrl(photoOf(x));
               return '<tr'+(x.s === '점검필요' ? ' class="is-check"' : '')+'>'
                 + '<td class="col-photo">'+(ph
-                    ? '<button type="button" class="lg-thumb" data-photo="'+esc(x.id)+'" aria-label="'+esc(x.n)+' 사진 크게 보기"><img src="'+esc(ph)+'" alt="" loading="lazy"></button>'
-                    : '<span class="lg-nophoto" aria-label="사진 없음">없음</span>')+'</td>'
+                    ? '<button type="button" class="lg-thumb" data-photo="'+esc(x.id)+'" aria-label="'+esc(x.n)+' 사진 크게 보기"><img src="'+ph+'" alt="" loading="lazy"></button>'
+                    : (photoOf(x) ? urlBadHtml('사진 주소 차단') : '<span class="lg-nophoto" aria-label="사진 없음">없음</span>'))+'</td>'
                 + '<td class="nm"><b>'+esc(x.n)+'</b>'+(x.m ? '<span>'+esc(x.m)+'</span>' : '')+(x.memo ? '<span class="lg-memo">'+esc(x.memo)+'</span>' : '')+'</td>'
                 + '<td><span class="badge'+(x.l === '비품' ? '' : (x.l === '교재교구' ? ' navy' : (x.l === '소모품' ? ' terra' : ' gray')))+'">'+esc(x.l)+'</span></td>'
                 + '<td class="qty"><b>'+(qtyOf(x) || '—')+'</b>'+(qtyOf(x) ? '<span>개</span>' : '')+'</td>'
                 + '<td class="date">'+esc(fmtDate(x.d))+'</td>'
                 + '<td class="loc">'+esc(x.loc || '—')+'</td>'
-                + '<td><select data-id="'+esc(x.id)+'" data-v="'+esc(x.s)+'" aria-label="'+esc(x.n)+' 상태">'
+                + '<td><select data-id="'+esc(x.id)+'" data-v="'+esc(x.s)+'"  aria-label="'+esc(x.n)+' 상태">'
                 +   STATES.map(function(s){ return '<option'+(s === x.s ? ' selected' : '')+'>'+s+'</option>'; }).join('')
                 + '</select></td>'
                 + '<td class="del"><button class="link-btn" type="button" data-del="'+esc(x.id)+'">삭제</button></td>'
@@ -6361,7 +6461,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     return '<div class="ops-card"><h3>🎓 교직원교육 <span class="ops-tag warn">한그루 등록 서류 없음</span></h3>'
       + '<div class="sub">'+esc(D.edu.note)+'</div>'
       + '<div class="ops-list" style="margin-top:12px">'
-      + D.edu.links.map(function(l){ return '<a class="ops-row" href="'+esc(l.url)+'" target="_blank" rel="noopener"><span class="d">한그루</span><span><span class="t">'+esc(l.label)+'</span><span class="m">'+esc(l.url)+'</span></span><span class="go">열기 ↗</span></a>'; }).join('')
+      + D.edu.links.map(function(l){ var lu = safeUrl(l.url); return '<a class="ops-row" href="'+esc(lu || '#')+'"'+(lu ? ' target="_blank" rel="noopener"' : ' aria-disabled="true" onclick="return false;"') + '><span class="d">한그루</span><span><span class="t">'+esc(l.label)+'</span><span class="m">'+esc(l.url)+'</span></span><span class="go">열기 ↗</span></a>'; }).join('')
       + '</div><div class="doc-note">교육 이수 기록·수강증·교육일지 같은 실제 서류는 한그루 ‘운영관리’에 없습니다. 이 플랫폼에서는 아래에 교육 이수 기록을 직접 남길 수 있습니다.</div></div>'
       + '<div class="ops-card"><h3>📘 교육 이수 기록 <span class="ops-tag">내가 쓴 '+U.edu.length+'건</span></h3>'
       + '<div class="ops-tools"><button class="ops-btn" type="button" data-form="edu">＋ 교육 기록 추가</button></div>'
@@ -10558,7 +10658,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       return '<div class="att-item" data-lv="'+esc(a.id)+'" aria-current="'+(st.lvSel===a.id?'true':'false')+'">'
         + '<span class="d">'+esc(a.from)+'<br>~ '+esc(a.to)+'</span>'
         + '<span class="t">'+esc(a.name)+' · '+esc(a.kind)+' '+esc(a.days)+'일'
-        + '<span class="m">신청 '+esc(a.applied)+' · '+esc(a.reason).slice(0,40)+(a.reason.length>40?'…':'')+'</span></span>'
+        + '<span class="m">신청 '+esc(a.applied)+' · '+esc(a.reason).slice(0,40)+(String(a.reason||'').length>40?'…':'')+'</span></span>'
         + '<span style="display:flex;flex-direction:column;gap:4px;align-items:flex-end"><span class="att-st '+cls+'">'+esc(a.status)+'</span>'+acts+'</span>'
         + '</div>';
     }).join('');
@@ -11103,9 +11203,9 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   set('homeTodayChip','오늘 '+m+'/'+dd);
 })();
 </script>
-<script id="v11-app">
+<script id="v12-app">
 /* ============================================================
-   초곡샬레 공개 샘플 v11 — v9 1단계 5가지 + 보안 7건
+   초곡샬레 공개 샘플 v12 — v9 1단계 5가지 + 보안 11건
    ① 샘플 모드 배지·PIN 안내(마크업) ② 전체 백업·복원
    ③ 서류 즐겨찾기·최근 연 서식 ④ 역할별 오늘 할 일
    ⑤ 학부모 공유용 발행
@@ -11116,6 +11216,10 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
    ⑩ v11 — 복원 값 JSON.parse 검증(키별 형식 확인) · innerHTML esc() 전수 점검
    ⑪ v11 — 덮어쓰기 직전 자동 백업 파일 + 저장 실패 시 스냅샷 롤백
    ⑫ v11 — 복호화 실패 원인 구분(형식/손상 vs 비밀번호 불일치)
+  ⑬ v12 — 자동 백업 파일 저장에 실패하면 덮어쓰기 중단 + 2단계 확인(autoSaved 확인)
+  ⑭ v12 — 덮어쓰기 때 형식 오류로 제외된 키(bad)의 기존 기록은 지우지 않고 유지
+  ⑮ v12 — 링크·열기·미디어 주소 허용 목록 safeUrl() (href·src·복원 값 검증에 적용)
+  ⑯ v12 — 비밀번호 예시 문구에 주의 문구 추가 + 예시 문장 그대로 입력하면 약한 비밀번호 경고
    ============================================================ */
 (function(){
   'use strict';
@@ -11187,7 +11291,10 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   var ENC = { KDF: 'PBKDF2-SHA256', ITER: 600000, SALT_BYTES: 16, IV_BYTES: 12, MIN_PW: 12 };
 
   /* v11 ⑨ — 약한 비밀번호 경고: 길이(12자)만 보면 123456789012·aaaaaaaaaaaa도 통과한다 */
-  var PW_TIP = '단어 4개 이상을 조합한 문장(예: 봄날의 따뜻한 하늘 구름)을 권장합니다.';
+  /* v12 ⑯ — 예시 문장에는 「예시입니다. 그대로 쓰지 말고…」를 붙이고, 예시를 그대로 쓴 경우도 약하게 본다 */
+  var PW_EXAMPLE = '봄날의 따뜻한 하늘 구름';
+  var PW_TIP = '단어 4개 이상을 조합한 문장(예: ' + PW_EXAMPLE + ')을 권장합니다. 예시입니다. 그대로 쓰지 말고 본인만 아는 단어로 바꿔 주세요.';
+  var PW_EXAMPLE_FLAT = PW_EXAMPLE.replace(/\s+/g, '');
   var PW_SEQ = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
   function pwSeqHit(pw){
     var s = String(pw || ''), win = 6, i, j;   /* 6자 이상 이어지는 오름·내림 순차 */
@@ -11212,6 +11319,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var kinds = Object.keys(uniq).length;
     if(kinds <= 3) why.push('쓰인 글자가 ' + kinds + '가지뿐입니다');
     if(/(.)\1{4,}/.test(s)) why.push('같은 글자가 5번 넘게 이어집니다');
+    if(s.replace(/\s+/g, '').indexOf(PW_EXAMPLE_FLAT) >= 0) why.push('안내문에 나온 예시 문장 그대로입니다');
     var seq = pwSeqHit(s);
     if(seq) why.push('“' + seq + '”처럼 이어지는 순서가 들어 있습니다');
     return { weak: why.length > 0, why: why };
@@ -11252,7 +11360,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         key, new TextEncoder().encode(JSON.stringify(payload)));
     }).then(function(buf){
       return {
-        app: 'chogok-chalet', kind: 'full-backup', version: 'v11',
+        app: 'chogok-chalet', kind: 'full-backup', version: 'v12',
         encrypted: true, kdf: ENC.KDF, iter: ENC.ITER,
         salt: bytesToB64(salt), iv: bytesToB64(iv),
         data: bytesToB64(new Uint8Array(buf)),
@@ -11308,7 +11416,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var keys = platformKeys();
     if(!keys.length) return null;
     var data = {
-      app: 'chogok-chalet', kind: 'full-backup', version: 'v11',
+      app: 'chogok-chalet', kind: 'full-backup', version: 'v12',
       exportedAt: new Date().toISOString(),
       notes: '초곡샬레어린이집 플랫폼 전체 기록 백업. 실데이터 사용 시 개인정보가 포함될 수 있으므로 단톡방·공개 폴더에 올리지 마세요.',
       keys: {}
@@ -11448,13 +11556,87 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(Array.isArray(v)) return 'array';
     return v === null ? 'null' : typeof v;
   }
+
+  /* >>>V12_SAFE_START<<< */
+  /* ============================================================
+     v12 ⑮ — 링크·열기·미디어 주소 허용 목록
+       허용: http:// · https:// · blob: · data:image/(png|jpeg|jpg|webp|gif) · 스킴 없는 안전 상대경로
+       차단: javascript: · vbscript: · data:text/html · data:image/svg+xml · 그 밖의 모든 스킴
+     ============================================================ */
+  function safeUrl(u){
+    var raw = String(u == null ? '' : u);
+    /* 브라우저는 스킴 안의 개행·탭·공백을 무시하므로 "java\nscript:" 같은 우회를 먼저 없애고 본다 */
+    var probe = raw.replace(/[\u0000-\u0020\u007f\u00a0]+/g, '');
+    if(!probe) return '';
+    var m = /^([a-z][a-z0-9+.\-]*):/i.exec(probe);
+    if(!m){
+      /* 스킴 없음 = 상대경로. '//'(프로토콜 상대 주소)와 ':'가 들어간 값은 허용하지 않는다 */
+      if(probe.indexOf('//') === 0 || probe.indexOf('\\\\') === 0 || probe.charAt(0) === ':') return '';
+      if(probe.indexOf(':') !== -1) return '';
+      return raw;
+    }
+    var scheme = m[1].toLowerCase(), rest = probe.slice(m[0].length).toLowerCase();
+    if(scheme === 'http' || scheme === 'https' || scheme === 'blob') return raw;
+    if(scheme === 'data'){
+      /* 이미지 데이터만 허용 — svg(스크립트 가능)는 제외 */
+      return /^image\/(png|jpe?g|webp|gif)[;,]/.test(rest) ? raw : '';
+    }
+    return '';
+  }
+  /* 주소 필드 이름 — 복원 값 검증에서 이 이름의 값은 주소로 본다 */
+  var URL_KEY_RE = /^(url|urls|href|src|link|links|photo|photos|img|imgs|image|images|video|videos|file|files|attach|attaches|attachments|thumb|thumbnail|dataurl|blob)$/i;
+  function badUrlScheme(s){
+    var probe = String(s == null ? '' : s).replace(/[\u0000-\u0020\u007f\u00a0]+/g, '');
+    if(!probe) return '';
+    var m = /^([a-z][a-z0-9+.\-]*):/i.exec(probe);
+    if(!m) return '';                      /* 스킴 없는 값(파일 이름·상대경로)은 주소 위험이 아니다 */
+    return safeUrl(probe) === '' ? m[1].toLowerCase() : '';
+  }
+  function urlStringsBad(v, path, hits, depth){
+    if(depth > 6 || hits.length > 20) return;
+    if(typeof v === 'string'){ if(badUrlScheme(v)) hits.push(path); return; }
+    if(Array.isArray(v)){
+      for(var i = 0; i < v.length; i++) urlStringsBad(v[i], path + '[' + i + ']', hits, depth + 1);
+      return;
+    }
+    if(!v || typeof v !== 'object') return;
+    Object.keys(v).forEach(function(k){
+      var val = v[k], p = path ? path + '.' + k : k;
+      if(typeof val === 'string'){ if(badUrlScheme(val)) hits.push(p); return; }
+      urlStringsBad(val, p, hits, depth + 1);
+    });
+  }
+  function urlHitsIn(v, path, depth, hits){
+    if(!hits) hits = [];
+    if(depth > 12 || hits.length > 20) return hits;
+    if(Array.isArray(v)){
+      for(var i = 0; i < v.length; i++) urlHitsIn(v[i], path + '[' + i + ']', depth + 1, hits);
+      return hits;
+    }
+    if(!v || typeof v !== 'object') return hits;
+    Object.keys(v).forEach(function(k){
+      var val = v[k], p = path ? path + '.' + k : k;
+      /* photos: ["data:…"] · imgs: [[이름, 주소]] · files: [{name, url}] — 주소 필드 안의 문자열을 모두 주소로 본다 */
+      if(URL_KEY_RE.test(k) && val != null && typeof val === 'object'){ urlStringsBad(val, p, hits, 0); return; }
+      if(typeof val === 'string'){ if(URL_KEY_RE.test(k) && badUrlScheme(val)) hits.push(p); return; }
+      urlHitsIn(val, p, depth + 1, hits);
+    });
+    return hits;
+  }
+  function urlBadFields(v){
+    try{ return urlHitsIn(v, '', 0, []); }catch(e){ return []; }
+  }
+  /* >>>V12_SAFE_END<<< */
   function valueCheck(key, raw){
     if(typeof raw !== 'string' || !raw) return 'not-string';
     var v;
     try{ v = JSON.parse(raw); }catch(e){ return 'json'; }
     var t = typeOf(v), want = KEY_TYPES[key];
-    if(want) return t === want ? '' : 'type';
-    return (t === 'object' || t === 'array' || t === 'string' || t === 'number' || t === 'boolean') ? '' : 'type';
+    if(want && t !== want) return 'type';
+    if(!want && !(t === 'object' || t === 'array' || t === 'string' || t === 'number' || t === 'boolean')) return 'type';
+    /* v12 ⑮ — 주소 필드에 javascript:·data:text/html·data:image/svg+xml 같은 불허 스킴이 있으면 형식 오류로 제외 */
+    if(urlBadFields(v).length) return 'url';
+    return '';
   }
   function receivable(data){
     var box = (data && data.keys && typeof data.keys === 'object' && !Array.isArray(data.keys)) ? data.keys : {};
@@ -11469,7 +11651,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   }
   function badSummary(list){
     if(!list || !list.length) return '';
-    var name = { 'json': 'JSON 아님', 'type': '형식 불일치', 'not-string': '문자열 아님' };
+    var name = { 'json': 'JSON 아님', 'type': '형식 불일치', 'not-string': '문자열 아님', 'url': '주소 형식 오류' };
     var show = list.slice(0, 5).map(function(x){ return '“' + esc(x.key) + '”(' + (name[x.why] || x.why) + ')'; }).join(', ');
     return show + (list.length > 5 ? ' 외 ' + (list.length - 5) + '개' : '');
   }
@@ -11507,31 +11689,43 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     return { ok: fail === 0, fail: fail, keys: Object.keys(snap).length };
   }
 
-  function applyRestore(data, mode){
+  function applyRestore(data, mode, opts){
+    opts = opts || {};
     var r = receivable(data);
     if(!r.keys.length){
-      return { n: 0, blocked: r.blocked, badValue: r.badValue, bad: r.bad, refused: true, reason: 'no-valid-keys' };
+      return { n: 0, blocked: r.blocked, badValue: r.badValue, bad: r.bad, badKept: [], refused: true, reason: 'no-valid-keys' };
     }
+    var badKeys = {};
+    (r.bad || []).forEach(function(x){ badKeys[x.key] = x.why; });
     if(mode === 'overwrite'){
       /* v11 ⑪ — 덮어쓰기 직전 전체 스냅샷 + 자동 백업 파일. 저장이 중간에 실패하면 스냅샷으로 되돌린다. */
+      /* v12 ⑬ — 자동 백업 파일 저장(autoSaved)이 실패하면 동의 없이는 덮어쓰지 않는다. */
       var snap = snapshotKeys();
       var autoName = autoBackupName();
       var autoSaved = downloadJSON(snapshotPayload(snap), autoName);
+      if(autoSaved === false && opts.allowNoAutoBackup !== true){
+        return { n: 0, removed: 0, blocked: r.blocked, badValue: r.badValue, bad: r.bad, badKept: [],
+          refused: true, reason: 'auto-backup-failed', autoName: autoName, autoSaved: false };
+      }
+      /* v12 ⑭ — 형식 오류(bad)로 제외된 키는 백업에 있었어도 기존 값을 지우지 않는다 */
+      var kept = [];
       var n = 0, removed = 0, err = null;
       try{
         Object.keys(snap).forEach(function(k){
-          if(r.keys.indexOf(k) < 0){ LS.removeItem(k); removed++; }
+          if(r.keys.indexOf(k) >= 0) return;
+          if(Object.prototype.hasOwnProperty.call(badKeys, k)){ kept.push(k); return; }
+          LS.removeItem(k); removed++;
         });
         r.keys.forEach(function(k){ LS.setItem(k, data.keys[k]); n++; });
       }catch(e){ err = e; }
       if(err){
         var rb = restoreSnapshot(snap);
-        return { n: 0, removed: 0, blocked: r.blocked, badValue: r.badValue, bad: r.bad, refused: true,
+        return { n: 0, removed: 0, blocked: r.blocked, badValue: r.badValue, bad: r.bad, badKept: [], refused: true,
           reason: 'write-failed', autoName: autoName, autoSaved: autoSaved,
           rolledBack: rb.ok, rollback: rb, error: String((err && err.name) || err).slice(0, 40) };
       }
-      return { n: n, removed: removed, blocked: r.blocked, badValue: r.badValue, bad: r.bad, refused: false,
-        autoName: autoName, autoSaved: autoSaved, rolledBack: false };
+      return { n: n, removed: removed, blocked: r.blocked, badValue: r.badValue, bad: r.bad, badKept: kept,
+        refused: false, autoName: autoName, autoSaved: autoSaved, rolledBack: false };
     }
     var n2 = 0, failed = 0;
     r.keys.forEach(function(k){
@@ -11549,7 +11743,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         n2++;
       }catch(e){ failed++; }
     });
-    return { n: n2, failed: failed, blocked: r.blocked, badValue: r.badValue, bad: r.bad, refused: false };
+    return { n: n2, failed: failed, blocked: r.blocked, badValue: r.badValue, bad: r.bad, badKept: [], refused: false };
   }
 
   var pub = { open: null };
@@ -11632,6 +11826,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     $('#v9BkPick').innerHTML = '<div class="v9-scan ok" style="margin-top:10px">' + head + '</div>'
       + '<div class="v9-radio"><input type="radio" name="v9bkmode" id="v9BkMerge" value="merge" checked><label for="v9BkMerge"><b>병합</b> — 지금 기록은 그대로 두고, 백업에만 있는 기록을 더합니다.</label></div>'
       + '<div class="v9-radio"><input type="radio" name="v9bkmode" id="v9BkOver" value="overwrite"><label for="v9BkOver"><b>덮어쓰기</b> — 이 기기의 플랫폼 기록을 모두 지우고 백업 파일 상태로 되돌립니다. <span style="font-weight:700">직전 기록은 자동 백업 파일로 먼저 저장됩니다.</span></label></div>'
+      + '<div id="v9BkNote"></div>'
       + '<div class="f-actions"><button class="btn primary" type="button" id="v9BkDo">이 백업으로 복원</button>'
       +   '<button class="btn ghost" type="button" id="v9BkCancel">취소</button></div>';
     bindRestore();
@@ -11644,11 +11839,25 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(!go) return;
     go.addEventListener('click', function(){
       if(!picked){ fileError('복원할 백업이 선택되지 않았습니다.'); return; }
+      var note = $('#v9BkNote');
+      if(note) note.innerHTML = '';
       var mode = ($('#v9BkOver') && $('#v9BkOver').checked) ? 'overwrite' : 'merge';
       if(mode === 'overwrite' && !window.confirm('이 기기의 플랫폼 기록을 모두 지우고 백업 파일 상태로 되돌립니다. 직전 기록은 자동 백업 파일로 먼저 저장됩니다. 계속할까요?')) return;
       var res = applyRestore(picked, mode);
+      /* v12 ⑬ — 자동 백업 파일을 만들지 못했으면 바로 덮어쓰지 않고 한 번 더 묻는다 */
+      if(res.refused && res.reason === 'auto-backup-failed'){
+        var goOn = window.confirm('자동 백업 파일 저장에 실패했습니다. 그래도 덮어쓰기를 진행할까요?\n\n취소를 누르면 이 기기의 기록을 그대로 둔 채 중단합니다.');
+        if(!goOn){
+          if(note) note.innerHTML = '<div class="v9-scan warn" style="margin-top:10px">' +
+            '<b>자동 백업 파일 저장에 실패해 덮어쓰기를 중단했습니다.</b> 이 기기의 기록은 그대로입니다.<br>' +
+            '브라우저에서 파일 다운로드가 막혀 있지 않은지 확인한 뒤 다시 시도해 주세요.</div>';
+          toastMsg('자동 백업 실패 · 덮어쓰기를 중단했습니다 (기존 기록 그대로)');
+          return;
+        }
+        res = applyRestore(picked, mode, { allowNoAutoBackup: true });
+      }
       if(res.refused && res.reason === 'write-failed'){
-        $('#v9BkPick').innerHTML = '<div class="v9-scan warn" style="margin-top:10px">저장 중 오류가 나서 복원을 <b>취소</b>했습니다. '
+        if(note) note.innerHTML = '<div class="v9-scan warn" style="margin-top:10px">저장 중 오류가 나서 복원을 <b>취소</b>했습니다. '
           + (res.rolledBack ? '이 기기의 기록은 <b>직전 상태로 되돌렸습니다</b>.' : '직전 상태로 되돌리지 못한 항목이 있습니다. 자동 백업 파일로 복원해 주세요.')
           + (res.autoName ? '<br>자동 백업: ' + esc(res.autoName) + (res.autoSaved ? ' (파일 저장됨)' : ' (파일 저장이 막혔습니다)') : '')
           + (res.rollback && res.rollback.fail ? '<br>되돌리지 못한 항목 ' + res.rollback.fail + '개' : '') + '</div>';
@@ -11666,10 +11875,20 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       if(res.failed){ summary += ' · 저장 실패 ' + res.failed + '개'; }
       if(res.blocked.length){ summary += ' · 허용되지 않은 키 ' + res.blocked.length + '개 제외'; }
       if(res.badValue){ summary += ' · 형식 오류 ' + res.badValue + '개 제외'; }
-      if(res.autoName){ summary += '<br>덮어쓰기 직전 자동 백업: <b>' + esc(res.autoName) + '</b>' + (res.autoSaved ? ' (파일 저장됨)' : ' (파일 저장이 막혔습니다)'); }
-      $('#v9BkPick').innerHTML = '<div class="v9-scan ok" style="margin-top:10px">' + summary + '. 화면을 새로 고칩니다…'
+      /* v12 ⑭ — 형식 오류로 제외된 키(기존 기록 유지)를 요약과 토스트에 분명히 */
+      var kept = res.badKept || [];
+      var keptLine = '';
+      if(kept.length){
+        keptLine = '형식 오류로 제외된 ' + kept.length + '개 키의 기존 기록은 유지했습니다 — ' + shortKeys(kept);
+        summary += ' · 형식 오류로 제외된 ' + kept.length + '개 키의 기존 기록은 유지';
+      }
+      var box = summary + '. 화면을 새로 고칩니다…';
+      if(keptLine){ box += '<br><b>' + keptLine + '</b>'; }
+      if(res.autoName){ box += '<br>덮어쓰기 직전 자동 백업: <b>' + esc(res.autoName) + '</b>' + (res.autoSaved ? ' (파일 저장됨)' : ' (파일 저장이 막혔습니다 · 그래도 진행)'); }
+      $('#v9BkPick').innerHTML = '<div class="v9-scan ok" style="margin-top:10px">' + box
         + (res.blocked.length ? '<br>제외한 키: ' + shortKeys(res.blocked) : '') + '</div>';
-      toastMsg(summary);
+      /* 토스트는 textContent로 보이므로 태그 없이 일반 텍스트만 넣는다 */
+      toastMsg(summary + (kept.length ? ' (“' + kept.join('”, “') + '”)' : ''));
       setTimeout(function(){ location.reload(); }, 1200);
     });
   }
@@ -12366,6 +12585,11 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     decrypt: decryptEnvelope, receivable: receivable, keyOk: isRestorableKey, applyRestore: applyRestore,
     iter: ENC.ITER, minPw: ENC.MIN_PW, weakness: pwWeakness, valueCheck: valueCheck, keyTypes: KEY_TYPES,
     snapshot: snapshotKeys, autoBackupName: autoBackupName, restoreSnapshot: restoreSnapshot, decMsg: DEC_MSG };
+  window.V12 = { backup: openBackup, exportBackup: doExport, payload: backupPayload, encrypt: encryptPayload,
+    decrypt: decryptEnvelope, receivable: receivable, keyOk: isRestorableKey, applyRestore: applyRestore,
+    iter: ENC.ITER, minPw: ENC.MIN_PW, weakness: pwWeakness, valueCheck: valueCheck, keyTypes: KEY_TYPES,
+    snapshot: snapshotKeys, autoBackupName: autoBackupName, restoreSnapshot: restoreSnapshot, decMsg: DEC_MSG,
+    safeUrl: safeUrl, badUrlScheme: badUrlScheme, urlBadFields: urlBadFields, urlKeyRe: URL_KEY_RE, pwExample: PW_EXAMPLE };
 })();
 
 </script>
