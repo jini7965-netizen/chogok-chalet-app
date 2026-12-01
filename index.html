@@ -2044,35 +2044,40 @@ body.print-a4.a4-preview #a4Print{display:block!important}
 .v14-store-pend{display:block;margin-top:4px;font-weight:700}
 
 /* ================= v16 — 물품대장 검색 ================= */
-.lg-tools .lg-search{position:relative;display:flex;align-items:center;flex:1 1 240px;min-width:170px}
-.lg-search input[type=search]{
+.kw-search{position:relative;display:flex;align-items:center;flex:1 1 240px;min-width:170px}
+.lg-tools .kw-search{flex:1 1 240px}
+.kw-search input[type=search]{
   flex:1 1 auto;width:100%;min-width:0;min-height:44px;
   font:inherit;font-size:15px;font-weight:600;letter-spacing:-.01em;
   padding:11px 52px 11px 38px;border:1px solid #E4DBC9;border-radius:12px;
   background:#fff;color:var(--navy);
   -webkit-appearance:none;appearance:none;
 }
-.lg-search input[type=search]::-webkit-search-cancel-button,
-.lg-search input[type=search]::-webkit-search-decoration{-webkit-appearance:none;display:none}
-.lg-search input[type=search]::placeholder{color:var(--muted-2);font-weight:500}
-.lg-search input[type=search]:focus{outline:none;border-color:var(--sage);box-shadow:0 0 0 3px rgba(95,122,97,.15)}
-.lg-search .lg-search-ico{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:13px;line-height:1;opacity:.6;pointer-events:none}
-.lg-clear{
+.kw-search input[type=search]::-webkit-search-cancel-button,
+.kw-search input[type=search]::-webkit-search-decoration{-webkit-appearance:none;display:none}
+.kw-search input[type=search]::placeholder{color:var(--muted-2);font-weight:500}
+.kw-search input[type=search]:focus{outline:none;border-color:var(--sage);box-shadow:0 0 0 3px rgba(95,122,97,.15)}
+.kw-search .kw-ico{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:13px;line-height:1;opacity:.6;pointer-events:none}
+.kw-clear{
   position:absolute;right:2px;top:50%;transform:translateY(-50%);
   width:40px;height:40px;min-width:40px;padding:0;border:0;border-radius:50%;
   display:grid;place-items:center;background:#F1EADD;color:#6E6A5D;
   font:inherit;font-size:15px;font-weight:800;line-height:1;cursor:pointer;
   -webkit-tap-highlight-color:transparent;
 }
-.lg-clear:hover{background:#E5DCC8;color:var(--navy)}
-.lg-clear:active{background:#DBD0B8}
-.lg-clear[hidden]{display:none}
-.lg-empty{border:1px dashed #DFD5C2;border-radius:13px;padding:24px 16px;background:#FDFBF6;color:var(--muted-2);font-size:12.5px;display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;line-height:1.7}
-.lg-empty[hidden]{display:none}
-.lg-empty b{color:var(--navy);font-weight:800}
-.lg-empty .lg-empty-sub{font-size:12px;color:var(--muted-2);font-weight:600}
-.lg-empty .lg-empty-reset{margin-top:4px;min-height:38px}
-@media (max-width:560px){.lg-tools .lg-search{flex:1 1 100%}}
+.kw-clear:hover{background:#E5DCC8;color:var(--navy)}
+.kw-clear:active{background:#DBD0B8}
+.kw-clear[hidden]{display:none}
+.kw-empty{border:1px dashed #DFD5C2;border-radius:13px;padding:24px 16px;background:#FDFBF6;color:var(--muted-2);font-size:12.5px;display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;line-height:1.7}
+.kw-empty[hidden]{display:none}
+.kw-empty b{color:var(--navy);font-weight:800}
+.kw-empty .kw-empty-sub{font-size:12px;color:var(--muted-2);font-weight:600}
+.kw-empty .kw-empty-reset{margin-top:4px;min-height:38px}
+@media (max-width:560px){.lg-tools .kw-search{flex:1 1 100%}}
+.kw-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:4px 0 8px}
+.kw-bar .kw-search{flex:1 1 240px;min-width:170px}
+.nt-bar .kw-search{flex:1 1 220px;min-width:150px}
+@media (max-width:560px){.kw-bar .kw-search,.nt-bar .kw-search{flex:1 1 100%}}
 
 </style>
 </head>
@@ -2206,6 +2211,64 @@ body.print-a4.a4-preview #a4Print{display:block!important}
 #view-vault .vd-flag{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;color:#A9573E;background:#FBE8E0;border:1px solid #F0D4C4;border-radius:999px;padding:3px 9px;margin-bottom:8px}
 </style>
 <body>
+<script id="v16-kw">
+/* V16_PATCH — 검색 도우미
+   대소문자·앞뒤/연속 공백을 무시하고, 낱말이 여러 개면 모두 들어 있는 항목만 남긴다.
+   날짜는 12-01 · 12/1 · 12월 1일 · 2026-12 · 2026.12.01 같은 표기를 모두 받아 준다. */
+(function(){
+  'use strict';
+  function norm(s){ return String(s == null ? '' : s).toLowerCase().replace(/\s+/g, ' ').trim(); }
+  function toks(v){ var t = norm(v); return t ? t.split(' ') : []; }
+
+  /* 날짜 글에서 찾을 수 있는 표기들을 한 문자열로 만든다. */
+  function dateVariants(d){
+    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(norm(d));
+    if(!m) return norm(d);
+    var y = m[1], mo = ('0' + m[2]).slice(-2), dd = ('0' + m[3]).slice(-2);
+    var moN = String(+m[2]), ddN = String(+m[3]);
+    return [y + '-' + mo + '-' + dd, y + '.' + mo + '.' + dd, y + '/' + mo + '/' + dd,
+            mo + '-' + dd, mo + '.' + dd, mo + '/' + dd, moN + '-' + ddN, moN + '/' + ddN, moN + '.' + ddN,
+            y + '년 ' + moN + '월 ' + ddN + '일', moN + '월 ' + ddN + '일', moN + '월' + ddN + '일',
+            y + '년 ' + moN + '월', y + '-' + mo, y + '.' + mo, y + mo + dd, mo + dd, moN + ddN].join(' ');
+  }
+
+  function hay(parts){
+    var out = [];
+    (parts || []).forEach(function(x){ if(x !== null && x !== undefined && x !== '') out.push(x); });
+    return norm(out.join(' '));
+  }
+
+  function hit(hayText, list){
+    if(!list || !list.length) return true;
+    var h = norm(hayText);
+    for(var i = 0; i < list.length; i++){ if(h.indexOf(list[i]) < 0) return false; }
+    return true;
+  }
+
+  /* 낱말이 날짜 표기(12-01·12/1·12월 1일·2026-12·20261201)일 때만 날짜 글에서 찾는다.
+     그냥 '2' 같은 한 글자는 본문·이름에서만 찾아, 날짜 숫자에 걸려 엉뚱한 글이 남지 않게 한다. */
+  function isDateToken(t){
+    if(!/\d/.test(t)) return false;
+    if(/[-\/.]/.test(t)) return true;
+    if(/월|일|년/.test(t)) return true;
+    return t.replace(/\D/g, '').length >= 4;
+  }
+
+  function hitParts(textHay, dateHay, list){
+    if(!list || !list.length) return true;
+    var tx = norm(textHay), dt = norm(dateHay);
+    for(var i = 0; i < list.length; i++){
+      var t = list[i];
+      if(isDateToken(t) ? dt.indexOf(t) < 0 : tx.indexOf(t) < 0) return false;
+    }
+    return true;
+  }
+
+  window.KW = { norm: norm, toks: toks, dateVariants: dateVariants, hay: hay,
+                hit: hit, hitParts: hitParts, isDateToken: isDateToken };
+})();
+</script>
+
 <script id="v13-safe">
 /* V13_PATCH — 링크·열기·미디어 주소 허용 목록(safeUrl). app.js의 같은 구현을 먼저 정의한다. */
 (function(){
@@ -4536,6 +4599,12 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
           + '<div class="f-actions"><button class="btn primary" type="button" id="nbSave">＋ 알림장 저장</button>'
           +   '<span class="save-state" id="nbState">저장하면 아래 목록에 쌓이고, 목록에서 A4 인쇄할 수 있습니다</span></div>'
           + '<div class="subtitle"><span>보관된 알림장</span><span id="nbCount">0건</span></div>'
+          + '<div class="kw-bar">'
+          +   '<div class="kw-search"><span class="kw-ico" aria-hidden="true">🔍</span>'
+          +     '<input id="nbQ" type="search" placeholder="날짜 · 제목 · 반/원아 · 글쓴이 · 내용 검색" autocomplete="off" enterkeyhint="search" aria-label="알림장 검색">'
+          +     '<button type="button" class="kw-clear" id="nbQClear" aria-label="검색어 지우기" title="검색어 지우기" hidden>✕</button>'
+          +   '</div>'
+          + '</div>'
           + '<div class="nb-filter" id="nbFilter">'
           +   '<button type="button" class="nb-fbtn" data-f="cls" aria-pressed="true">반별 보기</button>'
           +   '<button type="button" class="nb-fbtn" data-f="child" aria-pressed="false">원아별 보기</button>'
@@ -4667,16 +4736,35 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
             setTimeout(function(){ try{ window.print(); }catch(e){} document.body.classList.remove('nb-printing'); }, 80);
           }
           var viewMode = 'cls';
+          function nbTokens(){ var el = $('#nbQ', root); return KW.toks(el ? el.value : ''); }
+          function nbMatch(n, toks){
+            /* v16 — 날짜·제목·반·원아명·글쓴이·본문·생활기록 */
+            return KW.hitParts(KW.hay([n.title, n.body, n.cls, n.child, n.who, lifeSummary(n.life)]), KW.dateVariants(n.date), toks);
+          }
           function render(){
             var all = load();
-            $('#nbCount', root).textContent = all.length + '건';
+            var toks = nbTokens();
+            var matched = all.filter(function(n){ return nbMatch(n, toks); });
+            $('#nbCount', root).textContent = toks.length
+              ? (matched.length + '건 / 전체 ' + all.length + '건') : (all.length + '건');
             var list = $('#nbList', root);
             if(!all.length){
               list.innerHTML = '<div class="empty">아직 작성한 알림장이 없습니다.<br>생활기록과 사진을 골라 첫 알림장을 남겨 보세요.</div>';
               return;
             }
+            if(!matched.length){
+              var qEl = $('#nbQ', root);
+              list.innerHTML = '<div class="kw-empty">'
+                + '<span class="kw-empty-msg">‘<b>'+esc(KW.norm(qEl ? qEl.value : ''))+'</b>’ 검색 결과가 없어요.</span>'
+                + '<span class="kw-empty-sub">다른 낱말로 찾거나 검색을 지워 보세요.</span>'
+                + '<button type="button" class="btn ghost kw-empty-reset" id="nbReset">검색 초기화</button>'
+                + '</div>';
+              var rb = $('#nbReset', root);
+              if(rb) rb.addEventListener('click', function(){ clearNbSearch(); });
+              return;
+            }
             var groups = {};
-            all.forEach(function(n){
+            matched.forEach(function(n){
               var k = viewMode === 'cls' ? (n.cls || '반 미지정') : ((n.child || '') ? n.child : n.cls + ' · 반 전체');
               (groups[k] = groups[k] || []).push(n);
             });
@@ -4743,7 +4831,13 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
             paintPhotos(); paintVideos(); paintFiles(); paintLife();
             render(); toast(pick + ' 알림장을 저장했습니다');
           });
-          paintChips(); paintLife(); paintPhotos(); paintVideos(); paintFiles(); render();
+          var nbQEl = $('#nbQ', root), nbClearEl = $('#nbQClear', root);
+          function nbSync(){ if(nbClearEl) nbClearEl.hidden = !KW.norm(nbQEl.value); }
+          function clearNbSearch(){ nbQEl.value = ''; nbSync(); render(); }
+          nbQEl.addEventListener('input', function(){ nbSync(); render(); });
+          nbQEl.addEventListener('search', function(){ nbSync(); render(); });
+          if(nbClearEl) nbClearEl.addEventListener('click', function(){ clearNbSearch(); nbQEl.focus(); });
+          paintChips(); paintLife(); paintPhotos(); paintVideos(); paintFiles(); nbSync(); render();
         }
       };
     },
@@ -4818,12 +4912,12 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         return Object.keys(m).sort().reverse();
       }
       function filtered(){
-        var q = st.q.trim().toLowerCase();
+        /* v16 — 날짜·제목·글쓴이·본문·대상 + 기존 대상/기간 필터 AND */
+        var toks = KW.toks(st.q);
         return ROWS.filter(function(r){
           if(st.cls && r.cls !== st.cls) return false;
           if(st.month && r.date.slice(0,7) !== st.month) return false;
-          if(q && (r.title+' '+r.body+' '+r.author+' '+r.cls).toLowerCase().indexOf(q) < 0) return false;
-          return true;
+          return KW.hitParts(KW.hay([r.title, r.body, r.author, r.cls]), KW.dateVariants(r.date), toks);
         });
       }
       return {
@@ -4831,7 +4925,10 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         size:'wide',
         html:'<div class="nt-bar">'
           + '<button class="btn primary" type="button" id="ntNew">＋ 새 공지 작성</button>'
-          + '<input type="text" id="ntQ" placeholder="제목·본문·작성자 검색" autocomplete="off">'
+          + '<div class="kw-search"><span class="kw-ico" aria-hidden="true">🔍</span>'
+          +   '<input type="search" id="ntQ" placeholder="날짜 · 제목 · 글쓴이 · 본문 검색" autocomplete="off" enterkeyhint="search" aria-label="공지 검색">'
+          +   '<button type="button" class="kw-clear" id="ntQClear" aria-label="검색어 지우기" title="검색어 지우기" hidden>✕</button>'
+          + '</div>'
           + '<select id="ntCls"><option value="">전체 대상</option>'+['전체'].concat(CLASSES).map(function(c){ return '<option value="'+c+'">'+classLabel(c)+'</option>'; }).join('')+'</select>'
           + '<select id="ntMonth"><option value="">전체 기간</option>'+months().map(function(m){ return '<option value="'+m+'">'+m.slice(0,4)+'년 '+m.slice(5)+'월</option>'; }).join('')+'</select>'
           + '<button class="btn ghost" type="button" id="ntA4">🖨️ A4 인쇄</button>'
@@ -4895,7 +4992,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
             var pages = Math.max(1, Math.ceil(list.length / st.per));
             if(st.page > pages) st.page = pages;
             var rows = list.slice((st.page-1)*st.per, st.page*st.per);
-            $('#ntCnt', root).textContent = '2026년 공지 ' + imp().length + '건 · 내가 쓴 ' + mine().length + '건 · 보기 ' + list.length + '건';
+            $('#ntCnt', root).textContent = '2026년 공지 ' + imp().length + '건 · 내가 쓴 ' + mine().length + '건 · 보기 ' + list.length + '건'
+              + (KW.toks(st.q).length ? ' · 검색' : '');
             $('#ntList', root).innerHTML = rows.length ? rows.map(function(r){
               return '<article class="nt-card" data-nt="'+esc(String(r.id))+'">'
                 + (r.pinned ? '<span class="badge terra">중요</span>' : '')
@@ -4904,7 +5002,13 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
                 + '<p>'+esc(String(r.body).split('\n')[0]).slice(0,90)+(String(r.body).length>90?' …':'')+'</p>'
                 + '<div class="nt-meta"><span>'+esc(r.author)+'</span><span>'+esc(r.date)+'</span>'
                 + (r.comments? '<span>💬 '+r.comments+'</span>':'')+(r.imgs.length? '<span>🖼 '+r.imgs.length+'</span>':'')+'</div></article>';
-            }).join('') : '<div class="empty">조건에 맞는 공지가 없습니다.</div>';
+            }).join('') : '<div class="kw-empty">' + (KW.toks(st.q).length
+                ? '<span class="kw-empty-msg">‘<b>'+esc(KW.norm(st.q))+'</b>’ 검색 결과가 없어요.</span>'
+                  + '<span class="kw-empty-sub">다른 낱말로 찾거나 검색을 지워 보세요.</span>'
+                  + '<button type="button" class="btn ghost kw-empty-reset" id="ntReset">검색 초기화</button>'
+                : '조건에 맞는 공지가 없습니다.'
+                  + '<button type="button" class="btn ghost kw-empty-reset" id="ntReset">전체 보기</button>')
+                + '</div>';
             var btns = '';
             for(var i=1;i<=pages;i++){
               if(pages>9 && Math.abs(i-st.page)>3 && i!==1 && i!==pages) { if(i===2||i===pages-1) btns += '<span>…</span>'; continue; }
@@ -4912,6 +5016,9 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
             }
             $('#ntPager', root).innerHTML = btns;
             $$('#ntPager [data-pg]', root).forEach(function(b){ b.addEventListener('click', function(){ st.page = +b.dataset.pg; page(); }); });
+            var ntResetBtn = $('#ntReset', root);
+            if(ntResetBtn) ntResetBtn.addEventListener('click', function(){ clearNoticeSearch(); });
+            ntSync();
             $$('#ntList [data-nt]', root).forEach(function(c){ c.addEventListener('click', function(){ show(c.dataset.nt); }); });
           }
           function show(id){
@@ -4967,7 +5074,24 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
             ROWS = all(); page();
             toast('공지를 올렸습니다 · 목록에서 A4 인쇄할 수 있습니다');
           });
-          $('#ntQ', root).addEventListener('input', function(e){ st.q = e.target.value; st.page = 1; page(); });
+          var ntQEl = $('#ntQ', root), ntClearEl = $('#ntQClear', root);
+          function ntSync(){ if(ntClearEl) ntClearEl.hidden = !KW.norm(ntQEl.value); }
+          function clearNoticeSearch(){
+            st.q = ''; st.cls = ''; st.month = ''; st.page = 1;
+            ntQEl.value = '';
+            $('#ntCls', root).value = ''; $('#ntMonth', root).value = '';
+            ntSync(); page(); ntQEl.focus();
+          }
+          ntQEl.addEventListener('input', function(e){
+            st.q = e.target.value; st.page = 1; ntSync(); page();
+          });
+          /* iOS Safari 검색창 기본 지우기(ⓧ)도 같은 경로 */
+          ntQEl.addEventListener('search', function(e){
+            st.q = e.target.value; st.page = 1; ntSync(); page();
+          });
+          if(ntClearEl) ntClearEl.addEventListener('click', function(){
+            st.q = ''; st.page = 1; ntQEl.value = ''; ntSync(); page(); ntQEl.focus();
+          });
           $('#ntCls', root).addEventListener('change', function(e){ st.cls = e.target.value; st.page = 1; page(); });
           $('#ntMonth', root).addEventListener('change', function(e){ st.month = e.target.value; st.page = 1; page(); });
           $('#ntA4', root).addEventListener('click', function(){ a4(null); });
@@ -5763,7 +5887,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         return t ? t.split(' ') : [];
       }
       function searchHay(x){
-        return searchNorm([x.n, x.l, x.loc, x.m, x.memo, x.s, x.d, fmtDate(x.d)].join(' '));
+        return searchNorm([x.n, x.l, x.loc, x.m, x.memo, x.s, x.d, fmtDate(x.d), KW.dateVariants(x.d)].join(' '));
       }
       function searchHit(x, toks){
         if(!toks.length) return true;
@@ -5824,9 +5948,9 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         html:'<div class="sum" id="lgSum"></div>'
           + '<div class="seg" id="lgTabs" role="group" aria-label="대장별 보기"></div>'
           + '<div class="lg-tools">'
-          +   '<div class="lg-search"><span class="lg-search-ico" aria-hidden="true">🔍</span>'
+          +   '<div class="kw-search"><span class="kw-ico" aria-hidden="true">🔍</span>'
           +     '<input id="lgSearch" type="search" placeholder="품명 · 분류 · 보관 위치 · 비고 검색" autocomplete="off" enterkeyhint="search" aria-label="물품 검색">'
-          +     '<button type="button" class="lg-clear" id="lgClear" aria-label="검색어 지우기" title="검색어 지우기" hidden>✕</button>'
+          +     '<button type="button" class="kw-clear" id="lgClear" aria-label="검색어 지우기" title="검색어 지우기" hidden>✕</button>'
           +   '</div>'
           +   '<button class="btn primary" type="button" id="lgNew">＋ 새 물품 등록</button>'
           +   '<button class="btn ghost" type="button" id="lgCsv">⬇ CSV 내보내기</button>'
@@ -5847,7 +5971,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
           + '</div>'
           + '<div class="subtitle"><span>물품 목록</span><span id="lgCount">0종</span></div>'
           + '<div class="scroll-x" id="lgTableWrap"><table class="lg-table"><thead><tr><th class="col-photo">사진</th><th>품명 · 모델</th><th>분류</th><th class="qty" style="text-align:right">수량</th><th>취득일</th><th>보관 위치</th><th>상태</th><th></th></tr></thead><tbody id="lgRows"></tbody></table></div>'
-          + '<div id="lgEmpty" class="lg-empty" hidden></div>'
+          + '<div id="lgEmpty" class="kw-empty" hidden></div>'
           + '<div class="lg-pager"><button class="btn ghost" type="button" id="lgPrev">← 이전</button><span id="lgPage">1 / 1</span><button class="btn ghost" type="button" id="lgNext">다음 →</button></div>'
           + '<div class="modal-note">공개용 샘플 목록입니다. 비품·교재교구 각 1~2건과 샘플 사진 1장을 담았습니다. 여기서 추가·상태 변경·삭제한 내용은 이 브라우저에 자동 저장되고, 한그루 원본은 바뀌지 않습니다.</div>',
         after:function(root){
@@ -5949,12 +6073,12 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
             if(emptyEl){
               emptyEl.hidden = !!slice.length;
               emptyEl.innerHTML = slice.length ? '' : (searching
-                  ? '<span class="lg-empty-msg">‘<b>'+esc(searchNorm(q))+'</b>’ 검색 결과가 없어요.</span>'
-                    + '<span class="lg-empty-sub">다른 낱말로 찾거나 검색을 지워 보세요.</span>'
-                    + '<button type="button" class="btn ghost lg-empty-reset" id="lgReset">검색 초기화</button>'
+                  ? '<span class="kw-empty-msg">‘<b>'+esc(searchNorm(q))+'</b>’ 검색 결과가 없어요.</span>'
+                    + '<span class="kw-empty-sub">다른 낱말로 찾거나 검색을 지워 보세요.</span>'
+                    + '<button type="button" class="btn ghost kw-empty-reset" id="lgReset">검색 초기화</button>'
                   : (filter !== '전체'
                       ? '이 분류에 등록된 물품이 없습니다.'
-                        + '<button type="button" class="btn ghost lg-empty-reset" id="lgReset">전체 보기</button>'
+                        + '<button type="button" class="btn ghost kw-empty-reset" id="lgReset">전체 보기</button>'
                       : '등록된 물품이 없습니다.<br>‘새 물품 등록’으로 추가해 보세요.'));
             }
 
