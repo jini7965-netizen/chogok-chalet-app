@@ -2188,6 +2188,9 @@ body.print-a4.a4-preview #a4Print{display:block!important}
 .v19-f input:focus,.v19-f select:focus,.v19-f textarea:focus{outline:none;border-color:var(--sage);box-shadow:0 0 0 3px rgba(95,122,97,.15)}
 .v19-hint{display:block;margin-top:4px;font-size:10.6px;font-weight:600;color:var(--muted-2);line-height:1.6}
 .v19-hint b{color:var(--navy)}
+@media (min-width:701px){
+  .v19-chips{flex-wrap:wrap;overflow:visible}
+}
 @media (max-width:700px){
   .v19-ov{padding:0;align-items:stretch}
   .v19-sheet{max-width:none;max-height:none;height:100%;border-radius:0}
@@ -13636,6 +13639,12 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       + '</article>';
   }
   function evalListHTML(){
+    var all = evalRecords();
+    if(!all.length){
+      return '<div class="kw-empty" id="v19Empty"><b>아직 참고자료가 없어요</b>'
+        + '<span class="kw-empty-sub">＋ 새 참고자료 추가로 첫 자료를 넣어 주세요. 평가제 면담·일지·안전 관련 자료를 모아 둘 수 있습니다.</span>'
+        + '<button class="btn primary kw-empty-reset" type="button" data-v19="add">＋ 새 참고자료 추가</button></div>';
+    }
     var list = evalMatch(evalArea, evalKw);
     if(!list.length){
       var q = evalKw ? '‘<b>'+esc(evalKw)+'</b>’ ' : '';
