@@ -13039,6 +13039,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
      시작
      ============================================================ */
   function start(){
+    /* v15 ① — 예전 평문 PIN이 남아 있으면 앱을 켤 때 해시로 바꾸고, 샘플 기본값 '0000'은 지운다 */
+    try{ Store.pinMigrate(); }catch(e){}
     buildHome();
     wireDocs();
     var mb = document.getElementById('modalBody');
