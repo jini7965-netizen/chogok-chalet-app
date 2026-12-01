@@ -2097,6 +2097,17 @@ body.print-a4.a4-preview #a4Print{display:block!important}
 .nt-bar .kw-search{flex:1 1 220px;min-width:150px}
 @media (max-width:560px){.kw-bar .kw-search,.nt-bar .kw-search{flex:1 1 100%}}
 
+/* ==========================================================================
+   v18 — 원 홈 첫 카드: 「⚡ 자주 쓰는 문서 · 업무」
+   상단 탭(홈 | 교사용 | 학부모용 | 보관함) 바로 아래, 인사 영역·오늘 할 일보다 위.
+   카드 안 15종 항목·동작은 그대로이고, 자리만 옮겼으므로 위·아래 여백을 다시 잡는다.
+   ========================================================================== */
+#view-home > .dock-card{margin-top:0}
+#view-home > .dock-card + .org-card{margin-top:16px}
+@media (max-width:560px){
+  #view-home > .dock-card + .org-card{margin-top:13px}
+}
+
 </style>
 </head>
 <style id="vault-style">
@@ -2857,6 +2868,14 @@ body.print-a4.a4-preview #a4Print{display:block!important}
     <!-- ============================================================ HOME -->
     <section class="view is-active" id="view-home" role="tabpanel" aria-labelledby="tab-home">
 
+      <div class="dock-card">
+        <div class="dock-head">
+          <h2><span class="emo" aria-hidden="true">⚡</span> 자주 쓰는 문서 · 업무</h2>
+          <span class="hint">15개 · 눌러서 바로 열기</span>
+        </div>
+        <div class="dock" id="homeDock"></div>
+      </div>
+
       <div class="org-card">
         <div class="org-ava" aria-hidden="true">
           <svg viewBox="0 0 120 120" fill="none">
@@ -2900,14 +2919,6 @@ body.print-a4.a4-preview #a4Print{display:block!important}
       </div>
 
       <div id="v9HomeTop"></div>
-
-      <div class="dock-card">
-        <div class="dock-head">
-          <h2><span class="emo" aria-hidden="true">⚡</span> 자주 쓰는 문서 · 업무</h2>
-          <span class="hint">15개 · 눌러서 바로 열기</span>
-        </div>
-        <div class="dock" id="homeDock"></div>
-      </div>
 
       <button class="vault-jump slim" type="button" data-vault-open="all">
         <span class="vj-ico" aria-hidden="true">📁</span>
@@ -12104,7 +12115,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     }).then(function(buf){
       return {
         /* v14 — 암호화 백업의 형식 버전은 v13 그대로 둔다(형식이 바뀌지 않았고 v13 이하에서도 열린다) */
-        app: 'chogok-chalet', kind: 'full-backup', version: 'v13', appVersion: 'v17',
+        app: 'chogok-chalet', kind: 'full-backup', version: 'v13', appVersion: 'v18',
         encrypted: true, kdf: ENC.KDF, iter: ENC.ITER,
         salt: bytesToB64(salt), iv: bytesToB64(iv),
         data: bytesToB64(new Uint8Array(buf)),
@@ -12160,7 +12171,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var keys = platformKeys();
     if(!keys.length) return null;
     var data = {
-      app: 'chogok-chalet', kind: 'full-backup', version: 'v17',
+      app: 'chogok-chalet', kind: 'full-backup', version: 'v18',
       exportedAt: new Date().toISOString(),
       notes: '초곡샬레어린이집 플랫폼 전체 기록 백업. 실데이터 사용 시 개인정보가 포함될 수 있으므로 단톡방·공개 폴더에 올리지 마세요.',
       keys: {}
