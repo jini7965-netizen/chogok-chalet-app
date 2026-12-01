@@ -2044,8 +2044,10 @@ body.print-a4.a4-preview #a4Print{display:block!important}
 .v14-store-pend{display:block;margin-top:4px;font-weight:700}
 
 /* ================= v16 — 물품대장 검색 ================= */
-.kw-search{position:relative;display:flex;align-items:center;flex:1 1 240px;min-width:170px}
+.kw-search{position:relative;display:flex;align-items:center;gap:8px;flex:1 1 240px;min-width:170px}
 .lg-tools .kw-search{flex:1 1 240px}
+/* v17 — 입력칸 묶음: 돋보기 표식과 지우기(✕)가 이 안쪽에 놓인다 */
+.kw-field{position:relative;display:flex;align-items:center;flex:1 1 auto;min-width:0}
 .kw-search input[type=search]{
   flex:1 1 auto;width:100%;min-width:0;min-height:44px;
   font:inherit;font-size:15px;font-weight:600;letter-spacing:-.01em;
@@ -2073,7 +2075,23 @@ body.print-a4.a4-preview #a4Print{display:block!important}
 .kw-empty b{color:var(--navy);font-weight:800}
 .kw-empty .kw-empty-sub{font-size:12px;color:var(--muted-2);font-weight:600}
 .kw-empty .kw-empty-reset{margin-top:4px;min-height:38px}
-@media (max-width:560px){.lg-tools .kw-search{flex:1 1 100%}}
+/* v17 — 검색창 옆 돋보기 아이콘 버튼(44px 터치 영역, 원내 초록 톤) */
+.kw-go{
+  flex:0 0 44px;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;
+  border:1px solid var(--sage-deep);border-radius:12px;
+  display:grid;place-items:center;background:var(--sage);color:#fff;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+  box-shadow:0 1px 0 rgba(255,255,255,.22) inset,0 2px 6px -4px rgba(36,48,60,.75);
+  transition:background .15s,transform .12s;
+}
+.kw-go svg{width:20px;height:20px;display:block;pointer-events:none}
+.kw-go:hover{background:var(--sage-deep)}
+.kw-go:active{background:var(--sage-deep);transform:translateY(1px)}
+.kw-go:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(95,122,97,.28)}
+@media (max-width:560px){
+  .lg-tools .kw-search{flex:1 1 100%}
+  .kw-search{gap:6px}
+}
 .kw-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:4px 0 8px}
 .kw-bar .kw-search{flex:1 1 240px;min-width:170px}
 .nt-bar .kw-search{flex:1 1 220px;min-width:150px}
@@ -4600,9 +4618,11 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
           +   '<span class="save-state" id="nbState">저장하면 아래 목록에 쌓이고, 목록에서 A4 인쇄할 수 있습니다</span></div>'
           + '<div class="subtitle"><span>보관된 알림장</span><span id="nbCount">0건</span></div>'
           + '<div class="kw-bar">'
-          +   '<div class="kw-search"><span class="kw-ico" aria-hidden="true">🔍</span>'
+          +   '<div class="kw-search"><span class="kw-field"><span class="kw-ico" aria-hidden="true">🔍</span>'
           +     '<input id="nbQ" type="search" placeholder="날짜 · 제목 · 반/원아 · 글쓴이 · 내용 검색" autocomplete="off" enterkeyhint="search" aria-label="알림장 검색">'
           +     '<button type="button" class="kw-clear" id="nbQClear" aria-label="검색어 지우기" title="검색어 지우기" hidden>✕</button>'
+          +   '</span>'
+          +     '<button type="button" class="kw-go" id="nbQGo" aria-label="검색" title="검색 실행"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.6" fill="none" stroke="currentColor" stroke-width="2"/><line x1="15.7" y1="15.7" x2="20.6" y2="20.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>'
           +   '</div>'
           + '</div>'
           + '<div class="nb-filter" id="nbFilter">'
@@ -4837,6 +4857,13 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
           nbQEl.addEventListener('input', function(){ nbSync(); render(); });
           nbQEl.addEventListener('search', function(){ nbSync(); render(); });
           if(nbClearEl) nbClearEl.addEventListener('click', function(){ clearNbSearch(); nbQEl.focus(); });
+          /* v17 — 옆의 돋보기 아이콘 버튼·Enter·모바일 검색 키: 즉시 검색 실행 */
+          var nbGoEl = $('#nbQGo', root);
+          function nbRun(){ nbSync(); render(); try{ nbQEl.blur(); }catch(e){} }
+          if(nbGoEl) nbGoEl.addEventListener('click', function(){ nbRun(); });
+          nbQEl.addEventListener('keydown', function(e){
+            if(e.key === 'Enter' || e.keyCode === 13){ e.preventDefault(); nbRun(); }
+          });
           paintChips(); paintLife(); paintPhotos(); paintVideos(); paintFiles(); nbSync(); render();
         }
       };
@@ -4925,9 +4952,11 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         size:'wide',
         html:'<div class="nt-bar">'
           + '<button class="btn primary" type="button" id="ntNew">＋ 새 공지 작성</button>'
-          + '<div class="kw-search"><span class="kw-ico" aria-hidden="true">🔍</span>'
+          + '<div class="kw-search"><span class="kw-field"><span class="kw-ico" aria-hidden="true">🔍</span>'
           +   '<input type="search" id="ntQ" placeholder="날짜 · 제목 · 글쓴이 · 본문 검색" autocomplete="off" enterkeyhint="search" aria-label="공지 검색">'
           +   '<button type="button" class="kw-clear" id="ntQClear" aria-label="검색어 지우기" title="검색어 지우기" hidden>✕</button>'
+          + '</span>'
+          +   '<button type="button" class="kw-go" id="ntQGo" aria-label="검색" title="검색 실행"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.6" fill="none" stroke="currentColor" stroke-width="2"/><line x1="15.7" y1="15.7" x2="20.6" y2="20.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>'
           + '</div>'
           + '<select id="ntCls"><option value="">전체 대상</option>'+['전체'].concat(CLASSES).map(function(c){ return '<option value="'+c+'">'+classLabel(c)+'</option>'; }).join('')+'</select>'
           + '<select id="ntMonth"><option value="">전체 기간</option>'+months().map(function(m){ return '<option value="'+m+'">'+m.slice(0,4)+'년 '+m.slice(5)+'월</option>'; }).join('')+'</select>'
@@ -5091,6 +5120,16 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
           });
           if(ntClearEl) ntClearEl.addEventListener('click', function(){
             st.q = ''; st.page = 1; ntQEl.value = ''; ntSync(); page(); ntQEl.focus();
+          });
+          /* v17 — 옆의 돋보기 아이콘 버튼·Enter·모바일 검색 키: 즉시 검색 실행 */
+          var ntGoEl = $('#ntQGo', root);
+          function ntRun(){
+            st.q = ntQEl.value; st.page = 1; ntSync(); page();
+            try{ ntQEl.blur(); }catch(e){}
+          }
+          if(ntGoEl) ntGoEl.addEventListener('click', function(){ ntRun(); });
+          ntQEl.addEventListener('keydown', function(e){
+            if(e.key === 'Enter' || e.keyCode === 13){ e.preventDefault(); ntRun(); }
           });
           $('#ntCls', root).addEventListener('change', function(e){ st.cls = e.target.value; st.page = 1; page(); });
           $('#ntMonth', root).addEventListener('change', function(e){ st.month = e.target.value; st.page = 1; page(); });
@@ -5948,9 +5987,11 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         html:'<div class="sum" id="lgSum"></div>'
           + '<div class="seg" id="lgTabs" role="group" aria-label="대장별 보기"></div>'
           + '<div class="lg-tools">'
-          +   '<div class="kw-search"><span class="kw-ico" aria-hidden="true">🔍</span>'
+          +   '<div class="kw-search"><span class="kw-field"><span class="kw-ico" aria-hidden="true">🔍</span>'
           +     '<input id="lgSearch" type="search" placeholder="품명 · 분류 · 보관 위치 · 비고 검색" autocomplete="off" enterkeyhint="search" aria-label="물품 검색">'
           +     '<button type="button" class="kw-clear" id="lgClear" aria-label="검색어 지우기" title="검색어 지우기" hidden>✕</button>'
+          +   '</span>'
+          +     '<button type="button" class="kw-go" id="lgGo" aria-label="검색" title="검색 실행"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.6" fill="none" stroke="currentColor" stroke-width="2"/><line x1="15.7" y1="15.7" x2="20.6" y2="20.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>'
           +   '</div>'
           +   '<button class="btn primary" type="button" id="lgNew">＋ 새 물품 등록</button>'
           +   '<button class="btn ghost" type="button" id="lgCsv">⬇ CSV 내보내기</button>'
@@ -6127,6 +6168,21 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
           });
           if(clearEl) clearEl.addEventListener('click', function(){
             q = ''; page = 1; searchEl.value = ''; syncClear(); paint(); searchEl.focus();
+          });
+          /* v17 — 옆의 돋보기 아이콘 버튼·Enter·모바일 검색 키: 즉시 검색 실행 */
+          var goEl = $('#lgGo', root);
+          function runSearch(){
+            q = searchNorm(searchEl.value); page = 1; syncClear(); paint();
+            /* 목록이 바뀌었음을 스크린리더에도 알리고, 모바일 키보드는 내린다 */
+            try{
+              var lb = $('#lgCount', root);
+              if(lb) lb.setAttribute('aria-live', 'polite');
+            }catch(e){}
+            try{ if(searchEl.blur) searchEl.blur(); }catch(e){}
+          }
+          if(goEl) goEl.addEventListener('click', function(){ runSearch(); });
+          searchEl.addEventListener('keydown', function(e){
+            if(e.key === 'Enter' || e.keyCode === 13){ e.preventDefault(); runSearch(); }
           });
           $('#lgPrev', root).addEventListener('click', function(){ if(page > 1){ page--; paint(); } });
           $('#lgNext', root).addEventListener('click', function(){ page++; paint(); });
@@ -12048,7 +12104,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     }).then(function(buf){
       return {
         /* v14 — 암호화 백업의 형식 버전은 v13 그대로 둔다(형식이 바뀌지 않았고 v13 이하에서도 열린다) */
-        app: 'chogok-chalet', kind: 'full-backup', version: 'v13', appVersion: 'v16',
+        app: 'chogok-chalet', kind: 'full-backup', version: 'v13', appVersion: 'v17',
         encrypted: true, kdf: ENC.KDF, iter: ENC.ITER,
         salt: bytesToB64(salt), iv: bytesToB64(iv),
         data: bytesToB64(new Uint8Array(buf)),
@@ -12104,7 +12160,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var keys = platformKeys();
     if(!keys.length) return null;
     var data = {
-      app: 'chogok-chalet', kind: 'full-backup', version: 'v16',
+      app: 'chogok-chalet', kind: 'full-backup', version: 'v17',
       exportedAt: new Date().toISOString(),
       notes: '초곡샬레어린이집 플랫폼 전체 기록 백업. 실데이터 사용 시 개인정보가 포함될 수 있으므로 단톡방·공개 폴더에 올리지 마세요.',
       keys: {}
