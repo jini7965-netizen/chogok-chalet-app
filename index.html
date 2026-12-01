@@ -2108,6 +2108,95 @@ body.print-a4.a4-preview #a4Print{display:block!important}
   #view-home > .dock-card + .org-card{margin-top:13px}
 }
 
+/* ================= v19 — 교사용 「평가제 참고자료」 자료실 ================= */
+.v19-ov{position:fixed;inset:0;z-index:130;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(30,36,42,.46);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.v19-ov.show{display:flex}
+.v19-sheet{width:100%;max-width:720px;max-height:min(90vh,900px);display:flex;flex-direction:column;background:var(--cream);border-radius:20px;box-shadow:0 30px 70px -30px rgba(20,26,32,.6);overflow:hidden}
+.v19-head{display:flex;align-items:center;gap:10px;padding:13px 16px;border-bottom:1px solid var(--line);background:#fff;flex:none}
+.v19-htxt{display:flex;align-items:center;gap:9px;flex:1;min-width:0}
+.v19-emo{font-size:17px;line-height:1}
+.v19-head b{display:block;font-size:15px;font-weight:800;color:var(--navy);letter-spacing:-.03em}
+.v19-sub{display:block;font-size:10.8px;font-weight:600;color:var(--muted-2);margin-top:1px}
+.v19-x{border:1px solid #E6DDCB;background:#fff;color:#6E6A5D;width:34px;height:34px;border-radius:11px;font-size:17px;line-height:1;cursor:pointer;flex:none}
+.v19-body{padding:14px 16px 20px;overflow:auto;-webkit-overflow-scrolling:touch;flex:1}
+.v19-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.v19-field{position:relative;display:flex;align-items:center;flex:1 1 auto;min-width:0}
+.v19-go{flex:0 0 44px;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border:1px solid var(--sage-deep);border-radius:12px;display:grid;place-items:center;background:var(--sage);color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:0 1px 0 rgba(255,255,255,.22) inset,0 2px 6px -4px rgba(36,48,60,.75)}
+.v19-go svg{width:20px;height:20px;display:block;pointer-events:none}
+.v19-go:hover{background:var(--sage-deep)}
+.v19-go:active{background:var(--sage-deep);transform:translateY(1px)}
+.v19-go:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(95,122,97,.28)}
+.v19-add{min-height:38px;padding:8px 12px;font-size:11.5px;white-space:nowrap}
+.v19-chips{display:flex;gap:6px;overflow-x:auto;padding:10px 1px 2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.v19-chips::-webkit-scrollbar{display:none}
+.v19-chip{flex:none;display:inline-flex;align-items:center;gap:5px;border:1px solid #E4DBC9;background:#fff;color:#6E6A5D;border-radius:999px;padding:7px 11px;font:inherit;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+.v19-chip[aria-pressed="true"]{background:var(--sage-soft);border-color:#CFDCC6;color:var(--sage-deep)}
+.v19-chip-n{font-size:10.5px;font-weight:800;color:var(--muted-2);background:#F3EEE2;border-radius:999px;padding:1px 5px}
+.v19-chip[aria-pressed="true"] .v19-chip-n{background:#fff;color:var(--sage-deep)}
+.v19-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:10px 0 8px}
+.v19-meta #v19Count{font-size:12px;font-weight:800;color:var(--navy)}
+.v19-meta-s{font-size:10.8px;font-weight:600;color:var(--muted-2)}
+.v19-list{display:grid;gap:9px}
+.v19-card{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 13px;cursor:pointer;transition:border-color .15s,transform .15s,box-shadow .15s}
+.v19-card:hover{border-color:#DCD0B8;transform:translateY(-1px);box-shadow:0 6px 16px -14px rgba(30,36,42,.6)}
+.v19-card:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(95,122,97,.24)}
+.v19-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
+.v19-area{font-size:10.5px;font-weight:800;color:#8A5A2B;background:#FDF1DE;border:1px solid #EFD8B0;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.v19-date{font-size:10.5px;font-weight:700;color:#B3AB98}
+.v19-card-title{display:block;font-size:13.5px;font-weight:800;color:var(--navy);letter-spacing:-.02em;line-height:1.45}
+.v19-card-desc{font-size:11.5px;line-height:1.6;color:var(--muted);font-weight:600;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.v19-card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;font-size:10.8px;font-weight:800;color:var(--muted-2)}
+.v19-more{color:var(--sage-deep)}
+.v19-dtop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.v19-back{min-height:38px;padding:7px 11px;font-size:11.5px}
+.v19-dq{font-size:10.8px;font-weight:800;color:var(--muted-2)}
+.v19-dtitle{font-size:17px;font-weight:800;color:var(--navy);letter-spacing:-.03em;line-height:1.45}
+.v19-ddesc{font-size:12px;line-height:1.7;color:var(--muted);font-weight:600;margin-top:5px}
+.v19-tip{margin-top:11px;background:#FDF2E4;border:1px solid #F1D5AC;border-radius:12px;padding:10px 12px}
+.v19-tip b{display:block;font-size:11px;font-weight:800;color:#8A5A2B;letter-spacing:-.01em}
+.v19-tip p{font-size:11.8px;line-height:1.65;color:#7A4C20;font-weight:700;margin-top:3px}
+.v19-secs{display:grid;gap:9px;margin-top:12px}
+.v19-sec{background:#fff;border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.v19-sec-h{display:flex;align-items:center;gap:8px;width:100%;border:0;background:#FBF7EE;padding:11px 12px;cursor:pointer;font:inherit;text-align:left}
+.v19-sec-t{flex:1;font-size:12.5px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+.v19-sec-n{font-size:10.5px;font-weight:800;color:var(--sage-deep);background:var(--sage-soft);border-radius:999px;padding:2px 7px}
+.v19-chev{color:#A79E8A;font-size:12px;transition:transform .15s}
+.v19-sec-h[aria-expanded="false"] .v19-chev{transform:rotate(-90deg)}
+.v19-sec-b{padding:4px 12px 10px}
+.v19-q{display:flex;gap:9px;padding:10px 0;border-top:1px solid var(--line-soft)}
+.v19-q:first-child{border-top:0}
+.v19-no{flex:none;width:22px;height:22px;border-radius:8px;background:#E8EDF2;color:var(--navy);font-size:11px;font-weight:800;display:grid;place-items:center}
+.v19-qb{min-width:0;flex:1}
+.v19-qt{display:block;font-size:12.5px;font-weight:800;color:var(--navy);line-height:1.5;letter-spacing:-.01em}
+.v19-rel{display:inline-block;margin-top:5px;font-size:10.5px;font-weight:700;color:var(--muted-2);background:#F6F2E7;border-radius:7px;padding:2px 7px}
+.v19-pt{margin-top:6px;font-size:11.6px;line-height:1.65;color:#4C4A42;font-weight:600}
+.v19-pt span{display:inline-block;margin-right:6px;font-size:10px;font-weight:800;color:var(--sage-deep);background:var(--sage-soft);border-radius:6px;padding:1px 6px;vertical-align:1px}
+.v19-li{font-size:11.8px;line-height:1.7;color:#4C4A42;font-weight:600;padding:2px 0 2px 12px;position:relative}
+.v19-li:before{content:"·";position:absolute;left:2px;color:var(--sage)}
+.v19-p{font-size:11.8px;line-height:1.7;color:#4C4A42;font-weight:600;padding:4px 0}
+.v19-note{margin-top:10px;font-size:10.8px;line-height:1.65;color:var(--muted-2);font-weight:600;background:#FBF7EE;border:1px dashed #E3D9C4;border-radius:10px;padding:8px 10px}
+.v19-src{margin-top:10px;font-size:11.5px;font-weight:700}
+.v19-src a{color:var(--sage-deep);text-decoration:underline;text-underline-offset:2px}
+.v19-src-bad{color:var(--terra-deep);font-size:10.8px}
+.v19-dacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.v19-stamp{margin-top:10px;font-size:10.6px;font-weight:600;color:#B3AB98}
+.v19-form-t{font-size:13px;font-weight:800;color:var(--navy)}
+.v19-f{display:block;margin-top:11px}
+.v19-f > span{display:block;font-size:11px;font-weight:800;color:#6E6A5D;margin-bottom:4px}
+.v19-f input,.v19-f select,.v19-f textarea{width:100%;font:inherit;font-size:13.5px;font-weight:600;color:var(--navy);background:#fff;border:1px solid #E4DBC9;border-radius:11px;padding:10px 11px;-webkit-appearance:none;appearance:none}
+.v19-f textarea{line-height:1.7;resize:vertical}
+.v19-f input:focus,.v19-f select:focus,.v19-f textarea:focus{outline:none;border-color:var(--sage);box-shadow:0 0 0 3px rgba(95,122,97,.15)}
+.v19-hint{display:block;margin-top:4px;font-size:10.6px;font-weight:600;color:var(--muted-2);line-height:1.6}
+.v19-hint b{color:var(--navy)}
+@media (max-width:700px){
+  .v19-ov{padding:0;align-items:stretch}
+  .v19-sheet{max-width:none;max-height:none;height:100%;border-radius:0}
+  .v19-body{padding:12px 13px 24px}
+  .v19-tools .kw-search{flex:1 1 100%}
+  .v19-add{min-height:40px}
+}
+@media print{ body.print-a4 .v19-ov{display:none !important} }
+
 </style>
 </head>
 <style id="vault-style">
@@ -2871,7 +2960,7 @@ body.print-a4.a4-preview #a4Print{display:block!important}
       <div class="dock-card">
         <div class="dock-head">
           <h2><span class="emo" aria-hidden="true">⚡</span> 자주 쓰는 문서 · 업무</h2>
-          <span class="hint">15개 · 눌러서 바로 열기</span>
+          <span class="hint">18개 · 눌러서 바로 열기</span>
         </div>
         <div class="dock" id="homeDock"></div>
       </div>
@@ -3823,7 +3912,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     edu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.8 9.2L12 4.8l9.2 4.4L12 13.6Z"/><path d="M6.2 11.2v4.2c0 1.6 2.6 2.9 5.8 2.9s5.8-1.3 5.8-2.9v-4.2"/><path d="M21.2 9.2v5"/></svg>',
     ledger:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7.4" width="18" height="12.6" rx="2.4"/><path d="M3 11.2h18"/><path d="M8.8 7.4V5.4c0-.8.6-1.4 1.4-1.4h3.6c.8 0 1.4.6 1.4 1.4v2"/><path d="M7 14.4h5.2"/><path d="M7 17.2h3.2"/><circle cx="16.7" cy="15.8" r="2.3"/><path d="M15.7 15.8l.8.8 1.5-1.7"/></svg>',
     safety:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4.6" width="14" height="16.2" rx="2.2"/><rect x="9" y="3" width="6" height="3.2" rx="1.2"/><path d="M8.4 10.4l1.3 1.3 2.2-2.4"/><path d="M8.4 15.4l1.3 1.3 2.2-2.4"/><path d="M13.8 11h3.2"/><path d="M13.8 16h3.2"/></svg>',
-    attstaff:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11.2" cy="11.8" r="8"/><path d="M11.2 7.4v4.4l2.9 1.7"/><path d="M4.4 5.2 6.7 3"/><path d="M18 5.2 15.7 3"/><circle cx="18.4" cy="18.2" r="3.4" fill="#fff"/><path d="M16.9 18.2l1.1 1.1 1.9-2.1"/></svg>'
+    attstaff:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11.2" cy="11.8" r="8"/><path d="M11.2 7.4v4.4l2.9 1.7"/><path d="M4.4 5.2 6.7 3"/><path d="M18 5.2 15.7 3"/><circle cx="18.4" cy="18.2" r="3.4" fill="#fff"/><path d="M16.9 18.2l1.1 1.1 1.9-2.1"/></svg>',
+    evalref:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4.4" width="14" height="16.2" rx="2.2"/><path d="M9 3.2h6v2.6H9z"/><path d="M8.2 10.2h6.2"/><path d="M8.2 13.4h6.2"/><path d="M8.2 16.6h3.6"/><path d="M15.4 17.4l1.5 1.5 2.4-2.9"/></svg>'
   };
 
   var FEATURES = [
@@ -3843,13 +3933,15 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     {id:'docs',     label:'교직원 문서',   tone:'navy',  ico:ICONS.docs},
     {id:'ledger',   label:'물품대장',      tone:'navy',  ico:ICONS.ledger},
     {id:'safety',   label:'일일 안전점검', tone:'terra', ico:ICONS.safety, act:'goto', target:'teacher:sec-check'},
-    {id:'attstaff', label:'교사출퇴근부',   tone:'sage',  ico:ICONS.attstaff, act:'goto', target:'teacher:sec-att'}
+    {id:'attstaff', label:'교사출퇴근부',   tone:'sage',  ico:ICONS.attstaff, act:'goto', target:'teacher:sec-att'},
+    {id:'evalref', label:'평가제 참고자료', tone:'navy', ico:ICONS.evalref, act:'evalref'}
   ];
   function buildDock(){
     var wrap = $('#homeDock');
     if(!wrap) return;
     wrap.innerHTML = FEATURES.map(function(f){
-      var attr = f.act === 'goto' ? ' data-goto="'+f.target+'"' : ' data-feature="'+f.id+'"';
+      var attr = f.act === 'goto' ? ' data-goto="'+f.target+'"'
+        : (f.act === 'evalref' ? ' data-evalref="1"' : ' data-feature="'+f.id+'"');
       return '<button class="dock-item" type="button"'+attr+' data-tone="'+f.tone+'" title="'+f.label+'">'
         + '<span class="dock-ico" aria-hidden="true">'+f.ico+'</span>'
         + '<span class="dock-label">'+f.label+'</span>'
@@ -3858,6 +3950,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     $$('#homeDock .dock-item').forEach(function(b){
       b.addEventListener('click', function(){
         if(b.dataset.goto) goto(b.dataset.goto);
+        else if(b.dataset.evalref){ if(typeof window.__openEvalRef === 'function') window.__openEvalRef(); }
         else openModal(b.dataset.feature);
       });
     });
@@ -11977,6 +12070,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   ㉔ v15 — 저장 실패를 원인 코드(quota·blocked·network·format·unknown)로 구분해 문구·재시도 분기
   ㉕ v15 — id 자동 부여 시 updatedAt을 at → date → 고정 상수 순서로만 채워 매 로드마다 값이 바뀌지 않게 함
   ㉖ v15 — 서비스워커 캐시·버전 표기 v15
+  ㉗ v19 — 교사용 「평가제 참고자료」 자료실: 목록·키워드 검색·영역 필터·새 자료 추가·편집·삭제,
+           기본 수록 #1 「평가제 실제 면담 질문 23개 + 답변 포인트 (영아반 기준)」, 저장은 Store 어댑터 경유
    ============================================================ */
 (function(){
   'use strict';
@@ -12115,7 +12210,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     }).then(function(buf){
       return {
         /* v14 — 암호화 백업의 형식 버전은 v13 그대로 둔다(형식이 바뀌지 않았고 v13 이하에서도 열린다) */
-        app: 'chogok-chalet', kind: 'full-backup', version: 'v13', appVersion: 'v18',
+        app: 'chogok-chalet', kind: 'full-backup', version: 'v13', appVersion: 'v19',
         encrypted: true, kdf: ENC.KDF, iter: ENC.ITER,
         salt: bytesToB64(salt), iv: bytesToB64(iv),
         data: bytesToB64(new Uint8Array(buf)),
@@ -12171,7 +12266,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var keys = platformKeys();
     if(!keys.length) return null;
     var data = {
-      app: 'chogok-chalet', kind: 'full-backup', version: 'v18',
+      app: 'chogok-chalet', kind: 'full-backup', version: 'v19',
       exportedAt: new Date().toISOString(),
       notes: '초곡샬레어린이집 플랫폼 전체 기록 백업. 실데이터 사용 시 개인정보가 포함될 수 있으므로 단톡방·공개 폴더에 올리지 마세요.',
       keys: {}
@@ -13319,6 +13414,532 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     document.body.style.overflow = '';
     pub.open = null;
   }
+
+  /* ============================================================
+     v19 ㉗ — 교사용 「평가제 참고자료」 자료실
+       · 목록 · 키워드 검색 · 영역별 필터
+       · ＋ 새 참고자료 추가 · 편집 · 삭제 (저장은 Store 어댑터만 지난다)
+       · 기본 수록 #1: 「평가제 실제 면담 질문 23개 + 답변 포인트 (영아반 기준)」
+       · 화면에 들어가는 값은 모두 esc(), 출처 링크는 safeUrl() 통과 뒤 rel="noopener noreferrer"
+       · 교사용 화면(원 홈)에서만 열린다 — 학부모용 화면에는 없다
+     ============================================================ */
+  var EVAL_KEY = 'chogok.v19.evalref.v1';
+  var EVAL_AREAS = ['면담·평가', '원장·소통', '일지·활동', '놀이·상호작용', '부모·소통', '안전·건강', '기타'];
+  var EVAL_SRC = 'https://pollen-apple-05f.notion.site/23-42991733b920816c9cd4ccf6bc5ae88a';
+  var EVAL_BODY = [
+      '## 원장님 · 교사회의',
+      '1. 원장님 철학, 원장님이 중요하게 여기는 것은?',
+      '관련: 5영역 (운영·소통)',
+      '포인트: 원장님이 평소 강조하는 말 한 문장 + 그게 우리 반 일과에 드러나는 장면 하나',
+      '2. 원장님이 지원해준 상호작용·지원은?',
+      '관련: 5영역 (운영·소통)',
+      '포인트: 교구·인력·시간 중 실제로 받은 지원 1가지와 그 뒤 달라진 점',
+      '3. 듣고 싶어서 들은 교육이 있는지?',
+      '관련: 5영역 (교직원 전문성)',
+      '포인트: 교육명 + 듣고 반에 바로 적용한 것 하나',
+      '8. 교사회의 주기, 최근 회의 내용은?',
+      '관련: 5-2 상호 존중하는 소통과 협력',
+      '포인트: "매주/매월 ○요일" 주기 + 최근 회의 안건 1개와 결정된 내용',
+      '## 일지 속 활동 확인',
+      '4. 일지에 숲체험이 있던데, 주기적인지? 가서 뭐 했는지?',
+      '관련: 1-1 일과의 충실한 운영 (바깥놀이)',
+      '포인트: 가는 빈도(예: 월 2회) + 최근에 아이들이 숲에서 놀이한 장면 하나',
+      '5. 텃밭 활동, 주기적으로 가는지? 어떤 활동, 수확 후 어떻게?',
+      '관련: 1-1, 2-2 배움을 위한 자료 제공',
+      '포인트: 심기→돌보기→수확→교실 놀이(요리·탐색)로 이어진 흐름 한 번에 말하기',
+      '6. 주기적으로 가는 지역사회 기관이 있는지?',
+      '관련: 1-1 (바깥·지역사회 경험)',
+      '포인트: 기관 이름 + 빈도 + 아이들이 거기서 한 경험 하나',
+      '## 놀이 · 상호작용',
+      '7. 지금 아이들의 가장 큰 흥미는?',
+      '관련: 4-1 관찰 및 실행 계획',
+      '포인트: 흥미 한 단어 + 그걸 보고 다음 날 바꾼 환경·자료 하나 (날짜까지)',
+      '9. 반응적 책읽기를 하는데, 가정연계로 어떤 활동을?',
+      '관련: 3-1 반응적 상호작용, 5-2',
+      '포인트: 가정에 보낸 것(책 목록·활동지·알림장 안내) + 부모님 반응 하나',
+      '12. 애착인형, 가정에서 가져온 건지? (장점으로 보심)',
+      '관련: 1-2 따뜻하고 편안한 일상생활 지원',
+      '포인트: 가정에서 가져오게 한 이유(정서 안정) + 언제 어떻게 쓰는지',
+      '14. 반마다 있는 감정판, 어떻게 활용하는지?',
+      '관련: 2-2, 3-1',
+      '포인트: 하루 중 쓰는 때(등원·갈등 후 등) + 영아가 실제로 반응한 장면 하나',
+      '22. 아이들 갈등이 생기면 어떤 도움을 주는지?',
+      '관련: 3-2 또래 간 상호작용 격려',
+      '포인트: 마음 읽어주기 → 말로 표현 돕기 → 함께 해결 방법 찾기, 실제 발문 하나와 함께',
+      '## 부모 소통',
+      '10. 작년에 비해 부모 의견을 반영한 것, 부모 만족도는?',
+      '관련: 5-2 상호 존중하는 소통과 협력',
+      '포인트: 부모 의견 → 바뀐 점 사례 1개 + 만족도 조사·피드백으로 본 결과',
+      '11. 부모님들이 좋아한 행사는?',
+      '관련: 5-2',
+      '포인트: 행사 이름 + 부모님이 좋아한 이유(실제 반응·후기)',
+      '13. 우리 원의 장점은?',
+      '관련: 전체',
+      '포인트: 장점 3개를 사례와 함께, 면담 시작 때 들은 "장점 들려주세요"와 연결',
+      '## 건강 · 안전',
+      '15. 투약의뢰서 어떻게 받고 있는지?',
+      '관련: 6영역 (건강)',
+      '포인트: 받는 방법(앱·서면) → 확인 → 투약 → 기록·보관 순서대로',
+      '16. 아동학대 의심 영아, 어떻게 할 건지?',
+      '관련: 6-4 영유아의 안전한 보호',
+      '포인트: 관찰·기록 → 원장 보고 → 신고(112) 원칙, 신고의무자임을 분명히',
+      '17. 연락 없이 미등원한 영아, 어떻게 할 건지?',
+      '관련: 6-4',
+      '포인트: 정해진 시간까지 미등원 시 보호자 연락 → 연락 안 되면 원장 보고 → 우리 원 지침대로',
+      '21. 매년 듣는 아동학대 교육, 듣고 어떤 생각의 변화가 있었는지?',
+      '관련: 6-4',
+      '포인트: 교육 내용 요약이 아니라 "전에는 ○○라고 생각했는데, 지금은 ○○" 한 문장',
+      '23. 알레르기 영아가 있는지?',
+      '관련: 6영역 (건강·급간식)',
+      '포인트: 해당 영아 유무 + 대체식 제공·교실 내 표시·교사 간 공유 방법',
+      '## 화재 대응',
+      '18. 지금 앉아 있는 곳에서 가까운 소화기는 어디?',
+      '관련: 6영역 (안전)',
+      '포인트: 면담 장소 주변 소화기 위치를 미리 보고 들어가기',
+      '19. 소화기 사용법은?',
+      '관련: 6영역 (안전)',
+      '포인트: 안전핀 뽑기 → 노즐 불 쪽으로 → 손잡이 누르기 → 빗자루 쓸듯 뿌리기',
+      '20. 화재 시 선생님 역할은?',
+      '관련: 6영역 (안전)',
+      '포인트: 우리 원 소방 대피 계획에 적힌 내 역할(예: 영아 대피, 인원 확인)을 그대로',
+      '## 평가자가 해준 말 (일지)',
+      '- 일지는 길게 안 써도 된다.',
+      '- 그날의 큰 놀이 맥락을 쓰고, 일상은 있으면 좋다. 필수는 아니지만 영아는 일상이 빠질 수 없다.',
+      '- 시냇물처럼 흘러가게 쓰면 된다.',
+      '- AI로 길게 쓰는 경우도 있는데 그럴 필요 없다.',
+      '- 3년 뒤에는 평가 방식이 또 달라질 수 있다.'
+  ].join('\n');
+  var evalArea = '전체';
+  var evalKw = '';
+  var evalSel = '';
+  var evalDraft = null;
+
+  function evalSeed(){
+    return {
+      id: 'eval-23',
+      title: '평가제 실제 면담 질문 23개 + 답변 포인트 (영아반 기준)',
+      area: '면담·평가',
+      desc: '현장평가 면담(30분) 직후에 기록한 질문 23개를 관련 영역·지표와 답변 준비 포인트로 정리했습니다.',
+      tip: '"장점 보러 왔어요. 잠깐 둘러봐서 못 본 게 있을 수 있으니 면담에서 장점을 들려주세요." → 우리 반·우리 원 장점 3개를 사례와 함께 준비해 가세요.',
+      note: '관련 지표는 참고용입니다. 정확한 지표는 「2024 개정 어린이집 평가 매뉴얼」 원문으로 확인해 주세요.',
+      source: EVAL_SRC,
+      sourceName: '원문 참고 — 노션 「평가제 실제 면담 질문 23개 + 답변 포인트」',
+      body: EVAL_BODY,
+      updatedAt: '2026-12-02T00:00:00.000Z',
+      updatedBy: '피클'
+    };
+  }
+
+  function evalRecords(){
+    var arr = lsGet(EVAL_KEY, null);
+    if(!Array.isArray(arr)){
+      arr = [evalSeed()];
+      lsSet(EVAL_KEY, arr);
+    }
+    return arr;
+  }
+  function evalById(id){
+    var arr = evalRecords();
+    for(var i = 0; i < arr.length; i++){ if(arr[i] && String(arr[i].id) === String(id)) return arr[i]; }
+    return null;
+  }
+  function evalNorm(s){
+    return String(s == null ? '' : s).toLowerCase().replace(/[\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  function evalHit(r, q){
+    var words = evalNorm(q).split(' ').filter(function(w){ return !!w; });
+    if(!words.length) return true;
+    var hay = evalNorm([r.title, r.area, r.desc, r.tip, r.note, r.sourceName, r.body].join(' '));
+    for(var i = 0; i < words.length; i++){ if(hay.indexOf(words[i]) === -1) return false; }
+    return true;
+  }
+  function evalMatch(area, q){
+    var arr = evalRecords();
+    return arr.filter(function(r){
+      if(!r) return false;
+      if(area && area !== '전체' && String(r.area || '기타') !== area) return false;
+      return evalHit(r, q);
+    });
+  }
+  /* 본문 → 영역(##)·질문(N.)·관련(관련:)·포인트(포인트:)·목록(-) 구조 */
+  function evalParse(body){
+    var lines = String(body == null ? '' : body).split(/\r?\n/);
+    var secs = [{ title: '', items: [] }];
+    var last = null;
+    for(var i = 0; i < lines.length; i++){
+      var line = String(lines[i]).replace(/\s+$/, '');
+      var t = line.replace(/^\s+/, '');
+      if(!t) continue;
+      if(t.indexOf('## ') === 0){
+        secs.push({ title: t.slice(3).trim(), items: [] });
+        last = null;
+        continue;
+      }
+      var cur = secs[secs.length - 1];
+      var mq = /^(\d+)[.)]\s*(.*)$/.exec(t);
+      if(mq){
+        last = { kind: 'q', no: mq[1], q: mq[2], rel: '', point: '' };
+        cur.items.push(last);
+        continue;
+      }
+      var mr = /^관련\s*[:：]\s*(.*)$/.exec(t);
+      if(mr && last){
+        last.rel = mr[1];
+        continue;
+      }
+      var mp = /^포인트\s*[:：]\s*(.*)$/.exec(t);
+      if(mp && last){
+        last.point = mp[1];
+        continue;
+      }
+      var ml = /^[-•*]\s+(.*)$/.exec(t);
+      if(ml){
+        cur.items.push({ kind: 'li', text: ml[1] });
+        last = null;
+        continue;
+      }
+      cur.items.push({ kind: 'p', text: t });
+      last = null;
+    }
+    return secs.filter(function(s){ return s.title || s.items.length; });
+  }
+  function evalQuestions(body){
+    var n = 0;
+    evalParse(body).forEach(function(s){
+      s.items.forEach(function(it){ if(it.kind === 'q') n++; });
+    });
+    return n;
+  }
+  function evalFmt(iso){
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ''));
+    return m ? (m[1] + '.' + m[2] + '.' + m[3]) : '';
+  }
+
+  /* ---------- 화면 조각 ---------- */
+  function evalSrcHTML(r){
+    var raw = String(r.source || '');
+    if(!raw) return '';
+    var ok = raw === safeUrl(raw);
+    var label = r.sourceName ? String(r.sourceName) : '원문 출처';
+    if(!ok) return '<div class="v19-src"><span>'+esc(label)+'</span> <span class="v19-src-bad">⚠ 열 수 없는 주소라 링크를 만들지 않았습니다</span></div>';
+    return '<div class="v19-src"><a href="'+esc(raw)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' <span aria-hidden="true">↗</span></a></div>';
+  }
+  function evalCardHTML(r){
+    var n = evalQuestions(r.body);
+    var cls = n ? ('질문 ' + n + '개') : ('내용 ' + evalParse(r.body).length + '단락');
+    return '<article class="v19-card" data-v19-open="'+esc(r.id)+'" tabindex="0" role="button" aria-label="'+esc(r.title)+' 열기">'
+      + '<div class="v19-card-top"><span class="v19-area">'+esc(r.area || '기타')+'</span>'
+      +   '<span class="v19-date">'+esc(evalFmt(r.updatedAt))+'</span></div>'
+      + '<b class="v19-card-title">'+esc(r.title)+'</b>'
+      + '<p class="v19-card-desc">'+esc(r.desc || '')+'</p>'
+      + '<div class="v19-card-foot"><span>'+esc(cls)+'</span><span class="v19-more">열기 <span aria-hidden="true">→</span></span></div>'
+      + '</article>';
+  }
+  function evalListHTML(){
+    var list = evalMatch(evalArea, evalKw);
+    if(!list.length){
+      var q = evalKw ? '‘<b>'+esc(evalKw)+'</b>’ ' : '';
+      return '<div class="kw-empty" id="v19Empty"><b>검색 결과가 없어요</b>'
+        + '<span class="kw-empty-sub">'+q+'에 맞는 참고자료가 없습니다. 다른 낱말로 찾거나 영역을 ‘전체’로 바꿔 보세요.</span>'
+        + '<button class="btn ghost kw-empty-reset" type="button" data-v19="reset">검색 초기화</button></div>';
+    }
+    return list.map(evalCardHTML).join('');
+  }
+  function evalCountHTML(){
+    var all = evalRecords().length;
+    var shown = evalMatch(evalArea, evalKw).length;
+    return (shown === all ? ('자료 ' + all + '건') : (shown + '건 / 전체 ' + all + '건'));
+  }
+  function evalChipsHTML(){
+    var all = evalRecords();
+    var chips = [{ a: '전체', n: all.length }].concat(EVAL_AREAS.map(function(a){
+      return { a: a, n: all.filter(function(r){ return String((r && r.area) || '기타') === a; }).length };
+    }));
+    return chips.map(function(c){
+      return '<button class="v19-chip" type="button" data-v19-area="'+esc(c.a)+'" aria-pressed="'+(c.a === evalArea ? 'true' : 'false')+'">'
+        + esc(c.a) + ' <span class="v19-chip-n">'+c.n+'</span></button>';
+    }).join('');
+  }
+  function evalListBody(){
+    return '<div class="v19-tools">'
+      + '<div class="kw-search"><div class="v19-field">'
+      +   '<span class="kw-ico" aria-hidden="true">🔍</span>'
+      +   '<input id="v19Q" type="search" placeholder="제목 · 영역 · 본문 키워드 검색" autocomplete="off" enterkeyhint="search" aria-label="평가제 참고자료 검색" value="'+esc(evalKw)+'">'
+      +   '<button class="kw-clear" type="button" id="v19QClear" aria-label="검색어 지우기"'+(evalKw ? '' : ' hidden')+'>✕</button>'
+      + '</div>'
+      + '<button class="v19-go" type="button" id="v19QGo" aria-label="참고자료 검색" title="참고자료 검색">'
+      +   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.4"/><path d="M15.6 15.6 20.2 20.2"/></svg>'
+      + '</button></div>'
+      + '</div>'
+      + '<div class="v19-chips" id="v19Chips" role="group" aria-label="영역별 필터">'+evalChipsHTML()+'</div>'
+      + '<div class="v19-meta"><span id="v19Count">'+esc(evalCountHTML())+'</span>'
+      +   '<button class="btn primary v19-add" type="button" data-v19="add">＋ 새 참고자료 추가</button></div>'
+      + '<div class="v19-list" id="v19List">'+evalListHTML()+'</div>'
+      + '<div class="modal-note">평가제 관련 참고자료를 계속 모아 두는 자료실입니다. 새 자료는 <b>＋ 새 참고자료 추가</b>로 넣고, 카드를 눌러 읽거나 편집·삭제할 수 있습니다.</div>';
+  }
+  function evalSecHTML(sec, idx){
+    var qn = sec.items.filter(function(it){ return it.kind === 'q'; }).length;
+    var inner = sec.items.map(function(it){
+      if(it.kind === 'q'){
+        return '<div class="v19-q"><span class="v19-no">'+esc(it.no)+'</span>'
+          + '<div class="v19-qb"><b class="v19-qt">'+esc(it.q)+'</b>'
+          + (it.rel ? '<span class="v19-rel">관련 '+esc(it.rel)+'</span>' : '')
+          + (it.point ? '<p class="v19-pt"><span>포인트</span>'+esc(it.point)+'</p>' : '')
+          + '</div></div>';
+      }
+      if(it.kind === 'li') return '<div class="v19-li">'+esc(it.text)+'</div>';
+      return '<p class="v19-p">'+esc(it.text)+'</p>';
+    }).join('');
+    return '<section class="v19-sec" data-sec="'+idx+'">'
+      + '<button class="v19-sec-h" type="button" data-v19="sec" aria-expanded="true">'
+      +   '<span class="v19-sec-t">'+esc(sec.title || '내용')+'</span>'
+      +   (qn ? '<span class="v19-sec-n">질문 '+qn+'</span>' : '')
+      +   '<span class="v19-chev" aria-hidden="true">▾</span>'
+      + '</button>'
+      + '<div class="v19-sec-b">'+inner+'</div></section>';
+  }
+  function evalDetailHTML(r){
+    var secs = evalParse(r.body);
+    var qn = evalQuestions(r.body);
+    return '<div class="v19-detail">'
+      + '<div class="v19-dtop">'
+      +   '<button class="btn ghost v19-back" type="button" data-v19="back">← 목록</button>'
+      +   '<span class="v19-area">'+esc(r.area || '기타')+'</span>'
+      +   (qn ? '<span class="v19-dq">질문 '+qn+'개</span>' : '')
+      + '</div>'
+      + '<h2 class="v19-dtitle">'+esc(r.title)+'</h2>'
+      + (r.desc ? '<p class="v19-ddesc">'+esc(r.desc)+'</p>' : '')
+      + (r.tip ? '<div class="v19-tip"><b>평가자 첫마디 팁</b><p>'+esc(r.tip)+'</p></div>' : '')
+      + '<div class="v19-secs">'+secs.map(evalSecHTML).join('')+'</div>'
+      + (r.note ? '<div class="v19-note">'+esc(r.note)+'</div>' : '')
+      + evalSrcHTML(r)
+      + '<div class="v19-dacts">'
+      +   '<button class="btn" type="button" data-v19="edit">✏️ 편집</button>'
+      +   '<button class="btn ghost" type="button" data-v19="del">🗑 삭제</button>'
+      + '</div>'
+      + '<div class="v19-stamp">마지막 수정 '+esc(evalFmt(r.updatedAt))+' · '+esc(r.updatedBy || '교사')+'</div>'
+      + '</div>';
+  }
+  function evalFormHTML(r, isNew){
+    var head = isNew ? '새 참고자료 추가' : '참고자료 편집';
+    var opts = EVAL_AREAS.map(function(a){
+      return '<option value="'+esc(a)+'"'+(String(r.area) === a ? ' selected' : '')+'>'+esc(a)+'</option>';
+    }).join('');
+    return '<div class="v19-form">'
+      + '<div class="v19-dtop"><button class="btn ghost v19-back" type="button" data-v19="cancel">← 취소</button>'
+      +   '<b class="v19-form-t">'+esc(head)+'</b></div>'
+      + '<label class="v19-f"><span>제목</span>'
+      +   '<input id="v19fTitle" type="text" autocomplete="off" placeholder="예: 평가제 실제 면담 질문 23개 + 답변 포인트" value="'+esc(r.title || '')+'"></label>'
+      + '<label class="v19-f"><span>영역</span><select id="v19fArea">'+opts+'</select></label>'
+      + '<label class="v19-f"><span>한 줄 설명</span>'
+      +   '<input id="v19fDesc" type="text" autocomplete="off" placeholder="이 자료를 한 줄로 소개합니다" value="'+esc(r.desc || '')+'"></label>'
+      + '<label class="v19-f"><span>평가자 첫마디 팁 (선택)</span>'
+      +   '<textarea id="v19fTip" rows="3" placeholder="면담 시작 때 들은 말과 준비할 점을 적어 두세요">'+esc(r.tip || '')+'</textarea></label>'
+      + '<label class="v19-f"><span>출처 링크 (선택)</span>'
+      +   '<input id="v19fSrc" type="url" inputmode="url" autocomplete="off" placeholder="https://..." value="'+esc(r.source || '')+'"></label>'
+      + '<label class="v19-f"><span>본문</span>'
+      +   '<textarea id="v19fBody" rows="14" placeholder="## 영역 제목&#10;1. 질문&#10;관련: 지표&#10;포인트: 답변 준비 포인트&#10;- 그 밖의 메모">'+esc(r.body || '')+'</textarea>'
+      +   '<span class="v19-hint">## 로 영역을 나누고, <b>1.</b> 처럼 번호를 붙이면 질문 카드가 됩니다. <b>관련:</b>·<b>포인트:</b> 줄은 그 아래에 붙습니다.</span></label>'
+      + '<div class="v19-dacts"><button class="btn primary" type="button" data-v19="save">저장</button>'
+      +   '<button class="btn ghost" type="button" data-v19="cancel">취소</button></div>'
+      + '<div class="v19-stamp">저장한 자료는 이 기기 브라우저에 보관되고, 전체 백업(JSON)에도 함께 담깁니다.</div>'
+      + '</div>';
+  }
+
+  /* ---------- 그리기 ---------- */
+  function evalBodyEl(){ return document.getElementById('v19OvBody'); }
+  function evalPaint(){
+    var body = evalBodyEl();
+    if(!body) return;
+    if(evalDraft){
+      body.innerHTML = evalFormHTML(evalDraft.rec, !!evalDraft.isNew);
+      var f = document.getElementById('v19fTitle');
+      if(f && evalDraft.focus !== false){ try{ f.focus(); }catch(e){} }
+      return;
+    }
+    if(evalSel){
+      var r = evalById(evalSel);
+      if(r){ body.innerHTML = evalDetailHTML(r); body.scrollTop = 0; return; }
+      evalSel = '';
+    }
+    body.innerHTML = evalListBody();
+    body.scrollTop = 0;
+  }
+  function evalPaintList(){
+    var box = document.getElementById('v19List');
+    if(!box) return evalPaint();
+    box.innerHTML = evalListHTML();
+    var c = document.getElementById('v19Count'); if(c) c.textContent = evalCountHTML();
+    var ch = document.getElementById('v19Chips'); if(ch) ch.innerHTML = evalChipsHTML();
+    var cl = document.getElementById('v19QClear'); if(cl) cl.hidden = !evalKw;
+    var q = document.getElementById('v19Q'); if(q && q.value !== evalKw) q.value = evalKw;
+  }
+  function evalOpen(){
+    var ov = evalOverlay();
+    evalSel = ''; evalDraft = null; evalKw = ''; evalArea = '전체';
+    evalPaint();
+    ov.classList.add('show');
+    document.body.style.overflow = 'hidden';
+    try{ ov.querySelector('.v19-sheet').scrollTop = 0; }catch(e){}
+  }
+  function evalClose(){
+    var ov = document.getElementById('v19Overlay');
+    if(ov) ov.classList.remove('show');
+    document.body.style.overflow = '';
+    evalSel = ''; evalDraft = null;
+  }
+  function evalOverlay(){
+    var ov = document.getElementById('v19Overlay');
+    if(ov) return ov;
+    ov = document.createElement('div');
+    ov.className = 'v19-ov';
+    ov.id = 'v19Overlay';
+    ov.setAttribute('role', 'dialog');
+    ov.setAttribute('aria-modal', 'true');
+    ov.setAttribute('aria-labelledby', 'v19OvTitle');
+    ov.innerHTML = '<div class="v19-sheet">'
+      + '<div class="v19-head"><div class="v19-htxt">'
+      +   '<span class="v19-emo" aria-hidden="true">📋</span>'
+      +   '<div><b id="v19OvTitle">평가제 참고자료</b>'
+      +   '<span class="v19-sub">원장님·선생님이 함께 보는 평가제 자료실</span></div></div>'
+      +   '<button class="v19-x" type="button" id="v19OvClose" aria-label="닫기">×</button></div>'
+      + '<div class="v19-body" id="v19OvBody"></div></div>';
+    document.body.appendChild(ov);
+    ov.addEventListener('click', function(e){ if(e.target === ov) evalClose(); });
+    document.getElementById('v19OvClose').addEventListener('click', evalClose);
+    var body = document.getElementById('v19OvBody');
+    body.addEventListener('click', evalClick);
+    body.addEventListener('input', evalInput);
+    body.addEventListener('keydown', evalKey);
+    document.addEventListener('keydown', function(e){
+      if(e.key !== 'Escape') return;
+      var el = document.getElementById('v19Overlay');
+      if(el && el.classList.contains('show')){
+        e.preventDefault(); e.stopPropagation();
+        evalClose();
+      }
+    }, true);
+    return ov;
+  }
+  function evalReadForm(){
+    var g = function(id){ var el = document.getElementById(id); return el ? el.value : ''; };
+    return {
+      title: g('v19fTitle').trim(),
+      area: g('v19fArea') || '기타',
+      desc: g('v19fDesc').trim(),
+      tip: g('v19fTip').trim(),
+      source: g('v19fSrc').trim(),
+      body: g('v19fBody').replace(/^\s+|\s+$/g, '')
+    };
+  }
+  function evalSave(){
+    var f = evalReadForm();
+    if(!f.title){ toastMsg('제목을 적어 주세요'); try{ document.getElementById('v19fTitle').focus(); }catch(e){} return; }
+    if(!f.body){ toastMsg('본문을 적어 주세요'); try{ document.getElementById('v19fBody').focus(); }catch(e){} return; }
+    var isNew = !!(evalDraft && evalDraft.isNew);
+    var base = isNew ? {} : (evalById(evalDraft.id) || {});
+    var rec = {
+      title: f.title, area: f.area, desc: f.desc, tip: f.tip,
+      note: base.note || '', source: f.source,
+      sourceName: f.source ? ((base.sourceName && base.source === f.source) ? base.sourceName : '원문 출처') : '',
+      body: f.body, updatedBy: '교사'
+    };
+    var saved = Store.upsert(EVAL_KEY, isNew ? '' : evalDraft.id, rec);
+    if(!saved){ toastMsg('저장하지 못했습니다 — 잠시 뒤 다시 시도해 주세요'); return; }
+    evalRecords();
+    evalSel = saved.id;
+    evalDraft = null;
+    evalPaint();
+    toastMsg(isNew ? '참고자료를 추가했습니다' : '참고자료를 고쳤습니다');
+  }
+  function evalDelete(){
+    if(!evalSel) return;
+    var r = evalById(evalSel);
+    if(!r) return;
+    if(!window.confirm('「' + String(r.title) + '」 참고자료를 삭제할까요?\n삭제한 자료는 되돌릴 수 없습니다.')) return;
+    var ok = Store.removeRecord(EVAL_KEY, evalSel);
+    if(!ok){ toastMsg('삭제하지 못했습니다 — 잠시 뒤 다시 시도해 주세요'); return; }
+    evalSel = ''; evalDraft = null;
+    evalPaint();
+    toastMsg('참고자료를 삭제했습니다');
+  }
+  function evalClick(e){
+    var t = e.target.closest ? e.target.closest('[data-v19]') : null;
+    var card = e.target.closest ? e.target.closest('[data-v19-open]') : null;
+    var chip = e.target.closest ? e.target.closest('[data-v19-area]') : null;
+    var id = e.target && e.target.id;
+    if(id === 'v19QClear'){
+      evalKw = '';
+      evalPaintList();
+      try{ var qi = document.getElementById('v19Q'); if(qi) qi.focus(); }catch(e2){}
+      return;
+    }
+    if(id === 'v19QGo'){
+      var qg = document.getElementById('v19Q');
+      evalKw = qg ? String(qg.value || '') : '';
+      evalPaintList();
+      try{ if(qg) qg.blur(); }catch(e3){}
+      return;
+    }
+    if(card){
+      evalSel = card.getAttribute('data-v19-open');
+      evalDraft = null;
+      evalPaint();
+      return;
+    }
+    if(chip){
+      evalArea = chip.getAttribute('data-v19-area') || '전체';
+      evalPaintList();
+      return;
+    }
+    if(!t) return;
+    var act = t.getAttribute('data-v19');
+    if(act === 'add'){ evalDraft = { isNew: true, rec: { area: (evalArea === '전체' ? EVAL_AREAS[0] : evalArea) } }; evalPaint(); }
+    else if(act === 'back'){ evalSel = ''; evalDraft = null; evalPaint(); }
+    else if(act === 'cancel'){ evalDraft = null; evalPaint(); }
+    else if(act === 'edit'){
+      var r = evalById(evalSel);
+      if(r){ evalDraft = { isNew: false, id: r.id, rec: r }; evalPaint(); }
+    }
+    else if(act === 'del'){ evalDelete(); }
+    else if(act === 'save'){ evalSave(); }
+    else if(act === 'reset'){ evalKw = ''; evalArea = '전체'; evalPaintList(); }
+    else if(act === 'sec'){
+      var sec = t.closest('.v19-sec');
+      var open = t.getAttribute('aria-expanded') !== 'false';
+      t.setAttribute('aria-expanded', open ? 'false' : 'true');
+      if(sec){ var b = sec.querySelector('.v19-sec-b'); if(b) b.hidden = open; }
+    }
+  }
+  function evalKey(e){
+    if(e.target && e.target.id === 'v19Q'){
+      if(e.key === 'Enter'){
+        e.preventDefault();
+        evalKw = String(e.target.value || '');
+        evalPaintList();
+        e.target.blur();
+      }
+      return;
+    }
+    var card = e.target.closest ? e.target.closest('[data-v19-open]') : null;
+    if(card && (e.key === 'Enter' || e.key === ' ')){
+      e.preventDefault();
+      evalSel = card.getAttribute('data-v19-open');
+      evalPaint();
+    }
+  }
+  function evalInput(e){
+    if(e.target && e.target.id === 'v19Q'){
+      evalKw = String(e.target.value || '');
+      evalPaintList();
+    }
+  }
+  window.V19 = {
+    key: EVAL_KEY, areas: EVAL_AREAS, open: evalOpen, close: evalClose,
+    records: evalRecords, seed: evalSeed, parse: evalParse, questions: evalQuestions,
+    match: evalMatch, hit: evalHit, listBody: evalListBody
+  };
+  window.__openEvalRef = evalOpen;
 
   /* ============================================================
      시작
