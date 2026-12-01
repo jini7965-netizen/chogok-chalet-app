@@ -2043,6 +2043,37 @@ body.print-a4.a4-preview #a4Print{display:block!important}
 .v14-store.warn b{color:#7A5A16}
 .v14-store-pend{display:block;margin-top:4px;font-weight:700}
 
+/* ================= v16 — 물품대장 검색 ================= */
+.lg-tools .lg-search{position:relative;display:flex;align-items:center;flex:1 1 240px;min-width:170px}
+.lg-search input[type=search]{
+  flex:1 1 auto;width:100%;min-width:0;min-height:44px;
+  font:inherit;font-size:15px;font-weight:600;letter-spacing:-.01em;
+  padding:11px 52px 11px 38px;border:1px solid #E4DBC9;border-radius:12px;
+  background:#fff;color:var(--navy);
+  -webkit-appearance:none;appearance:none;
+}
+.lg-search input[type=search]::-webkit-search-cancel-button,
+.lg-search input[type=search]::-webkit-search-decoration{-webkit-appearance:none;display:none}
+.lg-search input[type=search]::placeholder{color:var(--muted-2);font-weight:500}
+.lg-search input[type=search]:focus{outline:none;border-color:var(--sage);box-shadow:0 0 0 3px rgba(95,122,97,.15)}
+.lg-search .lg-search-ico{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:13px;line-height:1;opacity:.6;pointer-events:none}
+.lg-clear{
+  position:absolute;right:2px;top:50%;transform:translateY(-50%);
+  width:40px;height:40px;min-width:40px;padding:0;border:0;border-radius:50%;
+  display:grid;place-items:center;background:#F1EADD;color:#6E6A5D;
+  font:inherit;font-size:15px;font-weight:800;line-height:1;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.lg-clear:hover{background:#E5DCC8;color:var(--navy)}
+.lg-clear:active{background:#DBD0B8}
+.lg-clear[hidden]{display:none}
+.lg-empty{border:1px dashed #DFD5C2;border-radius:13px;padding:24px 16px;background:#FDFBF6;color:var(--muted-2);font-size:12.5px;display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;line-height:1.7}
+.lg-empty[hidden]{display:none}
+.lg-empty b{color:var(--navy);font-weight:800}
+.lg-empty .lg-empty-sub{font-size:12px;color:var(--muted-2);font-weight:600}
+.lg-empty .lg-empty-reset{margin-top:4px;min-height:38px}
+@media (max-width:560px){.lg-tools .lg-search{flex:1 1 100%}}
+
 </style>
 </head>
 <style id="vault-style">
@@ -2261,7 +2292,7 @@ body.print-a4.a4-preview #a4Print{display:block!important}
 })();
 </script>
 
-<script id="v15-store">
+<script id="v16-store">
 /* ============================================================
    초곡샬레 공개 샘플 v15 — 저장 어댑터 (Store)
    앱의 모든 저장 접근이 이 모듈 하나를 지난다.
@@ -5721,6 +5752,25 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       function qtyOf(x){ return (x.left !== null && x.left !== undefined) ? x.left : (x.q || 0); }
       window.__LEDGER_ITEMS = function(){ return load(); }; /*docs-patch*/
       function fmtDate(s){ return String(s || '').replace(/-/g, '.'); }
+      /* v16 — 검색 도우미
+         품명·분류·보관 위치·규격(모델)·비고·상태·취득일을 한 덩어리로 만들어 찾는다.
+         대소문자와 앞뒤·연속 공백은 무시하고, 낱말이 여러 개면 모두 들어 있는 항목만 남긴다. */
+      function searchNorm(s){
+        return String(s == null ? '' : s).toLowerCase().replace(/\s+/g, ' ').trim();
+      }
+      function searchToks(v){
+        var t = searchNorm(v);
+        return t ? t.split(' ') : [];
+      }
+      function searchHay(x){
+        return searchNorm([x.n, x.l, x.loc, x.m, x.memo, x.s, x.d, fmtDate(x.d)].join(' '));
+      }
+      function searchHit(x, toks){
+        if(!toks.length) return true;
+        var hay = searchHay(x);
+        for(var i = 0; i < toks.length; i++){ if(hay.indexOf(toks[i]) < 0) return false; }
+        return true;
+      }
       function photoOf(x){
         if(!x) return '';
         if(x.p) return x.p;
@@ -5774,7 +5824,10 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         html:'<div class="sum" id="lgSum"></div>'
           + '<div class="seg" id="lgTabs" role="group" aria-label="대장별 보기"></div>'
           + '<div class="lg-tools">'
-          +   '<input id="lgSearch" type="search" placeholder="품명 · 모델 · 보관 장소 검색" autocomplete="off" aria-label="물품 검색">'
+          +   '<div class="lg-search"><span class="lg-search-ico" aria-hidden="true">🔍</span>'
+          +     '<input id="lgSearch" type="search" placeholder="품명 · 분류 · 보관 위치 · 비고 검색" autocomplete="off" enterkeyhint="search" aria-label="물품 검색">'
+          +     '<button type="button" class="lg-clear" id="lgClear" aria-label="검색어 지우기" title="검색어 지우기" hidden>✕</button>'
+          +   '</div>'
           +   '<button class="btn primary" type="button" id="lgNew">＋ 새 물품 등록</button>'
           +   '<button class="btn ghost" type="button" id="lgCsv">⬇ CSV 내보내기</button>'
           + '</div>'
@@ -5793,7 +5846,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
           +   '<div class="f-actions"><button class="btn primary" type="button" id="lgAdd">대장에 추가</button><button class="btn ghost" type="button" id="lgCancel">취소</button></div>'
           + '</div>'
           + '<div class="subtitle"><span>물품 목록</span><span id="lgCount">0종</span></div>'
-          + '<div class="scroll-x"><table class="lg-table"><thead><tr><th class="col-photo">사진</th><th>품명 · 모델</th><th>분류</th><th class="qty" style="text-align:right">수량</th><th>취득일</th><th>보관 위치</th><th>상태</th><th></th></tr></thead><tbody id="lgRows"></tbody></table></div>'
+          + '<div class="scroll-x" id="lgTableWrap"><table class="lg-table"><thead><tr><th class="col-photo">사진</th><th>품명 · 모델</th><th>분류</th><th class="qty" style="text-align:right">수량</th><th>취득일</th><th>보관 위치</th><th>상태</th><th></th></tr></thead><tbody id="lgRows"></tbody></table></div>'
+          + '<div id="lgEmpty" class="lg-empty" hidden></div>'
           + '<div class="lg-pager"><button class="btn ghost" type="button" id="lgPrev">← 이전</button><span id="lgPage">1 / 1</span><button class="btn ghost" type="button" id="lgNext">다음 →</button></div>'
           + '<div class="modal-note">공개용 샘플 목록입니다. 비품·교재교구 각 1~2건과 샘플 사진 1장을 담았습니다. 여기서 추가·상태 변경·삭제한 내용은 이 브라우저에 자동 저장되고, 한그루 원본은 바뀌지 않습니다.</div>',
         after:function(root){
@@ -5830,6 +5884,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
 
           function paint(){
             var all = load();
+            var toks = searchToks(q), searching = toks.length > 0;
             var totalQty = all.reduce(function(a,x){ return a + qtyOf(x); }, 0);
             var need = all.filter(function(x){ return x.s === '점검필요'; }).length;
             var out = all.filter(function(x){ return x.s === '폐기예정'; }).length;
@@ -5842,7 +5897,10 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
 
             var tabs = ['전체'].concat(LEDGERS);
             $('#lgTabs', root).innerHTML = tabs.map(function(t){
-              var n = (t === '전체') ? all.length : all.filter(function(x){ return x.l === t; }).length;
+              var n = all.filter(function(x){
+                if(t !== '전체' && x.l !== t) return false;
+                return searchHit(x, toks);
+              }).length;
               return '<button type="button" data-t="'+esc(t)+'" aria-pressed="'+(filter === t)+'">'+esc(t)+' <span style="opacity:.55">'+n+'</span></button>';
             }).join('');
             $$('#lgTabs button', root).forEach(function(b){
@@ -5852,11 +5910,9 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
               });
             });
 
-            var key = q.toLowerCase();
             var list = all.filter(function(x){
               if(filter !== '전체' && x.l !== filter) return false;
-              if(!key) return true;
-              return (x.n + ' ' + x.m + ' ' + x.loc).toLowerCase().indexOf(key) >= 0;
+              return searchHit(x, toks);
             });
             var pages = Math.max(1, Math.ceil(list.length / PER));
             if(page > pages) page = pages;
@@ -5868,7 +5924,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
             $('#lgPrev', root).disabled = (page <= 1);
             $('#lgNext', root).disabled = (page >= pages);
 
-            $('#lgRows', root).innerHTML = slice.length ? slice.map(function(x){
+            var rowsHtml = slice.length ? slice.map(function(x){
               var ph = safeUrl(photoOf(x));
               return '<tr'+(x.s === '점검필요' ? ' class="is-check"' : '')+'>'
                 + '<td class="col-photo">'+(ph
@@ -5884,7 +5940,27 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
                 + '</select></td>'
                 + '<td class="del"><button class="link-btn" type="button" data-del="'+esc(x.id)+'">삭제</button></td>'
                 + '</tr>';
-            }).join('') : '<tr><td colspan="8"><div class="empty">조건에 맞는 물품이 없습니다.<br>검색어를 지우거나 ‘새 물품 등록’으로 추가해 보세요.</div></td></tr>';
+            }).join('') : '';
+
+            $('#lgRows', root).innerHTML = rowsHtml;
+            var tableWrap = $('#lgTableWrap', root);
+            if(tableWrap) tableWrap.style.display = slice.length ? '' : 'none';
+            var emptyEl = $('#lgEmpty', root);
+            if(emptyEl){
+              emptyEl.hidden = !!slice.length;
+              emptyEl.innerHTML = slice.length ? '' : (searching
+                  ? '<span class="lg-empty-msg">‘<b>'+esc(searchNorm(q))+'</b>’ 검색 결과가 없어요.</span>'
+                    + '<span class="lg-empty-sub">다른 낱말로 찾거나 검색을 지워 보세요.</span>'
+                    + '<button type="button" class="btn ghost lg-empty-reset" id="lgReset">검색 초기화</button>'
+                  : (filter !== '전체'
+                      ? '이 분류에 등록된 물품이 없습니다.'
+                        + '<button type="button" class="btn ghost lg-empty-reset" id="lgReset">전체 보기</button>'
+                      : '등록된 물품이 없습니다.<br>‘새 물품 등록’으로 추가해 보세요.'));
+            }
+
+            var resetBtn = $('#lgReset', root);
+            if(resetBtn) resetBtn.addEventListener('click', function(){ clearSearch(true); });
+            syncClear();
 
             $$('#lgRows select[data-id]', root).forEach(function(sel){
               sel.addEventListener('change', function(){
@@ -5908,8 +5984,25 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
             });
           }
 
-          $('#lgSearch', root).addEventListener('input', function(){
-            q = $('#lgSearch', root).value.trim(); page = 1; paint();
+          var searchEl = $('#lgSearch', root);
+          var clearEl = $('#lgClear', root);
+          function syncClear(){ if(clearEl) clearEl.hidden = !searchNorm(searchEl.value); }
+          function clearSearch(resetFilter){
+            q = ''; page = 1;
+            if(resetFilter) filter = '전체';
+            searchEl.value = '';
+            syncClear();
+            paint();
+          }
+          searchEl.addEventListener('input', function(){
+            q = searchNorm(searchEl.value); page = 1; syncClear(); paint();
+          });
+          /* iOS Safari 의 검색창 기본 지우기(ⓧ)도 같은 경로로 처리한다 */
+          searchEl.addEventListener('search', function(){
+            q = searchNorm(searchEl.value); page = 1; syncClear(); paint();
+          });
+          if(clearEl) clearEl.addEventListener('click', function(){
+            q = ''; page = 1; searchEl.value = ''; syncClear(); paint(); searchEl.focus();
           });
           $('#lgPrev', root).addEventListener('click', function(){ if(page > 1){ page--; paint(); } });
           $('#lgNext', root).addEventListener('click', function(){ page++; paint(); });
@@ -5935,6 +6028,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
             if(!store.set(KEY, all)){ toast('저장에 실패했습니다 (브라우저 저장소 차단)'); return; }
             filter = '전체'; q = ''; page = 1;
             $('#lgSearch', root).value = '';
+            syncClear();
             ['lgName','lgModel','lgLoc','lgMemo'].forEach(function(id){ $('#'+id, root).value = ''; });
             $('#lgPhoto', root).value = '';
             newPhoto = '';
@@ -11830,7 +11924,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     }).then(function(buf){
       return {
         /* v14 — 암호화 백업의 형식 버전은 v13 그대로 둔다(형식이 바뀌지 않았고 v13 이하에서도 열린다) */
-        app: 'chogok-chalet', kind: 'full-backup', version: 'v13', appVersion: 'v15',
+        app: 'chogok-chalet', kind: 'full-backup', version: 'v13', appVersion: 'v16',
         encrypted: true, kdf: ENC.KDF, iter: ENC.ITER,
         salt: bytesToB64(salt), iv: bytesToB64(iv),
         data: bytesToB64(new Uint8Array(buf)),
@@ -11886,7 +11980,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var keys = platformKeys();
     if(!keys.length) return null;
     var data = {
-      app: 'chogok-chalet', kind: 'full-backup', version: 'v15',
+      app: 'chogok-chalet', kind: 'full-backup', version: 'v16',
       exportedAt: new Date().toISOString(),
       notes: '초곡샬레어린이집 플랫폼 전체 기록 백업. 실데이터 사용 시 개인정보가 포함될 수 있으므로 단톡방·공개 폴더에 올리지 마세요.',
       keys: {}
