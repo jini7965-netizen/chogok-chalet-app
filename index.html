@@ -2200,6 +2200,70 @@ body.print-a4.a4-preview #a4Print{display:block!important}
 }
 @media print{ body.print-a4 .v19-ov{display:none !important} }
 
+/* ==========================================================================
+   v20 — 원 홈 통합 검색
+   상단 탭 바로 아래·「⚡ 자주 쓰는 문서 · 업무」 카드 위. 검색창 44px 높이,
+   v17과 같은 초록색 44×44px 돋보기 버튼, ✕ 지우기, 결과는 검색창 아래 패널.
+   ========================================================================== */
+#view-home > .v20-searchwrap{margin:0 0 12px;position:relative;z-index:40}
+#view-home > .v20-searchwrap + .dock-card{margin-top:0}
+.v20-searchwrap{position:relative;z-index:40}
+.v20-searchwrap .v20-search{display:flex;align-items:center;gap:8px;margin:0}
+.v20-searchwrap .kw-field{flex:1 1 auto;min-width:0}
+.v20-searchwrap .kw-search input,.v20-searchwrap input[type=search]{min-height:44px;height:44px}
+.v20-searchwrap input[type=search]::-webkit-search-cancel-button,
+.v20-searchwrap input[type=search]::-webkit-search-decoration{-webkit-appearance:none;display:none}
+.v20-searchwrap input[type=search]{-webkit-appearance:none;appearance:none}
+.v20-searchwrap .kw-clear{right:2px}
+.v20-panel[hidden]{display:none}
+.v20-panel{
+  position:absolute;left:0;right:0;top:calc(100% + 6px);
+  background:#fff;border:1px solid #E4DBC9;border-radius:16px;
+  box-shadow:0 22px 46px -24px rgba(36,48,60,.62),0 2px 0 rgba(255,255,255,.6) inset;
+  padding:8px 8px 10px;max-height:min(62vh,520px);overflow:auto;z-index:70;text-align:left;
+  -webkit-overflow-scrolling:touch;
+}
+.v20-sec{border-top:1px dashed #E7DFCE;padding-top:6px;margin-top:4px}
+.v20-sec:first-child{border-top:0;margin-top:0;padding-top:0}
+.v20-sec-h{display:flex;align-items:baseline;gap:6px;font-size:11.5px;font-weight:900;color:#4B5548;letter-spacing:.02em;padding:6px 8px 4px}
+.v20-sec-h b{color:var(--sage-deep);font-size:11px}
+.v20-r{
+  display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+  background:transparent;border:0;border-radius:12px;padding:8px 9px;min-height:46px;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;font:inherit;
+}
+.v20-r:hover{background:#F8F5EC}
+.v20-r:active{background:#F2EDE0}
+.v20-r[disabled]{opacity:.45;cursor:default}
+.v20-r-ico{flex:0 0 30px;width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:#F4EDDF;font-size:15px;line-height:1}
+.v20-r-t{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.v20-r-t b{font-size:13.5px;font-weight:800;color:#2F352C;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v20-r-t span{font-size:11px;color:#8A8577;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v20-r-badge{flex:none;font-size:10.5px;font-weight:800;color:#5F7A61;background:#EAF1E7;border-radius:999px;padding:3px 8px;white-space:nowrap}
+.v20-counts{font-size:12.5px;font-weight:800;color:#3F4A3C;background:#F6F2E8;border:1px solid #E7DECB;border-radius:10px;padding:8px 10px;margin:2px 8px 6px}
+.v20-empty{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:20px 12px 16px;color:#6E6A5D;font-size:13px;line-height:1.6}
+.v20-empty b{color:#2F352C}
+.v20-empty .v20-hint{font-size:11.5px;color:#8A8577}
+.v20-empty .v20-reset{margin-top:4px;min-height:38px}
+.v20-prow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 8px}
+.v20-plabel{flex:0 0 auto;font-size:11.5px;font-weight:900;color:#4B5548}
+.v20-chips{display:flex;gap:5px;flex-wrap:wrap;min-width:0}
+.v20-chip{font:inherit;font-size:11.5px;font-weight:700;color:#3F4A3C;background:#F4EDDF;border:1px solid #E4DBC9;border-radius:999px;padding:5px 10px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.v20-chip:hover{background:#EDE5D4}
+.v20-chip.ghost{background:#fff;color:#7C7668;border-style:dashed}
+.v20-mini{font:inherit;font-size:11px;font-weight:800;color:#8A6A4E;background:#FBF1E8;border:1px solid #EBDCCB;border-radius:999px;padding:4px 9px;cursor:pointer}
+.v20-hint{font-size:11px;color:#8A8577;font-weight:600}
+.v20-more{padding:6px 10px 8px;font-size:11px;color:#8A8577}
+/* 학부모 화면 검색 — 학부모 화면 맨 위, 같은 모양의 얇은 검색 */
+#v20ParentSearchHost{margin:0 0 14px}
+#view-parent > .v20-searchwrap{position:relative;z-index:40}
+@media (max-width:560px){
+  #view-home > .v20-searchwrap{margin:0 0 10px}
+  .v20-searchwrap .v20-search{gap:6px}
+  .v20-panel{max-height:min(60vh,480px);border-radius:14px;padding:6px 6px 8px}
+  .v20-r{padding:8px 7px;min-height:48px}
+}
+
 </style>
 </head>
 <style id="vault-style">
@@ -2959,6 +3023,7 @@ body.print-a4.a4-preview #a4Print{display:block!important}
 
     <!-- ============================================================ HOME -->
     <section class="view is-active" id="view-home" role="tabpanel" aria-labelledby="tab-home">
+      <div id="v20SearchHost"></div>
 
       <div class="dock-card">
         <div class="dock-head">
@@ -3565,6 +3630,7 @@ body.print-a4.a4-preview #a4Print{display:block!important}
 
     <!-- ========================================================== PARENT -->
     <section class="view" id="view-parent" role="tabpanel" aria-labelledby="tab-parent">
+      <div id="v20ParentSearchHost"></div>
       <div class="parent-head">
         <div class="ph-copy">
           <span class="eyebrow">학부모님께</span>
@@ -12049,7 +12115,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
 </script>
 <script id="v13-app">
 /* ============================================================
-   초곡샬레 공개 샘플 v15 — v9 1단계 5가지 + 보안 점검·확인창 보강
+   초곡샬레 공개 샘플 v20 — v9 1단계 5가지 + 보안 점검·확인창 보강
    ① 샘플 모드 배지·PIN 안내(마크업) ② 전체 백업·복원
    ③ 서류 즐겨찾기·최근 연 서식 ④ 역할별 오늘 할 일
    ⑤ 학부모 공유용 발행
@@ -12075,6 +12141,9 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   ㉖ v15 — 서비스워커 캐시·버전 표기 v15
   ㉗ v19 — 교사용 「평가제 참고자료」 자료실: 목록·키워드 검색·영역 필터·새 자료 추가·편집·삭제,
            기본 수록 #1 「평가제 실제 면담 질문 23개 + 답변 포인트 (영아반 기준)」, 저장은 Store 어댑터 경유
+   ㉘ v20 — 원 홈 통합 검색: 메뉴·법정 서식 36종·자주 쓰는 문서 18개·평가제 참고자료,
+           한글 초성(ㅊㅌㄱㅂ)·실무 별칭·낱말 AND, 공지·알림장·물품 건수 연동(같은 검색어로 이동),
+           최근 검색어 5개(Store 키 하나·전체 백업 포함·지우기), 학부모 화면 전용 검색(교사용 0건)
    ============================================================ */
 (function(){
   'use strict';
@@ -12213,7 +12282,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     }).then(function(buf){
       return {
         /* v14 — 암호화 백업의 형식 버전은 v13 그대로 둔다(형식이 바뀌지 않았고 v13 이하에서도 열린다) */
-        app: 'chogok-chalet', kind: 'full-backup', version: 'v13', appVersion: 'v19',
+        app: 'chogok-chalet', kind: 'full-backup', version: 'v13', appVersion: 'v20',
         encrypted: true, kdf: ENC.KDF, iter: ENC.ITER,
         salt: bytesToB64(salt), iv: bytesToB64(iv),
         data: bytesToB64(new Uint8Array(buf)),
@@ -12269,7 +12338,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var keys = platformKeys();
     if(!keys.length) return null;
     var data = {
-      app: 'chogok-chalet', kind: 'full-backup', version: 'v19',
+      app: 'chogok-chalet', kind: 'full-backup', version: 'v20',
       exportedAt: new Date().toISOString(),
       notes: '초곡샬레어린이집 플랫폼 전체 기록 백업. 실데이터 사용 시 개인정보가 포함될 수 있으므로 단톡방·공개 폴더에 올리지 마세요.',
       keys: {}
@@ -12404,7 +12473,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     'chogok.leave.v1': 'array', 'chogok.meds.v1': 'array', 'chogok.pickup.v1': 'array',
     'chogok.notebook.v2': 'array', 'chogok.notice.v3': 'array', 'chogok.notices.v1': 'array',
     'chogok.logs.v1': 'array', 'chogok.daylog.v1': 'array', 'chogok.consult.v1': 'array',
-    'chogok.ledger.v2': 'array', 'chogok.v9.docs.fav': 'array', 'chogok.v9.docs.recent': 'array'
+    'chogok.ledger.v2': 'array', 'chogok.v9.docs.fav': 'array', 'chogok.v9.docs.recent': 'array',
+    'chogok.v20.recentsearch.v1': 'array'
   };
   function typeOf(v){
     if(Array.isArray(v)) return 'array';
@@ -13859,6 +13929,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     evalSel = saved.id;
     evalDraft = null;
     evalPaint();
+    if(window.V20 && window.V20.invalidate) window.V20.invalidate();
     toastMsg(isNew ? '참고자료를 추가했습니다' : '참고자료를 고쳤습니다');
   }
   function evalDelete(){
@@ -13870,6 +13941,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(!ok){ toastMsg('삭제하지 못했습니다 — 잠시 뒤 다시 시도해 주세요'); return; }
     evalSel = ''; evalDraft = null;
     evalPaint();
+    if(window.V20 && window.V20.invalidate) window.V20.invalidate();
     toastMsg('참고자료를 삭제했습니다');
   }
   function evalClick(e){
@@ -13949,6 +14021,645 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     match: evalMatch, hit: evalHit, listBody: evalListBody
   };
   window.__openEvalRef = evalOpen;
+  /* v20 — 홈 통합 검색에서 특정 참고자료를 바로 연다(저장된 id로만) */
+  window.__openEvalRefId = function(id){
+    var r = evalById(id);
+    if(!r) return false;
+    evalOpen();
+    evalSel = String(r.id);
+    evalPaint();
+    return true;
+  };
+
+  /* ============================================================
+     v20 — 원 홈 통합 검색
+       · 검색 대상 1차: 전체 메뉴(대분류·하위 메뉴) · 법정 서식 36종 ·
+         자주 쓰는 문서·업무 18개 · 평가제 참고자료(제목·영역)
+       · 검색 대상 2차: 공지사항·알림장·물품대장 항목(건수만 묶어 보여 주고,
+         누르면 그 화면으로 이동해 같은 검색어로 바로 검색)
+       · 낱말 AND · 한글 초성(ㅊㅌㄱㅂ → 출퇴근부) · 실무 별칭
+       · 최근 검색어 5개는 Store 키 하나(chogok.v20.recentsearch.v1)에만 저장
+       · 학부모 화면 검색은 학부모 화면에 있는 것만(교사용 메뉴·서식·평가제·물품 0건)
+       · 이동은 화면·메뉴 id로만 하고, 검색어·결과 문구는 모두 esc()를 거친다
+     ============================================================ */
+  var V20_KEY = 'chogok.v20.recentsearch.v1';
+  var V20_MAX_RECENT = 5;
+  var V20_CHO = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+  var v20All = null;
+  var v20Instances = [];
+
+  function v20Norm(s){
+    return String(s == null ? '' : s).toLowerCase().replace(/[\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  function v20Flat(s){ return v20Norm(s).replace(/\s/g, ''); }
+  function v20ChoWord(w){
+    var out = '';
+    for(var i = 0; i < w.length; i++){
+      var c = w.charCodeAt(i);
+      if(c >= 0xAC00 && c <= 0xD7A3) out += V20_CHO[Math.floor((c - 0xAC00) / 588)];
+      else out += w.charAt(i);
+    }
+    return out;
+  }
+  function v20ChoHay(s){ return v20Norm(s).split(' ').map(v20ChoWord).join(' '); }
+  function v20IsCho(q){ return /^[ㄱ-ㅎ]+$/.test(v20Flat(q)); }
+  function v20Uniq(a){
+    var out = [], seen = Object.create(null);
+    a.forEach(function(x){ var k = String(x); if(!seen[k]){ seen[k] = 1; out.push(x); } });
+    return out;
+  }
+
+  /* 실무에서 자주 쓰는 다른 이름 — 원장님·선생님이 부르는 말을 모아 둔다 */
+  var V20_ALIAS = {
+    '교사출퇴근부': ['출근부','출퇴근','출퇴근부','교사출근부','타임카드','근태'],
+    '근무현황부': ['근무상황부','근무현황','근무기록','근무표'],
+    '휴가신청서': ['휴가원','휴가계','휴가신청','휴가서','연차원','반차원'],
+    '휴가/조퇴/외출/출장 신청서': ['휴가신청서','휴가원','휴가계','조퇴','외출','출장'],
+    '연차대장(자동 집계)': ['연차','연차대장','휴가대장','연차표'],
+    '통합안전점검표(일별)': ['안전점검','안전점검표','일일안전점검','일일점검','안전체크'],
+    '통합안전점검표(월별)·놀이시설점검': ['안전점검','안전점검표','월별점검','놀이시설','놀이터'],
+    '급식일지 및 식자재 검수일지': ['급식일지','식자재','검수일지','검수','식재료'],
+    '보존식일지': ['보존식','보존식일지','급식보존'],
+    '식단표': ['식단','급식표','메뉴표','밥','식단계획'],
+    '투약확인대장': ['투약','투약대장','투약일지','약','약먹이기'],
+    '귀가동의서': ['귀가','귀가동의','하원','인계','하원동의'],
+    '귀가동의확인대장': ['귀가','귀가동의','하원','인계','귀가대장'],
+    '아동 출석부': ['출석','출석부','결석','등하원','출결'],
+    '아동 출석체크': ['출석','출석체크','등원','하원','결석'],
+    '생활기록부': ['생활기록','생기부','생활기록부'],
+    '학부모상담예약(상담일지)': ['상담','상담일지','면담','학부모상담','상담예약'],
+    '부모면담 일지 (키즈노트)': ['상담','면담','상담일지','부모상담'],
+    '보육일지': ['일지','보육일지','반일지'],
+    '운영일지': ['일지','운영일지','원일지'],
+    '보육계획안': ['계획안','보육계획','주간계획','월간계획'],
+    '관찰일지 & 발달평가': ['관찰','관찰일지','발달평가','발달','평가'],
+    '교사업무평가표 및 관찰지원': ['교사평가','업무평가','상호작용','관찰지원'],
+    '영유아 사고보고서': ['사고','사고보고','사고보고서','안전사고'],
+    '감염병 발생현황 보고서': ['감염병','감염','전염병','발생현황'],
+    '개인정보 수집·이용 동의서': ['개인정보','동의서','개인정보동의'],
+    '안전공제회·4대보험 증빙': ['안전공제회','4대보험','보험'],
+    '영상정보 열람대장': ['CCTV','영상','열람대장','씨씨티비'],
+    '영상정보 관리대장': ['CCTV','영상','관리대장','씨씨티비'],
+    'CCTV 관리': ['CCTV','씨씨티비','영상'],
+    '물품대장': ['물품','비품','교재교구','교구','소모품','도서','비품대장'],
+    '교재교구대장 (키즈노트 2026)': ['교재교구','교구','교구대장'],
+    '재산목록·임대차계약서': ['재산','재산목록','임대차','계약서'],
+    '예산서·결산서': ['예산','결산','예산서','결산서'],
+    '금전출납부': ['금전','출납','출납부','현금출납'],
+    '이용신청자 명부': ['이용신청','신청자','명부'],
+    '이용아동 연명부': ['연명부','아동명부','원아명부'],
+    '소방계획·월별 훈련 기록': ['소방','소방훈련','화재','대피'],
+    '사직서': ['사직','퇴사','그만두기'],
+    '근로자 명부': ['근로자','직원명부','교직원명부'],
+    '임금대장': ['임금','급여','월급'],
+    '급여명세서': ['급여','월급','급여명세','명세서'],
+    '보육교직원 인사기록카드': ['인사','인사기록','인사카드','인사기록카드'],
+    '직무교육 이수증 대장': ['교육','직무교육','이수증','보수교육'],
+    '공지사항': ['공지','공지사항','알림','안내'],
+    '가정통신문': ['가정통신','통신문','가정통신문'],
+    '알림장': ['알림장','생활기록','가정알림','알림'],
+    '사진앨범': ['사진','앨범','사진앨범'],
+    '평가제 참고자료': ['평가제','평가지표','면담','면담질문','평가'],
+    '일일 안전점검': ['안전','점검','안전점검','일일점검'],
+    '교직원 문서': ['서류','문서','교직원서류'],
+    '학부모 상담예약': ['상담','면담','상담예약'],
+    '차량 탑승체크': ['차량','버스','탑승','통학'],
+    '식자재 검수일지': ['식자재','검수','검수일지'],
+    '투약의뢰서': ['투약','약','투약의뢰'],
+    '귀가동의서': ['귀가','하원','인계','동의서']
+  };
+
+  function v20Item(opt){
+    var aliases = opt.aliases || [];
+    var canonical = opt.name;
+    (V20_ALIAS[canonical] || []).forEach(function(a){ aliases.push(a); });
+    /* 괄호 앞이름·띄어쓰기 없는 이름도 같이 찾는다 */
+    var base = String(canonical || '').replace(/\s*\([^)]*\)\s*/g, ' ').trim();
+    if(base && base !== canonical) aliases.push(base);
+    aliases.push(String(canonical || '').replace(/\s+/g, ''));
+    aliases = v20Uniq(aliases.filter(function(a){ return a && a !== canonical; }));
+    var hay = v20Norm([canonical, opt.sub || '', aliases.join(' ')].join(' '));
+    return {
+      name: String(canonical || ''), sub: opt.sub || '', ico: opt.ico || '📄',
+      badge: opt.badge || '', group: opt.group || 'menu', pri: opt.pri || 0,
+      act: opt.act || null, aliases: aliases, hay: hay, cho: v20ChoHay(hay),
+      key: opt.key || ''
+    };
+  }
+
+  function v20SideLabel(el){
+    var t = el.querySelector('.si-t');
+    return t ? String(t.textContent == null ? '' : t.textContent).replace(/\s+/g, ' ').trim() : '';
+  }
+
+  function v20BuildAll(){
+    var items = [];
+    /* 1) 왼쪽 메뉴(대분류·하위 메뉴) — 실제 메뉴 버튼과 같은 길로 이동한다 */
+    $$('#sideNav .side-group').forEach(function(g){
+      var gid = g.getAttribute('data-g') || '';
+      var glabel = v20SideLabel(g);
+      if(!gid || !glabel) return;
+      items.push(v20Item({ name: glabel, sub: '메뉴 대분류', ico: '🗂️', badge: '메뉴', group: 'menu', pri: 40,
+        act: { k: 'sidegroup', g: gid } }));
+      $$('.side-item.sub', g).forEach(function(b, i){
+        var nm = String(b.textContent == null ? '' : b.textContent).replace(/\s+/g, ' ').trim();
+        if(!nm) return;
+        var pinPri = (nm === '교사출퇴근부' || nm === '근무현황부' || nm === '휴가신청서') ? 80 : 60;
+        items.push(v20Item({ name: nm, sub: glabel, ico: '📄', badge: '메뉴', group: 'menu', pri: pinPri,
+          act: { k: 'side', g: gid, i: i } }));
+      });
+    });
+    /* 2) 서류 전체 메뉴 + 법정 서식 */
+    var cats = (window.DOCS_A4 && window.DOCS_A4.cats) || [];
+    cats.forEach(function(c){
+      items.push(v20Item({ name: c.name, sub: '서류 대분류', ico: c.icon || '📁', badge: '대분류', group: 'cat', pri: 25,
+        act: { k: 'cat', c: c.id } }));
+      (c.menus || []).forEach(function(m){
+        var isLaw = (m.kind === 'law');
+        items.push(v20Item({ name: m.name, sub: c.name, ico: isLaw ? '📜' : '📄',
+          badge: isLaw ? '법정 서식' : '서류', group: isLaw ? 'law' : 'menu', pri: isLaw ? 45 : 35,
+          act: { k: 'doc', name: m.name } }));
+      });
+    });
+    /* 3) 법정 서식 36종 — 이름·보존기간·근거까지 검색되게 */
+    (window.LAW_SPECS || []).forEach(function(s){
+      if(!s || !s.name) return;
+      var al = [];
+      if(s.short) al.push(s.short);
+      if(s.basis) al.push(s.basis);
+      items.push(v20Item({ name: s.name, sub: (s.ret || '법정 서식') + (s.basis ? ' · ' + s.basis : ''),
+        ico: '📜', badge: '법정 서식', group: 'law', pri: 50, aliases: al,
+        act: { k: 'doc', name: s.name } }));
+    });
+    /* 4) 자주 쓰는 문서·업무 18개 */
+    $$('#homeDock .dock-item').forEach(function(b, i){
+      var lab = b.querySelector('.dock-label');
+      var nm = String((lab ? lab.textContent : b.textContent) || '').replace(/\s+/g, ' ').trim();
+      if(!nm) return;
+      items.push(v20Item({ name: nm, sub: '자주 쓰는 문서 · 업무', ico: '⚡', badge: '바로가기', group: 'menu', pri: 70,
+        act: { k: 'dock', i: i } }));
+    });
+    /* 5) 평가제 참고자료 — 제목·영역·본문 질문 */
+    var recs = [];
+    try{ recs = (window.V19 && window.V19.records) ? window.V19.records() : []; }catch(e){ recs = []; }
+    (Array.isArray(recs) ? recs : []).forEach(function(r){
+      if(!r) return;
+      items.push(v20Item({ name: r.title || '평가제 참고자료', sub: '평가제 · ' + (r.area || '기타'),
+        ico: '📋', badge: '평가제', group: 'eval', pri: 65, key: String(r.id || ''),
+        aliases: [r.area || '', r.body || ''],
+        act: { k: 'eval', id: String(r.id || '') } }));
+    });
+
+    /* 같은 이름은 한 번만 — 그룹 안에서 우선순위가 높은 쪽(바로가기 > 메뉴 > 법정 서식 > 서류)을 남긴다 */
+    var best = Object.create(null), out = [];
+    items.sort(function(a, b){ return b.pri - a.pri; });
+    items.forEach(function(it){
+      var k = it.group + '|' + v20Flat(it.name);
+      if(best[k]){
+        best[k].aliases = v20Uniq(best[k].aliases.concat(it.aliases));
+        var h = v20Norm([best[k].name, best[k].sub || '', best[k].aliases.join(' ')].join(' '));
+        best[k].hay = h; best[k].cho = v20ChoHay(h);
+        return;
+      }
+      best[k] = it; out.push(it);
+    });
+    return out;
+  }
+
+  /* 학부모 화면 검색 — 학부모 화면에 실제로 있는 것만 */
+  function v20BuildParent(){
+    var items = [];
+    items.push(v20Item({ name: '아동 등·하원 시 안전 인계 안내', sub: '학부모 공지', ico: '📢', badge: '공지',
+      group: 'parent', pri: 60, aliases: ['안전 인계','하원 인계','등하원','귀가동의','안전'],
+      act: { k: 'goto', v: 'parent:sec-notice' } }));
+    items.push(v20Item({ name: '공지 · 가정통신문', sub: '학부모 화면', ico: '📢', badge: '학부모',
+      group: 'parent', pri: 50, aliases: ['공지','가정통신문','통신문','안내'],
+      act: { k: 'goto', v: 'parent:sec-notice' } }));
+    items.push(v20Item({ name: '이달의 행사표', sub: '학부모 화면', ico: '📆', badge: '학부모',
+      group: 'parent', pri: 50, aliases: ['행사','행사표','일정','달력'],
+      act: { k: 'goto', v: 'parent:sec-events' } }));
+    items.push(v20Item({ name: '초곡샬레 운영안내', sub: '학부모 화면', ico: '📖', badge: '학부모',
+      group: 'parent', pri: 50, aliases: ['운영안내','운영','보육시간','연장보육','특별활동','급식'],
+      act: { k: 'goto', v: 'parent:sec-guide' } }));
+    /* 공지사항 중 전체 대상만 — 반별 공지는 학부모 화면에서 보이지 않는다 */
+    v20NoticeRows().filter(function(r){ return !r.target || r.target === '전체'; }).forEach(function(r){
+      items.push(v20Item({ name: r.title, sub: '공지사항 · ' + r.date, ico: '📢', badge: '공지',
+        group: 'parent', pri: 55, aliases: ['공지', r.body || ''],
+        act: { k: 'goto', v: 'parent:sec-notice' } }));
+    });
+    return items;
+  }
+
+  function v20IndexAll(){
+    if(!v20All) v20All = v20BuildAll();
+    return v20All;
+  }
+  function v20Index(scope){ return scope === 'parent' ? v20BuildParent() : v20IndexAll(); }
+
+  /* ---------- 2차 — 공지 · 알림장 · 물품 ---------- */
+  function v20NoticeRows(){
+    var out = [];
+    try{
+      var n = document.getElementById('NOTICE_2026');
+      var d = n ? JSON.parse(n.textContent) : null;
+      (d && d.rows ? d.rows : []).forEach(function(r){
+        out.push({ date: String(r[0] || ''), target: String(r[1] || '전체'), author: String(r[2] || ''),
+          title: String(r[3] || ''), body: String(r[4] || '') });
+      });
+    }catch(e){}
+    var mine = lsGet('chogok.notice.v3', []);
+    if(Array.isArray(mine)) mine.forEach(function(r){
+      if(!r) return;
+      out.push({ date: String(r.date || ''), target: String(r.target || '전체'), author: String(r.author || ''),
+        title: String(r.title || ''), body: String(r.body || '') });
+    });
+    return out;
+  }
+  function v20NotebookRows(){
+    var a = lsGet('chogok.notebook.v2', []);
+    return Array.isArray(a) ? a : [];
+  }
+  function v20LifeText(life){
+    if(!life || typeof life !== 'object') return '';
+    return Object.keys(life).map(function(k){ var v = life[k]; return Array.isArray(v) ? v.join(' ') : String(v == null ? '' : v); }).join(' ');
+  }
+  function v20LedgerRows(){
+    if(typeof window.__seedLedger === 'function' && typeof window.__LEDGER_ITEMS !== 'function'){
+      try{ window.__seedLedger(); }catch(e){}
+    }
+    if(typeof window.__LEDGER_ITEMS === 'function'){
+      try{ var v = window.__LEDGER_ITEMS(); if(Array.isArray(v)) return v; }catch(e){}
+    }
+    var s = lsGet('chogok.ledger.v2', []);
+    return Array.isArray(s) ? s : [];
+  }
+  function v20Tokens(q){
+    var n = v20Norm(q);
+    return n ? n.split(' ') : [];
+  }
+  function v20HitHay(hay, toks){
+    if(!toks.length) return true;
+    var cho = null;
+    for(var i = 0; i < toks.length; i++){
+      var t = toks[i];
+      if(v20IsCho(t)){
+        if(cho === null) cho = v20ChoHay(hay);
+        if(cho.indexOf(t) < 0) return false;
+      }else if(hay.indexOf(t) < 0) return false;
+    }
+    return true;
+  }
+  function v20Counts(q, scope){
+    var toks = v20Tokens(q);
+    if(!toks.length) return { notice: 0, notebook: 0, ledger: 0 };
+    var notice = 0;
+    if(scope !== 'parent'){
+      notice = v20NoticeRows().filter(function(r){
+        return v20HitHay(v20Norm([r.title, r.body, r.author, r.target, r.date].join(' ')), toks);
+      }).length;
+    }else{
+      notice = v20NoticeRows().filter(function(r){
+        if(r.target && r.target !== '전체') return false;
+        return v20HitHay(v20Norm([r.title, r.body, r.author, r.target, r.date].join(' ')), toks);
+      }).length;
+    }
+    /* 학부모 화면에는 알림장·물품대장이 없으므로 세지 않는다 */
+    if(scope === 'parent') return { notice: notice, notebook: 0, ledger: 0 };
+    var notebook = v20NotebookRows().filter(function(n){
+      if(!n) return false;
+      return v20HitHay(v20Norm([n.title, n.body, n.cls, n.child, n.who, v20LifeText(n.life), n.date].join(' ')), toks);
+    }).length;
+    var ledger = v20LedgerRows().filter(function(x){
+      if(!x) return false;
+      return v20HitHay(v20Norm([x.n, x.l, x.loc, x.m, x.s, x.memo, x.d].join(' ')), toks);
+    }).length;
+    return { notice: notice, notebook: notebook, ledger: ledger };
+  }
+
+  function v20Score(it, q){
+    var qn = v20Norm(q), qf = v20Flat(q);
+    var n = v20Norm(it.name), nf = v20Flat(it.name);
+    if(!qn) return 0;
+    if(n === qn) return 100;
+    if(nf === qf) return 96;
+    var best = 0;
+    it.aliases.forEach(function(a){
+      var an = v20Norm(a), af = v20Flat(a);
+      if(!an) return;
+      if(an === qn || af === qf) best = Math.max(best, 92);
+      else if(an.indexOf(qn) >= 0) best = Math.max(best, 74);
+      else if(qf && af.indexOf(qf) >= 0) best = Math.max(best, 68);
+    });
+    if(n.indexOf(qn) === 0) return Math.max(best, 88);
+    if(n.indexOf(qn) >= 0) return Math.max(best, 80);
+    if(v20IsCho(q) && it.cho.indexOf(qf) >= 0) best = Math.max(best, 48);
+    if(it.hay.indexOf(qn) >= 0) best = Math.max(best, 40);
+    return best;
+  }
+
+  function v20Search(q, scope){
+    var items = v20Index(scope || 'all');
+    var toks = v20Tokens(q);
+    if(!toks.length) return { items: [], counts: { notice: 0, notebook: 0, ledger: 0 }, total: 0 };
+    var hits = items.filter(function(it){ return v20HitHay(it.hay, toks); });
+    hits.forEach(function(it){ it._s = v20Score(it, q) + (it.pri / 1000); });
+    hits.sort(function(a, b){
+      if(b._s !== a._s) return b._s - a._s;
+      return String(a.name).localeCompare(String(b.name), 'ko');
+    });
+    var counts = v20Counts(q, scope || 'all');
+    return { items: hits, counts: counts, total: hits.length };
+  }
+
+  /* ---------- 최근 검색어 ---------- */
+  function v20Recent(){
+    var a = lsGet(V20_KEY, []);
+    if(!Array.isArray(a)) return [];
+    return a.filter(function(x){ return typeof x === 'string' && x; }).slice(0, V20_MAX_RECENT);
+  }
+  function v20PrivateQ(q){
+    var s = String(q || '');
+    if(s.length > 40) return true;
+    if(/01[016789][-\s]?\d{3,4}[-\s]?\d{4}/.test(s)) return true;
+    if(/\d{6}[-\s]?[1-4]\d{6}/.test(s)) return true;
+    if(/[\w.+-]+@[\w-]+\.[\w.-]+/.test(s)) return true;
+    return false;
+  }
+  function v20PushRecent(q){
+    var s = v20Norm(q);
+    if(!s) return;
+    /* 공개 샘플 — 이름·연락처로 보이는 검색어는 기기에 남기지 않는다 */
+    if(v20PrivateQ(s)) return;
+    var a = v20Recent().filter(function(x){ return x !== s; });
+    a.unshift(s);
+    lsSet(V20_KEY, a.slice(0, V20_MAX_RECENT));
+  }
+  function v20ClearRecent(){ lsSet(V20_KEY, []); }
+
+  /* ---------- 이동 ---------- */
+  function v20ClosePanels(){
+    v20Instances.forEach(function(api){ api.close(); });
+  }
+  function v20GoSideGroup(g){
+    var box = document.querySelector('#sideNav .side-group[data-g="' + g + '"]');
+    if(!box) return;
+    var head = box.querySelector('.side-group-head');
+    if(head) head.click();
+    var first = box.querySelector('.side-item.sub');
+    if(first) first.click();
+  }
+  function v20GoSide(g, i){
+    var b = document.querySelector('#sideNav .side-item.sub[data-gi="' + g + '"][data-i="' + i + '"]');
+    if(b){ b.click(); return true; }
+    return false;
+  }
+  function v20GoDoc(name){
+    if(window.__goto) window.__goto('teacher:sec-docs');
+    else { var t = document.getElementById('tab-teacher'); if(t) t.click(); }
+    setTimeout(function(){
+      try{ if(window.DOCS_A4 && window.DOCS_A4.openName) window.DOCS_A4.openName(name); }catch(e){}
+      var sec = document.getElementById('sec-docs');
+      if(sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
+  }
+  function v20GoCat(cid){
+    if(window.__goto) window.__goto('teacher:sec-docs');
+    setTimeout(function(){
+      var b = document.querySelector('#docsTabs [data-cat="' + cid + '"]');
+      if(b) b.click();
+      var sec = document.getElementById('sec-docs');
+      if(sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
+  }
+  function v20GoDock(i){
+    var b = document.querySelectorAll('#homeDock .dock-item')[i];
+    if(b) b.click();
+  }
+  function v20GoEval(id){
+    if(typeof window.__openEvalRefId === 'function') window.__openEvalRefId(id);
+    else if(typeof window.__openEvalRef === 'function') window.__openEvalRef();
+  }
+  function v20OpenCount(kind, q){
+    var modalKey = kind === 'notice' ? 'notice' : kind === 'notebook' ? 'notebook' : 'ledger';
+    var inputId = kind === 'notice' ? 'ntQ' : kind === 'notebook' ? 'nbQ' : 'lgSearch';
+    var goId = kind === 'notice' ? 'ntQGo' : kind === 'notebook' ? 'nbQGo' : 'lgGo';
+    try{ if(window.__openModal) window.__openModal(modalKey); }catch(e){}
+    setTimeout(function(){
+      var el = document.getElementById(inputId);
+      if(!el) return;
+      el.value = q;
+      try{ el.dispatchEvent(new Event('input', { bubbles: true })); }catch(e){}
+      var go = document.getElementById(goId);
+      if(go) go.click();
+      else {
+        try{ el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', keyCode: 13, bubbles: true })); }catch(e){}
+      }
+      try{ el.blur(); }catch(e){}
+    }, 280);
+  }
+  function v20RunItem(it){
+    if(!it || !it.act) return;
+    var a = it.act;
+    v20ClosePanels();
+    if(a.k === 'side'){ v20GoSide(a.g, a.i); return; }
+    if(a.k === 'sidegroup'){ v20GoSideGroup(a.g); return; }
+    if(a.k === 'cat'){ v20GoCat(a.c); return; }
+    if(a.k === 'doc'){ v20GoDoc(a.name); return; }
+    if(a.k === 'dock'){ v20GoDock(a.i); return; }
+    if(a.k === 'eval'){ v20GoEval(a.id); return; }
+    if(a.k === 'goto'){ if(window.__goto) window.__goto(a.v); return; }
+  }
+
+  /* ---------- 화면 ---------- */
+  function v20PanelHTML(api, q, res){
+    var h = '';
+    if(!q){
+      var recents = v20Recent();
+      var rdocs = recArr();
+      h += '<div class="v20-prow"><span class="v20-plabel">🕒 최근 검색어</span>'
+        + (recents.length
+          ? '<span class="v20-chips">' + recents.map(function(t, i){
+              return '<button type="button" class="v20-chip" data-v20-rq="' + i + '">' + esc(t) + '</button>';
+            }).join('') + '</span><button type="button" class="v20-mini" data-v20="clearrecent">지우기</button>'
+          : '<span class="v20-hint">아직 없습니다 · 아래 예시를 눌러 보세요</span>') + '</div>';
+      h += '<div class="v20-prow"><span class="v20-plabel">🕒 최근 연 서식</span>'
+        + (rdocs.length
+          ? '<span class="v20-chips">' + rdocs.slice(0, 5).map(function(n, i){
+              return '<button type="button" class="v20-chip" data-v20-rd="' + i + '">' + esc(n) + '</button>';
+            }).join('') + '</span>'
+          : '<span class="v20-hint">서류를 열면 여기에 남습니다</span>') + '</div>';
+      h += '<div class="v20-prow"><span class="v20-plabel">예시</span><span class="v20-chips">'
+        + ['출근부','휴가원','ㅊㅌㄱㅂ','안전점검','김장'].map(function(t){
+            return '<button type="button" class="v20-chip ghost" data-v20-ex="' + esc(t) + '">' + esc(t) + '</button>';
+          }).join('') + '</span></div>';
+      return h;
+    }
+    var items = res.items || [], counts = res.counts || { notice: 0, notebook: 0, ledger: 0 };
+    var MENU_CAP = 12;
+    if(!items.length && !counts.notice && !counts.notebook && !counts.ledger){
+      return '<div class="v20-empty"><span>‘<b>' + esc(q) + '</b>’ 찾는 항목이 없어요</span>'
+        + '<span class="v20-hint">다른 낱말·초성(ㅊㅌㄱㅂ)으로 찾거나 검색을 지워 보세요.</span>'
+        + '<button type="button" class="btn ghost v20-reset" data-v20="reset">검색 초기화</button></div>';
+    }
+    if(items.length){
+      h += '<div class="v20-sec"><div class="v20-sec-h">메뉴 · 서식 <b>' + items.length + '</b></div>';
+      h += items.slice(0, MENU_CAP).map(function(it, i){
+        return '<button type="button" class="v20-r" data-v20-i="' + i + '">'
+          + '<span class="v20-r-ico" aria-hidden="true">' + esc(it.ico) + '</span>'
+          + '<span class="v20-r-t"><b>' + esc(it.name) + '</b><span>' + esc(it.sub) + '</span></span>'
+          + (it.badge ? '<span class="v20-r-badge">' + esc(it.badge) + '</span>' : '') + '</button>';
+      }).join('');
+      if(items.length > MENU_CAP) h += '<div class="v20-more">‘' + esc(q) + '’ 결과 ' + items.length + '건 중 ' + MENU_CAP + '건만 보여 줍니다</div>';
+      h += '</div>';
+    }
+    if(api.scope === 'all'){
+      h += '<div class="v20-sec"><div class="v20-sec-h">공지 · 알림장 · 물품</div>'
+        + '<div class="v20-counts">공지 ' + counts.notice + '건 · 알림장 ' + counts.notebook + '건 · 물품 ' + counts.ledger + '건</div>'
+        + '<button type="button" class="v20-r" data-v20-c="notice"' + (counts.notice ? '' : ' disabled') + '>'
+        +   '<span class="v20-r-ico" aria-hidden="true">📢</span><span class="v20-r-t"><b>공지사항</b><span>같은 검색어로 공지 화면에서 찾기</span></span><span class="v20-r-badge">' + counts.notice + '건</span></button>'
+        + '<button type="button" class="v20-r" data-v20-c="notebook"' + (counts.notebook ? '' : ' disabled') + '>'
+        +   '<span class="v20-r-ico" aria-hidden="true">📝</span><span class="v20-r-t"><b>알림장</b><span>같은 검색어로 알림장 화면에서 찾기</span></span><span class="v20-r-badge">' + counts.notebook + '건</span></button>'
+        + '<button type="button" class="v20-r" data-v20-c="ledger"' + (counts.ledger ? '' : ' disabled') + '>'
+        +   '<span class="v20-r-ico" aria-hidden="true">📦</span><span class="v20-r-t"><b>물품대장</b><span>같은 검색어로 물품대장 화면에서 찾기</span></span><span class="v20-r-badge">' + counts.ledger + '건</span></button>'
+        + '</div>';
+    }else{
+      h += '<div class="v20-sec"><div class="v20-sec-h">공지</div>'
+        + '<div class="v20-counts">공지 ' + counts.notice + '건</div>'
+        + '<button type="button" class="v20-r" data-v20-c="notice"' + (counts.notice ? '' : ' disabled') + '>'
+        +   '<span class="v20-r-ico" aria-hidden="true">📢</span><span class="v20-r-t"><b>공지사항</b><span>학부모 화면에서 보이는 공지만</span></span><span class="v20-r-badge">' + counts.notice + '건</span></button>'
+        + '</div>';
+    }
+    return h;
+  }
+
+  function v20Mount(hostId, opts){
+    var host = document.getElementById(hostId);
+    if(!host) return null;
+    opts = opts || {};
+    var scope = opts.scope === 'parent' ? 'parent' : 'all';
+    host.className = 'v20-searchwrap' + (opts.compact ? ' compact' : '');
+    host.innerHTML = '<div class="v20-search kw-search" role="search">'
+      + '<span class="kw-field">'
+      +   '<span class="kw-ico" aria-hidden="true">🔍</span>'
+      +   '<input id="' + hostId + 'Q" type="search" autocomplete="off" enterkeyhint="search" '
+      +     'placeholder="' + esc(opts.placeholder || '메뉴 · 서식 · 초성 검색 (예: ㅊㅌㄱㅂ)') + '" aria-label="통합 검색">'
+      +   '<button type="button" class="kw-clear" id="' + hostId + 'Clear" aria-label="검색어 지우기" title="검색어 지우기" hidden>✕</button>'
+      + '</span>'
+      + '<button type="button" class="kw-go" id="' + hostId + 'Go" aria-label="검색" title="검색 실행">'
+      +   '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.6" fill="none" stroke="currentColor" stroke-width="2"/><line x1="15.7" y1="15.7" x2="20.6" y2="20.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+      + '</button></div>'
+      + '<div class="v20-panel" id="' + hostId + 'Panel" role="region" aria-label="검색 결과" hidden></div>';
+
+    var input = document.getElementById(hostId + 'Q');
+    var clearBtn = document.getElementById(hostId + 'Clear');
+    var goBtn = document.getElementById(hostId + 'Go');
+    var panel = document.getElementById(hostId + 'Panel');
+    var res = { items: [], counts: { notice: 0, notebook: 0, ledger: 0 } };
+    var q = '';
+
+    var api = {
+      scope: scope, input: input, panel: panel,
+      close: function(){ panel.hidden = true; },
+      open: function(){ panel.hidden = false; },
+      value: function(){ return q; }
+    };
+    v20Instances.push(api);
+
+    function syncClear(){ clearBtn.hidden = !v20Norm(input.value); }
+    function render(){
+      q = input.value;
+      res = v20Search(q, scope);
+      panel.innerHTML = v20PanelHTML(api, v20Norm(q), res);
+      syncClear();
+      panel.hidden = false;
+    }
+    function showRecent(){
+      q = input.value;
+      if(v20Norm(q)){ render(); return; }
+      panel.innerHTML = v20PanelHTML(api, '', res);
+      syncClear();
+      panel.hidden = false;
+    }
+    function commit(){
+      var v = v20Norm(input.value);
+      q = input.value;
+      if(!v){ showRecent(); return; }
+      v20PushRecent(v);
+      render();
+      try{ input.blur(); }catch(e){}
+    }
+    function reset(){
+      input.value = ''; q = '';
+      showRecent();
+      try{ input.focus(); }catch(e){}
+    }
+
+    input.addEventListener('input', function(){ render(); });
+    input.addEventListener('search', function(){ render(); });
+    input.addEventListener('focus', function(){ if(!v20Norm(input.value)) showRecent(); });
+    input.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.keyCode === 13){ e.preventDefault(); commit(); }
+      else if(e.key === 'Escape'){ api.close(); }
+    });
+    if(clearBtn) clearBtn.addEventListener('click', function(){ reset(); });
+    if(goBtn) goBtn.addEventListener('click', function(){ commit(); });
+    input.addEventListener('blur', function(){
+      setTimeout(function(){
+        var a = document.activeElement;
+        if(a && (a === input || host.contains(a))) return;
+        api.close();
+      }, 160);
+    });
+    document.addEventListener('click', function(e){
+      if(host.contains(e.target)) return;
+      api.close();
+    }, true);
+
+    panel.addEventListener('click', function(e){
+      var t = e.target.closest ? e.target.closest('button') : null;
+      if(!t) return;
+      if(t.getAttribute('data-v20') === 'reset'){ reset(); return; }
+      if(t.getAttribute('data-v20') === 'clearrecent'){ v20ClearRecent(); showRecent(); return; }
+      var rq = t.getAttribute('data-v20-rq');
+      if(rq != null){ input.value = v20Recent()[Number(rq)] || ''; render(); try{ input.focus(); }catch(err){} return; }
+      var rd = t.getAttribute('data-v20-rd');
+      if(rd != null){ var nm = recArr()[Number(rd)]; api.close(); openDocName(nm); return; }
+      var ex = t.getAttribute('data-v20-ex');
+      if(ex != null){ input.value = ex; render(); try{ input.focus(); }catch(err){} return; }
+      var ci = t.getAttribute('data-v20-i');
+      if(ci != null){ v20RunItem(res.items[Number(ci)]); return; }
+      var ck = t.getAttribute('data-v20-c');
+      if(ck){ v20OpenCount(ck, v20Norm(input.value)); api.close(); return; }
+    });
+
+    syncClear();
+    return api;
+  }
+
+  function v20Init(){
+    try{
+      v20Mount('v20SearchHost', { scope: 'all' });
+      v20Mount('v20ParentSearchHost', { scope: 'parent', compact: true, placeholder: '학부모 화면 검색 (공지 · 운영안내)' });
+    }catch(e){ if(window.__v9errs) window.__v9errs.push('v20: ' + e.message); }
+  }
+
+  window.V20 = {
+    key: V20_KEY,
+    init: v20Init,
+    index: function(scope){ return v20Index(scope || 'all'); },
+    search: v20Search,
+    counts: v20Counts,
+    open: v20RunItem,
+    openCount: v20OpenCount,
+    recent: v20Recent,
+    pushRecent: v20PushRecent,
+    clearRecent: v20ClearRecent,
+    norm: v20Norm,
+    cho: v20ChoHay,
+    isCho: v20IsCho,
+    aliases: V20_ALIAS,
+    invalidate: function(){ v20All = null; }
+  };
 
   /* ============================================================
      시작
@@ -13958,6 +14669,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     try{ Store.pinMigrate(); }catch(e){}
     buildHome();
     wireDocs();
+    /* v20 — 원 홈 통합 검색(검색창·최근 검색어·학부모 화면 검색) */
+    try{ v20Init(); }catch(e){ if(window.__v9errs) window.__v9errs.push('v20 init: ' + e.message); }
     var mb = document.getElementById('modalBody');
     if(mb){
       new MutationObserver(function(){ decorateModal(); }).observe(mb, { childList:true, subtree:true });
