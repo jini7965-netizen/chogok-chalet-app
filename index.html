@@ -966,7 +966,7 @@ a{color:inherit}
 /* ================= v25 — 신청·동의서 · 안심승하차 · 귀가동의서 · 입소서류 · 통합 점검표 ================= */
 #view-home > .v25-shortcut + .org-card{margin-top:16px}
 @media (max-width:520px){#view-home > .v25-shortcut + .org-card{margin-top:13px}}
-.v25-shortcut{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:9px 0 0}
+.v25-shortcut{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:9px 0 0}
 .v25-sc-btn{display:flex;align-items:center;justify-content:center;gap:4px;border:1px solid #DFD7C7;background:#fff;border-radius:12px;padding:9px 4px;cursor:pointer;font-family:inherit;box-shadow:0 8px 18px -20px rgba(36,48,60,.7)}
 .v25-sc-btn b{font-size:11.4px;font-weight:800;color:var(--navy);letter-spacing:-.03em;white-space:nowrap}
 .v25-sc-btn .ico{font-size:13px;line-height:1}
@@ -1063,6 +1063,27 @@ a{color:inherit}
 .v25-a4 .foot{margin-top:16px;text-align:center;font-size:10.4px;color:#3A4149;line-height:1.9}
 .v25-a4 .foot b{display:block;font-size:12px;margin-top:6px;color:#1E262E}
 .v25-a4 .meta{font-size:10px;color:#4A5057;margin:2px 0 8px}
+.v25-usage{background:#fff;border:1px solid var(--line);border-radius:13px;padding:10px 12px;margin:0 0 10px}
+.v25-usage-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.v25-usage-h b{font-size:11.6px;font-weight:800;color:var(--navy)}
+.v25-usage-h span{font-size:10.8px;font-weight:800;color:var(--muted-2)}
+.v25-usage-bar{height:6px;border-radius:4px;background:#EDE7DA;overflow:hidden;margin:6px 0 5px}
+.v25-usage-bar i{display:block;height:100%;background:linear-gradient(90deg,#8FA98D,#C96D51);border-radius:4px}
+.v25-usage-n{font-size:10.2px;font-weight:700;color:var(--muted-2);line-height:1.5}
+.v25-issues{background:#FDF3EC;border:1px solid #EDD2C6;border-radius:13px;padding:11px 13px;margin:10px 0 0;font-size:12px;color:#7C3F2A}
+.v25-issues b{display:block;font-size:12.6px;font-weight:800;margin-bottom:4px;color:#A24E32}
+.v25-issues ul{margin:0;padding-left:16px}
+.v25-issues li{margin:2px 0;line-height:1.5}
+.v25-a4-sub{font-size:11.4px;line-height:1.65;color:#4A5057;margin:2px 0 8px;background:#FBF8F2;border:1px solid var(--line-soft);border-radius:10px;padding:8px 10px}
+.v25-print-sheet{width:186mm;min-height:0;border:0;border-radius:0;box-shadow:none;padding:0;font-size:9.6pt;line-height:1.5}
+@media print{
+  body.print-a4 #a4Print .v25-print-sheet{border:0;box-shadow:none;padding:0;width:auto}
+  .v25-print-sheet h3{break-after:avoid;page-break-after:avoid}
+  .v25-print-sheet .q,.v25-print-sheet .box,.v25-print-sheet .meta,.v25-print-sheet .opts,
+  .v25-print-sheet .foot,.v25-print-sheet tr,.v25-print-sheet .intro{break-inside:avoid;page-break-inside:avoid}
+  .v25-print-sheet table{break-inside:auto;page-break-inside:auto}
+  .v25-print-sheet .opts{display:flex}
+}
 .v25-sig{border:1px dashed #CFC7B8;border-radius:11px;background:#fff;position:relative;overflow:hidden}
 .v25-sig canvas{display:block;width:100%;height:130px;touch-action:none;cursor:crosshair}
 .v25-sig .ph{position:absolute;inset:0;display:grid;place-items:center;font-size:11px;font-weight:700;color:#B9B2A4;pointer-events:none}
@@ -1098,6 +1119,20 @@ a{color:inherit}
 .v25-runcard .st{display:inline-flex;font-size:9.6px;font-weight:800;background:rgba(255,255,255,.24);padding:3px 9px;border-radius:8px;letter-spacing:-.01em}
 .v25-runcard .tt{display:block;font-size:15.5px;font-weight:800;margin-top:7px;letter-spacing:-.03em;line-height:1.3}
 .v25-runcard .ar{font-size:20px;opacity:.85}
+.v25-runcard .rc-out{display:block;font-size:10.4px;font-weight:800;opacity:.92;margin-top:4px;letter-spacing:-.01em}
+.v25-bus-state{display:inline-flex;font-size:10.4px;font-weight:800;padding:4px 10px;border-radius:9px;background:var(--sage-soft);color:var(--sage-deep);margin-top:5px}
+.v25-bus-state.run{background:#FBEBDD;color:#B4693A}
+.v25-bus-state.done{background:#E7EFE4;color:#4E7250}
+.v25-bus-state.off{background:#EFEBE3;color:#8A8478}
+.v25-bus-counts{display:flex;justify-content:center;gap:14px;margin-top:8px;font-size:11.6px;font-weight:800;color:var(--muted)}
+.v25-bus-counts b{color:var(--navy);font-size:13px}
+.v25-two{display:flex;gap:5px;flex:none}
+.v25-brow .tk span{font-size:8.6px;font-weight:800;line-height:1;margin-top:1px}
+.v25-brow .tk.out{background:#F3F6FA;border-color:#D9E2EC;color:#5C7488}
+.v25-brow .tk.out[aria-pressed="true"]{background:#5C7A94;border-color:#5C7A94;color:#fff}
+.v25-brow .tk[aria-disabled="true"]{opacity:.45}
+.v25-tinput{border:1px solid #E2DBCE;border-radius:9px;background:#fff;font-family:inherit;font-size:13px;font-weight:800;color:var(--navy);padding:6px 8px;width:106px}
+.v25-rtdel{background:none;border:0;font-family:inherit;font-size:10.4px;font-weight:800;color:#C0563E;cursor:pointer}
 .v25-runhead{background:linear-gradient(135deg,#8CC7B1,#6BB49B);border-radius:15px;padding:18px 14px;text-align:center;color:#fff;margin-bottom:12px}
 .v25-runhead.run{background:linear-gradient(135deg,#E3AC7C,#D2915E)}
 .v25-runhead.done{background:linear-gradient(135deg,#A9BDAC,#8AA68F)}
@@ -3429,7 +3464,6 @@ body.print-a4.a4-preview #a4Print{display:block!important}
       <div class="v25-shortcut" id="v25Shortcut">
         <button class="v25-sc-btn" type="button" data-v25open="consent"><span class="ico" aria-hidden="true">📝</span><b>신청·동의서</b></button>
         <button class="v25-sc-btn" type="button" data-v25open="adm"><span class="ico" aria-hidden="true">📁</span><b>입소서류</b></button>
-        <button class="v25-sc-btn" type="button" data-v25open="check"><span class="ico" aria-hidden="true">✅</span><b>통합 점검표</b></button>
       </div>
 
       <div class="org-card">
@@ -4427,7 +4461,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     {id:'food',     label:'식자재 검수일지', tone:'sage', ico:ICONS.food},
     {id:'docs',     label:'교직원 문서',   tone:'navy',  ico:ICONS.docs},
     {id:'ledger',   label:'물품대장',      tone:'navy',  ico:ICONS.ledger},
-    {id:'safety',   label:'일일 안전점검', tone:'terra', ico:ICONS.safety, act:'goto', target:'teacher:sec-check'},
+    {id:'safety',   label:'통합안전점검표', tone:'terra', ico:ICONS.safety, act:'v25', v:'checklist'},
     {id:'attstaff', label:'교사출퇴근부',   tone:'sage',  ico:ICONS.attstaff, act:'goto', target:'teacher:sec-att'},
     {id:'evalref', label:'평가제 참고자료', tone:'navy', ico:ICONS.evalref, act:'evalref'}
   ];
@@ -4437,7 +4471,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     wrap.innerHTML = FEATURES.map(function(f){
       var attr = f.act === 'goto' ? ' data-goto="'+f.target+'"'
         : (f.act === 'evalref' ? ' data-evalref="1"'
-        : (f.act === 'eduplan' ? ' data-eduplan="1"' : ' data-feature="'+f.id+'"'));
+        : (f.act === 'eduplan' ? ' data-eduplan="1"'
+        : (f.act === 'v25' ? ' data-v25open="'+f.v+'"' : ' data-feature="'+f.id+'"')));
       return '<button class="dock-item" type="button"'+attr+' data-tone="'+f.tone+'" title="'+f.label+'">'
         + '<span class="dock-ico" aria-hidden="true">'+f.ico+'</span>'
         + '<span class="dock-label">'+f.label+'</span>'
@@ -4448,6 +4483,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         if(b.dataset.goto) goto(b.dataset.goto);
         else if(b.dataset.evalref){ if(typeof window.__openEvalRef === 'function') window.__openEvalRef(); }
         else if(b.dataset.eduplan){ if(typeof window.__openEduPlan === 'function') window.__openEduPlan(); }
+        else if(b.dataset.v25open){ if(window.V25) window.V25.open(b.dataset.v25open); }
         else openModal(b.dataset.feature);
       });
     });
@@ -8500,8 +8536,13 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         c.push(x.n+' 현원 '+x.now+' · 출석 '+x.att+' · 결석 '+x.abs+(x.note ? ' · '+x.note : ''));
       });
     }
+    /* v25 메모 23 — 운영일지에는 아동 이름만 (보호자·관계·시간·메모는 귀가동의확인대장에 그대로) */
+    var seenPk = {};
     (a.pickup.rows||[]).forEach(function(r){
-      p.push(r.nm+' → '+(r.who||'-')+(r.rel ? '('+r.rel+')' : '')+(r.time ? ' '+r.time : '')+(r.note ? ' · '+r.note : ''));
+      var nmp = String(r.nm || '').replace(/\s+/g, ' ').trim();
+      if(!nmp || seenPk[nmp]) return;
+      seenPk[nmp] = 1;
+      p.push(nmp);
     });
     (a.staff.rows||[]).forEach(function(r){
       s.push(r.name+' '+[r.in ? '출근 '+r.in : '', r.out ? '퇴근 '+r.out : '',
@@ -15971,6 +16012,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     '사진앨범': ['사진','앨범','사진앨범'],
     '평가제 참고자료': ['평가제','평가지표','면담','면담질문','평가'],
     '일일 안전점검': ['안전','점검','안전점검','일일점검'],
+    '통합안전점검표': ['통합안전점검','통합 안전점검표','통합 점검표','통합점검','안전점검','안전','점검','점검표','일일 안전점검','일일점검'],
     '교직원 문서': ['서류','문서','교직원서류'],
     '학부모 상담예약': ['상담','면담','상담예약'],
     '차량 탑승체크': ['차량','버스','탑승','통학'],
@@ -18052,6 +18094,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     return dateKey(d) + 'T' + two(d.getHours()) + ':' + two(d.getMinutes()) + ':' + two(d.getSeconds());
   }
   function parseYMD(s){ var p = String(s || '').split('-'); return p.length === 3 ? new Date(+p[0], +p[1] - 1, +p[2]) : null; }
+  function hhmm(){ var d = new Date(); return two(d.getHours()) + ':' + two(d.getMinutes()); }
   function addDays(s, n){
     var d = parseYMD(s); if(!d) return s;
     d.setDate(d.getDate() + n);
@@ -18081,6 +18124,110 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   function arrOf(key){
     var v = Store.load(key, null);
     return Array.isArray(v) ? v.filter(function(r){ return r && typeof r === 'object'; }) : [];
+  }
+
+  /* ---------------- 저장 — 실패하면 성공 표시를 하지 않는다 ---------------- */
+  var SAVE_FAIL_MSG = '저장 공간이 부족합니다. 지난 사진이나 첨부 파일을 줄여 주세요.';
+  function v25Save(key, val, quiet){
+    var ok = false;
+    try{ ok = !!Store.save(key, val); }catch(e){ ok = false; }
+    if(!ok && !quiet) toast(SAVE_FAIL_MSG);
+    return ok;
+  }
+  function bytesOfText(s){ return Math.round(String(s || '').length * 3 / 4); }
+  function fmtBytes(n){
+    var v = Number(n) || 0;
+    if(v < 1024) return v + 'B';
+    if(v < 1048576) return Math.round(v / 1024) + 'KB';
+    return (Math.round(v / 104857.6) / 10).toFixed(1) + 'MB';
+  }
+  var STORAGE_QUOTA = 5 * 1024 * 1024;   /* 이 브라우저 저장소 한 곳에 두는 기준 용량 */
+  function storageUsage(){
+    var used = 0, n = 0;
+    try{
+      Store.keys().forEach(function(k){
+        var s = Store.raw(k);
+        if(typeof s === 'string'){ used += bytesOfText(s); n++; }
+      });
+    }catch(e){}
+    return { used:used, quota:STORAGE_QUOTA, pct:Math.min(100, Math.round(used / STORAGE_QUOTA * 100)), keys:n };
+  }
+  function storageBar(){
+    var u = storageUsage();
+    return '<div class="v25-usage" data-store-usage="' + u.used + '">'
+      + '<div class="v25-usage-h"><b>저장공간 사용량</b><span>' + fmtBytes(u.used) + ' / 5MB · ' + u.pct + '%</span></div>'
+      + '<div class="v25-usage-bar"><i style="width:' + u.pct + '%"></i></div>'
+      + '<div class="v25-usage-n">사진은 긴 변 1280px로 자동 줄여(JPEG) 저장하고, 문서(PDF·HWP)는 파일당 1MB 이하로 올려 주세요.</div>'
+      + '</div>';
+  }
+
+  /* ---------------- 첨부 파일 — 사진 자동 압축 · 문서 1MB ---------------- */
+  var ADM_LONG = 1280, ADM_Q = 0.78, ADM_MAX_FILE = 1024 * 1024;
+  function admReadAs(file){
+    return new Promise(function(resolve, reject){
+      try{
+        var fr = new FileReader();
+        fr.onload = function(){ resolve({ name:String(file.name || '파일'), type:String(file.type || ''), size:bytesOfText(fr.result), data:String(fr.result || ''), compressed:false }); };
+        fr.onerror = function(){ reject(new Error('read')); };
+        fr.readAsDataURL(file);
+      }catch(e){ reject(e); }
+    });
+  }
+  function admCompress(file){
+    return new Promise(function(resolve, reject){
+      var url = '';
+      try{ url = URL.createObjectURL(file); }catch(e){ reject(e); return; }
+      var img = new Image(), done = false;
+      function stop(){ if(url){ try{ URL.revokeObjectURL(url); }catch(e){} url = ''; } }
+      img.onload = function(){
+        if(done) return; done = true;
+        try{
+          var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+          if(!w || !h){ stop(); reject(new Error('image')); return; }
+          var sc = Math.min(1, ADM_LONG / Math.max(w, h));
+          var cw = Math.max(1, Math.round(w * sc)), ch = Math.max(1, Math.round(h * sc));
+          var cv = document.createElement('canvas');
+          cv.width = cw; cv.height = ch;
+          var cx = cv.getContext('2d');
+          cx.fillStyle = '#FFFFFF'; cx.fillRect(0, 0, cw, ch);
+          cx.drawImage(img, 0, 0, cw, ch);
+          var out = cv.toDataURL('image/jpeg', ADM_Q);
+          stop();
+          if(!out || out.indexOf('data:image/jpeg') !== 0){ reject(new Error('image')); return; }
+          resolve({ name:String(file.name || '사진'), type:'image/jpeg', size:bytesOfText(out), data:out, compressed:true, w:cw, h:ch });
+        }catch(e){ stop(); reject(e); }
+      };
+      img.onerror = function(){ if(done) return; done = true; stop(); reject(new Error('image')); };
+      img.src = url;
+    });
+  }
+  function admPrepareFile(file){
+    var type = String(file.type || '');
+    var isImg = /^image\//.test(type) && type !== 'image/svg+xml';
+    if(!isImg && (Number(file.size) || 0) > ADM_MAX_FILE) return Promise.resolve({ error:'size' });
+    if(!isImg) return admReadAs(file);
+    return admCompress(file).catch(function(){ return admReadAs(file); });
+  }
+
+  /* ---------------- A4 인쇄 — 미리보기 그대로 종이에 ---------------- */
+  function v25PrintA4(html){
+    var area = document.getElementById('a4Print');
+    if(!area){ area = document.createElement('div'); area.id = 'a4Print'; document.body.appendChild(area); }
+    area.innerHTML = html;
+    var sheet = area.querySelector('.v25-a4');
+    if(sheet) sheet.classList.add('v25-print-sheet');
+    document.body.classList.add('print-a4');
+    document.body.classList.remove('a4-preview');
+    var cleaned = false;
+    function clearNow(){
+      if(cleaned) return; cleaned = true;
+      document.body.classList.remove('print-a4');
+      area.innerHTML = '';
+    }
+    function done(){ setTimeout(clearNow, 600); }
+    window.addEventListener('afterprint', done, {once:true});
+    setTimeout(function(){ try{ window.print(); }catch(e){} setTimeout(clearNow, 1800); }, 140);
+    return true;
   }
 
   /* ---------------- 반 · 원아 (공통 반 목록 연동) ---------------- */
@@ -18332,7 +18479,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var ed = formEdits();
     ed[f.id] = { title:f.title, intro:f.intro.slice(), meta:f.meta.map(function(m){ return { k:m.k, l:m.l, v:m.v }; }),
                  blocks:f.blocks.map(function(b){ return cloneBlock(b); }), at:nowIso() };
-    Store.save(K.FORM, ed);
+    return v25Save(K.FORM, ed);
   }
 
   /* ---------- 서식 미리보기(A4 모양) ---------- */
@@ -18390,7 +18537,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var hit = false;
     for(var i = 0; i < a.length; i++){ if(a[i].id === r.id){ a[i] = r; hit = true; break; } }
     if(!hit) a.unshift(r);
-    Store.save(K.REQ, a);
+    return v25Save(K.REQ, a);
   }
   function submitted(r){
     return (r.targets || []).filter(function(t){ return !!(r.answers && r.answers[t.name]); }).length;
@@ -18472,18 +18619,21 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   function viewConsentPreview(arg){
     var f = formById(arg && arg.id);
     if(!f) return { title:'서식', emo:'📄', html:'<div class="v25-empty">서식을 찾을 수 없습니다.</div>' };
+    var sheet = formPageHTML(f, true);
     return {
       title:'미리보기', emo:'📄', sub:'추천 서식 · 사용하기를 누르면 편집합니다',
       html:'<div style="text-align:center;margin:4px 0 10px"><div class="v25-sub" style="color:#6E8A6C;font-weight:800">추천 서식</div>'
         + '<div style="font-size:17px;font-weight:800;color:var(--navy);letter-spacing:-.03em">' + esc(f.title) + '</div></div>'
-        + formPageHTML(f, true),
+        + sheet,
       after:function(body){
         var bar = document.createElement('div');
         bar.className = 'v25-actions';
         bar.innerHTML = '<button class="v25-btn ghost" type="button" data-p-back="1">이전</button>'
+          + '<button class="v25-btn ghost" type="button" data-p-print="1">🖨️ A4 인쇄</button>'
           + '<button class="v25-btn primary" type="button" data-p-use="1">사용하기</button>';
         body.appendChild(bar);
         q('[data-p-back]', bar).addEventListener('click', back);
+        q('[data-p-print]', bar).addEventListener('click', function(){ v25PrintA4(sheet); });
         q('[data-p-use]', bar).addEventListener('click', function(){ cEdit = null; push('consentEdit', { id:f.id }); });
       }
     };
@@ -18492,7 +18642,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   /* ---------- 화면: 서식 편집 + 전송 대상 ---------- */
   var cEdit = null;   /* 현재 편집 중인 사본(한 번만 만든다) */
   function editState(arg){
-    var key = (arg && (arg.draftId || arg.id)) || '';
+    var key = (arg && arg.request) ? ('req:' + arg.request.id) : ((arg && (arg.draftId || arg.id)) || '');
     if(cEdit && cEdit._key === key) return cEdit;
     var f = formById(arg && arg.id);
     if(!f){ f = { id:'', title:'', intro:[], meta:[], blocks:[] }; }
@@ -18501,8 +18651,23 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       title:f.title, intro:f.intro.slice(),
       meta:f.meta.map(function(m){ return { k:m.k, l:m.l, v:m.v }; }),
       blocks:f.blocks.map(function(b){ return cloneBlock(b); }),
-      targets: [], at:nowIso(), due:''
+      targets: [], at:nowIso(), due:'', reqId:'', correct:false
     };
+    if(arg && arg.request){
+      var q0 = arg.request;
+      e.formId = q0.formId || '';
+      e.title = q0.title;
+      e.intro = ((q0.body && q0.body.intro) || []).slice();
+      e.meta = ((q0.body && q0.body.meta) || []).map(function(m){ return { k:m.k, l:m.l, v:m.v }; });
+      e.blocks = ((q0.body && q0.body.blocks) || []).map(function(b){ return cloneBlock(b); });
+      e.targets = (q0.targets || []).map(function(t){ return t.name; });
+      e.reqId = q0.id;
+      if(arg.correct){
+        e.correct = true;
+        e.title = String(q0.title) + ' (정정 안내)';
+        e.intro = ['정정 안내: 앞서 보낸 「' + q0.title + '」의 내용을 아래와 같이 정정합니다. 다시 한 번 확인해 주세요.'].concat(e.intro);
+      }
+    }
     if(arg && arg.draft){
       var d = arg.draft;
       e.draftId = d.id; e.formId = d.formId;
@@ -18515,10 +18680,27 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     cEdit = e;
     return e;
   }
-  function targetList(e){
-    return kids().map(function(k){
+  function targetList(e){    return kids().map(function(k){
       return { name:k.name, cls:k.cls, on: e.targets.indexOf(k.name) !== -1 };
     });
+  }
+  /* 전송 전 점검 — 기본 문구·빈 질문·빈 문단·안 채운 빈칸 (메모26-3) */
+  function sendIssues(e){
+    var out = [];
+    if(!trim(e.title)) out.push('서식 제목이 비어 있습니다');
+    (e.intro || []).forEach(function(p, i){ if(!trim(p)) out.push('안내 문단 ' + (i + 1) + '이(가) 비어 있습니다'); });
+    (e.meta || []).forEach(function(m, i){
+      var v = trim(m.v), l = trim(m.l) || ('빈칸 ' + (i + 1));
+      if(!trim(m.l)) out.push('빈칸 ' + (i + 1) + '의 항목 이름이 비어 있습니다');
+      if(!v) out.push('빈칸 「' + l + '」을(를) 채우지 않았습니다');
+      else if(v.indexOf('○') >= 0) out.push('빈칸 「' + l + '」에 ○ 자리표시자가 남아 있습니다');
+    });
+    (e.blocks || []).forEach(function(b, i){
+      var l = trim(b.l);
+      if(!l) out.push('질문 ' + (i + 1) + '이(가) 비어 있습니다');
+      else if(l === '새 질문을 적어 주세요.' || l === '새 항목을 적어 주세요.') out.push('질문 ' + (i + 1) + '에 기본 문구가 그대로 남아 있습니다');
+    });
+    return out;
   }
   function viewConsentEdit(arg){
     var e = editState(arg);
@@ -18640,6 +18822,10 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         bar.className = 'v25-actions';
         bar.innerHTML = '<button class="v25-btn ghost" type="button" data-c-draft="1">임시보관함</button>'
           + '<button class="v25-btn primary" type="button" data-c-send="1">전송하기</button>';
+        var issuesBox = document.createElement('div');
+        issuesBox.className = 'v25-issues';
+        issuesBox.hidden = true;
+        body.appendChild(issuesBox);
         body.appendChild(bar);
         q('[data-c-draft]', bar).addEventListener('click', function(){
           sync();
@@ -18655,30 +18841,47 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
           var hit = false;
           for(var i = 0; i < a.length; i++){ if(a[i].id === id){ a[i] = rec; hit = true; } }
           if(!hit) a.unshift(rec);
-          Store.save(K.DRAFT, a);
+          if(!v25Save(K.DRAFT, a)) return;
           e.draftId = id;
           toast('임시보관함에 저장했습니다');
           renderTop();
         });
         q('[data-c-send]', bar).addEventListener('click', function(){
           sync();
-          if(!trim(e.title)){ toast('서식 제목을 적어 주세요'); return; }
-          if(!e.targets.length){ toast('받을 사람을 한 명 이상 골라 주세요'); return; }
+          var issues = sendIssues(e);
+          if(!e.targets.length) issues.push('받을 사람을 한 명 이상 골라 주세요');
+          if(issues.length){
+            issuesBox.hidden = false;
+            issuesBox.innerHTML = '<b>전송 전 확인해 주세요</b><ul>'
+              + issues.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+            toast('전송 전 확인: ' + issues.slice(0, 2).join(' · ') + (issues.length > 2 ? ' 외 ' + (issues.length - 2) + '건' : ''));
+            try{ issuesBox.scrollIntoView({ block:'nearest' }); }catch(_e){}
+            return;
+          }
+          issuesBox.hidden = true; issuesBox.innerHTML = '';
+          if(!window.confirm('「' + trim(e.title, 40) + '」 서식을 ' + e.targets.length + '명에게 보냅니다. 보낼까요?')) return;
+          var isEdit = !!e.reqId && !e.correct;
           var r = {
-            id: uid('cr'), formId: e.formId, title: trim(e.title, 60),
+            id: isEdit ? e.reqId : uid('cr'), formId: e.formId, title: trim(e.title, 60),
             body: { intro:e.intro.slice(), meta:e.meta.map(function(m){ return { k:m.k, l:m.l, v:m.v }; }),
                     blocks:e.blocks.map(function(b){ return cloneBlock(b); }) },
             at: nowIso(), status:'진행중',
             targets: e.targets.map(function(n){ var k = kidByName(n); return { name:k.name, cls:k.cls }; }),
             answers: {}
           };
-          saveReq(r);
-          if(e.draftId){
-            Store.save(K.DRAFT, draftsArr().filter(function(d){ return d.id !== e.draftId; }));
+          if(isEdit){
+            var oldReq = reqById(e.reqId);
+            if(oldReq){ r.at = oldReq.at; r.status = oldReq.status; r.answers = oldReq.answers || {}; }
           }
-          saveFormEdit({ id:e.formId, title:r.title, intro:e.intro, meta:e.meta, blocks:e.blocks });
+          if(!saveReq(r)) return;
+          if(e.draftId){
+            v25Save(K.DRAFT, draftsArr().filter(function(d){ return d.id !== e.draftId; }), true);
+          }
+          /* 제자리 수정·정정본은 추천 서식 원본을 바꾸지 않는다 */
+          if(!e.reqId && !saveFormEdit({ id:e.formId, title:r.title, intro:e.intro, meta:e.meta, blocks:e.blocks })) return;
           cEdit = null; cTab = 'req'; cFilter = '전체';
-          toast('신청·동의서를 ' + r.targets.length + '명에게 보냈습니다');
+          toast(isEdit ? '서식을 고쳤습니다 · 받은 답변은 그대로입니다'
+            : (e.correct ? '정정본을 ' + r.targets.length + '명에게 보냈습니다' : '신청·동의서를 ' + r.targets.length + '명에게 보냈습니다'));
           stack = stack.slice(0, 1);
           renderTop();
         });
@@ -18715,14 +18918,31 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         var bar = document.createElement('div');
         bar.className = 'v25-actions';
         bar.innerHTML = '<button class="v25-btn ghost" type="button" data-c-prev="1">서식 보기</button>'
+          + (s === 0
+              ? '<button class="v25-btn ghost" type="button" data-c-editreq="1">서식 수정</button>'
+              : '<button class="v25-btn ghost" type="button" data-c-correct="1">정정 안내로 다시 보내기</button>')
+          + '<button class="v25-btn soft" type="button" data-c-delreq="1" style="color:#C0563E">요청 삭제</button>'
           + '<button class="v25-btn ' + (r.status === '마감됨' ? 'soft' : 'primary') + '" type="button" data-c-close2="1">'
           + (r.status === '마감됨' ? '다시 열기' : '마감하기') + '</button>';
         body.appendChild(bar);
         q('[data-c-prev]', bar).addEventListener('click', function(){ push('consentPreview2', { id:r.id }); });
+        q('[data-c-delreq]', bar).addEventListener('click', function(){
+          if(!window.confirm('이 요청을 삭제할까요? (받은 답변 ' + s + '건도 함께 삭제됩니다)')) return;
+          var a = reqs().filter(function(x){ return x.id !== r.id; });
+          if(!v25Save(K.REQ, a)) return;
+          toast('요청을 삭제했습니다');
+          stack = stack.slice(0, -1);
+          renderTop();
+        });
+        var eb = q('[data-c-editreq]', bar);
+        if(eb) eb.addEventListener('click', function(){ cEdit = null; push('consentEdit', { request:r }); });
+        var cb = q('[data-c-correct]', bar);
+        if(cb) cb.addEventListener('click', function(){ cEdit = null; push('consentEdit', { request:r, correct:true }); });
         q('[data-c-close2]', bar).addEventListener('click', function(){
           r.status = r.status === '마감됨' ? '진행중' : '마감됨';
           if(r.status === '마감됨') r.closedAt = nowIso();
-          saveReq(r); toast(r.status === '마감됨' ? '요청을 마감했습니다' : '요청을 다시 열었습니다');
+          if(!saveReq(r)) return;
+          toast(r.status === '마감됨' ? '요청을 마감했습니다' : '요청을 다시 열었습니다');
           renderTop();
         });
       }
@@ -18781,26 +19001,61 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   }
   function busDB(){
     var d = objOf(K.BUS);
-    if(!d.vehicles || !d.vehicles.length){ d = seedBus(); Store.save(K.BUS, d); }
+    if(!d.vehicles || !d.vehicles.length){ d = seedBus(); v25Save(K.BUS, d, true); }
     if(!d.runs || typeof d.runs !== 'object') d.runs = {};
     if(!d.holidays || typeof d.holidays !== 'object') d.holidays = {};
     return d;
   }
-  function busSave(d){ Store.save(K.BUS, d); }
+  function busSave(d){ return v25Save(K.BUS, d); }
   function busDate(){ return busState.date || todayK(); }
   var busState = { date:(new Date()).toISOString().slice(0, 10) };
   busState.date = todayK();
   function runKey(vid, rid, date){ return (date || busDate()) + '|' + vid + '|' + rid; }
   function runRec(vid, rid, date){
     var d = busDB();
-    return d.runs[runKey(vid, rid, date)] || { status:'대기', teacher:'', boarded:[] };
+    var rec = d.runs[runKey(vid, rid, date)];
+    if(!rec) return { status:'대기', teacher:'', boarded:[], board:{} };
+    rec.board = (rec.board && typeof rec.board === 'object') ? rec.board : {};
+    /* 옛 기록(boarded 배열)은 승차만 된 상태로 읽는다 */
+    (rec.boarded || []).forEach(function(nm){
+      if(nm && !rec.board[nm]) rec.board[nm] = { in:'', out:'', legacy:true };
+    });
+    return rec;
+  }
+  /* 등·하원 2단계 — 승차 시각·하차 시각을 아동별로 둔다 */
+  function boardCounts(list, board){
+    var inN = 0, outN = 0;
+    (list || []).forEach(function(k){
+      var e = (board || {})[k.name];
+      if(e && (e.in || e.legacy)) inN++;
+      if(e && e.out) outN++;
+    });
+    return { total:(list || []).length, in:inN, out:outN };
+  }
+  function busToggle(vid, rid, nm, stage, when){
+    var d = busDB(), k = runKey(vid, rid);
+    var cur = d.runs[k] || { status:'대기', teacher:'', boarded:[], board:{} };
+    cur.board = (cur.board && typeof cur.board === 'object') ? cur.board : {};
+    (cur.boarded || []).forEach(function(x){ if(x && !cur.board[x]) cur.board[x] = { in:'', out:'', legacy:true }; });
+    var e = cur.board[nm] || null;
+    if(stage === 'out'){
+      if(!e || !(e.in || e.legacy)) return { error:'need-in' };
+      if(e.out) delete e.out; else e.out = when || hhmm();
+    }else{
+      if(e) delete cur.board[nm];
+      else cur.board[nm] = { in: when || hhmm() };
+      cur.boarded = Object.keys(cur.board).filter(function(x){ var b = cur.board[x]; return b && (b.in || b.legacy); });
+    }
+    d.runs[k] = cur;
+    if(!busSave(d)) return { error:'save' };
+    return { board:cur.board, boarded:cur.boarded };
   }
   function setRun(vid, rid, patch){
     var d = busDB(), k = runKey(vid, rid);
     var cur = d.runs[k] || { status:'대기', teacher:'', boarded:[] };
     Object.keys(patch).forEach(function(x){ cur[x] = patch[x]; });
     d.runs[k] = cur;
-    busSave(d);
+    if(!busSave(d)) return false;
     return cur;
   }
   function vehById(id){
@@ -18850,11 +19105,14 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     }
     h += (d.vehicles || []).map(function(v){
       var cards = (v.runs || []).map(function(r){
-        var rec = d.runs[runKey(v.id, r.id, date)] || { status: isHol ? '미운행' : '대기' };
-        var st = rec.status || '대기';
+        var rec = runRec(v.id, r.id, date);
+        var raw = d.runs[runKey(v.id, r.id, date)];
+        var st = (raw && raw.status) ? raw.status : (isHol ? '미운행' : '대기');
+        var bc = boardCounts(runKids(r), rec.board);
         return '<button class="v25-runcard ' + statusClass(st) + '" type="button" data-b-run="' + esc(v.id) + '|' + esc(r.id) + '">'
           + '<span class="rc-b"><span class="st">' + esc(statusLabel(st)) + '</span>'
-          + '<span class="tt">' + esc(runName(r)) + '</span></span>'
+          + '<span class="tt">' + esc(runName(r)) + '</span>'
+          + '<span class="rc-out">하차 완료 ' + bc.out + '/' + bc.total + '</span></span>'
           + '<span class="ar">›</span></button>';
       }).join('');
       return '<div class="v25-h2"><b>' + esc(v.name) + '</b><span>' + esc(v.no || '') + '</span></div>' + cards;
@@ -18893,10 +19151,12 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var rec = runRec(v.id, r.id);
     var st = rec.status || '대기';
     var n = runKids(r).length;
+    var bc = boardCounts(runKids(r), rec.board);
     var h = '<div class="v25-runhead ' + statusClass(st) + '">'
       + '<span class="st">' + esc(statusLabel(st)) + '</span>'
       + '<div class="tt">' + esc(runName(r)) + '</div>'
-      + '<div class="drv">👤 ' + esc(v.driver || '운전 기사 미정') + '</div></div>';
+      + '<div class="drv">👤 ' + esc(v.driver || '운전 기사 미정') + '</div>'
+      + '<div class="drv">하차 완료 ' + bc.out + '/' + bc.total + '</div></div>';
     h += '<button class="v25-kv" type="button" data-b-board="1"><span class="k">탑승정보</span>'
       + '<span class="v">' + n + '명 탑승 예정 <span style="color:#B9B2A4">›</span></span></button>';
     h += '<button class="v25-kv" type="button" data-b-teacher="1"><span class="k">인솔교사</span>'
@@ -18919,11 +19179,16 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         q('[data-b-board]', body).addEventListener('click', function(){ push('busBoard', { vid:v.id, rid:r.id }); });
         q('[data-b-teacher]', body).addEventListener('click', function(){ push('busTeacher', { vid:v.id, rid:r.id }); });
         var bs = q('[data-b-start]', body);
-        if(bs) bs.addEventListener('click', function(){ setRun(v.id, r.id, { status:'운행중', startedAt:nowIso() }); toast('운행을 시작했습니다'); renderTop(); });
+        if(bs) bs.addEventListener('click', function(){ if(setRun(v.id, r.id, { status:'운행중', startedAt:nowIso() })){ toast('운행을 시작했습니다'); renderTop(); } });
         var be = q('[data-b-end]', body);
-        if(be) be.addEventListener('click', function(){ setRun(v.id, r.id, { status:'완료', endedAt:nowIso() }); toast('운행을 완료했습니다'); renderTop(); });
+        if(be) be.addEventListener('click', function(){
+          var r2 = runRec(v.id, r.id);
+          var pending = runKids(r).filter(function(k){ var e = r2.board[k.name]; return !(e && e.out); }).length;
+          if(pending && !window.confirm(pending + '명이 아직 하차 확인이 안 됐습니다. 그래도 운행을 완료할까요?')) return;
+          if(setRun(v.id, r.id, { status:'완료', endedAt:nowIso() })){ toast(pending ? '하차 미확인 ' + pending + '명 · 운행을 완료했습니다' : '운행을 완료했습니다'); renderTop(); }
+        });
         var bo = q('[data-b-off]', body);
-        if(bo) bo.addEventListener('click', function(){ setRun(v.id, r.id, { status:'미운행' }); toast('미운행으로 바꿨습니다'); renderTop(); });
+        if(bo) bo.addEventListener('click', function(){ if(setRun(v.id, r.id, { status:'미운행' })){ toast('미운행으로 바꿨습니다'); renderTop(); } });
       }
     };
   }
@@ -18932,19 +19197,33 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var v = vehById(arg.vid), r = runById(arg.vid, arg.rid);
     if(!v || !r) return { title:'탑승 정보', emo:'🚌', html:'' };
     var rec = runRec(v.id, r.id);
+    var st = rec.status || '대기';
     var list = runKids(r);
-    var board = rec.boarded || [];
-    var h = '<div style="text-align:center;margin:2px 0 14px">'
+    var bc = boardCounts(list, rec.board);
+    var stTxt = st === '운행중' ? '운행 중입니다 · 아이들이 타고 내리는 것을 한 명씩 확인해 주세요.'
+      : (st === '완료' ? '운행을 마쳤습니다 · 승차·하차 기록을 확인해 주세요.'
+      : (st === '미운행' ? '오늘은 운행하지 않는 날입니다.'
+      : '운행 전입니다 · 승차와 하차를 한 명씩 확인해 주세요.'));
+    var h = '<div style="text-align:center;margin:2px 0 12px">'
       + '<div style="font-size:15px;font-weight:800;color:var(--navy)">' + esc(v.name) + '</div>'
-      + '<div style="font-size:14px;font-weight:700;color:var(--muted);margin-top:4px;line-height:1.5">'
-      + esc(runName(r)) + ' 운행 전입니다.</div></div>';
+      + '<div class="v25-bus-state ' + statusClass(st) + '">' + esc(statusLabel(st)) + '</div>'
+      + '<div style="font-size:13px;font-weight:700;color:var(--muted);margin-top:6px;line-height:1.5">'
+      + esc(runName(r)) + ' · ' + esc(stTxt) + '</div>'
+      + '<div class="v25-bus-counts"><span>승차 <b>' + bc.in + '</b>/' + bc.total + '명</span>'
+      + '<span>하차 <b>' + bc.out + '</b>/' + bc.total + '명</span></div>'
+      + '</div>';
     h += '<div class="v25-line" style="margin:0 1px 6px"><span class="l" style="font-size:12.6px;color:var(--navy);font-weight:800">탑승 신청 원아 <span class="v25-count">' + list.length + '명</span></span></div>';
     h += list.map(function(k){
-      var on = board.indexOf(k.name) !== -1;
+      var e = rec.board[k.name] || null;
+      var on = !!(e && (e.in || e.legacy));
+      var off = !!(e && e.out);
       return '<div class="v25-brow" style="border-bottom:1px solid var(--line-soft);padding:9px 2px">'
         + '<span class="av">' + esc(String(k.name).replace('예시 원아 ', '')) + '</span>'
         + '<span class="nm">' + esc(k.name) + '<small>' + esc(k.stop) + '</small></span>'
-        + '<button class="tk" type="button" data-b-tog="' + esc(k.name) + '" aria-pressed="' + on + '"><b>✓</b>탑승</button>'
+        + '<span class="v25-two">'
+        +   '<button class="tk in" type="button" data-b-tog="' + esc(k.name) + '" aria-pressed="' + on + '"><b>승차</b><span>' + (on ? (e.in || '기록') : '—') + '</span></button>'
+        +   '<button class="tk out" type="button" data-b-togout="' + esc(k.name) + '" aria-pressed="' + off + '" aria-disabled="' + (on ? 'false' : 'true') + '"><b>하차</b><span>' + (off ? e.out : '—') + '</span></button>'
+        + '</span>'
         + '</div>';
     }).join('');
     return {
@@ -18953,12 +19232,17 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       after:function(body){
         qa('[data-b-tog]', body).forEach(function(b){
           b.addEventListener('click', function(){
-            var nm = b.getAttribute('data-b-tog');
-            var cur = (runRec(v.id, r.id).boarded || []).slice();
-            var i = cur.indexOf(nm);
-            if(i === -1) cur.push(nm); else cur.splice(i, 1);
-            setRun(v.id, r.id, { boarded:cur });
-            b.setAttribute('aria-pressed', i === -1 ? 'true' : 'false');
+            var rr = busToggle(v.id, r.id, b.getAttribute('data-b-tog'), 'in');
+            if(rr && rr.error){ return; }
+            renderTop();
+          });
+        });
+        qa('[data-b-togout]', body).forEach(function(b){
+          b.addEventListener('click', function(){
+            var rr = busToggle(v.id, r.id, b.getAttribute('data-b-togout'), 'out');
+            if(rr && rr.error === 'need-in'){ toast('먼저 승차를 눌러 주세요'); return; }
+            if(rr && rr.error){ return; }
+            renderTop();
           });
         });
         var bar = document.createElement('div');
@@ -19001,7 +19285,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         q('[data-b-teaok]', bar).addEventListener('click', function(){
           var pick = q('input[name="v25Teacher"]:checked', body);
           if(!pick){ toast('인솔교사를 선택해 주세요'); return; }
-          setRun(v.id, r.id, { teacher:pick.value });
+          if(!setRun(v.id, r.id, { teacher:pick.value })) return;
           toast(pick.value + ' 선생님을 인솔교사로 등록했습니다');
           back();
         });
@@ -19047,8 +19331,10 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
           + '<button class="v25-btn soft" type="button" data-b-addtime="' + kind + '" style="padding:6px 10px;font-size:11px">＋ 시간 추가</button></div>';
         var runs = (v.runs || []).filter(function(r){ return r.kind === kind; });
         h += runs.length ? runs.map(function(r){
-          return '<div class="v25-time"><b>' + esc(r.time) + '</b>'
-            + '<button class="st" type="button" data-b-stops="' + esc(r.id) + '">정거장 ' + (r.stops || []).length + '개 ›</button></div>';
+          return '<div class="v25-time" data-b-rrow="' + esc(r.id) + '">'
+            + '<input type="time" class="v25-tinput" data-b-rtime="' + esc(r.id) + '" value="' + esc(r.time) + '" aria-label="운행 시간">'
+            + '<button class="st" type="button" data-b-stops="' + esc(r.id) + '">정거장 ' + (r.stops || []).length + '개 ›</button>'
+            + '<button class="v25-rtdel" type="button" data-b-rdel="' + esc(r.id) + '">이 운행 삭제</button></div>';
         }).join('') : '<div class="v25-mini" style="padding:6px 2px">등록된 운행 시간이 없습니다.</div>';
       });
       h += '<div style="text-align:center;margin:22px 0 4px"><button class="v25-link" type="button" data-b-del="1" style="color:#C0563E">삭제하기</button></div>';
@@ -19079,9 +19365,35 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
                 d.vehicles[i].runs = d.vehicles[i].runs || [];
                 d.vehicles[i].runs.push({ id:uid('br'), kind:kind, time:(kind === 'in' ? '09:00' : '15:30'), stops:[{ name:'예시 정거장 A', kids:[] }] });
               }
-              busSave(d);
+              if(!busSave(d)) return;
               toast('운행 시간을 추가했습니다 · 시간과 정거장을 고쳐 주세요');
-              stack[stack.length - 1].arg = { vid:v.id, edit:true };
+              /* 추가 뒤에도 이 상세 화면에 그대로 머문다(2026-12-05 메모24-1) */
+              stack[stack.length - 1].arg = { vid:v.id };
+              renderTop();
+            });
+          });
+          qa('[data-b-rtime]', body).forEach(function(ip){
+            ip.addEventListener('change', function(){
+              var rid = ip.getAttribute('data-b-rtime');
+              if(!trim(ip.value)) return;
+              var d = busDB();
+              d.vehicles.forEach(function(x){ (x.runs || []).forEach(function(y){ if(y.id === rid) y.time = trim(ip.value, 5); }); });
+              if(!busSave(d)) return;
+              toast('운행 시간을 ' + ip.value + '(으)로 고쳤습니다');
+              stack[stack.length - 1].arg = { vid:v.id };
+              renderTop();
+            });
+          });
+          qa('[data-b-rdel]', body).forEach(function(b){
+            b.addEventListener('click', function(){
+              var rid = b.getAttribute('data-b-rdel');
+              if(!window.confirm('이 운행을 삭제할까요? 정거장·원아 목록과 이 운행의 탑승 기록도 함께 사라집니다.')) return;
+              var d = busDB();
+              d.vehicles.forEach(function(x){ x.runs = (x.runs || []).filter(function(y){ return y.id !== rid; }); });
+              Object.keys(d.runs).forEach(function(k){ if(k.split('|')[2] === rid) delete d.runs[k]; });
+              if(!busSave(d)) return;
+              toast('운행을 삭제했습니다');
+              stack[stack.length - 1].arg = { vid:v.id };
               renderTop();
             });
           });
@@ -19092,7 +19404,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
             if(!window.confirm('이 차량을 삭제할까요? 지난 운행 기록은 남습니다.')) return;
             var d = busDB();
             d.vehicles = d.vehicles.filter(function(x){ return x.id !== v.id; });
-            busSave(d);
+            if(!busSave(d)) return;
             toast('차량을 삭제했습니다');
             stack = stack.slice(0, -1);
             renderTop();
@@ -19114,7 +19426,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
             else{
               for(var i = 0; i < d.vehicles.length; i++){ if(d.vehicles[i].id === v.id){ rec.runs = d.vehicles[i].runs || []; d.vehicles[i] = rec; } }
             }
-            busSave(d);
+            if(!busSave(d)) return;
             toast(isNew ? '차량을 등록했습니다' : '차량 정보를 저장했습니다');
             stack[stack.length - 1].arg = { vid:rec.id };
             renderTop();
@@ -19127,7 +19439,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   function viewBusStops(arg){
     var v = vehById(arg.vid), r = runById(arg.vid, arg.rid);
     if(!v || !r) return { title:'정거장', emo:'🚌', html:'' };
-    var h = '<div class="v25-mini" style="margin-bottom:8px">정거장과 원아를 고치고 저장하세요.</div>';
+    var h = '<div class="v25-mini" style="margin-bottom:8px">운행 시간과 정거장·원아를 고치고 저장하세요.</div>';
+    h += '<div class="v25-field"><label>운행 시간</label><input type="time" id="bsTime" value="' + esc(r.time) + '"></div>';
     h += (r.stops || []).map(function(s, i){
       return '<div class="v25-card">'
         + '<div class="v25-field" style="margin-bottom:6px"><label>정거장 ' + (i + 1) + '</label>'
@@ -19142,36 +19455,58 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       title:'정거장 · 원아', emo:'🚌', sub:runName(r),
       html:h,
       after:function(body){
+        /* 화면에 입력된 운행 시간·정거장 이름·원아를 먼저 저장한 뒤 다시 그린다(메모24-2) */
+        function syncStops(){
+          var d = busDB();
+          d.vehicles.forEach(function(x){
+            (x.runs || []).forEach(function(y){
+              if(y.id !== r.id) return;
+              var t = q('#bsTime', body);
+              if(t && trim(t.value)) y.time = trim(t.value, 5);
+              qa('[data-s-name]', body).forEach(function(el){
+                var i = +el.getAttribute('data-s-name');
+                if(y.stops[i]) y.stops[i].name = trim(el.value, 30) || ('예시 정거장 ' + (i + 1));
+              });
+              qa('[data-s-kids]', body).forEach(function(el){
+                var i = +el.getAttribute('data-s-kids');
+                if(y.stops[i]) y.stops[i].kids = el.value.split(',').map(function(t2){ return trim(t2, 20); }).filter(Boolean);
+              });
+            });
+          });
+          return busSave(d);
+        }
         var bar = document.createElement('div');
         bar.className = 'v25-actions';
         bar.innerHTML = '<button class="v25-btn primary block" type="button" data-s-save="1">저장하기</button>';
         body.appendChild(bar);
         q('[data-s-add]', body).addEventListener('click', function(){
+          if(!syncStops()) return;
           var d = busDB();
-          d.vehicles.forEach(function(x){ (x.runs || []).forEach(function(y){ if(y.id === r.id) y.stops.push({ name:'예시 정거장', kids:[] }); }); });
-          busSave(d); renderTop();
+          d.vehicles.forEach(function(x){ (x.runs || []).forEach(function(y){ if(y.id === r.id) y.stops.push({ name:'예시 정거장 ' + (y.stops.length + 1), kids:[] }); }); });
+          if(!busSave(d)) return;
+          toast('정거장을 하나 더했습니다');
+          renderTop();
         });
         q('[data-s-del]', body).addEventListener('click', function(){
-          var d = busDB();
-          d.vehicles.forEach(function(x){ (x.runs || []).forEach(function(y){ if(y.id === r.id && y.stops.length > 1) y.stops.pop(); }); });
-          busSave(d); renderTop();
-        });
-        q('[data-s-save]', bar).addEventListener('click', function(){
-          var d = busDB();
+          if(!syncStops()) return;
+          var d = busDB(), cnt = 0, ok = false;
           d.vehicles.forEach(function(x){
             (x.runs || []).forEach(function(y){
               if(y.id !== r.id) return;
-              qa('[data-s-name]', body).forEach(function(el){
-                var i = +el.getAttribute('data-s-name');
-                y.stops[i].name = trim(el.value, 30) || ('예시 정거장 ' + (i + 1));
-              });
-              qa('[data-s-kids]', body).forEach(function(el){
-                var i = +el.getAttribute('data-s-kids');
-                y.stops[i].kids = el.value.split(',').map(function(t){ return trim(t, 20); }).filter(Boolean);
-              });
+              if(y.stops.length <= 1){ ok = true; return; }
+              cnt = (y.stops[y.stops.length - 1].kids || []).length;
             });
           });
-          busSave(d); toast('정거장·원아를 저장했습니다'); back();
+          if(ok){ toast('정거장은 하나 이상 있어야 합니다'); return; }
+          if(cnt && !window.confirm('마지막 정거장에 원아 ' + cnt + '명이 있습니다. 원아 ' + cnt + '명도 함께 빠집니다. 계속할까요?')) return;
+          d.vehicles.forEach(function(x){ (x.runs || []).forEach(function(y){ if(y.id === r.id && y.stops.length > 1) y.stops.pop(); }); });
+          if(!busSave(d)) return;
+          toast(cnt ? '정거장과 원아 ' + cnt + '명을 뺐습니다' : '마지막 정거장을 뺐습니다');
+          renderTop();
+        });
+        q('[data-s-save]', bar).addEventListener('click', function(){
+          if(!syncStops()) return;
+          toast('정거장·원아를 저장했습니다'); back();
         });
       }
     };
@@ -19186,7 +19521,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var a = picks(), hit = false;
     for(var i = 0; i < a.length; i++){ if(a[i].id === r.id){ a[i] = r; hit = true; break; } }
     if(!hit) a.unshift(r);
-    Store.save(K.PICK, a);
+    return v25Save(K.PICK, a);
   }
   var PICK_NOTICE = '영유아의 귀가 시 위 보호자에게 인도하여 주세요. 위 보호자 이외의 다른 사람에게 인계할 때는 사전에 반드시 연락을 취하겠습니다.\n원에서는 부모가 희망하더라도 영유아를 혼자 귀가시키지 않습니다.';
 
@@ -19340,7 +19675,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
           d.emgTel = trim(q('#v25PkEmgTel', body).value, 20);
           d.by = name;
           d.at = nowIso();
-          savePick(d);
+          if(!savePick(d)) return;
           /* v22 운영일지 자동 반영 — 귀가동의확인대장에 한 줄 */
           try{
             if(window.LAW && typeof window.LAW.appendRow === 'function'){
@@ -19396,7 +19731,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         var b = q('[data-pk-rcv]', body);
         if(b) b.addEventListener('click', function(){
           r.received = { at:nowIso(), name:r.by || '' };
-          savePick(r);
+          if(!savePick(r)) return;
           toast('수신확인 · ' + (r.by || '학부모') + ' 이름을 남겼습니다');
           renderTop();
         });
@@ -19455,10 +19790,10 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     Object.keys(def).forEach(function(k){
       if(!d.sheets[k] || !d.sheets[k].title){ d.sheets[k] = def[k]; changed = true; }
     });
-    if(changed) Store.save(K.ADM, d);
+    if(changed) v25Save(K.ADM, d, true);
     return d;
   }
-  function admSave(d){ Store.save(K.ADM, d); }
+  function admSave(d){ return v25Save(K.ADM, d); }
   function admDocName(d, id){
     var all = [].concat(d.docs.basic || [], d.docs.year || []);
     for(var i = 0; i < all.length; i++){ if(all[i].id === id) return all[i]; }
@@ -19469,6 +19804,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   function viewAdm(){
     var d = admDB();
     var h = '<div class="v25-head-note">입소를 앞둔 원아와 재원중 원아에게 필요한 서류를 골라 요청합니다. 보낸 뒤 학부모 화면에서 작성·파일첨부·제출하면 이 화면에서 회신을 확인합니다.</div>';
+    h += storageBar();
     h += '<div style="font-size:16px;font-weight:800;color:var(--navy);letter-spacing:-.03em;margin:6px 0 12px">서류를 요청할 원아를 선택해주세요.</div>';
     h += '<button class="v25-big" type="button" data-a-kind="waiting" aria-pressed="' + (admState.kind === 'waiting') + '">'
       + '<b>입소대기 원아</b><span>학부모 연락처로 요청하기</span></button>';
@@ -19513,7 +19849,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   function viewAdmWait(){
     var rows = admState.waiting && admState.waiting.length ? admState.waiting : [{ name:'', birth:'', tel:'' }];
     var h = '<div style="font-size:16px;font-weight:800;color:var(--navy);letter-spacing:-.03em">원아 정보를 입력해주세요.</div>';
-    h += '<div class="v25-sub" style="margin:4px 0 14px">입력하신 학부모 연락처로 입소 서류가 요청돼요.</div>';
+    h += '<div class="v25-sub" style="margin:4px 0 14px">연락처는 선생님 확인용으로 이 기기에 저장됩니다. 학부모께는 <b>안내 링크</b>를 문자·카톡으로 직접 보내 주세요.</div>';
     h += rows.map(function(r, i){
       return '<div class="v25-card"><div style="font-size:12.5px;font-weight:800;color:var(--navy);margin-bottom:9px">원아 ' + (i + 1) + '</div>'
         + '<div class="v25-field"><label>원아 이름</label><input type="text" data-w-name="' + i + '" value="' + esc(r.name) + '" placeholder="원아 이름"></div>'
@@ -19694,7 +20030,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
             ['basic','year'].forEach(function(g){
               (dd.docs[g] || []).forEach(function(x){ if(x.id === id) x.name = nm; });
             });
-            admSave(dd);
+            if(!admSave(dd)) return;
             toast('서류 이름을 고쳤습니다');
             renderTop();
           });
@@ -19708,7 +20044,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
             if(!nm) return;
             var dd = admDB();
             dd.docs[g].push({ id:uid('d'), name:nm, pv:false });
-            admSave(dd);
+            if(!admSave(dd)) return;
             toast('서류를 추가했습니다');
             renderTop();
           });
@@ -19727,9 +20063,12 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
             year:admState.year, at:nowIso(), replies:{}
           };
           dd.reqs.unshift(r);
-          admSave(dd);
+          if(!admSave(dd)) return;
           toast(r.kids.length + '명에게 입소서류 ' + r.docs.length + '종을 요청했습니다');
-          stack = [{ name:'adm', arg:null }];
+          /* 입소대기는 안내 링크를 바로 보낼 수 있게 요청 상세로 연다 */
+          stack = (r.kind === 'waiting')
+            ? [{ name:'adm', arg:null }, { name:'admReq', arg:{ id:r.id } }]
+            : [{ name:'adm', arg:null }];
           admState.docs = [];
           renderTop();
         });
@@ -19750,13 +20089,14 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     }
     var h = '';
     if(!edit){
-      h += '<div style="display:flex;justify-content:flex-end;margin-bottom:8px"><button class="v25-btn ghost" type="button" data-a-sedit="1" style="padding:7px 12px">✏️ 수정</button></div>';
-      h += '<div class="v25-a4"><h3>' + esc(sh.title) + '</h3>'
+      h += '<div style="display:flex;justify-content:flex-end;gap:6px;margin-bottom:8px"><button class="v25-btn ghost" type="button" data-a-sprint="1" style="padding:7px 12px">🖨️ A4 인쇄</button><button class="v25-btn ghost" type="button" data-a-sedit="1" style="padding:7px 12px">✏️ 수정</button></div>';
+      var sheetHtml = '<div class="v25-a4"><h3>' + esc(sh.title) + '</h3>'
         + '<div class="intro">' + (sh.intro || []).map(function(p){ return esc(p); }).join('\n') + '</div>'
         + '<table><tr><th>구분</th><td>내용</td></tr>'
         + '<tr><th>반</th><td></td></tr><tr><th>원아 이름</th><td></td></tr><tr><th>보호자</th><td></td></tr></table>'
         + (sh.items || []).map(function(it){ return '<div class="q">○ ' + esc(it) + '</div><div class="box"></div>'; }).join('')
         + '<div class="foot">' + esc(fullDate(todayK())) + '<b>초곡샬레어린이집</b></div></div>';
+      h += sheetHtml;
       return {
         title:'미리보기', emo:'📄', sub:sh.title,
         html:h,
@@ -19765,6 +20105,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
             stack[stack.length - 1].arg = { id:id, edit:true };
             renderTop();
           });
+          q('[data-a-sprint]', body).addEventListener('click', function(){ v25PrintA4(sheetHtml); });
         }
       };
     }
@@ -19811,7 +20152,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
           sync();
           var dd = admDB();
           dd.sheets[id] = { title:trim(cur.title, 60) || sh.title, intro:cur.intro.filter(function(x){ return trim(x); }), items:cur.items.filter(function(x){ return trim(x); }) };
-          admSave(dd);
+          if(!admSave(dd)) return;
           admSheetDraft = null;
           toast('서류 본문을 저장했습니다');
           stack[stack.length - 1].arg = { id:id, edit:false };
@@ -19828,21 +20169,49 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var h = '<span class="v25-badge on">' + (r.kind === 'waiting' ? '입소대기' : '재원중') + '</span>'
       + '<div class="v25-req-title">' + esc((r.kids || []).map(function(k){ return k.name; }).join(', ')) + '</div>'
       + '<div class="v25-sub">' + esc(fullDate(String(r.at || '').slice(0, 10))) + ' · ' + esc(r.year || '') + '</div>';
+    var senDocs = (r.docs || []).filter(function(x){ return admSensitive(x.name); });
+    var normDocs = (r.docs || []).filter(function(x){ return !admSensitive(x.name); });
     h += '<div class="v25-h2"><b>요청한 서류</b><span>' + (r.docs || []).length + '종</span></div>';
-    h += (r.docs || []).map(function(x){ return '<div class="v25-pick"><span class="nm">' + esc(x.name) + '</span></div>'; }).join('');
+    h += (r.docs || []).map(function(x){ return '<div class="v25-pick"><span class="nm">' + esc(x.name) + '</span>'
+      + (admSensitive(x.name) ? '<span class="v25-mini">원본 확인</span>' : '') + '</div>'; }).join('');
+    if(r.kind === 'waiting'){
+      var lk = admLinkFor(r);
+      h += '<div class="v25-card" data-adm-link="1" style="background:#F7FBF5"><div style="font-size:12.4px;font-weight:800;color:var(--navy)">🔗 학부모 안내 링크</div>'
+        + '<div class="v25-mini" style="word-break:break-all;margin:4px 0 8px" data-adm-linktext="1">' + esc(lk) + '</div>'
+        + '<div class="v25-mini" style="margin-bottom:8px">원아 이름·생년월일·연락처는 링크에 담기지 않습니다. 문자·카카오톡으로 직접 보내 주세요.</div>'
+        + '<button class="v25-btn ghost" type="button" data-adm-copy="1">안내 링크 복사</button></div>';
+    }
     h += '<div class="v25-h2"><b>회신 내역</b><span>학부모 작성 · 파일첨부</span></div>';
     h += (r.kids || []).map(function(k){
       var rr = (r.replies || {})[k.name] || {};
       return '<div class="v25-card"><div style="font-size:13px;font-weight:800;color:var(--navy);margin-bottom:6px">' + esc(k.name) + ' <span class="v25-mini">' + esc(k.cls || '') + '</span></div>'
-        + (r.docs || []).map(function(x){
+        + normDocs.map(function(x){
             var a = rr[x.id];
+            var rv = (a && a.review) || {};
+            var st = rv.status === '확인 완료' ? '확인 완료' : (rv.status === '보완 요청' ? '보완 요청' : (a && a.at ? '제출' : '미제출'));
             return '<div class="v25-pick"><span class="nm" style="font-weight:700">' + esc(x.name) + '</span>'
-              + '<span class="st" style="color:' + (a && a.at ? '#4E7250' : '#9A9384') + '">' + (a && a.at ? '제출' : '미제출') + '</span>'
+              + '<span class="v25-badge ' + (rv.status === '확인 완료' ? 'done' : (rv.status === '보완 요청' ? 'warn' : '')) + '">' + esc(st) + '</span>'
+              + (a && a.editedAt ? '<span class="v25-mini">수정 ' + esc(prettyDate(String(a.editedAt).slice(0, 10))) + '</span>' : '')
               + (a && a.at ? '<button class="v25-link" type="button" data-a-reply="' + esc(k.name) + '|' + esc(x.id) + '">보기</button>' : '')
               + '</div>';
           }).join('')
         + '</div>';
     }).join('');
+    /* 원본 확인 — 교사·원장 화면 전용(학부모 화면·안내 링크에는 나오지 않는다) */
+    if(senDocs.length && (r.kids || []).length){
+      var oc = 0, ot = senDocs.length * (r.kids || []).length;
+      (r.kids || []).forEach(function(k){ senDocs.forEach(function(x){ if((r.origin || {})[k.name + '|' + x.id]) oc++; }); });
+      h += '<div class="v25-h2" data-adm-origin="1"><b>원본 확인 · 교사 전용</b><span>원본 확인 ' + oc + '/' + ot + '건</span></div>';
+      h += (r.kids || []).map(function(k){
+        return senDocs.map(function(x){
+          var key = k.name + '|' + x.id, o = (r.origin || {})[key];
+          return '<div class="v25-pick" data-adm-origin-item="' + esc(key) + '"><span class="nm" style="font-weight:700">' + esc(k.name) + ' · ' + esc(x.name) + '</span>'
+            + (o ? '<span class="v25-badge done">원본 확인함 ' + esc(prettyDate(String(o.at).slice(0, 10))) + '</span><span class="v25-mini">' + esc(o.by || '') + '</span>'
+                 : '<span class="v25-badge">미확인</span>')
+            + '<button class="v25-link" type="button" data-a-orig="' + esc(key) + '">' + (o ? '확인 취소' : '원본 확인함') + '</button></div>';
+        }).join('');
+      }).join('');
+    }
     return {
       title:'요청 · 회신', emo:'📁', sub:(r.kids || []).length + '명 · ' + (r.docs || []).length + '종',
       html:h,
@@ -19850,9 +20219,63 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         qa('[data-a-reply]', body).forEach(function(b){
           b.addEventListener('click', function(){
             var p = b.getAttribute('data-a-reply').split('|');
-            var a = ((r.replies || {})[p[0]] || {})[p[1]];
             push('admReplyView', { id:r.id, name:p[0], doc:p[1], readonly:true });
           });
+        });
+        var cp = q('[data-adm-copy]', body);
+        if(cp) cp.addEventListener('click', function(){
+          var link = admLinkFor(r);
+          function done(){ toast('안내 링크를 복사했습니다 · 문자·카톡으로 보내 주세요'); }
+          if(navigator.clipboard && navigator.clipboard.writeText){
+            navigator.clipboard.writeText(link).then(done, function(){ fallback(); });
+          }else fallback();
+          function fallback(){
+            try{
+              var ta = document.createElement('textarea'); ta.value = link; document.body.appendChild(ta);
+              ta.select(); document.execCommand('copy'); ta.remove(); done();
+            }catch(e){ toast('링크: ' + link); }
+          }
+        });
+        qa('[data-a-orig]', body).forEach(function(b){
+          b.addEventListener('click', function(){
+            if(!originOk()) return;
+            var key = b.getAttribute('data-a-orig');
+            var dd = admDB();
+            var x = (dd.reqs || []).filter(function(y){ return y.id === r.id; })[0];
+            if(!x) return;
+            x.origin = x.origin || {};
+            if(x.origin[key]) delete x.origin[key];
+            else x.origin[key] = { at:nowIso(), by:'예시 교사 A' };
+            if(!admSave(dd)) return;
+            toast(x.origin[key] ? '원본 확인함으로 기록했습니다' : '원본 확인을 취소했습니다');
+            renderTop();
+          });
+        });
+        var rep = 0;
+        Object.keys(r.replies || {}).forEach(function(nm){ Object.keys(r.replies[nm] || {}).forEach(function(id){ if(r.replies[nm][id] && r.replies[nm][id].at) rep++; }); });
+        var bar = document.createElement('div');
+        bar.className = 'v25-actions';
+        bar.innerHTML = '<button class="v25-btn soft" type="button" data-a-admclose="1">' + (r.status === '마감됨' ? '다시 열기' : '마감하기') + '</button>'
+          + '<button class="v25-btn ghost" type="button" data-a-admdel="1" style="color:#C0563E">요청 삭제</button>';
+        body.appendChild(bar);
+        q('[data-a-admclose]', bar).addEventListener('click', function(){
+          var dd = admDB();
+          var x = (dd.reqs || []).filter(function(y){ return y.id === r.id; })[0];
+          if(!x) return;
+          x.status = x.status === '마감됨' ? '진행중' : '마감됨';
+          if(x.status === '마감됨') x.closedAt = nowIso();
+          if(!admSave(dd)) return;
+          toast(x.status === '마감됨' ? '입소서류 요청을 마감했습니다' : '요청을 다시 열었습니다');
+          renderTop();
+        });
+        q('[data-a-admdel]', bar).addEventListener('click', function(){
+          if(!window.confirm('이 입소서류 요청을 삭제할까요? (받은 회신 ' + rep + '건도 함께 삭제됩니다)')) return;
+          var dd = admDB();
+          dd.reqs = (dd.reqs || []).filter(function(y){ return y.id !== r.id; });
+          if(!admSave(dd)) return;
+          toast('입소서류 요청을 삭제했습니다');
+          stack = stack.slice(0, -1);
+          renderTop();
         });
       }
     };
@@ -19860,20 +20283,67 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   function viewAdmReplyView(arg){
     var d = admDB();
     var r = (d.reqs || []).filter(function(x){ return x.id === (arg && arg.id); })[0];
-    var a = r && ((r.replies || {})[arg.name] || {})[arg.doc];
+    var a0 = r && ((r.replies || {})[arg.name] || {})[arg.doc];
     var doc = r ? (r.docs || []).filter(function(x){ return x.id === arg.doc; })[0] : null;
-    var h = '<div class="v25-req-title">' + esc(arg.name) + ' · ' + esc(doc ? doc.name : '') + '</div>';
-    if(!a || !a.at){ h += '<div class="v25-empty">아직 제출하지 않았습니다.</div>'; }
+    var docName = doc ? doc.name : '';
+    var sh = r ? admSheetOf(d, arg.doc) : { title:'', intro:[], items:[] };
+    var h = '<div class="v25-req-title">' + esc(arg.name) + ' · ' + esc(docName) + '</div>';
+    if(!a0 || !a0.at){ h += '<div class="v25-empty">아직 제출하지 않았습니다.</div>'; }
     else{
-      h += '<div class="v25-head-note">제출 ' + esc(String(a.at).slice(0, 16).replace('T', ' ')) + (a.by ? ' · ' + esc(a.by) : '') + '</div>';
-      if(a.text) h += '<div class="v25-field"><label>작성 내용</label><div class="v25-card" style="margin:0;white-space:pre-line;font-weight:600">' + esc(a.text) + '</div></div>';
-      if(a.file && a.file.name){
-        h += '<div class="v25-field"><label>첨부 파일</label><div class="v25-card" style="margin:0;font-weight:700">📎 ' + esc(a.file.name) + ' <span class="v25-mini">' + esc(a.file.size || '') + '</span>'
-          + (a.file.data && /^data:image\//.test(a.file.data) ? '<div style="margin-top:8px"><img alt="첨부 사진" src="' + esc(safeImg(a.file.data)) + '" style="max-width:100%;border-radius:8px"></div>' : '')
+      var rv = a0.review || {};
+      h += '<div class="v25-line" style="margin:0 0 8px"><span class="l">제출 ' + esc(String(a0.at).slice(0, 16).replace('T', ' ')) + (a0.by ? ' · ' + esc(a0.by) : '') + '</span>'
+        + '<span class="v25-badge ' + (rv.status === '확인 완료' ? 'done' : (rv.status === '보완 요청' ? 'warn' : '')) + '" data-adm-review="1">'
+        + esc(rv.status || '확인 대기') + '</span></div>';
+      if(a0.editedAt) h += '<div class="v25-mini" style="color:#B4693A;font-weight:800">수정 ' + esc(prettyDate(String(a0.editedAt).slice(0, 10))) + '</div>';
+      h += '<div class="v25-a4-sub">' + esc(sh.title || docName) + '</div>';
+      if((sh.items || []).length){
+        h += (sh.items || []).map(function(it, i){
+          var v = (a0.items || {})[i] || '';
+          return '<div class="v25-field"><label>' + esc(it) + '</label><div class="v25-card" style="margin:0;font-size:12.6px;font-weight:700">'
+            + (v ? esc(v) : '<span class="v25-mini">작성 없음</span>') + '</div></div>';
+        }).join('');
+      }
+      if(a0.agree) h += '<div class="v25-field"><label>동의 여부</label><div class="v25-card" style="margin:0;font-weight:800">' + esc(a0.agree) + '</div></div>';
+      if(a0.sign) h += '<div class="v25-field"><label>보호자 서명</label><div class="v25-card" style="margin:0"><img alt="보호자 서명" src="' + esc(safeImg(a0.sign)) + '" style="max-width:100%;height:90px;object-fit:contain"></div></div>';
+      if(a0.text) h += '<div class="v25-field"><label>작성 내용</label><div class="v25-card" style="margin:0;white-space:pre-line;font-weight:600">' + esc(a0.text) + '</div></div>';
+      if(a0.file && a0.file.name){
+        var isImg = a0.file.data && /^data:image\//.test(a0.file.data);
+        h += '<div class="v25-field" data-adm-file-open="1"><label>첨부 파일</label><div class="v25-card" style="margin:0;font-weight:700">'
+          + (a0.file.data ? '<a href="' + esc(a0.file.data) + '" download="' + esc(a0.file.name) + '" target="_blank" rel="noopener" style="color:#4E7250;font-weight:800;text-decoration:underline">📎 ' + esc(a0.file.name) + ' 열기·내려받기</a>' : '📎 ' + esc(a0.file.name))
+          + ' <span class="v25-mini">' + esc(a0.file.size || '') + (a0.file.compressed ? ' · 자동 압축' : '') + '</span>'
+          + (isImg ? '<div style="margin-top:8px"><img alt="첨부 사진" src="' + esc(safeImg(a0.file.data)) + '" style="max-width:100%;border-radius:8px"></div>' : '')
           + '</div></div>';
       }
     }
-    return { title:'회신 내용', emo:'👀', sub:doc ? doc.name : '', html:h };
+    return {
+      title:'회신 내용', emo:'👀', sub:docName, html:h,
+      after:function(body){
+        if(!a0 || !a0.at) return;
+        var bar = document.createElement('div');
+        bar.className = 'v25-actions';
+        bar.innerHTML = '<button class="v25-btn soft" type="button" data-adm-fix="1">보완 요청</button>'
+          + '<button class="v25-btn primary" type="button" data-adm-ok="1">확인 완료</button>';
+        body.appendChild(bar);
+        function review(status, reason){
+          if(!originOk()) return;
+          var dd = admDB();
+          var req = (dd.reqs || []).filter(function(x){ return x.id === r.id; })[0];
+          if(!req) return;
+          var en = ((req.replies || {})[arg.name] || {})[arg.doc];
+          if(!en) return;
+          en.review = { status:status, at:nowIso(), by:'예시 교사 A', reason:reason || '' };
+          if(!admSave(dd)) return;
+          toast(status === '확인 완료' ? '확인 완료로 표시했습니다' : '보완 요청을 남겼습니다');
+          renderTop();
+        }
+        q('[data-adm-ok]', bar).addEventListener('click', function(){ review('확인 완료', ''); });
+        q('[data-adm-fix]', bar).addEventListener('click', function(){
+          var why = window.prompt('보완이 필요한 내용을 적어 주세요 (학부모가 다시 제출합니다)', '서명이 필요합니다');
+          if(why == null) return;
+          review('보완 요청', trim(why, 120));
+        });
+      }
+    };
   }
 
   /* ============================================================
@@ -19899,10 +20369,10 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(!d.settings || typeof d.settings !== 'object'){ d.settings = { meal:true, safety:true, self:false, month:true, cctv:true }; changed = true; }
     if(!d.docs || !Array.isArray(d.docs)){ d.docs = DEF_CHK_DOCS(); changed = true; }
     if(!d.checks || typeof d.checks !== 'object'){ d.checks = {}; changed = true; }
-    if(changed) Store.save(K.CHK, d);
+    if(changed) v25Save(K.CHK, d, true);
     return d;
   }
-  function chkSave(d){ Store.save(K.CHK, d); }
+  function chkSave(d){ return v25Save(K.CHK, d); }
   function chkDoc(id){
     var a = chkDB().docs;
     for(var i = 0; i < a.length; i++){ if(a[i].id === id) return a[i]; }
@@ -19990,7 +20460,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
             var id = b.getAttribute('data-ck-go');
             var dd = chkDB();
             dd.checks[ckDate() + '|' + id] = { at:nowIso(), cls:id === 'meal' || id === 'month' || id === 'cctv' ? '원 공통' : cls, by:'예시 교사 A' };
-            chkSave(dd);
+            if(!chkSave(dd)) return;
             closeAll();
             if(window.__goto) window.__goto('teacher:sec-check');
             setTimeout(function(){
@@ -20025,7 +20495,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
             var id = b.getAttribute('data-ck-sw');
             var dd = chkDB();
             dd.settings[id] = !dd.settings[id];
-            chkSave(dd);
+            if(!chkSave(dd)){ dd.settings[id] = !dd.settings[id]; return; }
             b.setAttribute('aria-checked', !!dd.settings[id]);
           });
         });
@@ -20068,7 +20538,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(!x) return { title:'점검표', emo:'📄', html:'' };
     var date = ckDate();
     var saved = chkDB().checks[date + '|' + x.id];
-    var h = '<div class="v25-a4">'
+    var sheetHtml = '<div class="v25-a4">'
       + '<h3>' + esc(x.name) + '</h3>'
       + '<div class="meta">○ 점검일 : ' + esc(fullDate(date)) + '　○ 점검자 : ○○○○</div>'
       + '<table><thead><tr><th style="width:6%">연번</th><th style="width:54%;text-align:center">점검 항목</th><th style="width:18%;text-align:center">점검 결과</th><th style="text-align:center">비고</th></tr></thead><tbody>'
@@ -20078,7 +20548,18 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       + '</tbody></table>'
       + '<div class="foot">위와 같이 점검하였음을 확인합니다.' + (saved ? '\n점검 기록 ' + esc(String(saved.at).slice(0, 10)) : '')
       + '<b>초곡샬레어린이집</b></div></div>';
-    return { title:'점검표 미리보기', emo:'📄', sub:x.name, html:h };
+    return {
+      title:'점검표 미리보기', emo:'📄', sub:x.name, html:sheetHtml,
+      after:function(body){
+        var bar = document.createElement('div');
+        bar.className = 'v25-actions';
+        bar.innerHTML = '<button class="v25-btn ghost" type="button" data-ck-pback="1">목록</button>'
+          + '<button class="v25-btn primary" type="button" data-ck-pprint="1">🖨️ A4 인쇄</button>';
+        body.appendChild(bar);
+        q('[data-ck-pback]', bar).addEventListener('click', back);
+        q('[data-ck-pprint]', bar).addEventListener('click', function(){ v25PrintA4(sheetHtml); });
+      }
+    };
   }
 
   /* ============================================================
@@ -20094,9 +20575,11 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(!r) return { title:'신청·동의서', emo:'📝', html:'<div class="v25-empty">서식을 찾을 수 없습니다.</div>' };
     var blocks = (r.body && r.body.blocks) || [];
     var mine = r.answers && r.answers[PARENT.child];
+    var closed = r.status === '마감됨';
     var h = '<div class="v25-req-title" style="font-size:16px">' + esc(r.title) + '</div>'
       + '<div class="v25-sub">' + esc(PARENT.name) + ' · ' + esc(PARENT.child) + '</div>';
-    if(mine) h += '<div class="v25-head-note">이미 제출했습니다 · ' + esc(String(mine.at || '').slice(0, 16).replace('T', ' ')) + '</div>';
+    if(closed) h += '<div class="v25-head-note" data-ca-closed="1"><b>마감되었습니다</b> · 선생님이 이 요청을 마감해 더 이상 제출·수정할 수 없습니다. 다시 받으실 때는 선생님께 말씀해 주세요.</div>';
+    else if(mine) h += '<div class="v25-head-note">이미 제출했습니다 · ' + esc(String(mine.at || '').slice(0, 16).replace('T', ' ')) + '</div>';
     h += '<div class="v25-a4" style="margin-top:8px"><h3>' + esc(r.title) + '</h3>'
       + '<div class="intro">' + ((r.body && r.body.intro) || []).map(function(p){ return esc(p); }).join('\n') + '</div>'
       + ((r.body && r.body.meta) || []).map(function(m){ return '<div class="meta">○ ' + esc(m.l) + ' : ' + esc(m.v) + '</div>'; }).join('')
@@ -20104,24 +20587,25 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       + '</div>';
     h += '<div style="margin-top:12px">' + blocks.map(function(b, i){
       var v = mine ? ((mine.values || {})[i] || '') : '';
+      var dis = closed ? ' disabled' : '';
       var head = '<div class="v25-field"><label>' + esc(b.l) + '</label>';
       if(b.t === 'choice'){
         return head + (b.opts || []).map(function(o){
-          return '<label class="v25-pick"><input type="radio" name="ca' + i + '" value="' + esc(o) + '" data-ca="' + i + '"' + (v === o ? ' checked' : '') + '><span class="nm">' + esc(o) + '</span></label>';
+          return '<label class="v25-pick"><input type="radio" name="ca' + i + '" value="' + esc(o) + '" data-ca="' + i + '"' + (v === o ? ' checked' : '') + dis + '><span class="nm">' + esc(o) + '</span></label>';
         }).join('') + '</div>';
       }
       if(b.t === 'scale'){
         return head + ['매우 만족','만족','보통','불만족','매우 불만족'].map(function(o){
-          return '<label class="v25-pick"><input type="radio" name="ca' + i + '" value="' + esc(o) + '" data-ca="' + i + '"' + (v === o ? ' checked' : '') + '><span class="nm">' + esc(o) + '</span></label>';
+          return '<label class="v25-pick"><input type="radio" name="ca' + i + '" value="' + esc(o) + '" data-ca="' + i + '"' + (v === o ? ' checked' : '') + dis + '><span class="nm">' + esc(o) + '</span></label>';
         }).join('') + '</div>';
       }
       if(b.t === 'multi'){
         var arr = String(v || '').split(' / ').filter(Boolean);
         return head + (b.opts || []).map(function(o){
-          return '<label class="v25-pick"><input type="checkbox" value="' + esc(o) + '" data-cam="' + i + '"' + (arr.indexOf(o) !== -1 ? ' checked' : '') + '><span class="nm">' + esc(o) + '</span></label>';
+          return '<label class="v25-pick"><input type="checkbox" value="' + esc(o) + '" data-cam="' + i + '"' + (arr.indexOf(o) !== -1 ? ' checked' : '') + dis + '><span class="nm">' + esc(o) + '</span></label>';
         }).join('') + '</div>';
       }
-      return head + '<textarea data-ca-text="' + i + '" placeholder="답변을 적어 주세요">' + esc(v) + '</textarea></div>';
+      return head + '<textarea data-ca-text="' + i + '" placeholder="답변을 적어 주세요"' + dis + '>' + esc(v) + '</textarea></div>';
     }).join('') + '</div>';
     return {
       title:'받은 신청·동의서', emo:'📝', sub:r.title,
@@ -20130,10 +20614,14 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         var bar = document.createElement('div');
         bar.className = 'v25-actions';
         bar.innerHTML = '<button class="v25-btn ghost" type="button" data-ca-close="1">닫기</button>'
-          + '<button class="v25-btn primary" type="button" data-ca-send="1">제출</button>';
+          + (closed ? '' : '<button class="v25-btn primary" type="button" data-ca-send="1">제출</button>');
         body.appendChild(bar);
         q('[data-ca-close]', bar).addEventListener('click', closeAll);
-        q('[data-ca-send]', bar).addEventListener('click', function(){
+        var sendBtn = q('[data-ca-send]', bar);
+        if(!sendBtn) return;
+        sendBtn.addEventListener('click', function(){
+          var now = reqById(r.id);
+          if(!now || now.status === '마감됨'){ toast('마감된 요청입니다 · 선생님이 다시 열어야 제출할 수 있습니다'); renderTop(); return; }
           var values = {};
           qa('[data-ca-text]', body).forEach(function(el){ values[el.getAttribute('data-ca-text')] = el.value; });
           var groups = {};
@@ -20153,7 +20641,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
           if(!rr) return;
           rr.answers = rr.answers || {};
           rr.answers[PARENT.child] = { at:nowIso(), by:PARENT.name, values:values };
-          saveReq(rr);
+          if(!saveReq(rr)) return;
           toast('제출했습니다 · 선생님이 확인합니다');
           closeAll();
           if(typeof window.__v25ParentRefresh === 'function') window.__v25ParentRefresh();
@@ -20164,6 +20652,95 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
 
   function viewPickFormParent(arg){
     return viewPickForm(arg);
+  }
+
+  /* ---------- 입소서류 본문·서명·첨부·원본확인 도우미 (메모27·28) ---------- */
+  var ADM_SENSITIVE = ['주민등록등본','가족관계증명서','장애인등록증','다문화가족증명서','맞벌이증빙서류'];
+  function admSensitive(name){
+    return ADM_SENSITIVE.some(function(s){ return String(name || '').indexOf(s) >= 0; });
+  }
+  function admSheetOf(d, id){ return (d.sheets && d.sheets[id]) || { title:'', intro:[], items:[] }; }
+  function admNeedsAgree(name, sh){
+    var t = String(name || '') + ' ' + String((sh && sh.title) || '');
+    return t.indexOf('동의') >= 0;
+  }
+  function admNeedsSign(name, sh){
+    var t = String(name || '') + ' ' + String((sh && sh.title) || '') + ' '
+      + (((sh && sh.intro) || []).join(' ')) + ' ' + (((sh && sh.items) || []).join(' '));
+    return t.indexOf('서명') >= 0;
+  }
+  function bindSign(cv, box, existing){
+    var pad = { has:!!existing, read:function(){ return existing || ''; }, clear:function(){} };
+    if(!cv) return pad;
+    var ctx = cv.getContext('2d');
+    function fit(){
+      var r = cv.getBoundingClientRect();
+      var w = Math.max(260, Math.round(r.width || 260));
+      if(cv.width !== w * 2){ cv.width = w * 2; cv.height = 220; }
+      ctx.setTransform(2, 0, 0, 2, 0, 0);
+      ctx.lineWidth = 2.2; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#1E262E';
+    }
+    fit();
+    if(existing){
+      var im = new Image();
+      im.onload = function(){ try{ ctx.drawImage(im, 0, 0, cv.width / 2, 110); }catch(e){} };
+      im.src = existing;
+      if(box) box.classList.add('on');
+    }
+    var drawing = false;
+    function pos(ev){ var r = cv.getBoundingClientRect(); return { x:ev.clientX - r.left, y:ev.clientY - r.top }; }
+    cv.addEventListener('pointerdown', function(ev){
+      ev.preventDefault(); drawing = true; pad.has = true;
+      if(box) box.classList.add('on');
+      try{ cv.setPointerCapture(ev.pointerId); }catch(e){}
+      var p = pos(ev); ctx.beginPath(); ctx.moveTo(p.x, p.y);
+    });
+    cv.addEventListener('pointermove', function(ev){
+      if(!drawing) return; ev.preventDefault();
+      var p = pos(ev); ctx.lineTo(p.x, p.y); ctx.stroke();
+    });
+    ['pointerup','pointercancel','pointerleave'].forEach(function(t){ cv.addEventListener(t, function(){ drawing = false; }); });
+    pad.clear = function(){ pad.has = false; try{ ctx.clearRect(0, 0, cv.width, cv.height); }catch(e){} if(box) box.classList.remove('on'); };
+    pad.read = function(){ if(!pad.has) return existing || ''; try{ return cv.toDataURL('image/png'); }catch(e){ return existing || ''; } };
+    return pad;
+  }
+  var ADM_LINK_BASE = 'https://jini7965-netizen.github.io/chogok-chalet-app/';
+  function admLinkFor(r){
+    /* 서류 종류 코드만 담는다 — 원아 이름·생년월일·연락처 0건 */
+    return ADM_LINK_BASE + '#admlink=' + (r.docs || []).map(function(x){ return x.id; }).join(',');
+  }
+  function originOk(){
+    try{
+      if(!Store.pinHas || !Store.pinHas()) return true;
+      if(window.__v25PinOk) return true;
+      var pin = window.prompt('원장 PIN을 입력해 주세요 (원본 확인 기록은 원장·교사만 남깁니다)');
+      if(pin && Store.pinCheck && Store.pinCheck(pin)){ window.__v25PinOk = true; return true; }
+      if(pin != null) toast('PIN이 맞지 않습니다');
+      return false;
+    }catch(e){ return true; }
+  }
+
+  /* ---------- 안내 링크 화면 (입소대기 · 개인정보 0건) ---------- */
+  function admLinkDocs(param){
+    var want = String(param || '').split(',').map(function(s){ return trim(s, 12); }).filter(Boolean);
+    var all = [].concat(DEF_ADM_DOCS().basic || [], DEF_ADM_DOCS().year || []);
+    return all.filter(function(x){ return want.indexOf(x.id) >= 0; });
+  }
+  function viewAdmLink(arg){
+    var docs = admLinkDocs(arg && arg.docs);
+    var defSheets = DEF_ADM_SHEETS();
+    var h = '<div class="v25-head-note">초곡샬레어린이집 입소서류 안내입니다. 아래 서류를 준비해 선생님께 제출해 주세요. 이 화면에는 원아 이름·연락처 같은 개인정보가 없습니다.</div>';
+    h += '<div class="v25-h2"><b>요청한 서류</b><span>' + docs.length + '종</span></div>';
+    h += docs.length ? docs.map(function(x){
+      var sh = defSheets[x.id] || { title:x.name, intro:[], items:[] };
+      return '<div class="v25-card"><div class="v25-req-title" style="font-size:14px">' + esc(x.name) + '</div>'
+        + (sh.intro && sh.intro.length ? '<div class="v25-a4-sub" style="font-size:11.4px;line-height:1.6;color:#4A5057">' + sh.intro.map(function(p){ return esc(p); }).join('<br>') + '</div>' : '')
+        + (sh.items && sh.items.length ? '<div style="margin-top:6px">' + sh.items.map(function(it){ return '<div class="v25-mini">○ ' + esc(it) + '</div>'; }).join('') + '</div>' : '')
+        + '</div>';
+    }).join('') : '<div class="v25-empty">안내할 서류가 없습니다. 링크를 다시 확인해 주세요.</div>';
+    h += '<div class="v25-head-note" style="margin-top:10px">제출 방법 · 서류를 준비해 어린이집으로 보내 주시거나 선생님께 직접 전달해 주세요. 제출 기한은 선생님이 안내해 드린 날짜까지이며, 궁금한 점은 어린이집으로 연락해 주세요.</div>';
+    h += '<div class="v25-mini" style="text-align:center;margin-top:14px">초곡샬레어린이집</div>';
+    return { title:'입소서류 안내', emo:'📁', sub:'안내 링크 · 서류 준비', html:h };
   }
 
   /* 학부모 입소서류 회신 */
@@ -20178,53 +20755,100 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var r = (d.reqs || []).filter(function(x){ return x.id === (arg && arg.id); })[0];
     if(!r) return { title:'입소서류', emo:'📁', html:'<div class="v25-empty">요청을 찾을 수 없습니다.</div>' };
     var rr = (r.replies || {})[PARENT.child] || {};
+    var closed = r.status === '마감됨';
+    var show = (r.docs || []).filter(function(x){ return !admSensitive(x.name); });
     var h = '<div class="v25-req-title">' + esc(r.title || '입소서류 요청') + '</div>'
-      + '<div class="v25-sub">' + esc(PARENT.child) + ' · 서류 ' + (r.docs || []).length + '종</div>'
-      + '<div class="v25-head-note">작성한 내용을 적고, 필요하면 파일(사진·PDF)을 첨부해 제출해 주세요.</div>';
-    h += (r.docs || []).map(function(x){
-      var a = rr[x.id] || {};
-      return '<div class="v25-card" data-admdoc="' + esc(x.id) + '">'
-        + '<div class="v25-line" style="margin:0 0 6px"><span class="l" style="font-size:12.6px;color:var(--navy);font-weight:800">' + esc(x.name) + '</span>'
-        + '<span class="v25-badge ' + (a.at ? 'done' : '') + '">' + (a.at ? '제출' : '미제출') + '</span></div>'
-        + '<div class="v25-field" style="margin-bottom:6px"><textarea data-adm-text="' + esc(x.id) + '" placeholder="작성 내용 (예: ○○ 확인했습니다)">' + esc(a.text || '') + '</textarea></div>'
-        + '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">'
-        + '<input type="file" data-adm-file="' + esc(x.id) + '" accept="image/*,.pdf" style="font-size:11px;max-width:100%">'
-        + (a.file && a.file.name ? '<span class="v25-mini">📎 ' + esc(a.file.name) + '</span>' : '')
-        + '<button class="v25-btn primary" type="button" data-adm-sub="' + esc(x.id) + '" style="padding:7px 12px;font-size:11.4px;margin-left:auto">제출</button>'
+      + '<div class="v25-sub">' + esc(PARENT.child) + ' · 서류 ' + show.length + '종</div>';
+    if(closed) h += '<div class="v25-head-note" data-adm-closed="1"><b>마감되었습니다</b> · 선생님이 이 요청을 마감해 더 이상 작성·제출할 수 없습니다.</div>';
+    h += '<div class="v25-head-note">서류 본문을 읽고 항목을 적어 주세요. <b>사진 자동 압축</b>(긴 변 1280px · JPEG) · 문서(PDF·HWP·워드) 파일당 1MB 이하</div>';
+    h += storageBar();
+    var signPads = {};
+    h += show.map(function(x){
+      var a0 = rr[x.id] || {};
+      var sh = admSheetOf(d, x.id);
+      var agree = admNeedsAgree(x.name, sh), sign = admNeedsSign(x.name, sh);
+      var one = '<div class="v25-card" data-admdoc="' + esc(x.id) + '">'
+        + '<div class="v25-line" style="margin:0 0 4px"><span class="l" style="font-size:12.6px;color:var(--navy);font-weight:800">' + esc(x.name) + '</span>'
+        + '<span class="v25-badge ' + (a0.at ? 'done' : '') + '">' + (a0.at ? '제출' : '미제출') + '</span></div>';
+      if(a0.editedAt) one += '<div class="v25-mini" data-adm-edited="1" style="color:#B4693A;font-weight:800">수정 ' + esc(prettyDate(String(a0.editedAt).slice(0, 10))) + '</div>';
+      one += '<div class="v25-a4-sub">' + esc(sh.title || x.name)
+        + ((sh.intro || []).length ? '<br>' + sh.intro.map(function(t){ return esc(t); }).join('<br>') : '') + '</div>';
+      one += (sh.items || []).map(function(it, i){
+        var v = (a0.items || {})[i] || '';
+        return '<div class="v25-field" style="margin-bottom:6px"><label>' + esc(it) + '</label>'
+          + '<input type="text" data-adm-item="' + esc(x.id) + '|' + i + '" value="' + esc(v) + '" placeholder="작성 내용"' + (closed ? ' disabled' : '') + '></div>';
+      }).join('');
+      if(agree){
+        one += '<div class="v25-field"><label>동의 여부</label>'
+          + ['동의','동의하지 않음'].map(function(o){
+              return '<label class="v25-pick"><input type="radio" name="ag' + esc(x.id) + '" value="' + esc(o) + '" data-adm-agree="' + esc(x.id) + '"'
+                + (a0.agree === o ? ' checked' : '') + (closed ? ' disabled' : '') + '><span class="nm">' + esc(o) + '</span></label>';
+            }).join('') + '</div>';
+      }
+      if(sign){
+        one += '<div style="font-size:11.6px;font-weight:800;color:var(--muted);margin:4px 0 6px">보호자 손글씨 서명</div>'
+          + '<div class="v25-sig' + (a0.sign ? ' on' : '') + '" data-adm-sigbox="' + esc(x.id) + '">'
+          + '<canvas data-adm-sign="' + esc(x.id) + '" height="220"></canvas>'
+          + '<span class="ph">손가락(마우스)으로 서명해 주세요</span></div>';
+      }
+      one += '<div class="v25-field" style="margin:8px 0 6px"><label>작성 내용 (선택)</label>'
+        + '<textarea data-adm-text="' + esc(x.id) + '" placeholder="예: 확인했습니다"' + (closed ? ' disabled' : '') + '>' + esc(a0.text || '') + '</textarea></div>';
+      one += '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">'
+        + '<input type="file" data-adm-file="' + esc(x.id) + '" accept="image/*,.pdf,.hwp,.hwpx,.doc,.docx"' + (closed ? ' disabled' : '') + ' style="font-size:11px;max-width:100%">'
+        + (a0.file && a0.file.name ? '<span class="v25-mini">📎 ' + esc(a0.file.name) + '</span>' : '')
+        + (closed ? '' : '<button class="v25-btn primary" type="button" data-adm-sub="' + esc(x.id) + '" style="padding:7px 12px;font-size:11.4px;margin-left:auto">제출</button>')
         + '</div></div>';
+      return one;
     }).join('');
     return {
       title:'입소서류 회신', emo:'📁', sub:r.year || '',
       html:h,
       after:function(body){
-        qa('[data-adm-sub]', body).forEach(function(b){
-          b.addEventListener('click', function(){
-            var id = b.getAttribute('data-adm-sub');
+        qa('[data-adm-sign]', body).forEach(function(cv){
+          var id = cv.getAttribute('data-adm-sign');
+          signPads[id] = bindSign(cv, q('[data-adm-sigbox="' + id + '"]', body), (rr[id] || {}).sign || '');
+        });
+        qa('[data-adm-sub]', body).forEach(function(btn){
+          btn.addEventListener('click', function(){
+            var id = btn.getAttribute('data-adm-sub');
             var dd = admDB();
-            var rr2 = (dd.reqs.filter(function(x){ return x.id === r.id; })[0] || {});
-            rr2.replies = rr2.replies || {};
-            rr2.replies[PARENT.child] = rr2.replies[PARENT.child] || {};
-            var prev = rr2.replies[PARENT.child][id] || {};
-            var text = q('[data-adm-text="' + id + '"]', body).value;
+            var req = (dd.reqs || []).filter(function(x){ return x.id === r.id; })[0];
+            if(!req || req.status === '마감됨'){ toast('마감된 요청입니다 · 선생님이 다시 열어야 제출할 수 있습니다'); return; }
+            req.replies = req.replies || {};
+            req.replies[PARENT.child] = req.replies[PARENT.child] || {};
+            var prev = req.replies[PARENT.child][id] || {};
+            var text = (q('[data-adm-text="' + id + '"]', body) || {}).value || '';
+            var items = {};
+            qa('[data-adm-item]', body).forEach(function(el){
+              var pp = el.getAttribute('data-adm-item').split('|');
+              if(pp[0] === id) items[+pp[1]] = el.value;
+            });
+            var agEl = q('input[data-adm-agree="' + id + '"]:checked', body);
+            var agree = agEl ? agEl.value : '';
+            var pad = signPads[id];
+            var sign = pad ? pad.read() : (prev.sign || '');
+            if(pad && admNeedsSign(admDocName(dd, id) ? admDocName(dd, id).name : '', admSheetOf(dd, id)) && !sign){
+              toast('보호자 손글씨 서명을 먼저 해 주세요'); return;
+            }
             var fileEl = q('[data-adm-file="' + id + '"]', body);
             var file = prev.file || null;
             function save(){
-              rr2.replies[PARENT.child][id] = { at:nowIso(), by:PARENT.name, text:text, file:file };
-              admSave(dd);
-              toast('제출했습니다 · 선생님이 확인합니다');
+              var entry = { at:nowIso(), by:PARENT.name, text:text, items:items, agree:agree, sign:sign, file:file,
+                            review:{ status:'대기' } };
+              if(prev.at) entry.editedAt = nowIso();
+              req.replies[PARENT.child][id] = entry;
+              if(!admSave(dd)) return;
+              toast(prev.at ? '수정해 다시 제출했습니다 · 선생님이 확인합니다' : '제출했습니다 · 선생님이 확인합니다');
               closeAll();
               if(typeof window.__v25ParentRefresh === 'function') window.__v25ParentRefresh();
             }
             if(fileEl && fileEl.files && fileEl.files.length){
               var f = fileEl.files[0];
-              if(f.size > 2 * 1024 * 1024){ toast('파일은 2MB까지 올릴 수 있습니다'); return; }
-              var rd = new FileReader();
-              rd.onload = function(){
-                file = { name:f.name, size:(Math.round(f.size / 1024) + 'KB'), data:String(rd.result || '') };
+              admPrepareFile(f).then(function(pr){
+                if(!pr || pr.error === 'size'){ toast('문서(PDF·HWP·워드) 파일은 1MB 이하로 올려 주세요'); return; }
+                file = { name:pr.name, size:fmtBytes(pr.size), data:pr.data, type:pr.type || '', compressed:!!pr.compressed };
                 save();
-              };
-              rd.onerror = function(){ file = { name:f.name, size:(Math.round(f.size / 1024) + 'KB'), data:'' }; save(); };
-              rd.readAsDataURL(f);
+              }).catch(function(){ toast('파일을 읽지 못했습니다 — 다시 시도해 주세요'); });
               return;
             }
             save();
@@ -20352,6 +20976,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     },
     pickView:viewPickView,
     adm:viewAdm,
+    admLink:viewAdmLink,
     admWait:viewAdmWait,
     admEnrolled:viewAdmEnrolled,
     admDocs:viewAdmDocs,
@@ -20405,8 +21030,14 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       if(tries++ < 60) setTimeout(go, 100);
     })();
   }
-  if(document.readyState === 'complete'){ bootShortcut(); lateParent(); }
-  else window.addEventListener('load', function(){ bootShortcut(); lateParent(); });
+  function bootLink(){
+    var h = String(location.hash || '');
+    if(h.indexOf('#admlink=') !== 0) return;
+    var param = h.slice('#admlink='.length);
+    setTimeout(function(){ open2('admLink', { docs:param }); }, 220);
+  }
+  if(document.readyState === 'complete'){ bootShortcut(); lateParent(); bootLink(); }
+  else window.addEventListener('load', function(){ bootShortcut(); lateParent(); bootLink(); });
   /* 화면이 다시 그려져도 학부모 구역은 남는다 — 모드 전환 때 새로 채운다 */
   document.addEventListener('click', function(e){
     var t = e.target && e.target.closest ? e.target.closest('[data-view], .mode') : null;
