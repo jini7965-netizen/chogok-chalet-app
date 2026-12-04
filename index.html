@@ -3831,6 +3831,21 @@ body.print-a4.a4-preview #a4Print{display:block!important}
 .jg-tbl tfoot th.n{text-align:right;font-variant-numeric:tabular-nums}
 .jg-menubar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
 .jg-acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:2px}
+/* ==== v22 — 운영일지 5종 문서 자동 연동 ==== */
+.jg-auto-sec{border-color:#CFE0C6;background:#FBFDF8}
+.auto-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
+.auto-item{border:1px solid #E4EBDC;border-radius:10px;padding:8px 9px;background:#fff;min-width:0}
+.auto-item.on{border-color:#BED3B1;background:#F7FBF3}
+.auto-h{display:flex;align-items:center;gap:6px;font-size:11.5px;color:#3F4A3C;margin-bottom:4px;flex-wrap:wrap}
+.auto-h b{font-weight:900}
+.auto-ic{font-size:13px;line-height:1}
+.auto-src{margin-left:auto;font-size:10px;color:#4B6A44;background:#EAF3E3;border-radius:6px;padding:1px 6px;font-weight:800;white-space:nowrap}
+.auto-item:not(.on) .auto-src{background:#F4F1EA;color:#9A9384}
+.auto-b{display:grid;gap:2px}
+.auto-line{font-size:11px;color:#3F483C;line-height:1.45;word-break:break-word}
+.auto-line.dim{color:#9A9384}
+.auto-card{margin-top:10px;border-color:#CFE0C6}
+@media (max-width:560px){ .auto-grid{grid-template-columns:1fr} }
 @media (max-width:560px){
   .jg-grid{grid-template-columns:1fr 1fr}
   .jg-grid.two{grid-template-columns:1fr}
@@ -4377,7 +4392,15 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     store.set(LOG_KEY, logs.slice(0,60));
     renderLogs();
     $('#logTitle').value = ''; $('#logBody').value = '';
-    toast(type + '를 남겼습니다');
+    var syncM = false;
+    if(type === '교직원 회의록' && window.OPS_SYNC){
+      try{
+        var nd = new Date();
+        var nds = nd.getFullYear()+'-'+('0'+(nd.getMonth()+1)).slice(-2)+'-'+('0'+nd.getDate()).slice(-2);
+        syncM = !!(window.OPS_SYNC.onSource('meeting', nds, {quiet:true}) || {}).rec;
+      }catch(e){}
+    }
+    toast(type + '를 남겼습니다' + (syncM ? ' · 운영일지에 자동 반영' : ''));
   });
 
   /* ---------- calendar ---------- */
@@ -5816,7 +5839,16 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
             logs.unshift({id:uid('l'), type:type, who:$('#jlWho', root).value.trim() || '교직원', title:title, body:$('#jlBody', root).value.trim(), at:Date.now()});
             store.set(LOG_KEY, logs.slice(0,60));
             $('#jlTitle', root).value = ''; $('#jlBody', root).value = '';
-            render(); renderLogs(); toast(type + '를 남겼습니다');
+            render(); renderLogs();
+            var syncM2 = false;
+            if(type === '교직원 회의록' && window.OPS_SYNC){
+              try{
+                var nd2 = new Date();
+                var nds2 = nd2.getFullYear()+'-'+('0'+(nd2.getMonth()+1)).slice(-2)+'-'+('0'+nd2.getDate()).slice(-2);
+                syncM2 = !!(window.OPS_SYNC.onSource('meeting', nds2, {quiet:true}) || {}).rec;
+              }catch(e){}
+            }
+            toast(type + '를 남겼습니다' + (syncM2 ? ' · 운영일지에 자동 반영' : ''));
           });
           render();
         }
@@ -6717,6 +6749,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     return {now:now, att:att, abs:abs};
   }
   function jgNorm(r){
+    r = jgWithAuto(r);
     var t = jgRowTotals(r);
     var notes = (r.classes||[]).filter(function(x){ return x.note; })
       .map(function(x){ return x.n+' '+x.note; }).join(' / ');
@@ -6758,6 +6791,13 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       + '<div><label for="jg-writer">담당</label><input type="text" id="jg-writer" value="'+esc(r.a1||'')+'" placeholder="예: 예시 교사 A" autocomplete="off"></div>'
       + '<div><label for="jg-director">원장</label><input type="text" id="jg-director" value="'+esc(r.a2||'예시 원장')+'" autocomplete="off"></div>'
       + '</div></div>';
+
+    /* v22 — 5종 문서(식단·출석부·귀가동의서·교사출퇴근부·교사 회의록) 자동 반영 */
+    h += '<div class="jg-sec jg-auto-sec"><h4>🔗 5종 문서 자동 반영 <span class="jg-hint">식단 · 출석부 · 귀가동의서 · 교사출퇴근부 · 교사 회의록</span></h4>'
+      + '<div class="jg-menubar"><button class="ops-btn ghost" type="button" id="jg-auto-refresh">↻ 5종 문서에서 다시 불러오기</button>'
+      + '<span class="jg-hint">빈 칸만 채웁니다 · 직접 적은 값은 그대로 둡니다</span></div>'
+      + v22formPanel(r.date||today())
+      + '</div>';
 
     /* 영유아 출결 */
     h += '<div class="jg-sec"><h4>영유아 출결 현황 <span class="jg-hint">현원·출석을 고치면 결석과 합계가 바로 계산됩니다</span></h4>'
@@ -6859,7 +6899,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     }
     if(!force && jgDirty) return false;
     [['jg-menu-0',m.am],['jg-menu-1',m.lunch],['jg-menu-2',m.pm]].forEach(function(p){
-      var e = document.getElementById(p[0]); if(e) e.value = p[1]||'';
+      var e = document.getElementById(p[0]);
+      if(e && (force || !String(e.value).trim())) e.value = p[1]||'';
     });
     var att = 0;
     JG_CLASSES.forEach(function(n,i){ att += Number(val('jg-att-'+i))||0; });
@@ -6881,7 +6922,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   var jgDirty = false;
   function jgBind(p, isEdit){
     var d = document.getElementById('jg-date');
-    if(d) d.addEventListener('change', function(){ if(!isEdit) jgFillMenu(false); else jgFillMenu(false); });
+    if(d) d.addEventListener('change', function(){ jgAutoFill(true); jgFillMenu(false); });
     JG_CLASSES.forEach(function(n,i){
       ['jg-now-'+i,'jg-att-'+i].forEach(function(id){
         var e = document.getElementById(id); if(e) e.addEventListener('input', jgRecalc);
@@ -6893,6 +6934,11 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     });
     var lb = document.getElementById('jg-menu-load');
     if(lb) lb.addEventListener('click', function(){ var f = jgFillMenu(true); if(f) toastMsg(val('jg-date')+' 식단을 불러왔습니다'); });
+    var ar = document.getElementById('jg-auto-refresh');
+    if(ar) ar.addEventListener('click', function(){
+      var a = jgAutoFill(true);
+      toastMsg('5종 문서에서 불러왔습니다 · '+a.count+'/5종 · 운영일지에 자동 반영');
+    });
     var a4 = document.getElementById('jg-a4');
     if(a4) a4.addEventListener('click', function(){
       var rec = jgReadForm();
@@ -6900,7 +6946,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       else toastMsg('A4 인쇄기를 불러오지 못했습니다');
     });
     jgDirty = false;
-    if(!isEdit) jgFillMenu(false);
+    jgAutoFill(true);
+    jgFillMenu(false);
   }
 
   function oplogAll(){
@@ -6941,6 +6988,12 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       var lunch = ((r.meals||[])[1]||{}).menu || '';
       if(lunch) bits.push(lunch.split('\n')[0]);
       if((r.specials||[])[0] && r.specials[0][1]) bits.push(r.specials[0][1].split('\n')[0]);
+      if(!bits.length && r.auto){
+        var am = [];
+        ((r.auto.meal && r.auto.meal.rows) || []).slice(0,2).forEach(function(x){ am.push(x.label+' '+x.menu); });
+        if(am.length) bits.push(am.join(' · '));
+        if(r.auto.count) bits.push('5종 자동 '+r.auto.count+'종');
+      }
       if(!bits.length && r.visitors) bits.push(r.visitors.split('\n')[0]);
       return bits.slice(0,2).join(' · ');
     }
@@ -6977,7 +7030,10 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
 
     var open = S.open.oplog;
     if(open != null && list[open] && !S.form.oplog){
+      var od = list[open].form==='jg' ? list[open].date : (list[open].date || list[open].d);
+      if(list[open].form==='jg'){ try{ v22sync(od, {create:false}); }catch(e){} }
       h += (list[open].src==='키즈노트') ? docOplogKids(list[open]) : docOplog(list[open]);
+      if(od) h += v22panel(od);
     }
     var q = S.q.trim().toLowerCase();
     var isDateQ = /^\d{4}(-\d{1,2}){0,2}$/.test(q);
@@ -7005,7 +7061,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
             return '<button class="ops-row" type="button" data-open="oplog" data-i="'+i+'">'
               + '<span class="d">'+esc(r.date)+' ('+dowOf(r.date)+')</span>'
               + '<span><span class="t">'+esc(ttl2.slice(0,70))+'</span>'
-              + '<span class="m"><b>내가 작성</b> · 담당 '+esc(r.a1||'-')+' · 현원 '+tot2.now+' · 출석 '+tot2.att+'</span></span>'
+              + '<span class="m">'+(r.autoOnly?'<b>5종 자동 연동</b>':'<b>내가 작성</b>')+' · 담당 '+esc(r.a1||'-')+' · 현원 '+tot2.now+' · 출석 '+tot2.att+'</span></span>'
               + '<span class="go">열람 →</span></button>';
           }
           return '<button class="ops-row" type="button" data-open="oplog" data-i="'+i+'">'
@@ -7038,6 +7094,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     return h;
   }
   function docOplogJg(r){
+    r = jgWithAuto(r);
     var t = jgRowTotals(r);
     var h = '<div class="doc"><div class="doc-head"><h4>운 영 일 지 · '+esc(r.date)+' ('+dowOf(r.date)+')</h4>'
       + '<div class="meta">초곡샬레어린이집<br>담당 '+esc(r.a1||'미결재')+'<br>원장 '+esc(r.a2||'미결재')+'</div></div>';
@@ -7442,20 +7499,33 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
           if(U.oplog[i].id === S.editId){
             rec.savedAt = U.oplog[i].savedAt || rec.savedAt;
             rec.updatedAt = Date.now();
+            rec.auto = U.oplog[i].auto; rec.autoAt = U.oplog[i].autoAt;
             U.oplog[i] = rec; hit = true; break;
           }
         }
         toastMsg(hit ? '운영일지를 수정했습니다' : '운영일지를 저장했습니다');
       } else {
-        U.oplog.push(rec);
+        var dup22 = -1;
+        for(var q = 0; q < U.oplog.length; q++){
+          var rq = U.oplog[q];
+          if(rq && rq.form==='jg' && rq.autoOnly && String(rq.date) === String(rec.date)){ dup22 = q; break; }
+        }
+        if(dup22 >= 0){ rec.auto = U.oplog[dup22].auto; rec.autoAt = U.oplog[dup22].autoAt; U.oplog[dup22] = rec; }
+        else U.oplog.push(rec);
         toastMsg('운영일지를 저장했습니다 · 목록에서 A4 인쇄할 수 있습니다');
       }
-      saveU(); S.form.oplog=false; S.editId=null; S.open.oplog=null; S.q=''; render();
+      saveU();
+      try{ v22sync(rec.date, {create:false}); }catch(e){}
+      S.form.oplog=false; S.editId=null; S.open.oplog=null; S.q=''; render();
       return;
     }
     if(kind==='staff'){
       U.staff.push({date:val('st-date')||today(), name:val('st-name'), time:val('st-time'), place:val('st-place'), writer:val('st-writer'), count:'', who:(val('st-who')||'').split(',').map(function(s){return s.trim();}).filter(Boolean), report:val('st-report'), talk:val('st-talk'), fix:val('st-fix'), mine:true, savedAt:Date.now()});
-      saveU(); S.form.staff=false; S.q=''; render(); toastMsg('회의록을 이 브라우저에 저장했습니다.');
+      var d22 = val('st-date')||today();
+      saveU(); S.form.staff=false; S.q=''; render();
+      var syn22 = null;
+      try{ syn22 = v22sync(d22, {create:true}); }catch(e){}
+      toastMsg('회의록을 이 브라우저에 저장했습니다.' + (syn22 && syn22.rec ? ' · 운영일지에 자동 반영되었습니다' : ''));
       return;
     }
     if(kind==='comm'){
@@ -7510,6 +7580,454 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       ph.firstElementChild.appendChild(q);
     }
   })();
+
+  /* =====================================================================
+     v22 — 5종 문서(식단 · 출석부 · 귀가동의서 · 교사출퇴근부 · 교사 회의록)
+            → 운영일지 자동 연동
+       · 문서를 저장하면 그 날짜 운영일지의 ‘자동 반영(rec.auto)’ 영역을
+         최신값으로 다시 채운다(없는 날짜면 운영일지를 한 장 만든다).
+       · 원장이 직접 적은 값(classes·meals·work·meeting·특이사항 등)은
+         덮어쓰거나 지우지 않는다. 자동 값은 빈 칸의 기본값으로만 쓰고,
+         화면에는 ‘5종 문서 자동 반영’ 표로 항상 최신값을 함께 보여 준다.
+       · 저장은 모두 Store 어댑터(chogok.ops.v1 등)를 지난다.
+     ===================================================================== */
+  var V22_ATT_KEY = 'chogok.att.rows.v1';
+  var V22_LEAVE_KEY = 'chogok.leave.v1';
+  var V22_LOG_KEY = 'chogok.logs.v1';
+  var V22_LAW_KEY = 'chogok.law.v1';
+  var V22_NAME = {meal:'식단', attend:'출석부', pickup:'귀가동의서', staff:'교사출퇴근부', meeting:'교사 회의록'};
+
+  function v22t(v){ return (v==null) ? '' : String(v).replace(/\s+$/, ''); }
+  function v22iso(d){ function p(n){ return n<10?'0'+n:''+n; } return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()); }
+  function v22tsDate(ts){ var d = new Date(ts); return isNaN(d.getTime()) ? '' : v22iso(d); }
+  function v22days(a, b){
+    if(!a || !b) return -1;
+    var x = new Date(a+'T00:00:00'), y = new Date(b+'T00:00:00');
+    if(isNaN(x.getTime()) || isNaN(y.getTime())) return -1;
+    return Math.round((y.getTime()-x.getTime())/86400000);
+  }
+  function v22addDays(ds, n){
+    var p = String(ds||'').split('-'); if(p.length !== 3) return '';
+    var d = new Date(+p[0], +p[1]-1, +p[2]); if(isNaN(d.getTime())) return '';
+    d.setDate(d.getDate()+n); return v22iso(d);
+  }
+  function v22lawDB(){
+    try{ if(window.LAW && window.LAW.DB) return window.LAW.DB; }catch(e){}
+    try{ var o = Store.load(V22_LAW_KEY, {}); return (o && typeof o === 'object') ? o : {}; }catch(e){ return {}; }
+  }
+  function v22lv(id){ var db = v22lawDB(), o = db[id]; return (o && o.v) ? o.v : {}; }
+  function v22cls(n){
+    var s = String(n||'').replace(/\s+/g, '');
+    var m = s.match(/^(새싹|잎새|풀잎|꽃잎)(\d*)$/);
+    return m ? (m[1]+'반'+(m[2]||'')) : s;
+  }
+  function v22parent(){
+    var v = document.getElementById('view-parent');
+    return !!(v && v.classList && v.classList.contains('is-active'));
+  }
+
+  /* ---------- ① 식단 : 급식일지 > 주간 식단표 > 기본 식단표 ---------- */
+  function v22meal(date){
+    var rows = [
+      {label:'오전간식', menu:'', note:'', src:'', rank:9},
+      {label:'점심',   menu:'', note:'', src:'', rank:9},
+      {label:'오후간식', menu:'', note:'', src:'', rank:9},
+      {label:'저녁',   menu:'', note:'', src:'', rank:9}
+    ];
+    function put(i, menu, note, src, rank){
+      menu = v22t(menu);
+      if(!menu || rows[i].rank <= rank) return;
+      rows[i].menu = menu; rows[i].note = v22t(note); rows[i].src = src; rows[i].rank = rank;
+    }
+    /* 1) 급식일지(그 날짜) — 가장 구체적인 기록 */
+    var mv = v22lv('meal');
+    if(v22t(mv['f.date']) === date){
+      [['b',0],['l',1],['a',2],['d',3]].forEach(function(p){
+        put(p[1], mv['g.menu.'+p[0]+'.m'], mv['g.menu.'+p[0]+'.note'], '급식일지', 1);
+      });
+    }
+    /* 2) 주간 식단표 — 주 시작일 + 요일(월~금) */
+    var pv = v22lv('menuplan');
+    var from = v22t(pv['f.from']);
+    var off = from ? v22days(from, date) : -1;
+    if(off >= 0 && off <= 4){
+      var rid = 'd'+(off+1);
+      put(0, pv['g.mp.'+rid+'.am'], '', '식단표', 2);
+      put(1, pv['g.mp.'+rid+'.lunch'], '', '식단표', 2);
+      put(2, pv['g.mp.'+rid+'.pm'], '', '식단표', 2);
+    }
+    /* 3) 플랫폼 기본 식단표(포항시 어린이·사회복지급식관리지원센터 11·12월) */
+    var bm = null;
+    try{ bm = jgMenuOf(date); }catch(e){ bm = null; }
+    if(bm){
+      var bn = [v22t(bm.note), v22t(bm.kcal) ? v22t(bm.kcal)+'kcal' : ''].filter(Boolean).join(' · ');
+      if(bm.x){
+        rows.forEach(function(r){ if(!r.src) r.note = bm.x; });
+      }else{
+        put(0, bm.am, '', '기본 식단표', 3);
+        put(1, bm.lunch, bn, '기본 식단표', 3);
+        put(2, bm.pm, '', '기본 식단표', 3);
+      }
+    }
+    var out = [], src = [];
+    rows.forEach(function(r){
+      if(!r.src) return;
+      if(src.indexOf(r.src) < 0) src.push(r.src);
+      out.push({label:r.label, menu:r.menu, note:r.note, src:r.src});
+    });
+    return {rows:out, src:src, closed:!!(bm && bm.x), closedNote:(bm && bm.x) ? bm.x : ''};
+  }
+
+  /* ---------- ② 출석부 : 아동 출석부(등·하원·결석) ---------- */
+  function v22attend(date){
+    var v = v22lv('attend');
+    var kids = [];
+    try{ if(window.LAW && window.LAW.roster && window.LAW.roster.children) kids = window.LAW.roster.children || []; }catch(e){}
+    var roster = {};
+    kids.forEach(function(c){ var n = v22cls(c.cls||''); roster[n] = (roster[n]||0) + 1; });
+    var pre = 'g.day.'+date+'|';
+    var map = {}, order = [], list = [];
+    kids.forEach(function(c, i){
+      var b = pre + i + '.';
+      var inT = v22t(v[b+'in']), outT = v22t(v[b+'out']), mk = v22t(v[b+'mark']), nt = v22t(v[b+'note']);
+      if(!inT && !outT && !mk && !nt) return;
+      var n = v22cls(c.cls||'');
+      if(!map[n]){ map[n] = {n:n, now:0, att:0, abs:0, note:''}; order.push(n); }
+      var isAtt = !!inT || mk === '출석' || mk === '지각' || mk === '조퇴' || mk === '인정결석';
+      if(mk === '결석') map[n].abs++;
+      else if(isAtt) map[n].att++;
+      if(mk && mk !== '출석') map[n].note = (map[n].note ? map[n].note+' · ' : '') + c.name + ' ' + mk;
+      else if(nt) map[n].note = (map[n].note ? map[n].note+' · ' : '') + c.name + ' ' + nt;
+      list.push({name:c.name, cls:n, in:inT, out:outT, mark:mk, note:nt, att:isAtt});
+    });
+    var classes = [];
+    JG_CLASSES.forEach(function(n){ if(map[n]) classes.push(map[n]); });
+    order.forEach(function(n){ if(JG_CLASSES.indexOf(n) < 0) classes.push(map[n]); });
+    var tot = {now:0, att:0, abs:0};
+    classes.forEach(function(c){
+      c.now = roster[c.n] || (c.att + c.abs);
+      tot.now += c.now; tot.att += c.att; tot.abs += c.abs;
+    });
+    return {classes:classes, rows:list, totals:tot, src:'아동 출석부'};
+  }
+
+  /* ---------- ③ 귀가동의서 : 귀가동의확인대장(그 날짜) ---------- */
+  function v22pickup(date){
+    var v = v22lv('pickup');
+    var n = Math.max(10, parseInt(v['_n.pk'], 10) || 0);
+    var out = [];
+    for(var i=0; i<n; i++){
+      var rid = 'r'+i;
+      if(v22t(v['g.pk.'+rid+'.date']) !== date) continue;
+      var nm = v22t(v['g.pk.'+rid+'.nm']);
+      if(!nm) continue;
+      out.push({
+        nm:nm, who:v22t(v['g.pk.'+rid+'.who']), rel:v22t(v['g.pk.'+rid+'.rel']),
+        time:v22t(v['g.pk.'+rid+'.time']), note:v22t(v['g.pk.'+rid+'.note'])
+      });
+    }
+    return out;
+  }
+
+  /* ---------- ④ 교사출퇴근부 : 출근·퇴근·승인 휴가 ---------- */
+  function v22staff(date){
+    var all = {}, leaves = [];
+    try{ all = Store.load(V22_ATT_KEY, {}) || {}; }catch(e){ all = {}; }
+    try{ leaves = Store.load(V22_LEAVE_KEY, []) || []; }catch(e){ leaves = []; }
+    var list = [];
+    try{ if(window.ATT && typeof window.ATT.staff === 'function') list = window.ATT.staff() || []; }catch(e){}
+    var names = [];
+    list.forEach(function(s){ if(s && s.name) names.push({name:s.name, role:s.role||''}); });
+    Object.keys(all).forEach(function(k){
+      var p = String(k).split('|');
+      if(p[0] !== date || !p[1]) return;
+      if(!names.some(function(x){ return x.name === p[1]; })) names.push({name:p[1], role:''});
+    });
+    var rows = [];
+    names.forEach(function(s){
+      var rec = all[date+'|'+s.name] || null;
+      var lv = null;
+      leaves.forEach(function(a){
+        if(lv || !a || a.status !== '승인' || a.name !== s.name) return;
+        if(date >= a.from && date <= a.to) lv = a;
+      });
+      if(!rec && !lv) return;
+      rows.push({
+        name:s.name, role:s.role||'',
+        in:(rec && rec.in) || '', out:(rec && rec.out) || '',
+        status: lv ? lv.kind : (rec && rec.status ? rec.status : (rec && rec.in ? '정상' : '')),
+        note:(rec && rec.note) || ''
+      });
+    });
+    return rows;
+  }
+
+  /* ---------- ⑤ 교사 회의록 : 교직원 회의록(한그루·이 플랫폼·일지기록) ---------- */
+  function v22meeting(date){
+    var rows = [];
+    (D.staff||[]).forEach(function(m){
+      if(String(m.date||'') !== date) return;
+      rows.push({name:m.name||'교직원 회의', time:m.time||'', place:m.place||'',
+        count:m.count||((m.who||[]).length ? (m.who||[]).length+'명' : ''),
+        who:(m.who||[]), writer:m.writer||'', report:m.report||'', talk:m.talk||'', fix:m.fix||'', src:'한그루'});
+    });
+    (U.staff||[]).forEach(function(m){
+      if(String(m.date||'') !== date) return;
+      rows.push({name:m.name||'교직원 회의', time:m.time||'', place:m.place||'',
+        count:m.count||((m.who||[]).length ? (m.who||[]).length+'명' : ''),
+        who:(m.who||[]), writer:m.writer||'', report:m.report||'', talk:m.talk||'', fix:m.fix||'', src:'이 플랫폼'});
+    });
+    try{
+      (Store.load(V22_LOG_KEY, []) || []).forEach(function(l){
+        if(!l || l.type !== '교직원 회의록') return;
+        if(v22tsDate(l.at) !== date) return;
+        rows.push({name:l.title||'교직원 회의록', time:'', place:'', count:'', who:[],
+          writer:l.who||'', report:l.body||'', talk:'', fix:'', src:'일지기록'});
+      });
+    }catch(e){}
+    return rows;
+  }
+
+  /* ---------- 모으기 ---------- */
+  function v22collect(date){
+    date = date || today();
+    var meal = v22meal(date), att = v22attend(date), pk = v22pickup(date), stf = v22staff(date), mt = v22meeting(date);
+    var kinds = {
+      meal: meal.rows.length > 0, attend: att.classes.length > 0,
+      pickup: pk.length > 0, staff: stf.length > 0, meeting: mt.length > 0
+    };
+    var n = 0;
+    Object.keys(kinds).forEach(function(k){ if(kinds[k]) n++; });
+    return {v:1, date:date, at:Date.now(), meal:meal, attend:att,
+      pickup:{rows:pk}, staff:{rows:stf}, meeting:{rows:mt}, kinds:kinds, count:n};
+  }
+
+  /* ---------- 글자 요약 ---------- */
+  function v22staffText(rows){
+    return (rows||[]).map(function(r){
+      var bits = [];
+      if(r.in) bits.push('출근 '+r.in);
+      if(r.out) bits.push('퇴근 '+r.out);
+      if(r.status && r.status !== '정상') bits.push(r.status);
+      if(r.note) bits.push(r.note);
+      return r.name + (bits.length ? ' ' + bits.join(' · ') : ' 근무 기록 없음');
+    }).join('\n');
+  }
+  function v22meetText(rows){
+    return (rows||[]).map(function(m){
+      var head = [m.time, m.name || '교직원 회의'].filter(Boolean).join(' ');
+      var bits = [];
+      if(m.place) bits.push(m.place);
+      if(m.count) bits.push('참석 '+m.count);
+      var first = String(m.report||'').split('\n').map(function(s){ return v22t(s).replace(/^[-\u2013\u2014\u00b7\u2022\s]+/, ''); })
+        .filter(Boolean)[0] || '';
+      return head + (bits.length ? ' ('+bits.join(' · ')+')' : '') + (first ? ' — '+v22t(first) : '');
+    }).join('\n');
+  }
+  function v22mealText(rows){
+    return (rows||[]).map(function(r){ return r.label+' '+r.menu; }).join('\n');
+  }
+  function v22attendNote(a){
+    var t = a && a.totals ? ('현원 '+a.totals.now+' · 출석 '+a.totals.att+' · 결석 '+a.totals.abs) : '';
+    var notes = (a && a.classes ? a.classes : []).filter(function(c){ return c.note; })
+      .map(function(c){ return c.n+' '+c.note; }).join(' / ');
+    return [t, notes].filter(Boolean).join(' · ');
+  }
+
+  /* ---------- 레코드에 채우기(새로 만든 자동 기록에만) ---------- */
+  function v22fill(rec, auto){
+    var byCls = {};
+    (auto.attend.classes||[]).forEach(function(c){ byCls[c.n] = c; });
+    rec.classes = JG_CLASSES.map(function(n){
+      var c = byCls[n];
+      return c ? {n:n, now:c.now, att:c.att, abs:c.abs, note:c.note||''}
+               : {n:n, now:'', att:'', abs:'', note:''};
+    });
+    var byMeal = {}, total = (auto.attend.totals && auto.attend.totals.att) || '';
+    (auto.meal.rows||[]).forEach(function(m){ byMeal[m.label] = m; });
+    rec.meals = JG_MEALS.map(function(l){
+      var m = byMeal[l];
+      return {label:l, n:(m && total !== '') ? total : '', staff:'',
+        menu:m ? m.menu : '', note:m ? (m.note||'') : ''};
+    });
+    if(!v22t(rec.work)) rec.work = v22staffText(auto.staff.rows);
+    if(!v22t(rec.meeting)) rec.meeting = v22meetText(auto.meeting.rows);
+  }
+
+  /* ---------- 자동 영역이 채워진 사본(직접 쓴 값은 그대로) ---------- */
+  function jgWithAuto(r){
+    if(!r || r.form !== 'jg' || !r.auto) return r;
+    var a = r.auto, out = {};
+    Object.keys(r).forEach(function(k){ out[k] = r[k]; });
+    var byCls = {};
+    ((a.attend && a.attend.classes) || []).forEach(function(c){ byCls[c.n] = c; });
+    out.classes = (r.classes||[]).map(function(c){
+      var ac = byCls[c.n];
+      if(!ac) return c;
+      var empty = (c.now===''||c.now==null) && (c.att===''||c.att==null) && (c.abs===''||c.abs==null);
+      if(!empty) return c;
+      return {n:c.n, now:ac.now, att:ac.att, abs:ac.abs, note:(c.note || ac.note || '')};
+    });
+    var byMeal = {};
+    ((a.meal && a.meal.rows) || []).forEach(function(m){ byMeal[m.label] = m; });
+    out.meals = (r.meals||[]).map(function(m){
+      var am = byMeal[m.label];
+      if(!am) return m;
+      return {label:m.label,
+        n:(m.n===''||m.n==null) ? ((a.attend && a.attend.totals && a.attend.totals.att)||'') : m.n,
+        staff:m.staff,
+        menu:(v22t(m.menu) ? m.menu : am.menu),
+        note:(v22t(m.note) ? m.note : am.note)};
+    });
+    if(!v22t(out.work)) out.work = v22staffText(a.staff && a.staff.rows);
+    if(!v22t(out.meeting)) out.meeting = v22meetText(a.meeting && a.meeting.rows);
+    return out;
+  }
+
+  /* ---------- 저장 ---------- */
+  function v22find(date){
+    for(var i=0;i<U.oplog.length;i++){
+      var r = U.oplog[i];
+      if(r && r.form === 'jg' && String(r.date||'') === String(date)) return r;
+    }
+    return null;
+  }
+  function v22sync(date, opts){
+    opts = opts || {};
+    date = date || today();
+    var auto = v22collect(date);
+    var rec = v22find(date), created = false;
+    if(!rec && opts.create && auto.count > 0){
+      rec = {id:'jg'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),
+        mine:true, src:'직접작성', form:'jg', autoOnly:true, date:date,
+        weather:'맑음', pm10:'', pm25:'', classes:[], meals:[],
+        work:'', meeting:'', edu:'', interview:'', ot:'', visitors:'', note:'',
+        duty:{am:'', amT:'', pm:'', pmT:''}, specials:[], a1:'', a2:'예시 원장', savedAt:Date.now()};
+      v22fill(rec, auto);
+      U.oplog.push(rec);
+      created = true;
+    }
+    if(rec){ rec.auto = auto; rec.autoAt = auto.at; saveU(); }
+    return {rec:rec, auto:auto, created:created};
+  }
+  function v22on(kind, date, opts){
+    opts = opts || {};
+    try{
+      if(!opts.force && v22parent()) return null;
+      var res = v22sync(date || today(), {create:true});
+      if(res.rec && !opts.quiet){
+        var nm = V22_NAME[kind] || '문서';
+        toastMsg(nm+' → 운영일지에 자동 반영되었습니다 · '+res.auto.date);
+      }
+      return res;
+    }catch(e){ return null; }
+  }
+  function v22openDay(date){
+    date = date || today();
+    var res = v22sync(date, {create:true});
+    S.tab = 'oplog'; S.q = ''; S.open.oplog = null;
+    S.editId = res.rec ? res.rec.id : null;
+    S.form.oplog = true;
+    render();
+    try{ jumpOps(); }catch(e){}
+  }
+
+  /* ---------- 화면 ---------- */
+  function v22row(icon, title, ok, lines, srcs){
+    var body = ok
+      ? (lines||[]).map(function(s){ return '<span class="auto-line">'+esc(s)+'</span>'; }).join('')
+      : '<span class="auto-line dim">아직 작성되지 않았습니다</span>';
+    return '<div class="auto-item'+(ok?' on':'')+'" data-auto="'+esc(title)+'">'
+      + '<div class="auto-h"><span class="auto-ic" aria-hidden="true">'+icon+'</span><b>'+esc(title)+'</b>'
+      + '<span class="auto-src">'+esc(ok ? ((srcs||[]).join(' · ')||'연동') : '대기')+'</span></div>'
+      + '<div class="auto-b">'+body+'</div></div>';
+  }
+  function v22lines(a){
+    var m = [], c = [], p = [], s = [], mt = [];
+    (a.meal.rows||[]).forEach(function(r){ m.push(r.label+' · '+r.menu+(r.note ? ' ('+r.note+')' : '')); });
+    if(a.attend.classes.length){
+      c.push('현원 '+a.attend.totals.now+' · 출석 '+a.attend.totals.att+' · 결석 '+a.attend.totals.abs);
+      a.attend.classes.forEach(function(x){
+        c.push(x.n+' 현원 '+x.now+' · 출석 '+x.att+' · 결석 '+x.abs+(x.note ? ' · '+x.note : ''));
+      });
+    }
+    (a.pickup.rows||[]).forEach(function(r){
+      p.push(r.nm+' → '+(r.who||'-')+(r.rel ? '('+r.rel+')' : '')+(r.time ? ' '+r.time : '')+(r.note ? ' · '+r.note : ''));
+    });
+    (a.staff.rows||[]).forEach(function(r){
+      s.push(r.name+' '+[r.in ? '출근 '+r.in : '', r.out ? '퇴근 '+r.out : '',
+        (r.status && r.status !== '정상') ? r.status : '', r.note].filter(Boolean).join(' · '));
+    });
+    (a.meeting.rows||[]).forEach(function(x){ mt.push(v22meetText([x])); });
+    return {meal:m, attend:c, pickup:p, staff:s, meeting:mt};
+  }
+  function v22grid(a){
+    var l = v22lines(a);
+    return '<div class="auto-grid">'
+      + v22row('🍚', '식단', a.kinds.meal, l.meal, a.meal.src)
+      + v22row('✅', '출석부', a.kinds.attend, l.attend, ['아동 출석부'])
+      + v22row('🏠', '귀가동의서', a.kinds.pickup, l.pickup, ['귀가동의확인대장'])
+      + v22row('🕗', '교사출퇴근부', a.kinds.staff, l.staff, ['교사출퇴근부'])
+      + v22row('📝', '교사 회의록', a.kinds.meeting, l.meeting, ['교직원 회의록'])
+      + '</div>';
+  }
+  function v22panel(date){
+    var a = v22collect(date);
+    return '<div class="ops-card auto-card" id="opsAutoPanel" data-auto-date="'+esc(date)+'">'
+      + '<h3>🔗 5종 문서 자동 반영 <span class="ops-tag">'+a.count+'/5종 · '+esc(date)+'</span></h3>'
+      + v22grid(a)
+      + '<div class="doc-note">식단 · 출석부 · 귀가동의서 · 교사출퇴근부 · 교사 회의록을 저장하면 그 날짜 운영일지에 바로 반영됩니다. 원장님이 직접 적은 근무·회의·특이사항은 지우지 않고 그대로 둡니다.</div>'
+      + '</div>';
+  }
+  function v22formPanel(date){
+    var a = v22collect(date);
+    return '<div id="jg-auto-body">'+v22grid(a)
+      + '<div class="jg-hint" id="jg-auto-state">'+a.count+'/5종 자동 반영 · '+esc(date)+'</div></div>';
+  }
+
+  /* 폼의 빈 칸만 자동 값으로 채운다 */
+  function jgAutoFill(force){
+    var d = val('jg-date') || today();
+    var a = v22collect(d);
+    var box = document.getElementById('jg-auto-body');
+    if(box) box.outerHTML = v22formPanel(d);
+    if(!force) return a;
+    var byCls = {};
+    a.attend.classes.forEach(function(x){ byCls[x.n] = x; });
+    JG_CLASSES.forEach(function(n, i){
+      var c = byCls[n]; if(!c) return;
+      [['jg-now-', c.now], ['jg-att-', c.att]].forEach(function(pair){
+        var e = document.getElementById(pair[0]+i);
+        if(e && !String(e.value).trim() && pair[1] !== '' && pair[1] != null) e.value = pair[1];
+      });
+      var en = document.getElementById('jg-note-'+i);
+      if(en && !en.value.trim() && c.note) en.value = c.note;
+    });
+    var byMeal = {};
+    a.meal.rows.forEach(function(x){ byMeal[x.label] = x; });
+    JG_MEALS.forEach(function(l, i){
+      var m = byMeal[l]; if(!m) return;
+      var e = document.getElementById('jg-menu-'+i);
+      if(e && !e.value.trim()) e.value = m.menu;
+      var en = document.getElementById('jg-mnote-'+i);
+      if(en && !en.value.trim() && m.note) en.value = m.note;
+    });
+    var w = document.getElementById('jg-work');
+    if(w && !w.value.trim() && a.staff.rows.length) w.value = v22staffText(a.staff.rows);
+    var mt = document.getElementById('jg-meeting');
+    if(mt && !mt.value.trim() && a.meeting.rows.length) mt.value = v22meetText(a.meeting.rows);
+    try{ jgRecalc(); }catch(e){}
+    return a;
+  }
+
+  window.OPS_SYNC = {
+    version:'v22', names:V22_NAME,
+    collect:v22collect, sync:v22sync, onSource:v22on, openDay:v22openDay,
+    panel:v22panel, formPanel:v22formPanel, fill:jgAutoFill,
+    text:{staff:v22staffText, meeting:v22meetText, meal:v22mealText, attend:v22attendNote}
+  };
+
+  if(window.OPS_API){ window.OPS_API.sync = {collect:v22collect, run:v22sync, onSource:v22on, openDay:v22openDay, render:render, state:S}; }
 
   render();
   window.OPS_READY = true;
@@ -9046,13 +9564,60 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     DB = Store.load(KEY, {});
     if(!DB || typeof DB !== 'object' || DB instanceof Array) DB = {};
   }
-  function persist(){ Store.save(KEY, DB); }
+  /* v22 — 식단(급식일지·주간 식단표) · 출석부 · 귀가동의서 저장을 운영일지로 넘긴다 */
+  var SYNC_Q = {};
+  function syncKindOfLaw(id){ return id==='attend' ? 'attend' : (id==='pickup' ? 'pickup' : ((id==='meal'||id==='menuplan') ? 'meal' : '')); }
+  function syncDateOfLaw(id, k, v){
+    if(id === 'attend'){
+      var m = String(k||'').match(/^g\.day\.(\d{4}-\d{2}-\d{2})\|/);
+      if(m) return m[1];
+      return gv('attend', 'f.date') || today();
+    }
+    if(id === 'pickup'){
+      if(String(k||'') === 'f.date') return String(v||'');
+      var m2 = String(k||'').match(/^g\.pk\.[^.]+\.date$/);
+      if(m2) return String(v||'');
+      return '';
+    }
+    if(id === 'menuplan'){
+      var m3 = String(k||'').match(/^g\.mp\.d([1-5])\./);
+      var from = gv('menuplan', 'f.from');
+      if(m3 && from){
+        var p = String(from).split('-');
+        if(p.length === 3){
+          var d0 = new Date(+p[0], +p[1]-1, +p[2]);
+          if(!isNaN(d0.getTime())){ d0.setDate(d0.getDate() + (parseInt(m3[1],10) - 1)); return isoOf(d0); }
+        }
+      }
+      return '';
+    }
+    if(id === 'meal') return gv('meal', 'f.date') || '';
+    return '';
+  }
+  function queueSyncLaw(id, k, v){
+    var kind = syncKindOfLaw(id), dt = kind ? syncDateOfLaw(id, k, v) : '';
+    if(!kind || !dt) return;
+    if(!SYNC_Q[dt]) SYNC_Q[dt] = {};
+    SYNC_Q[dt][kind] = 1;
+  }
+  function flushSyncLaw(){
+    var dates = Object.keys(SYNC_Q);
+    if(!dates.length) return;
+    var q = SYNC_Q; SYNC_Q = {};
+    if(!window.OPS_SYNC) return;
+    dates.forEach(function(dt){
+      var kinds = Object.keys(q[dt] || {});
+      try{ window.OPS_SYNC.onSource(kinds[0] || 'attend', dt); }catch(e){}
+    });
+  }
+  function persist(){ Store.save(KEY, DB); flushSyncLaw(); }
   function storeId(id){ var s = BY[id]; return (s && s.storeAs) ? s.storeAs : id; }
   function d(id){ id = storeId(id); if(!DB[id]) DB[id] = {v:{}, ts:0}; return DB[id]; }
   function gv(id,k){ var o=d(id).v; return o[k]==null?'':o[k]; }
   function sv(id,k,val){
     id = storeId(id);
     var o=d(id); o.v[k]=val; o.ts=Date.now();
+    queueSyncLaw(id, k, val);
     status('saving');
     clearTimeout(saveT);
     saveT=setTimeout(function(){ persist(); status('saved'); }, 320);
@@ -9549,6 +10114,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       target = rows[rows.length-1].id;
     }
     Object.keys(vals).forEach(function(k){ if(vals[k]!=null && vals[k]!=='') sv(formId, keyOf(sec, target, {k:k}), vals[k]); });
+    if(formId === 'pickup' && secId === 'pk' && vals && vals.date) queueSyncLaw('pickup', 'g.pk.'+target+'.date', vals.date);
     persist();
     return target;
   }
@@ -11182,7 +11748,9 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     }
     rec.at = Date.now(); rec.by = name;
     all[key]=rec; saveRows(all);
-    toast(name+'님 '+(kind==='in'?'출근':'퇴근')+' '+hm+' 기록 완료');
+    var synA = null;
+    try{ if(window.OPS_SYNC) synA = window.OPS_SYNC.onSource('staff', d, {quiet:true}); }catch(e){}
+    toast(name+'님 '+(kind==='in'?'출근':'퇴근')+' '+hm+' 기록 완료'+(synA && synA.rec ? ' · 운영일지에 자동 반영' : ''));
     renderTime(); renderWork(); updateTabCounts();
     if(st.tab==='time'){ var mc=$('#attMeCard'); if(mc) mc.classList.add('flash'); }
   }
@@ -11515,6 +12083,12 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     hit.status=status; hit.decidedAt=Date.now();
     saveLeave(all);
     try{ window.dispatchEvent(new CustomEvent('chogok:leave')); }catch(e){}
+    try{
+      if(window.OPS_SYNC && status === '승인'){
+        var curD = todayStr();
+        window.OPS_SYNC.onSource('staff', (curD >= hit.from && curD <= hit.to) ? curD : hit.from, {quiet:true});
+      }
+    }catch(e){}
     toast(hit.name+'님 '+hit.kind+' 신청을 '+(status==='승인'?'승인':'반려')+'했습니다');
     renderLeave(); renderWork(); renderTime(); updateTabCounts();
   }
@@ -11738,7 +12312,9 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         toast('기록을 비웠습니다'); renderTime(); renderWork(); updateTabCounts(); return;
       }
       var all=rowsAll(); all[key]=val; saveRows(all);
-      toast('저장했습니다 ('+key.replace('|',' · ')+')');
+      var synB = null;
+      try{ if(window.OPS_SYNC) synB = window.OPS_SYNC.onSource('staff', key.split('|')[0], {quiet:true}); }catch(e){}
+      toast('저장했습니다 ('+key.replace('|',' · ')+')'+(synB && synB.rec ? ' · 운영일지에 자동 반영' : ''));
       renderTime(); renderWork(); updateTabCounts(); return;
     }
     var dl=e.target.closest('[data-del]');
@@ -11746,6 +12322,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       if(!st.unlocked){ toast('원장 권한을 먼저 해제해 주세요'); openPinBox(); return; }
       var k2=dl.dataset.del, all2=rowsAll();
       delete all2[k2]; saveRows(all2);
+      try{ if(window.OPS_SYNC) window.OPS_SYNC.onSource('staff', k2.split('|')[0], {quiet:true}); }catch(e){}
       toast('기록을 삭제했습니다'); renderTime(); renderWork(); updateTabCounts(); return;
     }
     var ap=e.target.closest('[data-approve]');
@@ -12117,7 +12694,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
 </script>
 <script id="v13-app">
 /* ============================================================
-   초곡샬레 공개 샘플 v21 — v9 1단계 5가지 + 보안 점검·확인창 보강
+   초곡샬레 공개 샘플 v22 — v9 1단계 5가지 + 보안 점검·확인창 보강
    ① 샘플 모드 배지·PIN 안내(마크업) ② 전체 백업·복원
    ③ 서류 즐겨찾기·최근 연 서식 ④ 역할별 오늘 할 일
    ⑤ 학부모 공유용 발행
@@ -12149,6 +12726,10 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
    ㉙ v21 — 자료실 기본 수록 #2 「평가제 면담 질문 & 답변 (11문항 · 모범 답변 예시)」 추가,
            질문 아래 👉 답변 줄을 답변 상자로 그리는 본문 해석, 이미 쓰던 기기에서도 자료 #2가
            한 번만 들어가도록 기본 자료 적용 기록 키(chogok.v21.evalref.seed)를 따로 둔다
+   ㉚ v22 — 운영일지 5종 자동 연동: 식단·출석부·귀가동의서·교사출퇴근부·교사 회의록을 저장하면
+           그 날짜 운영일지의 ‘자동 반영’ 영역(rec.auto)이 바로 최신값으로 바뀐다. 직접 적은
+           근무·회의·특이사항은 지우지 않고, 빈 칸의 기본값으로만 쓴다. 문서가 없는 날짜도
+           운영일지를 열면 5종 값이 채워져 보이고, 학부모 모드에는 나오지 않는다
    ============================================================ */
 (function(){
   'use strict';
@@ -12287,7 +12868,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     }).then(function(buf){
       return {
         /* v14 — 암호화 백업의 형식 버전은 v13 그대로 둔다(형식이 바뀌지 않았고 v13 이하에서도 열린다) */
-        app: 'chogok-chalet', kind: 'full-backup', version: 'v13', appVersion: 'v21',
+        app: 'chogok-chalet', kind: 'full-backup', version: 'v13', appVersion: 'v22',
         encrypted: true, kdf: ENC.KDF, iter: ENC.ITER,
         salt: bytesToB64(salt), iv: bytesToB64(iv),
         data: bytesToB64(new Uint8Array(buf)),
@@ -12343,7 +12924,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var keys = platformKeys();
     if(!keys.length) return null;
     var data = {
-      app: 'chogok-chalet', kind: 'full-backup', version: 'v21',
+      app: 'chogok-chalet', kind: 'full-backup', version: 'v22',
       exportedAt: new Date().toISOString(),
       notes: '초곡샬레어린이집 플랫폼 전체 기록 백업. 실데이터 사용 시 개인정보가 포함될 수 있으므로 단톡방·공개 폴더에 올리지 마세요.',
       keys: {}
