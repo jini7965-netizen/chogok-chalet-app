@@ -4,7 +4,7 @@
    - index.html(공개용 샘플 화면, 큰 파일)은 첫 방문 후 백그라운드로 저장
    - 화면 이동(navigation)은 네트워크 우선 → 실패하면 캐시된 index.html
    - 정적 자산은 캐시 우선 + 백그라운드 갱신 */
-const CACHE = 'chogok-chalet-v24';
+const CACHE = 'chogok-chalet-v25';
 const ASSETS = [
   './manifest.webmanifest',
   './apple-touch-icon.png',
