@@ -18046,6 +18046,11 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   function two(n){ return n < 10 ? '0' + n : '' + n; }
   function dateKey(d){ return d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate()); }
   function todayK(){ return dateKey(new Date()); }
+  /* 기기 시간대 기준 ISO 문자열 — 밤 12시가 지나면 날짜도 함께 넘어간다 */
+  function nowIso(){
+    var d = new Date();
+    return dateKey(d) + 'T' + two(d.getHours()) + ':' + two(d.getMinutes()) + ':' + two(d.getSeconds());
+  }
   function parseYMD(s){ var p = String(s || '').split('-'); return p.length === 3 ? new Date(+p[0], +p[1] - 1, +p[2]) : null; }
   function addDays(s, n){
     var d = parseYMD(s); if(!d) return s;
@@ -18325,7 +18330,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   function saveFormEdit(f){
     var ed = formEdits();
     ed[f.id] = { title:f.title, intro:f.intro.slice(), meta:f.meta.map(function(m){ return { k:m.k, l:m.l, v:m.v }; }),
-                 blocks:f.blocks.map(function(b){ return cloneBlock(b); }), at:new Date().toISOString() };
+                 blocks:f.blocks.map(function(b){ return cloneBlock(b); }), at:nowIso() };
     Store.save(K.FORM, ed);
   }
 
@@ -18495,7 +18500,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       title:f.title, intro:f.intro.slice(),
       meta:f.meta.map(function(m){ return { k:m.k, l:m.l, v:m.v }; }),
       blocks:f.blocks.map(function(b){ return cloneBlock(b); }),
-      targets: [], at:new Date().toISOString(), due:''
+      targets: [], at:nowIso(), due:''
     };
     if(arg && arg.draft){
       var d = arg.draft;
@@ -18637,7 +18642,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         body.appendChild(bar);
         q('[data-c-draft]', bar).addEventListener('click', function(){
           sync();
-          e.at = new Date().toISOString();
+          e.at = nowIso();
           var a = draftsArr();
           var id = e.draftId || e.id;
           var rec = {
@@ -18662,7 +18667,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
             id: uid('cr'), formId: e.formId, title: trim(e.title, 60),
             body: { intro:e.intro.slice(), meta:e.meta.map(function(m){ return { k:m.k, l:m.l, v:m.v }; }),
                     blocks:e.blocks.map(function(b){ return cloneBlock(b); }) },
-            at: new Date().toISOString(), status:'진행중',
+            at: nowIso(), status:'진행중',
             targets: e.targets.map(function(n){ var k = kidByName(n); return { name:k.name, cls:k.cls }; }),
             answers: {}
           };
@@ -18715,7 +18720,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         q('[data-c-prev]', bar).addEventListener('click', function(){ push('consentPreview2', { id:r.id }); });
         q('[data-c-close2]', bar).addEventListener('click', function(){
           r.status = r.status === '마감됨' ? '진행중' : '마감됨';
-          if(r.status === '마감됨') r.closedAt = new Date().toISOString();
+          if(r.status === '마감됨') r.closedAt = nowIso();
           saveReq(r); toast(r.status === '마감됨' ? '요청을 마감했습니다' : '요청을 다시 열었습니다');
           renderTop();
         });
@@ -18913,9 +18918,9 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         q('[data-b-board]', body).addEventListener('click', function(){ push('busBoard', { vid:v.id, rid:r.id }); });
         q('[data-b-teacher]', body).addEventListener('click', function(){ push('busTeacher', { vid:v.id, rid:r.id }); });
         var bs = q('[data-b-start]', body);
-        if(bs) bs.addEventListener('click', function(){ setRun(v.id, r.id, { status:'운행중', startedAt:new Date().toISOString() }); toast('운행을 시작했습니다'); renderTop(); });
+        if(bs) bs.addEventListener('click', function(){ setRun(v.id, r.id, { status:'운행중', startedAt:nowIso() }); toast('운행을 시작했습니다'); renderTop(); });
         var be = q('[data-b-end]', body);
-        if(be) be.addEventListener('click', function(){ setRun(v.id, r.id, { status:'완료', endedAt:new Date().toISOString() }); toast('운행을 완료했습니다'); renderTop(); });
+        if(be) be.addEventListener('click', function(){ setRun(v.id, r.id, { status:'완료', endedAt:nowIso() }); toast('운행을 완료했습니다'); renderTop(); });
         var bo = q('[data-b-off]', body);
         if(bo) bo.addEventListener('click', function(){ setRun(v.id, r.id, { status:'미운행' }); toast('미운행으로 바꿨습니다'); renderTop(); });
       }
@@ -19333,7 +19338,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
           d.emgName = trim(q('#v25PkEmgName', body).value, 20);
           d.emgTel = trim(q('#v25PkEmgTel', body).value, 20);
           d.by = name;
-          d.at = new Date().toISOString();
+          d.at = nowIso();
           savePick(d);
           /* v22 운영일지 자동 반영 — 귀가동의확인대장에 한 줄 */
           try{
@@ -19389,7 +19394,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       after:function(body){
         var b = q('[data-pk-rcv]', body);
         if(b) b.addEventListener('click', function(){
-          r.received = { at:new Date().toISOString(), name:r.by || '' };
+          r.received = { at:nowIso(), name:r.by || '' };
           savePick(r);
           toast('수신확인 · ' + (r.by || '학부모') + ' 이름을 남겼습니다');
           renderTop();
@@ -19718,7 +19723,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
             id:uid('ar'), kind:admState.kind === 'waiting' ? 'waiting' : 'enrolled',
             kids:(admState.kids || []).map(function(k){ return { name:k.name, cls:k.cls || '', birth:k.birth || '', tel:k.tel || '' }; }),
             docs:admState.docs.map(function(id){ var o = admDocName(dd, id); return { id:id, name:o ? o.name : id }; }),
-            year:admState.year, at:new Date().toISOString(), replies:{}
+            year:admState.year, at:nowIso(), replies:{}
           };
           dd.reqs.unshift(r);
           admSave(dd);
@@ -19983,7 +19988,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
           b.addEventListener('click', function(){
             var id = b.getAttribute('data-ck-go');
             var dd = chkDB();
-            dd.checks[ckDate() + '|' + id] = { at:new Date().toISOString(), cls:id === 'meal' || id === 'month' || id === 'cctv' ? '원 공통' : cls, by:'예시 교사 A' };
+            dd.checks[ckDate() + '|' + id] = { at:nowIso(), cls:id === 'meal' || id === 'month' || id === 'cctv' ? '원 공통' : cls, by:'예시 교사 A' };
             chkSave(dd);
             closeAll();
             if(window.__goto) window.__goto('teacher:sec-check');
@@ -20146,7 +20151,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
           var rr = reqById(r.id);
           if(!rr) return;
           rr.answers = rr.answers || {};
-          rr.answers[PARENT.child] = { at:new Date().toISOString(), by:PARENT.name, values:values };
+          rr.answers[PARENT.child] = { at:nowIso(), by:PARENT.name, values:values };
           saveReq(rr);
           toast('제출했습니다 · 선생님이 확인합니다');
           closeAll();
@@ -20203,7 +20208,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
             var fileEl = q('[data-adm-file="' + id + '"]', body);
             var file = prev.file || null;
             function save(){
-              rr2.replies[PARENT.child][id] = { at:new Date().toISOString(), by:PARENT.name, text:text, file:file };
+              rr2.replies[PARENT.child][id] = { at:nowIso(), by:PARENT.name, text:text, file:file };
               admSave(dd);
               toast('제출했습니다 · 선생님이 확인합니다');
               closeAll();
