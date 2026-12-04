@@ -17627,6 +17627,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     medId = String(saved.id); medView = 'detail'; medDraft = null;
     medPaint();
     renderParentMed();
+    if(window.V9 && typeof window.V9.refresh === 'function'){ try{ window.V9.refresh(); }catch(_e){} }
     toast(medMode === 'parent' ? '투약의뢰서를 제출했습니다' : '투약의뢰서를 저장했습니다');
   }
   function medRepSave(){
@@ -17651,6 +17652,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     medId = null; medView = medMode === 'parent' ? 'form' : 'list'; medDraft = medView === 'form' ? medBlank() : null;
     medPaint();
     renderParentMed();
+    if(window.V9 && typeof window.V9.refresh === 'function'){ try{ window.V9.refresh(); }catch(_e){} }
     toast('삭제했습니다');
   }
   function medEditStart(){
