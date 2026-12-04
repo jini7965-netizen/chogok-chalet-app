@@ -13957,8 +13957,9 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var nb = lsGet('chogok.notebook.v2', []);
     if(!Array.isArray(nb)) nb = [];
     var medToday = meds.filter(function(m){
-      if(!m || !m.at) return false;
-      return dateKey(new Date(m.at)) === t;
+      if(!m) return false;
+      if(m.at) return dateKey(new Date(m.at)) === t;
+      return String(m.date || '').slice(0, 10) === t;   /* v24 — 날짜만 적은 의뢰서도 오늘 것으로 */
     });
     var nbToday = nb.filter(function(x){ return x && String(x.date || '').slice(0, 10) === t; });
     return {
@@ -17620,6 +17621,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       updatedBy: (d.by === 'parent' || medMode === 'parent') ? '보호자' : '교사'
     };
     if(d.report) rec.report = d.report;
+    if(!d.id) rec.at = Date.now();   /* 홈 「오늘 투약의뢰 접수」가 오늘 것을 세도록 */
     var saved = Store.upsert(MED_KEY, d.id || '', rec);
     if(!saved){ toast('저장하지 못했습니다 — 저장 공간을 확인한 뒤 다시 시도해 주세요'); return; }
     medId = String(saved.id); medView = 'detail'; medDraft = null;
