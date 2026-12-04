@@ -963,6 +963,176 @@ a{color:inherit}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+/* ================= v25 — 신청·동의서 · 안심승하차 · 귀가동의서 · 입소서류 · 통합 점검표 ================= */
+#view-home > .v25-shortcut + .org-card{margin-top:16px}
+@media (max-width:520px){#view-home > .v25-shortcut + .org-card{margin-top:13px}}
+.v25-shortcut{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:9px 0 0}
+.v25-sc-btn{display:flex;align-items:center;justify-content:center;gap:4px;border:1px solid #DFD7C7;background:#fff;border-radius:12px;padding:9px 4px;cursor:pointer;font-family:inherit;box-shadow:0 8px 18px -20px rgba(36,48,60,.7)}
+.v25-sc-btn b{font-size:11.4px;font-weight:800;color:var(--navy);letter-spacing:-.03em;white-space:nowrap}
+.v25-sc-btn .ico{font-size:13px;line-height:1}
+.v25-sc-btn:active{transform:scale(.98)}
+
+.v25-ov .v19-sheet{max-width:760px}
+.v25-ov .v19-body{padding-bottom:86px}
+.v25-head-note{font-size:11.4px;line-height:1.65;color:var(--muted-2);font-weight:600;background:#FBF7EE;border:1px dashed #E3D9C4;border-radius:11px;padding:8px 11px;margin:0 0 11px}
+.v25-h2{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 1px 9px}
+.v25-h2 b{font-size:14px;font-weight:800;color:var(--navy);letter-spacing:-.03em}
+.v25-h2 span{font-size:10.8px;font-weight:700;color:var(--muted-2)}
+.v25-tabs{display:flex;gap:16px;border-bottom:1px solid var(--line);margin:4px 0 12px}
+.v25-tab{border:0;background:none;padding:8px 1px 10px;font-family:inherit;font-size:14px;font-weight:800;color:var(--muted-2);cursor:pointer;letter-spacing:-.03em;border-bottom:2.5px solid transparent}
+.v25-tab[aria-selected="true"]{color:var(--navy);border-bottom-color:var(--navy)}
+.v25-count{color:var(--sage);font-weight:800}
+.v25-fab{position:absolute;right:16px;bottom:18px;width:54px;height:54px;border-radius:50%;border:0;background:var(--sage);color:#fff;font-size:22px;box-shadow:0 14px 26px -12px rgba(68,92,70,.9);cursor:pointer;z-index:3}
+.v25-hscroll{display:flex;gap:10px;overflow-x:auto;padding:2px 1px 10px;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+.v25-thumb{flex:0 0 168px;width:168px;border:1px solid var(--line);border-radius:14px;background:#fff;padding:0;overflow:hidden;cursor:pointer;text-align:left;font-family:inherit;box-shadow:0 8px 18px -16px rgba(36,48,60,.6);scroll-snap-align:start}
+.v25-thumb .tv{height:150px;background:#F1EDE5;padding:9px 8px;overflow:hidden;position:relative}
+.v25-thumb .tv .mini{background:#fff;border:1px solid #E7E2D8;border-radius:3px;height:100%;padding:8px 7px;font-size:5.2px;line-height:1.5;color:#4A5057;overflow:hidden}
+.v25-thumb .tv .mini b{display:block;text-align:center;font-size:6.6px;margin-bottom:5px;color:#222}
+.v25-thumb .tv .mini .ln{height:1px;background:#E3E0D8;margin:3px 0}
+.v25-thumb .tv .mini .bx{border:1px solid #D9D5CC;height:11px;border-radius:1px;margin:2px 0 4px}
+.v25-thumb .nm{display:block;padding:9px 10px 10px;font-size:11.6px;font-weight:800;color:var(--navy);letter-spacing:-.03em;line-height:1.35;border-top:1px solid var(--line)}
+.v25-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:13px 13px;margin-bottom:10px;box-shadow:0 10px 22px -22px rgba(36,48,60,.5)}
+.v25-card.clk{cursor:pointer}
+.v25-card.clk:active{transform:scale(.995)}
+.v25-badge{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:800;padding:3px 8px;border-radius:8px;background:#EFEBE1;color:#6E6A5D;letter-spacing:-.02em}
+.v25-badge.on{background:var(--sage-soft);color:var(--sage-deep)}
+.v25-badge.done{background:#E8EEF6;color:#3F5D80}
+.v25-badge.warn{background:var(--terra-soft);color:var(--terra-deep)}
+.v25-req-title{font-size:15px;font-weight:800;color:var(--navy);letter-spacing:-.03em;margin:7px 0 3px;line-height:1.35}
+.v25-sub{font-size:11.4px;font-weight:700;color:var(--muted-2)}
+.v25-line{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px}
+.v25-line .l{font-size:11.5px;font-weight:700;color:var(--muted)}
+.v25-line .r{font-size:12px;font-weight:800;color:var(--navy)}
+.v25-bar{height:7px;border-radius:6px;background:#EAE4D7;overflow:hidden;margin-top:7px}
+.v25-bar i{display:block;height:100%;background:linear-gradient(90deg,#7C9A7B,#5F7A61);border-radius:6px}
+.v25-pct{font-size:11.6px;font-weight:800;color:var(--navy)}
+.v25-pct b{color:var(--sage-deep);font-size:14px}
+.v25-empty{text-align:center;padding:26px 14px;color:var(--muted-2);font-size:12.4px;font-weight:700;line-height:1.7}
+.v25-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--navy);font-family:inherit;font-size:12.6px;font-weight:800;border-radius:12px;padding:10px 14px;cursor:pointer;letter-spacing:-.02em}
+.v25-btn.primary{background:var(--sage);border-color:var(--sage);color:#fff}
+.v25-btn.soft{background:var(--sage-soft);border-color:#D6E1CE;color:var(--sage-deep)}
+.v25-btn.ghost{background:#FBF8F2}
+.v25-btn.danger{color:#A9573E;border-color:#EFD5C9;background:#FDF3EF}
+.v25-btn:disabled{opacity:.45;cursor:default}
+.v25-btn.block{width:100%}
+.v25-actions{display:flex;gap:8px;margin-top:14px;position:sticky;bottom:-2px;background:linear-gradient(180deg,rgba(250,247,240,0),var(--cream) 30%);padding:10px 0 4px;z-index:2}
+.v25-actions .v25-btn{flex:1}
+.v25-field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+.v25-field label{font-size:11.4px;font-weight:800;color:var(--muted)}
+.v25-field input,.v25-field select,.v25-field textarea{width:100%;border:1px solid #E1D9C9;border-radius:11px;background:#fff;font-family:inherit;font-size:13.4px;color:var(--ink);padding:10px 11px;font-weight:600}
+.v25-field textarea{min-height:64px;line-height:1.6;resize:vertical}
+.v25-field input:focus,.v25-field select:focus,.v25-field textarea:focus{outline:2px solid #CBDCC4;outline-offset:1px;border-color:#BFD3B7}
+.v25-grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:400px){.v25-grid2{grid-template-columns:1fr}}
+.v25-chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 10px;font-size:11.6px;font-weight:800;color:var(--navy);cursor:pointer;font-family:inherit}
+.v25-chip[aria-pressed="true"]{background:var(--sage-soft);border-color:#C9DCC1;color:var(--sage-deep)}
+.v25-pick{display:flex;align-items:center;gap:9px;padding:10px 4px;border-bottom:1px solid var(--line-soft);cursor:pointer}
+.v25-pick:last-child{border-bottom:0}
+.v25-pick input[type=checkbox]{width:19px;height:19px;accent-color:#5F7A61;flex:none}
+.v25-pick .nm{font-size:13px;font-weight:700;color:var(--ink);flex:1;min-width:0}
+.v25-pick .st{font-size:10.4px;font-weight:800;color:var(--muted-2)}
+.v25-selall{display:flex;align-items:center;gap:9px;background:#FBF8F2;border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:9px}
+.v25-selall input{width:20px;height:20px;accent-color:#5F7A61}
+.v25-selall b{font-size:13px;font-weight:800;color:var(--navy);flex:1}
+.v25-selall span{font-size:11px;font-weight:700;color:var(--muted-2)}
+.v25-acc{border:1px solid var(--line);border-radius:13px;background:#fff;margin-bottom:8px;overflow:hidden}
+.v25-acc-h{display:flex;align-items:center;gap:9px;padding:11px 12px;cursor:pointer;background:#FBF8F2}
+.v25-acc-h input{width:19px;height:19px;accent-color:#5F7A61}
+.v25-acc-h b{flex:1;font-size:13px;font-weight:800;color:var(--navy)}
+.v25-acc-h .n{font-size:10.6px;font-weight:800;color:var(--sage-deep)}
+.v25-acc-b{padding:2px 12px 6px}
+.v25-acc[data-open="0"] .v25-acc-b{display:none}
+.v25-step{display:flex;align-items:center;gap:6px;margin-bottom:12px}
+.v25-step i{flex:1;height:3px;border-radius:2px;background:#E7E0D2}
+.v25-step i.on{background:var(--sage)}
+.v25-big{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;border:1.5px solid #DED6C6;background:#fff;border-radius:15px;padding:20px 14px;margin-bottom:11px;cursor:pointer;font-family:inherit}
+.v25-big b{font-size:15px;font-weight:800;color:var(--navy)}
+.v25-big span{font-size:11.6px;font-weight:700;color:var(--muted-2)}
+.v25-big[aria-pressed="true"]{border-color:#8FA98D;background:#F3F7F0;box-shadow:0 0 0 3px #EAF2E5 inset}
+.v25-a4{background:#fff;border:1px solid #E2DBCE;border-radius:6px;padding:20px 18px 24px;box-shadow:0 14px 30px -26px rgba(36,48,60,.7);font-size:11.2px;line-height:1.7;color:#2B333A}
+.v25-a4 h3{text-align:center;font-size:15.5px;font-weight:800;letter-spacing:.02em;margin:0 0 14px;color:#1E262E}
+.v25-a4 .intro{font-size:10.4px;line-height:1.75;color:#3A4149;margin-bottom:9px;white-space:pre-line}
+.v25-a4 table{width:100%;border-collapse:collapse;font-size:10.4px;margin:8px 0 10px}
+.v25-a4 th,.v25-a4 td{border:1px solid #C9C4B9;padding:5px 6px;text-align:left;vertical-align:middle}
+.v25-a4 th{background:#F6F3EC;font-weight:800;color:#3A4149;text-align:center;width:24%}
+.v25-a4 .q{margin:9px 0 2px;font-size:10.6px;font-weight:800;color:#222}
+.v25-a4 .hint{font-size:9.4px;color:#7A7570;margin:1px 0 3px}
+.v25-a4 .box{border:1px solid #C9C4B9;height:26px;border-radius:2px;margin-bottom:3px}
+.v25-a4 .opts{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:10px;padding:4px 2px}
+.v25-a4 .opts span{border:0}
+.v25-a4 .foot{margin-top:16px;text-align:center;font-size:10.4px;color:#3A4149;line-height:1.9}
+.v25-a4 .foot b{display:block;font-size:12px;margin-top:6px;color:#1E262E}
+.v25-a4 .meta{font-size:10px;color:#4A5057;margin:2px 0 8px}
+.v25-sig{border:1px dashed #CFC7B8;border-radius:11px;background:#fff;position:relative;overflow:hidden}
+.v25-sig canvas{display:block;width:100%;height:130px;touch-action:none;cursor:crosshair}
+.v25-sig .ph{position:absolute;inset:0;display:grid;place-items:center;font-size:11px;font-weight:700;color:#B9B2A4;pointer-events:none}
+.v25-sig.on .ph{display:none}
+.v25-tgl{display:flex;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px solid var(--line-soft)}
+.v25-tgl:last-child{border-bottom:0}
+.v25-tgl .ic{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-size:14px;flex:none}
+.v25-tgl .tx{flex:1;min-width:0}
+.v25-tgl .tx b{display:block;font-size:12.8px;font-weight:800;color:var(--navy);letter-spacing:-.03em}
+.v25-tgl .tx span{font-size:10.4px;font-weight:700;color:var(--muted-2)}
+.v25-sw{width:44px;height:25px;border-radius:20px;background:#D8D1C3;border:0;position:relative;cursor:pointer;flex:none;transition:background .15s}
+.v25-sw::after{content:"";position:absolute;top:2.5px;left:2.5px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .15s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.v25-sw[aria-checked="true"]{background:#5F7A61}
+.v25-sw[aria-checked="true"]::after{left:21.5px}
+.v25-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin-top:8px}
+.v25-cal .dw{font-size:10px;font-weight:800;color:var(--muted-2);padding-bottom:2px}
+.v25-cal .dw.sun{color:#C0563E}
+.v25-cal .d{border:0;background:none;font-family:inherit;font-size:12.2px;font-weight:700;color:var(--ink);padding:7px 0;border-radius:50%;cursor:pointer;position:relative}
+.v25-cal .d.sun{color:#C0563E}
+.v25-cal .d[aria-pressed="true"]{background:var(--sage);color:#fff;font-weight:800}
+.v25-cal .d .dot{position:absolute;left:50%;bottom:2px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#8FA98D}
+.v25-cal .d[aria-pressed="true"] .dot{background:#fff}
+.v25-datebar{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:8px 10px}
+.v25-datebar .arw{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:#FBF8F2;font-size:15px;color:var(--navy);cursor:pointer;line-height:1}
+.v25-datebar .dt{font-size:14.5px;font-weight:800;color:var(--navy);letter-spacing:-.02em;flex:1;text-align:center}
+.v25-hol{display:flex;flex-direction:column;align-items:center;gap:1px;border:1px solid var(--line);background:#fff;border-radius:11px;padding:5px 8px;font-size:9.4px;font-weight:800;color:var(--muted);cursor:pointer;font-family:inherit}
+.v25-hol[aria-pressed="true"]{background:var(--terra-soft);border-color:#EDD2C6;color:var(--terra-deep)}
+.v25-runcard{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#7FB89E,#5EA98C);border:0;color:#fff;width:100%;border-radius:14px;padding:14px 13px;margin-bottom:9px;text-align:left;font-family:inherit;cursor:pointer;box-shadow:0 12px 24px -20px rgba(38,90,70,.9)}
+.v25-runcard.done{background:linear-gradient(135deg,#9FB4A2,#7E9A83)}
+.v25-runcard.run{background:linear-gradient(135deg,#E0A472,#CE8C58)}
+.v25-runcard.off{background:linear-gradient(135deg,#B9B3A6,#A29C8F)}
+.v25-runcard .rc-b{flex:1;min-width:0}
+.v25-runcard .st{display:inline-flex;font-size:9.6px;font-weight:800;background:rgba(255,255,255,.24);padding:3px 9px;border-radius:8px;letter-spacing:-.01em}
+.v25-runcard .tt{display:block;font-size:15.5px;font-weight:800;margin-top:7px;letter-spacing:-.03em;line-height:1.3}
+.v25-runcard .ar{font-size:20px;opacity:.85}
+.v25-runhead{background:linear-gradient(135deg,#8CC7B1,#6BB49B);border-radius:15px;padding:18px 14px;text-align:center;color:#fff;margin-bottom:12px}
+.v25-runhead.run{background:linear-gradient(135deg,#E3AC7C,#D2915E)}
+.v25-runhead.done{background:linear-gradient(135deg,#A9BDAC,#8AA68F)}
+.v25-runhead .st{display:inline-flex;font-size:10px;font-weight:800;background:rgba(255,255,255,.26);padding:4px 11px;border-radius:9px}
+.v25-runhead .tt{font-size:19px;font-weight:800;margin:9px 0 5px;letter-spacing:-.03em;line-height:1.3}
+.v25-runhead .drv{font-size:11.6px;font-weight:700;opacity:.95}
+.v25-kv{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 3px;border-bottom:1px solid var(--line-soft);background:none;border-left:0;border-right:0;border-top:0;width:100%;font-family:inherit;text-align:left;cursor:pointer}
+.v25-kv .k{font-size:13px;font-weight:800;color:var(--navy)}
+.v25-kv .v{font-size:12.2px;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:5px}
+.v25-kv .v.need{color:var(--terra-deep);font-weight:800}
+.v25-brow{display:flex;align-items:center;gap:9px;padding:2px}
+.v25-brow .av{width:38px;height:38px;border-radius:50%;background:var(--sage-soft);color:var(--sage-deep);display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}
+.v25-brow .nm{flex:1;min-width:0;font-size:13.4px;font-weight:800;color:var(--ink)}
+.v25-brow .nm small{display:block;font-size:10.6px;font-weight:700;color:var(--muted-2)}
+.v25-brow .tk{width:56px;height:52px;border-radius:11px;border:1px solid #E2DBCE;background:#F6F4EE;color:#9A9384;font-family:inherit;font-size:10.4px;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.v25-brow .tk[aria-pressed="true"]{background:var(--sage);border-color:var(--sage);color:#fff}
+.v25-brow .tk b{font-size:13px;line-height:1}
+.v25-vset{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:11px 12px;margin-bottom:8px}
+.v25-vset b{font-size:13px;font-weight:800;color:var(--navy)}
+.v25-vset span{font-size:11px;font-weight:700;color:var(--muted-2)}
+.v25-time{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 2px;border-bottom:1px solid var(--line-soft)}
+.v25-time b{font-size:13.4px;font-weight:800;color:var(--navy)}
+.v25-time .st{font-size:11.4px;font-weight:700;color:var(--sage-deep);cursor:pointer;background:none;border:0;font-family:inherit}
+.v25-checkitem{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line-soft)}
+.v25-checkitem:last-child{border-bottom:0}
+.v25-checkitem .ic{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:13px;flex:none}
+.v25-checkitem .nm{flex:1;min-width:0;font-size:12.8px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+.v25-doclist{display:flex;flex-direction:column;gap:6px}
+.v25-docpick{display:flex;align-items:center;gap:10px;padding:13px 12px;border:1px solid var(--line);background:#fff;border-radius:12px;cursor:pointer;font-family:inherit;text-align:left}
+.v25-docpick b{flex:1;font-size:13px;font-weight:800;color:var(--navy)}
+.v25-docpick .ar{color:var(--muted-2);font-size:15px}
+.v25-link{border:0;background:none;font-family:inherit;font-size:11.6px;font-weight:800;color:#6E8A6C;text-decoration:underline;text-underline-offset:2px;cursor:pointer;padding:2px}
+.v25-mini{font-size:10.6px;font-weight:700;color:var(--muted-2);line-height:1.6}
+.v25-dotline{display:flex;align-items:center;gap:6px;font-size:10.6px;font-weight:700;color:var(--muted-2)}
+
 </style>
 <style id="ops-style">
 /* ================= 운영관리 이관 서류 (한그루 → 자체 플랫폼) ================= */
@@ -3256,6 +3426,12 @@ body.print-a4.a4-preview #a4Print{display:block!important}
         <div class="dock" id="homeDock"></div>
       </div>
 
+      <div class="v25-shortcut" id="v25Shortcut">
+        <button class="v25-sc-btn" type="button" data-v25open="consent"><span class="ico" aria-hidden="true">📝</span><b>신청·동의서</b></button>
+        <button class="v25-sc-btn" type="button" data-v25open="adm"><span class="ico" aria-hidden="true">📁</span><b>입소서류</b></button>
+        <button class="v25-sc-btn" type="button" data-v25open="check"><span class="ico" aria-hidden="true">✅</span><b>통합 점검표</b></button>
+      </div>
+
       <div class="org-card">
         <div class="org-ava" aria-hidden="true">
           <svg viewBox="0 0 120 120" fill="none">
@@ -3434,6 +3610,7 @@ body.print-a4.a4-preview #a4Print{display:block!important}
                 <div class="tsection-actions">
                   <button class="btn ghost" type="button" id="ckClsBtn" style="padding:7px 11px;font-size:11.5px">⚙️ 반 관리</button>
                   <button class="btn ghost" type="button" id="ckItemBtn" style="padding:7px 11px;font-size:11.5px">📋 점검 항목</button>
+                  <button class="btn ghost" type="button" id="ckV25Btn" style="padding:7px 11px;font-size:11.5px">✅ 통합 점검표</button>
                   <span class="pill" id="checkPill">미점검</span>
                 </div>
               </div>
@@ -6827,6 +7004,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   };
   var lastFocus = null;
   function openModal(key, arg){
+    /* v25 — 안심승하차 · 귀가동의서는 v25 화면을 연다(등록 보호자 창은 __v25Bypass로 연다) */
+    if(!window.__v25Bypass && window.V25 && typeof window.V25.open === 'function' && window.V25.open(key, arg)) return;
     /* v24 — 사진앨범 · 투약의뢰서는 화면 전체를 쓰는 v24 창을 연다 */
     if(window.V24 && typeof window.V24.open === 'function' && window.V24.open(key, arg)) return;
     var m = MODALS[key];
@@ -6873,6 +7052,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   if(ckClsBtn) ckClsBtn.addEventListener('click', function(){ if(window.V24) window.V24.openClasses(); });
   var ckItemBtn = $('#ckItemBtn');
   if(ckItemBtn) ckItemBtn.addEventListener('click', function(){ if(window.V24) window.V24.openChecks(); });
+  var ckV25Btn = $('#ckV25Btn');
+  if(ckV25Btn) ckV25Btn.addEventListener('click', function(){ if(window.V25) window.V25.open('check'); });
   fillCkClasses();
   buildCheckGroups();
   $('#ckDate').value = todayStr();
@@ -13062,7 +13243,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
 </script>
 <script id="v13-app">
 /* ============================================================
-   초곡샬레 공개 샘플 v24 — v9 1단계 5가지 + 보안 점검·확인창 보강
+   초곡샬레 공개 샘플 v25 — v9 1단계 5가지 + 보안 점검·확인창 보강
    ① 샘플 모드 배지·PIN 안내(마크업) ② 전체 백업·복원
    ③ 서류 즐겨찾기·최근 연 서식 ④ 역할별 오늘 할 일
    ⑤ 학부모 공유용 발행
@@ -13109,6 +13290,20 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
    ㉞ v24 — 보육일지: 공통 반 목록 연동, 이관된 일지까지 ✏️ 수정·🗑 삭제·저장
    ㉟ v24 — 투약의뢰서: 보호자 손글씨 <canvas> 서명, 교사 [+ 투약보고서 작성]·✏️ 수정하기,
            학부모 모드에서는 의뢰서 작성만(반 관리·투약보고서 작성/수정 0건)
+   ㊱ v25 — 신청·동의서: 추천 서식 6종(김장 부모참여·김장 도우미·2학기 면담 사전질문 10문항·
+           동계 집중휴가 수요조사·면담 만족도·면담 사전질문 6문항), 교사가 안내문·질문·빈칸을
+           직접 고쳐 전체 아동·반 전체·개별 아동에게 보내고 요청 현황에서 제출 인원·제출률 확인
+           (chogok.v25.consent.forms.v1 · chogok.v25.consent.req.v1)
+   ㊲ v25 — 안심승하차: 날짜·공휴일, 차량별 운행 카드(대기중·운행중·운행 완료), 탑승 정보,
+           인솔교사 선택, 차량 설정(차량 정보·운행 시간·정거장·원아) (chogok.v25.bus.v1)
+   ㊳ v25 — 귀가동의서: 보호자 손글씨 <canvas> 서명 + 교사 수신확인(학부모 이름 표시).
+           저장하면 귀가동의확인대장에 한 줄이 남아 v22 운영일지 자동 반영이 이어진다
+           (chogok.v25.pickup.v1)
+   ㊴ v25 — 입소서류: 입소대기·재원중 원아 선택 → 기본·학년도 서류 선택 → 요청,
+           원장·교사가 서류 항목 이름과 미리보기 본문(제목·안내문·항목)을 수정,
+           학부모 회신(작성·파일첨부·제출) 확인 (chogok.v25.adm.v1)
+   ㊵ v25 — 통합 점검표: 점검표 설정 5종 ON/OFF, 원 공통·반 기준 점검표, A4 서류 미리보기,
+           점검하기는 기존 일일 안전점검 화면으로 이어짐 (chogok.v25.check.v1)
    ============================================================ */
 (function(){
   'use strict';
@@ -13247,7 +13442,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     }).then(function(buf){
       return {
         /* v14 — 암호화 백업의 형식 버전은 v13 그대로 둔다(형식이 바뀌지 않았고 v13 이하에서도 열린다) */
-        app: 'chogok-chalet', kind: 'full-backup', version: 'v13', appVersion: 'v24',
+        app: 'chogok-chalet', kind: 'full-backup', version: 'v13', appVersion: 'v25',
         encrypted: true, kdf: ENC.KDF, iter: ENC.ITER,
         salt: bytesToB64(salt), iv: bytesToB64(iv),
         data: bytesToB64(new Uint8Array(buf)),
@@ -13303,7 +13498,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var keys = platformKeys();
     if(!keys.length) return null;
     var data = {
-      app: 'chogok-chalet', kind: 'full-backup', version: 'v24',
+      app: 'chogok-chalet', kind: 'full-backup', version: 'v25',
       exportedAt: new Date().toISOString(),
       notes: '초곡샬레어린이집 플랫폼 전체 기록 백업. 실데이터 사용 시 개인정보가 포함될 수 있으므로 단톡방·공개 폴더에 올리지 마세요.',
       keys: {}
@@ -13444,7 +13639,11 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     'chogok.v23.eduplan.v1': 'array',
     'chogok.v24.classes.v1': 'array', 'chogok.v24.eduplan.items.v1': 'object',
     'chogok.v24.checkitems.v1': 'array', 'chogok.v24.album.v1': 'array',
-    'chogok.daylog.del.v1': 'array'
+    'chogok.daylog.del.v1': 'array',
+    'chogok.v25.consent.forms.v1': 'object', 'chogok.v25.consent.req.v1': 'array',
+    'chogok.v25.consent.draft.v1': 'array',
+    'chogok.v25.bus.v1': 'object', 'chogok.v25.pickup.v1': 'array',
+    'chogok.v25.adm.v1': 'object', 'chogok.v25.check.v1': 'object'
   };
   function typeOf(v){
     if(Array.isArray(v)) return 'array';
@@ -15850,6 +16049,17 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       items.push(v20Item({ name: nm, sub: '자주 쓰는 문서 · 업무', ico: '⚡', badge: '바로가기', group: 'menu', pri: 70,
         act: { k: 'dock', i: i } }));
     });
+    /* 4b) v25 새 업무 — 신청·동의서 · 입소서류 · 통합 점검표 */
+    [{ name:'신청·동의서', sub:'추천 서식 · 요청 현황 · 제출률', ico:'📝', v:'consent',
+       aliases:['신청서','동의서','부모참여','수요조사','만족도','사전질문지','김장'] },
+     { name:'입소서류', sub:'입소대기 · 재원중 원아 · 서류 요청', ico:'📁', v:'adm',
+       aliases:['입소','입학원서','재원 신청서','서류 요청','주민등록등본'] },
+     { name:'통합 점검표', sub:'급식 · 안전 · 일별 · 월별 · CCTV', ico:'✅', v:'check',
+       aliases:['체크리스트','점검표','점검','안전점검','급식점검','CCTV'] }
+    ].forEach(function(x){
+      items.push(v20Item({ name:x.name, sub:x.sub, ico:x.ico, badge:'새 업무', group:'menu', pri:75,
+        aliases:x.aliases, act:{ k:'v25', v:x.v } }));
+    });
     /* 5) 평가제 참고자료 — 제목·영역·본문 질문 */
     var recs = [];
     try{ recs = (window.V19 && window.V19.records) ? window.V19.records() : []; }catch(e){ recs = []; }
@@ -16120,6 +16330,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(a.k === 'dock'){ v20GoDock(a.i); return; }
     if(a.k === 'eval'){ v20GoEval(a.id); return; }
     if(a.k === 'goto'){ if(window.__goto) window.__goto(a.v); return; }
+    if(a.k === 'v25'){ if(window.V25) window.V25.open(a.v); return; }
   }
 
   /* ---------- 화면 ---------- */
@@ -17793,6 +18004,2412 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
+})();
+
+</script>
+<script id="v25-app">
+/* ============================================================
+   초곡샬레 공개 샘플 v25 — 신청·동의서 · 안심승하차 · 귀가동의서 · 입소서류 · 통합 점검표
+     · 신청·동의서: 추천 서식 6종을 교사가 그 자리에서 고쳐(안내 문구·질문·빈칸)
+       전체 아동·반 전체·개별 아동에게 보내고, 요청 현황에서 제출 인원·제출률을 본다.
+       학부모 화면에서 받은 서식을 작성·제출하면 그 요청에 바로 반영된다.
+     · 안심승하차: 차량별 등·하원 운행 카드(대기중·운행중·운행 완료), 탑승 정보,
+       인솔교사 선택, 차량 설정(차량 정보·운행 시간·정거장·원아 수).
+     · 귀가동의서: 보호자 손글씨 <canvas> 서명 + 교사 수신확인(학부모 이름 표시).
+       저장하면 기존 귀가동의확인대장에 한 줄이 남아 운영일지 자동 반영(v22)이 이어진다.
+     · 입소서류: 입소대기·재원중 원아 선택 → 기본·학년도 서류 선택 → 요청.
+       원장·교사가 서류 항목과 미리보기 본문을 고칠 수 있고, 학부모가 회신한다.
+     · 통합 점검표: 점검표 설정(5종 ON/OFF), 원 공통·반 기준 점검표, 서류 미리보기(A4),
+       점검하기는 기존 일일 안전점검 화면으로 이어진다(원장님 항목 수정 유지).
+     · 저장은 모두 Store 어댑터만 지나고, 화면에 넣는 값은 esc()를 거친다.
+   ============================================================ */
+(function(){
+  'use strict';
+
+  var Store = window.Store;
+  if(!Store) return;
+
+  var K = {
+    FORM:  'chogok.v25.consent.forms.v1',
+    REQ:   'chogok.v25.consent.req.v1',
+    DRAFT: 'chogok.v25.consent.draft.v1',
+    BUS:   'chogok.v25.bus.v1',
+    PICK:  'chogok.v25.pickup.v1',
+    ADM:   'chogok.v25.adm.v1',
+    CHK:   'chogok.v25.check.v1'
+  };
+
+  /* ---------------- 공통 도우미 ---------------- */
+  function q(s, r){ return (r || document).querySelector(s); }
+  function qa(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function two(n){ return n < 10 ? '0' + n : '' + n; }
+  function dateKey(d){ return d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate()); }
+  function todayK(){ return dateKey(new Date()); }
+  function parseYMD(s){ var p = String(s || '').split('-'); return p.length === 3 ? new Date(+p[0], +p[1] - 1, +p[2]) : null; }
+  function addDays(s, n){
+    var d = parseYMD(s); if(!d) return s;
+    d.setDate(d.getDate() + n);
+    return dateKey(d);
+  }
+  var DOW = ['일','월','화','수','목','금','토'];
+  function dowOf(s){ var d = parseYMD(s); return d ? DOW[d.getDay()] : ''; }
+  function prettyDate(s){ var p = String(s || '').split('-'); return p.length === 3 ? (+p[1]) + '월 ' + (+p[2]) + '일' : String(s || ''); }
+  function fullDate(s){
+    var p = String(s || '').split('-');
+    return p.length === 3 ? (+p[0]) + '년 ' + (+p[1]) + '월 ' + (+p[2]) + '일 (' + dowOf(s) + ')' : String(s || '');
+  }
+  function trim(s, n){ var v = String(s == null ? '' : s).replace(/^\s+|\s+$/g, ''); return n ? v.slice(0, n) : v; }
+  function uid(p){ return (p || 'x') + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  var toastTimer = null;
+  function toast(m){
+    var t = document.getElementById('toast');
+    if(!t) return;
+    t.textContent = m; t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2600);
+  }
+  function objOf(key){
+    var v = Store.load(key, null);
+    return (v && typeof v === 'object' && !Array.isArray(v)) ? v : {};
+  }
+  function arrOf(key){
+    var v = Store.load(key, null);
+    return Array.isArray(v) ? v.filter(function(r){ return r && typeof r === 'object'; }) : [];
+  }
+
+  /* ---------------- 반 · 원아 (공통 반 목록 연동) ---------------- */
+  function classNames(){
+    try{ if(window.V24 && typeof window.V24.classNames === 'function'){ var a = window.V24.classNames(); if(a && a.length) return a; } }catch(e){}
+    return ['새싹반','풀잎반','잎새반'];
+  }
+  var BASE_KIDS = [
+    { name:'예시 원아 1', c:0, stop:'예시 정거장 A' },
+    { name:'예시 원아 2', c:0, stop:'예시 정거장 A' },
+    { name:'예시 원아 3', c:0, stop:'예시 정거장 B' },
+    { name:'예시 원아 4', c:1, stop:'예시 정거장 B' },
+    { name:'예시 원아 5', c:1, stop:'예시 정거장 C' },
+    { name:'예시 원아 6', c:1, stop:'예시 정거장 C' },
+    { name:'예시 원아 7', c:2, stop:'예시 정거장 A' },
+    { name:'예시 원아 8', c:2, stop:'예시 정거장 B' },
+    { name:'예시 원아 9', c:2, stop:'예시 정거장 C' }
+  ];
+  function kids(){
+    var cn = classNames();
+    return BASE_KIDS.map(function(k){
+      return { name:k.name, cls:cn[k.c] || cn[0] || '새싹반', stop:k.stop };
+    });
+  }
+  function kidByName(n){
+    var a = kids();
+    for(var i = 0; i < a.length; i++){ if(a[i].name === n) return a[i]; }
+    return { name:String(n || ''), cls:classNames()[0] || '', stop:'예시 정거장 A' };
+  }
+  function kidsOf(cls){ return kids().filter(function(k){ return k.cls === cls; }); }
+  /* 학부모 화면에서 보는 한 집(샘플) */
+  var PARENT = { name:'예시 보호자', child:'예시 원아 2' };
+
+  /* ---------------- 창(전체 화면 안쪽 시트) + 화면 쌓기 ---------------- */
+  var stack = [];
+  var OV_ID = 'v25Overlay';
+
+  function ensureOv(){
+    var ov = document.getElementById(OV_ID);
+    if(ov) return ov;
+    ov = document.createElement('div');
+    ov.className = 'v19-ov v25-ov';
+    ov.id = OV_ID;
+    ov.setAttribute('role', 'dialog');
+    ov.setAttribute('aria-modal', 'true');
+    ov.setAttribute('aria-labelledby', 'v25Title');
+    document.body.appendChild(ov);
+    ov.addEventListener('click', function(e){
+      if(e.target === ov){ closeAll(); return; }
+      var c = e.target && e.target.closest ? e.target.closest('[data-v25-close]') : null;
+      if(c){ closeAll(); return; }
+      var b = e.target && e.target.closest ? e.target.closest('[data-v25-back]') : null;
+      if(b){ back(); }
+    });
+    return ov;
+  }
+  function show(){
+    var ov = ensureOv();
+    ov.classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeAll(){
+    var ov = document.getElementById(OV_ID);
+    if(!ov) return;
+    ov.classList.remove('show');
+    ov.innerHTML = '';
+    stack = [];
+    var m = document.getElementById('modal');
+    if(!(m && m.classList.contains('show'))) document.body.style.overflow = '';
+  }
+  function open(name, arg){
+    stack = [{ name:name, arg:arg }];
+    renderTop();
+    show();
+    return true;
+  }
+  function push(name, arg){ stack.push({ name:name, arg:arg }); renderTop(); }
+  function back(){ if(stack.length > 1){ stack.pop(); renderTop(); } else { closeAll(); } }
+  function top(){ return stack[stack.length - 1] || { name:'', arg:null }; }
+
+  function renderTop(){
+    var t = top();
+    var f = VIEWS[t.name];
+    if(!f){ closeAll(); return; }
+    var v = f(t.arg) || {};
+    var ov = ensureOv();
+    var h = '<div class="v19-sheet">'
+      + '<div class="v19-head">'
+      +   (stack.length > 1
+            ? '<button class="v19-x" type="button" data-v25-back="1" aria-label="뒤로">‹</button>'
+            : '')
+      +   '<div class="v19-htxt"><span class="v19-emo" aria-hidden="true">' + (v.emo || '📄') + '</span>'
+      +     '<div><b id="v25Title">' + esc(v.title || '') + '</b>'
+      +     '<span class="v19-sub" data-sub="1">' + esc(v.sub || '') + '</span></div></div>'
+      +   '<button class="v19-x" type="button" data-v25-close="1" aria-label="닫기">×</button>'
+      + '</div>'
+      + '<div class="v19-body" data-body="1" style="position:relative"></div>'
+      + '</div>';
+    ov.innerHTML = h;
+    var body = q('[data-body]', ov);
+    body.innerHTML = v.html || '';
+    if(typeof v.after === 'function') v.after(body);
+  }
+
+  /* ============================================================
+     ① 신청 · 동의서
+     ============================================================ */
+  function P(t){ return t; }
+  var DEF_FORMS = [
+    {
+      id:'kimjang-parent', title:'김장 행사 부모참여 신청서',
+      intro:[
+        '안녕하세요. 초곡샬레어린이집입니다.',
+        '겨울을 맞아 아이들과 함께 김장을 담그는 날을 준비했습니다. 아이들이 배추와 무를 살펴보고, 작은 손으로 직접 김치를 담가 보며 우리 음식과 겨울나기를 경험하는 시간입니다.',
+        '행사 당일 아이들과 함께 활동해 주실 보호자님을 모시고자 합니다. 함께해 주시면 아이들에게 더욱 뜻깊은 하루가 될 것입니다. 아래 신청서를 작성해 주세요.'
+      ],
+      meta:[
+        { k:'when', l:'행사 일시', v:'○○○○년 ○월 ○일 (○) ○○:○○' },
+        { k:'place', l:'장소', v:'○○○○' },
+        { k:'due', l:'회신 기한', v:'○○○○년 ○월 ○일' }
+      ],
+      blocks:[
+        { t:'choice', l:'김장 행사에 참여하시겠습니까?', opts:['참여합니다','참여하지 않습니다'] },
+        { t:'text', l:'참여하시는 경우, 함께하고 싶은 활동을 적어 주세요.', hint:'예: 배추 절이기, 양념 만들기, 김치 담그기, 정리' },
+        { t:'text', l:'하고 싶으신 말씀이 있으면 적어 주세요.' }
+      ]
+    },
+    {
+      id:'kimjang-helper', title:'김장 도우미 신청서',
+      intro:[
+        '안녕하세요. 초곡샬레어린이집입니다.',
+        '겨울을 맞아 아이들과 함께 김장을 담그는 날에 도움을 주실 보호자님을 모집합니다. 아이들이 안전하게 활동할 수 있도록 곁에서 함께해 주세요.',
+        '김장 도우미로 참여하시는 분께는 당일 활동 안내와 준비물을 다시 알려 드립니다.'
+      ],
+      meta:[
+        { k:'when', l:'행사 일시', v:'○○○○년 ○월 ○일 (○) ○○:○○' },
+        { k:'place', l:'장소', v:'○○○○' },
+        { k:'due', l:'회신 기한', v:'○○○○년 ○월 ○일' }
+      ],
+      blocks:[
+        { t:'choice', l:'김장 도우미로 참여하시겠습니까?', opts:['참여합니다','참여하지 않습니다'] },
+        { t:'text', l:'도움이 가능한 시간을 적어 주세요.', hint:'예: 오전 9시 30분 ~ 12시' },
+        { t:'text', l:'준비 가능한 물품이 있으면 적어 주세요.', hint:'예: 앞치마, 장갑, 위생봉투' }
+      ]
+    },
+    {
+      id:'meet-q10', title:'2학기 부모면담 사전질문지',
+      intro:[
+        '안녕하세요.',
+        '2학기 부모개별면담을 앞두고, 아이의 성장과 발달 변화에 대해 부모님과 깊이 있는 대화를 나누고자 사전질문지를 작성해 주십시오.',
+        '부모님의 소중한 의견을 바탕으로 1학기와 비교한 아이의 발달 상황과 앞으로의 정기적인 성장 목표를 이야기 나누며, 보다 안정적이고 건강하게 성장할 수 있도록 원 생활을 세심하게 지원하겠습니다.'
+      ],
+      meta:[],
+      blocks:[
+        { t:'text', l:'1. 1학기와 비교하여 아이의 성격이나 발달에서 가장 두드러진 변화는 무엇인가요?', hint:'(예: 감정 표현, 언어 발달 등)' },
+        { t:'text', l:'2. 1학기와 비교하여 아이의 기본생활습관은 어떤가요?', hint:'(예: 식습관, 배변, 수면 패턴 등)' },
+        { t:'text', l:'3. 아이가 원 생활 중 가장 좋아하거나, 다소 힘들어하는 활동은 무엇인가요?', hint:'(예: 긴 활동 시간 등)' },
+        { t:'text', l:'4. 원 생활에 대해 아이가 가정에서 주로 어떤 이야기를 하나요?', hint:'(예: 좋아하는 놀이, 친구 관계 등)' },
+        { t:'text', l:'5. 가정에서 아이와 어떻게 시간을 보내시나요?', hint:'(평일, 주말)' },
+        { t:'text', l:'6. 아이 양육 시 가장 어려운 점은 무엇인가요?', hint:'(예: 아이의 고집, 감정 조절 등)' },
+        { t:'text', l:'7. 아이 양육에서 가장 중요하게 생각하는 부분은 무엇인가요?', hint:'(예: 규칙적인 생활습관, 사회성 등)' },
+        { t:'text', l:'8. 가정에서 실천하고 있는 교육 방법이나 습관이 있으면 공유해 주세요.', hint:'(예: 매일 책 읽기, 놀이 후 정리 등)' },
+        { t:'text', l:'9. 2학기 면담에서 상담하고 싶은 부분이 있으신가요?', hint:'(예: 친구 관계, 활동 참여도 등)' },
+        { t:'text', l:'10. 원 생활이나 교사에 대해 바라는 점이나 개선할 부분이 있으면 적어 주세요.' }
+      ]
+    },
+    {
+      id:'winter-survey', title:'동계 집중 휴가기간 수요조사',
+      intro:[
+        '안녕하세요? 겨울이 성큼 다가와 어느새 한 해를 마무리하는 시간이 다가왔습니다.',
+        '추운 날씨에도 아이들이 전해주는 따뜻한 웃음소리에 하루하루가 더욱 특별하게 느껴집니다. 부모님께서도 가족들과 함께 따뜻한 추억을 쌓아가며 계시리라 믿습니다.',
+        '"아이들의 안전하고 편안한 돌봄 환경을 제공하기 위해 수요조사를 실시하고자 합니다. 부모님께서 보내주시는 소중한 의견은 해당 기간의 원 운영 계획에 큰 도움이 될 것입니다."',
+        '■ 동계 집중 휴가기간\n○○○○년 ○월 ○일(○) ~ ○○○○년 ○월 ○일(○)',
+        '■ 운영 안내\n• 해당 기간 동안 통합반으로 운영될 수 있으며, 이는 수요조사 결과에 따라 유연하게 조정됩니다.\n• 아이들의 안전과 편안함을 최우선으로 고려하여 교사 배치와 운영 방식을 세심히 준비하겠습니다.',
+        '■ 수요조사 제출 안내\n• 제출 기한: ○○○○년 ○월 ○일(○)까지\n• 제출해주시는 수요조사서는 원 운영 계획 수립에 위한 중요한 자료로 활용되오니, 부모님의 적극적인 참여를 부탁드립니다.',
+        '부모님 기정에 늘 건강과 행복이 가득하시길 바라며, 오늘도 따뜻한 하루 보내세요. 감사합니다.'
+      ],
+      meta:[],
+      blocks:[
+        { t:'choice', l:'동계 집중휴가기간 등원 여부에 체크해 주세요.', opts:['등원을 희망합니다','등원을 희망하지 않습니다'] },
+        { t:'multi', l:'등원을 희망하실 경우, 등원하는 날에 체크해 주세요. (복수 선택)', opts:['○월 ○일 (월)','○월 ○일 (화)','○월 ○일 (수)','○월 ○일 (목)','○월 ○일 (금)'] },
+        { t:'text', l:'전달하실 내용이 있으면 적어 주세요.' }
+      ]
+    },
+    {
+      id:'meet-satisfy', title:'부모면담 만족도 조사',
+      intro:[
+        '안녕하세요.',
+        '부모개별면담에 귀한 시간 내어 참여해 주셔서 감사드립니다.',
+        '이번 설문은 면담을 통해 부모님께서 느끼신 부분을 평가하고, 향후 원 운영과 소통 방안을 더욱 효과적으로 개선하기 위해 마련되었습니다.',
+        '부모님께서 남겨주시는 소중한 의견은 개별 면담의 질을 향상시키고, 자녀의 건강한 성장과 발달을 지원하는 데에 귀중한 자료로 활용될 예정입니다. 앞으로도 부모님과 지속적으로 협력하여 더욱 신뢰받는 원이 되도록 노력하겠습니다. 감사합니다.'
+      ],
+      meta:[],
+      blocks:[
+        { t:'scale', l:'1. 면담 진행에 대한 전반적인 만족도는 어떠셨나요?' },
+        { t:'scale', l:'2. 면담 시간과 진행 방식(대면, 유선)에 대한 만족도는 어떠셨나요?' },
+        { t:'multi', l:'3. 면담에서 가장 만족스러웠던 점을 선택해 주세요.', opts:['교사와의 소통','자녀의 발달 상태에 대한 정보 제공','면담 준비 상태','면담 진행 방식'] },
+        { t:'scale', l:'4. 자녀의 원 생활과 발달 상황을 충분히 이해하는데 도움이 되셨나요?' },
+        { t:'scale', l:'5. 자녀의 발달 상황과 관련하여 실질적인 지침 방법에 대한 조언을 받으셨나요?', hint:'(예: 자녀의 감정 표현 방법, 생활 습관, 사회성 발달 등)' },
+        { t:'scale', l:'6. 교사와의 소통이 원활하며, 자녀의 건강과 개선점에 대해 충분히 이해하실 수 있었나요?' }
+      ]
+    },
+    {
+      id:'meet-q6', title:'부모면담 사전질문지',
+      intro:[
+        '안녕하세요. 부모면담에 앞서 영유아의 성장과 발달에 대해 깊이 있는 논의를 할 수 있도록 부모님의 의견을 알아보고자 합니다.',
+        '아래 질문을 읽어보신 후, 답변을 작성하여 제출 바랍니다.'
+      ],
+      meta:[],
+      blocks:[
+        { t:'text', l:'1. 원 생활과 관련하여 상담하고 싶은 내용을 적어주세요.' },
+        { t:'text', l:'2. 부모님이 보는 자녀의 성격에 대해 적어주세요.' },
+        { t:'text', l:'3. 가정에서 자녀의 기본생활습관에 대해 적어주세요.', hint:'(식습관, 예절, 정리정돈 등)' },
+        { t:'text', l:'4. 가정에서 누구와 함께 어떤 놀이를 하면서 지내나요? 자녀의 일과에 대해 적어주세요.' },
+        { t:'text', l:'5. 자녀의 또래 친구 관계에 대해 적어주세요.', hint:'(원 친구, 그 외 친구)' },
+        { t:'text', l:'6. 가정에서 양육 시에 가장 어려움을 겪는 부분이 있다면 무엇인가요?' }
+      ]
+    }
+  ];
+  /* 서식 수정본(교사가 고친 값)을 덮어쓴 목록 */
+  function formEdits(){ return objOf(K.FORM); }
+  function forms(){
+    var ed = formEdits();
+    return DEF_FORMS.map(function(f){
+      var e = ed[f.id];
+      if(!e) return f;
+      return {
+        id:f.id,
+        title: (e.title != null && e.title !== '') ? String(e.title) : f.title,
+        intro: Array.isArray(e.intro) ? e.intro : f.intro.slice(),
+        meta: Array.isArray(e.meta) ? e.meta : f.meta.map(function(m){ return { k:m.k, l:m.l, v:m.v }; }),
+        blocks: Array.isArray(e.blocks) ? e.blocks : f.blocks.map(function(b){ return cloneBlock(b); })
+      };
+    });
+  }
+  function cloneBlock(b){
+    var o = { t:b.t, l:b.l };
+    if(b.hint) o.hint = b.hint;
+    if(b.opts) o.opts = b.opts.slice();
+    return o;
+  }
+  function formById(id){
+    var a = forms();
+    for(var i = 0; i < a.length; i++){ if(a[i].id === id) return a[i]; }
+    return null;
+  }
+  function saveFormEdit(f){
+    var ed = formEdits();
+    ed[f.id] = { title:f.title, intro:f.intro.slice(), meta:f.meta.map(function(m){ return { k:m.k, l:m.l, v:m.v }; }),
+                 blocks:f.blocks.map(function(b){ return cloneBlock(b); }), at:new Date().toISOString() };
+    Store.save(K.FORM, ed);
+  }
+
+  /* ---------- 서식 미리보기(A4 모양) ---------- */
+  function formPageHTML(f, withChild){
+    var meta = (f.meta || []).map(function(m){
+      return '<div class="meta">○ ' + esc(m.l) + ' : ' + esc(m.v || '○○○○') + '</div>';
+    }).join('');
+    var blocks = (f.blocks || []).map(function(b){
+      var h = '';
+      if(b.t === 'text'){
+        h += '<div class="q">' + esc(b.l) + '</div>';
+        if(b.hint) h += '<div class="hint">' + esc(b.hint) + '</div>';
+        h += '<div class="box"></div>';
+      } else if(b.t === 'choice'){
+        h += '<div class="q">' + esc(b.l) + '</div>';
+        h += '<div class="opts">' + (b.opts || []).map(function(o){ return '<span>☐ ' + esc(o) + '</span>'; }).join('') + '</div>';
+      } else if(b.t === 'multi'){
+        h += '<div class="q">' + esc(b.l) + '</div>';
+        h += '<div class="opts">' + (b.opts || []).map(function(o){ return '<span>☐ ' + esc(o) + '</span>'; }).join('') + '</div>';
+      } else if(b.t === 'scale'){
+        h += '<div class="q">' + esc(b.l) + '</div>';
+        if(b.hint) h += '<div class="hint">' + esc(b.hint) + '</div>';
+        h += '<div class="opts">' + ['매우 만족','만족','보통','불만족','매우 불만족'].map(function(o){ return '<span>☐ ' + esc(o) + '</span>'; }).join('') + '</div>';
+      }
+      return h;
+    }).join('');
+    var child = withChild
+      ? '<table><tr><th>반 이름</th><td></td><th>원아 이름</th><td></td><th>생년월일</th><td></td></tr></table>'
+      : '';
+    return '<div class="v25-a4">'
+      + '<h3>' + esc(f.title) + '</h3>'
+      + '<div class="intro">' + f.intro.map(function(p){ return esc(p); }).join('\n') + '</div>'
+      + meta
+      + child
+      + blocks
+      + '<div class="foot">' + esc(fullDate(todayK())) + '<b>초곡샬레어린이집</b></div>'
+      + '</div>';
+  }
+  /* 카드 안 작은 미리보기 */
+  function thumbHTML(f){
+    var lines = '<div class="ln"></div><div class="ln" style="width:82%"></div><div class="ln" style="width:64%"></div>';
+    var qs = (f.blocks || []).slice(0, 4).map(function(b){
+      return '<div style="margin-top:4px;font-weight:700">' + esc(String(b.l || '').slice(0, 26)) + '</div><div class="bx"></div>';
+    }).join('');
+    return '<button class="v25-thumb" type="button" data-c-form="' + esc(f.id) + '">'
+      + '<span class="tv"><span class="mini"><b>' + esc(f.title) + '</b>' + lines + qs + '</span></span>'
+      + '<span class="nm">' + esc(f.title) + '</span></button>';
+  }
+
+  /* ---------- 요청 ---------- */
+  function reqs(){ return arrOf(K.REQ); }
+  function reqById(id){ var a = reqs(); for(var i=0;i<a.length;i++){ if(a[i].id === id) return a[i]; } return null; }
+  function saveReq(r){
+    var a = reqs();
+    var hit = false;
+    for(var i = 0; i < a.length; i++){ if(a[i].id === r.id){ a[i] = r; hit = true; break; } }
+    if(!hit) a.unshift(r);
+    Store.save(K.REQ, a);
+  }
+  function submitted(r){
+    return (r.targets || []).filter(function(t){ return !!(r.answers && r.answers[t.name]); }).length;
+  }
+  function pctOf(r){
+    var n = (r.targets || []).length;
+    return n ? Math.round(submitted(r) / n * 100) : 0;
+  }
+
+  /* ---------- 화면: 신청·동의서 홈 ---------- */
+  var cTab = 'req';
+  function viewConsent(){
+    var list = reqs();
+    var tab = cTab;
+    var h = '';
+    h += '<div class="v25-head-note">추천 서식은 교사가 그 자리에서 안내 문구·질문을 고쳐 보낼 수 있습니다. 보낸 뒤에는 <b>요청 현황</b>에서 제출 인원과 제출률을 확인합니다.</div>';
+    h += '<div class="v25-h2"><b>추천 서식 <span class="v25-count">' + forms().length + '</span></b><span>옆으로 넘겨 보세요</span></div>';
+    h += '<div class="v25-hscroll">' + forms().map(thumbHTML).join('') + '</div>';
+    h += '<div class="v25-tabs" role="tablist">'
+      + '<button class="v25-tab" type="button" role="tab" data-c-tab="req" aria-selected="' + (tab === 'req') + '">요청 현황</button>'
+      + '<button class="v25-tab" type="button" role="tab" data-c-tab="draft" aria-selected="' + (tab === 'draft') + '">임시보관함</button>'
+      + '</div>';
+    if(tab === 'req'){
+      var filt = cFilter || '전체';
+      h += '<div class="v25-field" style="max-width:200px"><label for="cFilter">전체 상태</label>'
+        + '<select id="cFilter" data-c-filter="1">'
+        + ['전체','진행중','마감됨'].map(function(o){ return '<option value="' + o + '"' + (o === filt ? ' selected' : '') + '>' + o + '</option>'; }).join('')
+        + '</select></div>';
+      var rows = list.filter(function(r){ return filt === '전체' || r.status === filt; });
+      h += rows.length ? rows.map(function(r){
+        var n = (r.targets || []).length, s = submitted(r), p = pctOf(r);
+        return '<div class="v25-card clk" data-c-req="' + esc(r.id) + '">'
+          + '<span class="v25-badge ' + (r.status === '마감됨' ? 'warn' : 'on') + '">' + esc(r.status) + '</span>'
+          + '<div class="v25-req-title">' + esc(r.title) + '</div>'
+          + '<div class="v25-sub">요청일 : ' + esc(fullDate(String(r.at || '').slice(0, 10))) + '</div>'
+          + '<div class="v25-line"><span class="l">👥 제출 인원 ' + s + '/' + n + '명</span><span class="v25-pct">제출률 <b>' + p + '%</b></span></div>'
+          + '<div class="v25-bar"><i style="width:' + p + '%"></i></div>'
+          + '</div>';
+      }).join('') : '<div class="v25-empty">아직 보낸 신청·동의서가 없습니다.<br>위 추천 서식을 눌러 시작해 보세요.</div>';
+    }else{
+      var drafts = draftsArr();
+      h += drafts.length ? drafts.map(function(d){
+        return '<div class="v25-card clk" data-c-draft-open="' + esc(d.id) + '">'
+          + '<span class="v25-badge">임시보관</span>'
+          + '<div class="v25-req-title">' + esc(d.title) + '</div>'
+          + '<div class="v25-sub">' + esc(fullDate(String(d.at || '').slice(0, 10))) + ' · 받을 사람 ' + ((d.targets || []).length) + '명</div>'
+          + '</div>';
+      }).join('') : '<div class="v25-empty">임시보관한 서식이 없습니다.</div>';
+    }
+    return {
+      title:'신청·동의서', emo:'📝', sub:'추천 서식 · 보내기 · 요청 현황',
+      html:h,
+      after:function(body){
+        qa('[data-c-form]', body).forEach(function(b){
+          b.addEventListener('click', function(){ cEdit = null; push('consentPreview', { id:b.getAttribute('data-c-form') }); });
+        });
+        qa('[data-c-tab]', body).forEach(function(b){
+          b.addEventListener('click', function(){ cTab = b.getAttribute('data-c-tab'); renderTop(); });
+        });
+        var sel = q('[data-c-filter]', body);
+        if(sel) sel.addEventListener('change', function(){ cFilter = sel.value; renderTop(); });
+        qa('[data-c-req]', body).forEach(function(b){
+          b.addEventListener('click', function(){ push('consentReq', { id:b.getAttribute('data-c-req') }); });
+        });
+        qa('[data-c-draft-open]', body).forEach(function(b){
+          b.addEventListener('click', function(){
+            var d = draftsArr().filter(function(x){ return x.id === b.getAttribute('data-c-draft-open'); })[0];
+            if(!d) return;
+            cEdit = null;
+            push('consentEdit', { id:d.formId, draft:d });
+          });
+        });
+      }
+    };
+  }
+  var cFilter = '전체';
+
+  /* ---------- 화면: 서식 미리보기 ---------- */
+  function viewConsentPreview(arg){
+    var f = formById(arg && arg.id);
+    if(!f) return { title:'서식', emo:'📄', html:'<div class="v25-empty">서식을 찾을 수 없습니다.</div>' };
+    return {
+      title:'미리보기', emo:'📄', sub:'추천 서식 · 사용하기를 누르면 편집합니다',
+      html:'<div style="text-align:center;margin:4px 0 10px"><div class="v25-sub" style="color:#6E8A6C;font-weight:800">추천 서식</div>'
+        + '<div style="font-size:17px;font-weight:800;color:var(--navy);letter-spacing:-.03em">' + esc(f.title) + '</div></div>'
+        + formPageHTML(f, true),
+      after:function(body){
+        var bar = document.createElement('div');
+        bar.className = 'v25-actions';
+        bar.innerHTML = '<button class="v25-btn ghost" type="button" data-p-back="1">이전</button>'
+          + '<button class="v25-btn primary" type="button" data-p-use="1">사용하기</button>';
+        body.appendChild(bar);
+        q('[data-p-back]', bar).addEventListener('click', back);
+        q('[data-p-use]', bar).addEventListener('click', function(){ cEdit = null; push('consentEdit', { id:f.id }); });
+      }
+    };
+  }
+
+  /* ---------- 화면: 서식 편집 + 전송 대상 ---------- */
+  var cEdit = null;   /* 현재 편집 중인 사본(한 번만 만든다) */
+  function editState(arg){
+    var key = (arg && (arg.draftId || arg.id)) || '';
+    if(cEdit && cEdit._key === key) return cEdit;
+    var f = formById(arg && arg.id);
+    if(!f){ f = { id:'', title:'', intro:[], meta:[], blocks:[] }; }
+    var e = {
+      id: uid('cd'), draftId:'', _key:key, formId:(arg && arg.id) || '',
+      title:f.title, intro:f.intro.slice(),
+      meta:f.meta.map(function(m){ return { k:m.k, l:m.l, v:m.v }; }),
+      blocks:f.blocks.map(function(b){ return cloneBlock(b); }),
+      targets: [], at:new Date().toISOString(), due:''
+    };
+    if(arg && arg.draft){
+      var d = arg.draft;
+      e.draftId = d.id; e.formId = d.formId;
+      e.title = d.title; e.intro = (d.intro || []).slice();
+      e.meta = (d.meta || []).map(function(m){ return { k:m.k, l:m.l, v:m.v }; });
+      e.blocks = (d.blocks || []).map(function(b){ return cloneBlock(b); });
+      e.targets = (d.targets || []).slice();
+      e.at = d.at || e.at;
+    }
+    cEdit = e;
+    return e;
+  }
+  function targetList(e){
+    return kids().map(function(k){
+      return { name:k.name, cls:k.cls, on: e.targets.indexOf(k.name) !== -1 };
+    });
+  }
+  function viewConsentEdit(arg){
+    var e = editState(arg);
+    var h = '';
+    h += '<div class="v25-step"><i class="on"></i><i class="on"></i><i></i></div>';
+    h += '<div class="v25-head-note">빈칸(<b>○○○○년 ○월 ○일</b>·장소·회신 기한)과 안내 문구·질문을 그 자리에서 고치세요. 고친 서식은 이 기기에 저장되어 다음에도 그대로 나옵니다.</div>';
+    h += '<div class="v25-field"><label for="cTitle">서식 제목</label><input id="cTitle" type="text" value="' + esc(e.title) + '"></div>';
+    h += '<div class="v25-h2"><b>안내 문구</b><span>문단 ' + e.intro.length + '개</span></div>';
+    h += '<div id="cIntro">' + e.intro.map(function(p, i){
+      return '<div class="v25-field" data-para="' + i + '"><label>문단 ' + (i + 1) + '</label>'
+        + '<textarea data-c-intro="' + i + '">' + esc(p) + '</textarea>'
+        + '<div style="text-align:right"><button class="v25-link" type="button" data-c-delpara="' + i + '">문단 삭제</button></div></div>';
+    }).join('') + '</div>';
+    h += '<div style="text-align:right"><button class="v25-btn ghost" type="button" data-c-addpara="1">＋ 문단 추가</button></div>';
+    if(e.meta.length){
+      h += '<div class="v25-h2"><b>빈칸 채우기</b><span>일시 · 장소 · 회신 기한</span></div>';
+      h += e.meta.map(function(m, i){
+        return '<div class="v25-grid2"><div class="v25-field"><label>' + esc(m.l) + '</label>'
+          + '<input type="text" data-c-meta="' + i + '" value="' + esc(m.v) + '"></div>'
+          + '<div class="v25-field"><label>항목 이름</label><input type="text" data-c-metal="' + i + '" value="' + esc(m.l) + '"></div></div>';
+      }).join('');
+    }
+    h += '<div class="v25-h2"><b>질문 · 항목</b><span>' + e.blocks.length + '개</span></div>';
+    h += '<div id="cBlocks">' + e.blocks.map(function(b, i){
+      return '<div class="v25-field" data-blk="' + i + '"><label>' + (b.t === 'choice' || b.t === 'multi' ? '선택형' : (b.t === 'scale' ? '5점 척도' : '주관식')) + ' ' + (i + 1) + '</label>'
+        + '<textarea data-c-q="' + i + '" style="min-height:46px">' + esc(b.l) + '</textarea>'
+        + (b.opts ? '<input type="text" data-c-opts="' + i + '" value="' + esc(b.opts.join(' / ')) + '" placeholder="선택지를 / 로 구분해 적으세요">' : '')
+        + (b.hint ? '<input type="text" data-c-hint="' + i + '" value="' + esc(b.hint) + '" placeholder="도움말 (예: 감정 표현, 언어 발달 등)">' : '')
+        + '<div style="text-align:right"><button class="v25-link" type="button" data-c-delq="' + i + '">항목 삭제</button></div></div>';
+    }).join('') + '</div>';
+    h += '<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="v25-btn ghost" type="button" data-c-addq="text">＋ 주관식</button>'
+      + '<button class="v25-btn ghost" type="button" data-c-addq="choice">＋ 선택형</button></div>';
+
+    h += '<div class="v25-h2"><b>전송 대상</b><span id="cCount">' + e.targets.length + '명 선택</span></div>';
+    h += '<label class="v25-selall"><input type="checkbox" data-c-all="1"' + (e.targets.length === kids().length ? ' checked' : '') + '>'
+      + '<b>전체 아동</b><span>' + kids().length + '명</span></label>';
+    h += classNames().map(function(cls){
+      var ks = kidsOf(cls);
+      var allOn = ks.length > 0 && ks.every(function(k){ return e.targets.indexOf(k.name) !== -1; });
+      return '<div class="v25-acc" data-open="1"><div class="v25-acc-h">'
+        + '<input type="checkbox" data-c-cls="' + esc(cls) + '"' + (allOn ? ' checked' : '') + '>'
+        + '<b>' + esc(cls) + '</b><span class="n">' + ks.filter(function(k){ return e.targets.indexOf(k.name) !== -1; }).length + '명 선택</span>'
+        + '</div><div class="v25-acc-b">'
+        + ks.map(function(k){
+            return '<label class="v25-pick"><input type="checkbox" data-c-kid="' + esc(k.name) + '"' + (e.targets.indexOf(k.name) !== -1 ? ' checked' : '') + '>'
+              + '<span class="nm">' + esc(k.name) + '</span></label>';
+          }).join('')
+        + '</div></div>';
+    }).join('');
+
+    return {
+      title:'서식 편집', emo:'✏️', sub:'고치고 · 받을 사람을 고르고 · 보냅니다',
+      html:h,
+      after:function(body){
+        function sync(){
+          var t = q('#cTitle', body); if(t) e.title = t.value;
+        }
+        q('#cTitle', body).addEventListener('input', sync);
+        qa('[data-c-intro]', body).forEach(function(el){
+          el.addEventListener('input', function(){ e.intro[+el.getAttribute('data-c-intro')] = el.value; });
+        });
+        qa('[data-c-meta]', body).forEach(function(el){
+          el.addEventListener('input', function(){ e.meta[+el.getAttribute('data-c-meta')].v = el.value; });
+        });
+        qa('[data-c-metal]', body).forEach(function(el){
+          el.addEventListener('input', function(){ e.meta[+el.getAttribute('data-c-metal')].l = el.value; });
+        });
+        qa('[data-c-q]', body).forEach(function(el){
+          el.addEventListener('input', function(){ e.blocks[+el.getAttribute('data-c-q')].l = el.value; });
+        });
+        qa('[data-c-opts]', body).forEach(function(el){
+          el.addEventListener('input', function(){
+            e.blocks[+el.getAttribute('data-c-opts')].opts = el.value.split('/').map(function(x){ return trim(x, 40); }).filter(Boolean);
+          });
+        });
+        qa('[data-c-hint]', body).forEach(function(el){
+          el.addEventListener('input', function(){ e.blocks[+el.getAttribute('data-c-hint')].hint = el.value; });
+        });
+        qa('[data-c-delpara]', body).forEach(function(b){
+          b.addEventListener('click', function(){ sync(); e.intro.splice(+b.getAttribute('data-c-delpara'), 1); if(!e.intro.length) e.intro.push(''); renderTop(); });
+        });
+        q('[data-c-addpara]', body).addEventListener('click', function(){ sync(); e.intro.push(''); renderTop(); });
+        qa('[data-c-delq]', body).forEach(function(b){
+          b.addEventListener('click', function(){ sync(); e.blocks.splice(+b.getAttribute('data-c-delq'), 1); renderTop(); });
+        });
+        qa('[data-c-addq]', body).forEach(function(b){
+          b.addEventListener('click', function(){
+            sync();
+            e.blocks.push(b.getAttribute('data-c-addq') === 'choice'
+              ? { t:'choice', l:'새 항목을 적어 주세요.', opts:['예','아니오'] }
+              : { t:'text', l:'새 질문을 적어 주세요.' });
+            renderTop();
+          });
+        });
+        var all = q('[data-c-all]', body);
+        if(all) all.addEventListener('change', function(){
+          e.targets = all.checked ? kids().map(function(k){ return k.name; }) : [];
+          renderTop();
+        });
+        qa('[data-c-cls]', body).forEach(function(cb){
+          cb.addEventListener('change', function(){
+            var cls = cb.getAttribute('data-c-cls');
+            var names = kidsOf(cls).map(function(k){ return k.name; });
+            if(cb.checked){ names.forEach(function(n){ if(e.targets.indexOf(n) === -1) e.targets.push(n); }); }
+            else { e.targets = e.targets.filter(function(n){ return names.indexOf(n) === -1; }); }
+            renderTop();
+          });
+        });
+        qa('[data-c-kid]', body).forEach(function(cb){
+          cb.addEventListener('change', function(){
+            var n = cb.getAttribute('data-c-kid');
+            var i = e.targets.indexOf(n);
+            if(cb.checked){ if(i === -1) e.targets.push(n); }
+            else if(i !== -1){ e.targets.splice(i, 1); }
+            renderTop();
+          });
+        });
+        var bar = document.createElement('div');
+        bar.className = 'v25-actions';
+        bar.innerHTML = '<button class="v25-btn ghost" type="button" data-c-draft="1">임시보관함</button>'
+          + '<button class="v25-btn primary" type="button" data-c-send="1">전송하기</button>';
+        body.appendChild(bar);
+        q('[data-c-draft]', bar).addEventListener('click', function(){
+          sync();
+          e.at = new Date().toISOString();
+          var a = draftsArr();
+          var id = e.draftId || e.id;
+          var rec = {
+            id:id, formId:e.formId, title:e.title, intro:e.intro.slice(),
+            meta:e.meta.map(function(m){ return { k:m.k, l:m.l, v:m.v }; }),
+            blocks:e.blocks.map(function(b){ return cloneBlock(b); }),
+            targets:e.targets.slice(), at:e.at
+          };
+          var hit = false;
+          for(var i = 0; i < a.length; i++){ if(a[i].id === id){ a[i] = rec; hit = true; } }
+          if(!hit) a.unshift(rec);
+          Store.save(K.DRAFT, a);
+          e.draftId = id;
+          toast('임시보관함에 저장했습니다');
+          renderTop();
+        });
+        q('[data-c-send]', bar).addEventListener('click', function(){
+          sync();
+          if(!trim(e.title)){ toast('서식 제목을 적어 주세요'); return; }
+          if(!e.targets.length){ toast('받을 사람을 한 명 이상 골라 주세요'); return; }
+          var r = {
+            id: uid('cr'), formId: e.formId, title: trim(e.title, 60),
+            body: { intro:e.intro.slice(), meta:e.meta.map(function(m){ return { k:m.k, l:m.l, v:m.v }; }),
+                    blocks:e.blocks.map(function(b){ return cloneBlock(b); }) },
+            at: new Date().toISOString(), status:'진행중',
+            targets: e.targets.map(function(n){ var k = kidByName(n); return { name:k.name, cls:k.cls }; }),
+            answers: {}
+          };
+          saveReq(r);
+          if(e.draftId){
+            Store.save(K.DRAFT, draftsArr().filter(function(d){ return d.id !== e.draftId; }));
+          }
+          saveFormEdit({ id:e.formId, title:r.title, intro:e.intro, meta:e.meta, blocks:e.blocks });
+          cEdit = null; cTab = 'req'; cFilter = '전체';
+          toast('신청·동의서를 ' + r.targets.length + '명에게 보냈습니다');
+          stack = stack.slice(0, 1);
+          renderTop();
+        });
+      }
+    };
+  }
+  function draftsArr(){ return arrOf(K.DRAFT); }
+
+  /* ---------- 화면: 요청 현황 상세 ---------- */
+  function viewConsentReq(arg){
+    var r = reqById(arg && arg.id);
+    if(!r) return { title:'요청', emo:'📄', html:'<div class="v25-empty">요청을 찾을 수 없습니다.</div>' };
+    var n = (r.targets || []).length, s = submitted(r), p = pctOf(r);
+    var h = '<span class="v25-badge ' + (r.status === '마감됨' ? 'warn' : 'on') + '">' + esc(r.status) + '</span>'
+      + '<div class="v25-req-title" style="font-size:17px">' + esc(r.title) + '</div>'
+      + '<div class="v25-sub">요청일 : ' + esc(fullDate(String(r.at || '').slice(0, 10))) + '</div>'
+      + '<div class="v25-line"><span class="l">👥 제출 인원 ' + s + '/' + n + '명</span><span class="v25-pct">제출률 <b>' + p + '%</b></span></div>'
+      + '<div class="v25-bar"><i style="width:' + p + '%"></i></div>';
+    h += '<div class="v25-h2"><b>받은 사람 · 답변</b><span>' + n + '명</span></div>';
+    h += (r.targets || []).map(function(t){
+      var a = r.answers && r.answers[t.name];
+      return '<div class="v25-pick" data-c-ans="' + esc(t.name) + '" style="cursor:pointer">'
+        + '<span class="nm"><b>' + esc(t.name) + '</b> <span class="v25-mini">' + esc(t.cls) + '</span></span>'
+        + '<span class="st" style="color:' + (a ? '#4E7250' : '#9A9384') + '">' + (a ? '제출 ' + esc(String(a.at || '').slice(5, 10)) : '미제출') + '</span>'
+        + '<span class="ar" style="color:#B9B2A4">›</span></div>';
+    }).join('');
+    return {
+      title:'요청 현황', emo:'📊', sub:r.title,
+      html:h,
+      after:function(body){
+        qa('[data-c-ans]', body).forEach(function(b){
+          b.addEventListener('click', function(){ push('consentAns', { id:r.id, name:b.getAttribute('data-c-ans') }); });
+        });
+        var bar = document.createElement('div');
+        bar.className = 'v25-actions';
+        bar.innerHTML = '<button class="v25-btn ghost" type="button" data-c-prev="1">서식 보기</button>'
+          + '<button class="v25-btn ' + (r.status === '마감됨' ? 'soft' : 'primary') + '" type="button" data-c-close2="1">'
+          + (r.status === '마감됨' ? '다시 열기' : '마감하기') + '</button>';
+        body.appendChild(bar);
+        q('[data-c-prev]', bar).addEventListener('click', function(){ push('consentPreview2', { id:r.id }); });
+        q('[data-c-close2]', bar).addEventListener('click', function(){
+          r.status = r.status === '마감됨' ? '진행중' : '마감됨';
+          if(r.status === '마감됨') r.closedAt = new Date().toISOString();
+          saveReq(r); toast(r.status === '마감됨' ? '요청을 마감했습니다' : '요청을 다시 열었습니다');
+          renderTop();
+        });
+      }
+    };
+  }
+  function viewConsentPreview2(arg){
+    var r = reqById(arg && arg.id);
+    if(!r) return { title:'서식', emo:'📄', html:'' };
+    var f = { title:r.title, intro:(r.body && r.body.intro) || [], meta:(r.body && r.body.meta) || [], blocks:(r.body && r.body.blocks) || [] };
+    return { title:'보낸 서식', emo:'📄', sub:r.title, html:formPageHTML(f, true) };
+  }
+  function viewConsentAns(arg){
+    var r = reqById(arg && arg.id);
+    var nm = arg && arg.name;
+    var a = r && r.answers && r.answers[nm];
+    var blocks = (r && r.body && r.body.blocks) || [];
+    var h = '<div class="v25-req-title">' + esc(nm) + '</div><div class="v25-sub">' + esc(r ? r.title : '') + '</div>';
+    if(!a){
+      h += '<div class="v25-empty">아직 제출하지 않았습니다.</div>';
+    }else{
+      h += '<div class="v25-head-note">제출 ' + esc(String(a.at || '').slice(0, 16).replace('T', ' ')) + (a.by ? ' · ' + esc(a.by) : '') + '</div>';
+      h += blocks.map(function(b, i){
+        var v = (a.values || {})[i] || (a.values || {})[String(i)] || '';
+        return '<div class="v25-field"><label>' + esc(b.l) + '</label><div class="v25-card" style="margin:0;font-size:12.6px;font-weight:700">'
+          + (v ? esc(v) : '<span class="v25-mini">답변 없음</span>') + '</div></div>';
+      }).join('');
+    }
+    return { title:'답변 보기', emo:'👀', sub:r ? r.title : '', html:h };
+  }
+
+  /* ============================================================
+     ② 안심승하차 (차량 탑승체크)
+     ============================================================ */
+  function seedBus(){
+    var ks = kids();
+    function stopsOf(pick){
+      var by = {};
+      ks.forEach(function(k){ (by[k.stop] = by[k.stop] || []).push(k.name); });
+      return ['예시 정거장 A','예시 정거장 B','예시 정거장 C'].map(function(nm){
+        return { name:nm, kids:(by[nm] || []).slice() };
+      });
+    }
+    return {
+      v:1,
+      vehicles:[
+        { id:'v1', name:'살레', no:'00가0000', days:'월/화/수/목/금', driver:'예시 교사 A',
+          runs:[
+            { id:'r1', kind:'in', time:'09:03', stops:stopsOf('in') },
+            { id:'r2', kind:'out', time:'15:26', stops:stopsOf('out') },
+            { id:'r3', kind:'out', time:'15:40', stops:stopsOf('out') }
+          ] }
+      ],
+      runs:{},
+      holidays:{}
+    };
+  }
+  function busDB(){
+    var d = objOf(K.BUS);
+    if(!d.vehicles || !d.vehicles.length){ d = seedBus(); Store.save(K.BUS, d); }
+    if(!d.runs || typeof d.runs !== 'object') d.runs = {};
+    if(!d.holidays || typeof d.holidays !== 'object') d.holidays = {};
+    return d;
+  }
+  function busSave(d){ Store.save(K.BUS, d); }
+  function busDate(){ return busState.date || todayK(); }
+  var busState = { date:(new Date()).toISOString().slice(0, 10) };
+  busState.date = todayK();
+  function runKey(vid, rid, date){ return (date || busDate()) + '|' + vid + '|' + rid; }
+  function runRec(vid, rid, date){
+    var d = busDB();
+    return d.runs[runKey(vid, rid, date)] || { status:'대기', teacher:'', boarded:[] };
+  }
+  function setRun(vid, rid, patch){
+    var d = busDB(), k = runKey(vid, rid);
+    var cur = d.runs[k] || { status:'대기', teacher:'', boarded:[] };
+    Object.keys(patch).forEach(function(x){ cur[x] = patch[x]; });
+    d.runs[k] = cur;
+    busSave(d);
+    return cur;
+  }
+  function vehById(id){
+    var d = busDB();
+    for(var i = 0; i < d.vehicles.length; i++){ if(d.vehicles[i].id === id) return d.vehicles[i]; }
+    return null;
+  }
+  function runById(vid, rid){
+    var v = vehById(vid);
+    if(!v) return null;
+    for(var i = 0; i < (v.runs || []).length; i++){ if(v.runs[i].id === rid) return v.runs[i]; }
+    return null;
+  }
+  function runName(r){
+    var p = String(r.time || '').split(':');
+    var hh = +p[0] || 0, mm = p[1] || '00';
+    var ap = hh < 12 ? '오전' : '오후';
+    var h12 = hh % 12; if(h12 === 0) h12 = 12;
+    return ap + ' ' + h12 + '시 ' + mm + '분 ' + (r.kind === 'in' ? '등원' : '하원') + ' 버스';
+  }
+  function runKids(r){
+    var out = [];
+    (r.stops || []).forEach(function(s){ (s.kids || []).forEach(function(k){ out.push({ name:k, stop:s.name }); }); });
+    return out;
+  }
+  function statusLabel(s){
+    return s === '운행중' ? '운행중' : (s === '완료' ? '운행 완료' : (s === '미운행' ? '미운행' : '운행 대기중'));
+  }
+  function statusClass(s){
+    return s === '운행중' ? 'run' : (s === '완료' ? 'done' : (s === '미운행' ? 'off' : ''));
+  }
+
+  function viewBus(){
+    var d = busDB(), date = busDate();
+    var isHol = !!d.holidays[date];
+    var h = '';
+    h += '<div class="v25-datebar">'
+      + '<button class="arw" type="button" data-b-day="-1" aria-label="이전 날">‹</button>'
+      + '<span class="dt">' + esc(fullDate(date)) + '</span>'
+      + '<button class="arw" type="button" data-b-day="1" aria-label="다음 날">›</button>'
+      + '<button class="v25-hol" type="button" data-b-hol="1" aria-pressed="' + isHol + '" title="공휴일로 표시">🗓<span>공휴일</span></button>'
+      + '</div>';
+    h += '<div style="display:flex;justify-content:flex-end;margin:9px 1px 4px">'
+      + '<button class="v25-link" type="button" data-b-set="1">⚙️ 차량 설정</button></div>';
+    if(isHol){
+      h += '<div class="v25-head-note">공휴일로 표시한 날입니다. 차량은 운행하지 않는 것이 기본입니다.</div>';
+    }
+    h += (d.vehicles || []).map(function(v){
+      var cards = (v.runs || []).map(function(r){
+        var rec = d.runs[runKey(v.id, r.id, date)] || { status: isHol ? '미운행' : '대기' };
+        var st = rec.status || '대기';
+        return '<button class="v25-runcard ' + statusClass(st) + '" type="button" data-b-run="' + esc(v.id) + '|' + esc(r.id) + '">'
+          + '<span class="rc-b"><span class="st">' + esc(statusLabel(st)) + '</span>'
+          + '<span class="tt">' + esc(runName(r)) + '</span></span>'
+          + '<span class="ar">›</span></button>';
+      }).join('');
+      return '<div class="v25-h2"><b>' + esc(v.name) + '</b><span>' + esc(v.no || '') + '</span></div>' + cards;
+    }).join('');
+    h += '<div style="margin-top:14px"><button class="v25-btn block ghost" type="button" data-b-new="1">＋ 차량 등록하기</button></div>'
+      + '<div style="margin-top:8px"><button class="v25-btn block ghost" type="button" data-b-set="1">⚙️ 설정</button></div>';
+    return {
+      title:'안심승하차', emo:'🚌', sub:'차량별 등·하원 운행과 탑승 확인',
+      html:h,
+      after:function(body){
+        qa('[data-b-day]', body).forEach(function(b){
+          b.addEventListener('click', function(){ busState.date = addDays(busDate(), +b.getAttribute('data-b-day')); renderTop(); });
+        });
+        q('[data-b-hol]', body).addEventListener('click', function(){
+          var dd = busDB();
+          if(dd.holidays[date]) delete dd.holidays[date]; else dd.holidays[date] = true;
+          busSave(dd); renderTop();
+        });
+        qa('[data-b-set]', body).forEach(function(b){
+          b.addEventListener('click', function(){ push('busSet'); });
+        });
+        qa('[data-b-run]', body).forEach(function(b){
+          b.addEventListener('click', function(){
+            var p = b.getAttribute('data-b-run').split('|');
+            push('busRun', { vid:p[0], rid:p[1] });
+          });
+        });
+        q('[data-b-new]', body).addEventListener('click', function(){ push('busVehicle', { vid:'' }); });
+      }
+    };
+  }
+
+  function viewBusRun(arg){
+    var v = vehById(arg.vid), r = runById(arg.vid, arg.rid);
+    if(!v || !r) return { title:'차량', emo:'🚌', html:'<div class="v25-empty">차량 정보를 찾을 수 없습니다.</div>' };
+    var rec = runRec(v.id, r.id);
+    var st = rec.status || '대기';
+    var n = runKids(r).length;
+    var h = '<div class="v25-runhead ' + statusClass(st) + '">'
+      + '<span class="st">' + esc(statusLabel(st)) + '</span>'
+      + '<div class="tt">' + esc(runName(r)) + '</div>'
+      + '<div class="drv">👤 ' + esc(v.driver || '운전 기사 미정') + '</div></div>';
+    h += '<button class="v25-kv" type="button" data-b-board="1"><span class="k">탑승정보</span>'
+      + '<span class="v">' + n + '명 탑승 예정 <span style="color:#B9B2A4">›</span></span></button>';
+    h += '<button class="v25-kv" type="button" data-b-teacher="1"><span class="k">인솔교사</span>'
+      + '<span class="v" style="' + (rec.teacher ? '' : 'color:#C0563E;font-weight:800') + '">'
+      + esc(rec.teacher || '인솔교사를 선택해주세요.') + ' <span style="color:#B9B2A4">›</span></span></button>';
+    h += '<div style="margin-top:16px">'
+      + (st === '대기'
+        ? '<button class="v25-btn block primary" type="button" data-b-start="1">운행 시작</button>'
+          + '<div style="margin-top:8px"><button class="v25-btn block ghost" type="button" data-b-off="1">미운행으로 변경</button></div>'
+        : (st === '운행중'
+          ? '<button class="v25-btn block primary" type="button" data-b-end="1">운행 완료</button>'
+            + '<div style="margin-top:8px"><button class="v25-btn block ghost" type="button" data-b-off="1">미운행으로 변경</button></div>'
+          : '<button class="v25-btn block soft" type="button" data-b-start="1">운행 시작</button>'
+            + '<div style="margin-top:8px"><button class="v25-btn block ghost" type="button" data-b-off="1">미운행으로 변경</button></div>'))
+      + '</div>';
+    return {
+      title:v.name, emo:'🚌', sub:runName(r),
+      html:h,
+      after:function(body){
+        q('[data-b-board]', body).addEventListener('click', function(){ push('busBoard', { vid:v.id, rid:r.id }); });
+        q('[data-b-teacher]', body).addEventListener('click', function(){ push('busTeacher', { vid:v.id, rid:r.id }); });
+        var bs = q('[data-b-start]', body);
+        if(bs) bs.addEventListener('click', function(){ setRun(v.id, r.id, { status:'운행중', startedAt:new Date().toISOString() }); toast('운행을 시작했습니다'); renderTop(); });
+        var be = q('[data-b-end]', body);
+        if(be) be.addEventListener('click', function(){ setRun(v.id, r.id, { status:'완료', endedAt:new Date().toISOString() }); toast('운행을 완료했습니다'); renderTop(); });
+        var bo = q('[data-b-off]', body);
+        if(bo) bo.addEventListener('click', function(){ setRun(v.id, r.id, { status:'미운행' }); toast('미운행으로 바꿨습니다'); renderTop(); });
+      }
+    };
+  }
+
+  function viewBusBoard(arg){
+    var v = vehById(arg.vid), r = runById(arg.vid, arg.rid);
+    if(!v || !r) return { title:'탑승 정보', emo:'🚌', html:'' };
+    var rec = runRec(v.id, r.id);
+    var list = runKids(r);
+    var board = rec.boarded || [];
+    var h = '<div style="text-align:center;margin:2px 0 14px">'
+      + '<div style="font-size:15px;font-weight:800;color:var(--navy)">' + esc(v.name) + '</div>'
+      + '<div style="font-size:14px;font-weight:700;color:var(--muted);margin-top:4px;line-height:1.5">'
+      + esc(runName(r)) + ' 운행 전입니다.</div></div>';
+    h += '<div class="v25-line" style="margin:0 1px 6px"><span class="l" style="font-size:12.6px;color:var(--navy);font-weight:800">탑승 신청 원아 <span class="v25-count">' + list.length + '명</span></span></div>';
+    h += list.map(function(k){
+      var on = board.indexOf(k.name) !== -1;
+      return '<div class="v25-brow" style="border-bottom:1px solid var(--line-soft);padding:9px 2px">'
+        + '<span class="av">' + esc(String(k.name).replace('예시 원아 ', '')) + '</span>'
+        + '<span class="nm">' + esc(k.name) + '<small>' + esc(k.stop) + '</small></span>'
+        + '<button class="tk" type="button" data-b-tog="' + esc(k.name) + '" aria-pressed="' + on + '"><b>✓</b>탑승</button>'
+        + '</div>';
+    }).join('');
+    return {
+      title:'탑승 정보', emo:'🚌', sub:runName(r),
+      html:h,
+      after:function(body){
+        qa('[data-b-tog]', body).forEach(function(b){
+          b.addEventListener('click', function(){
+            var nm = b.getAttribute('data-b-tog');
+            var cur = (runRec(v.id, r.id).boarded || []).slice();
+            var i = cur.indexOf(nm);
+            if(i === -1) cur.push(nm); else cur.splice(i, 1);
+            setRun(v.id, r.id, { boarded:cur });
+            b.setAttribute('aria-pressed', i === -1 ? 'true' : 'false');
+          });
+        });
+        var bar = document.createElement('div');
+        bar.className = 'v25-actions';
+        bar.innerHTML = '<button class="v25-btn primary block" type="button" data-b-saveboard="1">저장하기</button>';
+        body.appendChild(bar);
+        q('[data-b-saveboard]', bar).addEventListener('click', function(){
+          toast('탑승 정보를 저장했습니다');
+          back();
+        });
+      }
+    };
+  }
+
+  var TEACHERS = ['예시 원장','예시 교사 A','예시 교사 B','예시 교사 C'];
+  function viewBusTeacher(arg){
+    var v = vehById(arg.vid), r = runById(arg.vid, arg.rid);
+    if(!v || !r) return { title:'인솔교사', emo:'🚌', html:'' };
+    var rec = runRec(v.id, r.id);
+    var sel = rec.teacher ? [rec.teacher] : [];
+    var h = '<div style="font-size:16px;font-weight:800;color:var(--navy);line-height:1.5;letter-spacing:-.03em;margin:4px 0 12px">'
+      + esc(runName(r)) + '의 인솔교사를 등록해 주세요.</div>';
+    h += TEACHERS.map(function(t){
+      var on = sel.indexOf(t) !== -1;
+      var role = t.indexOf('원장') !== -1 ? '원장' : '선생님';
+      return '<label class="v25-pick"' + (on ? ' style="background:#F2F7EF"' : '') + '>'
+        + '<span class="av" style="width:36px;height:36px;border-radius:50%;background:var(--sage-soft);color:var(--sage-deep);display:grid;place-items:center;font-weight:800">' + esc(t.slice(-1)) + '</span>'
+        + '<span class="nm">' + esc(t) + ' ' + esc(role) + '</span>'
+        + '<input type="radio" name="v25Teacher" value="' + esc(t) + '"' + (on ? ' checked' : '') + ' data-b-teasel="' + esc(t) + '" style="width:20px;height:20px;accent-color:#5F7A61">'
+        + '</label>';
+    }).join('');
+    return {
+      title:'인솔교사 선택', emo:'🚌', sub:runName(r),
+      html:h,
+      after:function(body){
+        var bar = document.createElement('div');
+        bar.className = 'v25-actions';
+        bar.innerHTML = '<button class="v25-btn primary block" type="button" data-b-teaok="1">확인</button>';
+        body.appendChild(bar);
+        q('[data-b-teaok]', bar).addEventListener('click', function(){
+          var pick = q('input[name="v25Teacher"]:checked', body);
+          if(!pick){ toast('인솔교사를 선택해 주세요'); return; }
+          setRun(v.id, r.id, { teacher:pick.value });
+          toast(pick.value + ' 선생님을 인솔교사로 등록했습니다');
+          back();
+        });
+      }
+    };
+  }
+
+  function viewBusSet(){
+    var d = busDB();
+    var h = '<div class="v25-head-note">차량 정보(버스 이름·차량 번호·운행 요일·운전 기사)와 등·하원 운행 시간, 정거장·원아를 고칩니다.</div>';
+    h += (d.vehicles || []).map(function(v){
+      return '<button class="v25-vset" type="button" data-b-veh="' + esc(v.id) + '">'
+        + '<span><b>' + esc(v.name) + '</b><br><span>' + esc(v.no || '차량 번호 없음') + ' · ' + esc(v.driver || '기사 미정') + '</span></span>'
+        + '<span class="ar" style="color:#B9B2A4">›</span></button>';
+    }).join('');
+    h += '<div style="margin-top:14px"><button class="v25-btn block ghost" type="button" data-b-new2="1">＋ 차량 등록하기</button></div>';
+    return {
+      title:'차량 설정', emo:'⚙️', sub:'차량 · 운행 시간 · 정거장',
+      html:h,
+      after:function(body){
+        qa('[data-b-veh]', body).forEach(function(b){
+          b.addEventListener('click', function(){ push('busVehicle', { vid:b.getAttribute('data-b-veh') }); });
+        });
+        q('[data-b-new2]', body).addEventListener('click', function(){ push('busVehicle', { vid:'' }); });
+      }
+    };
+  }
+
+  function viewBusVehicle(arg){
+    var isNew = !arg || !arg.vid;
+    var v = isNew ? { id:uid('bv'), name:'', no:'', days:'월/화/수/목/금', driver:'', runs:[] } : vehById(arg.vid);
+    if(!v) return { title:'차량', emo:'🚌', html:'' };
+    var h = '';
+    if(!isNew && !arg.edit){
+      h += '<div style="display:flex;justify-content:flex-end;margin-bottom:6px">'
+        + '<button class="v25-btn ghost" type="button" data-b-edit="1" style="padding:7px 12px">✏️ 수정</button></div>';
+      h += '<div class="v25-h2"><b>차량 정보</b><span></span></div>';
+      h += [['버스 이름', v.name], ['차량 번호', v.no || '—'], ['운행 요일', v.days || '—'], ['운전 기사', v.driver || '—']].map(function(x){
+        return '<div class="v25-line" style="margin:7px 0"><span class="l" style="font-size:12.2px">' + esc(x[0]) + '</span><span class="r" style="font-weight:700;color:var(--ink)">' + esc(x[1]) + '</span></div>';
+      }).join('');
+      ['in','out'].forEach(function(kind){
+        h += '<div class="v25-h2"><b>' + (kind === 'in' ? '등원' : '하원') + ' 차량 운행 정보</b>'
+          + '<button class="v25-btn soft" type="button" data-b-addtime="' + kind + '" style="padding:6px 10px;font-size:11px">＋ 시간 추가</button></div>';
+        var runs = (v.runs || []).filter(function(r){ return r.kind === kind; });
+        h += runs.length ? runs.map(function(r){
+          return '<div class="v25-time"><b>' + esc(r.time) + '</b>'
+            + '<button class="st" type="button" data-b-stops="' + esc(r.id) + '">정거장 ' + (r.stops || []).length + '개 ›</button></div>';
+        }).join('') : '<div class="v25-mini" style="padding:6px 2px">등록된 운행 시간이 없습니다.</div>';
+      });
+      h += '<div style="text-align:center;margin:22px 0 4px"><button class="v25-link" type="button" data-b-del="1" style="color:#C0563E">삭제하기</button></div>';
+    }else{
+      h += '<div class="v25-field"><label>버스 이름</label><input type="text" id="bvName" value="' + esc(v.name) + '" placeholder="예: 살레"></div>';
+      h += '<div class="v25-grid2">'
+        + '<div class="v25-field"><label>차량 번호</label><input type="text" id="bvNo" value="' + esc(v.no) + '" placeholder="예: 00가0000"></div>'
+        + '<div class="v25-field"><label>운행 요일</label><input type="text" id="bvDays" value="' + esc(v.days) + '" placeholder="예: 월/화/수/목/금"></div>'
+        + '</div>';
+      h += '<div class="v25-field"><label>운전 기사</label><input type="text" id="bvDriver" value="' + esc(v.driver) + '" placeholder="예: 예시 교사 A"></div>';
+      h += '<div class="v25-mini">등·하원 운행 시간과 정거장은 저장한 뒤 차량 상세에서 더하고 고칩니다.</div>';
+    }
+    return {
+      title:isNew ? '차량 등록' : '차량 상세', emo:'🚌', sub:isNew ? '새 차량을 등록합니다' : (v.name + ' · ' + (v.no || '')),
+      html:h,
+      after:function(body){
+        if(!isNew && !arg.edit){
+          q('[data-b-edit]', body).addEventListener('click', function(){
+            stack[stack.length - 1].arg = { vid:v.id, edit:true };
+            renderTop();
+          });
+          qa('[data-b-addtime]', body).forEach(function(b){
+            b.addEventListener('click', function(){
+              var kind = b.getAttribute('data-b-addtime');
+              var d = busDB();
+              for(var i = 0; i < d.vehicles.length; i++){
+                if(d.vehicles[i].id !== v.id) continue;
+                d.vehicles[i].runs = d.vehicles[i].runs || [];
+                d.vehicles[i].runs.push({ id:uid('br'), kind:kind, time:(kind === 'in' ? '09:00' : '15:30'), stops:[{ name:'예시 정거장 A', kids:[] }] });
+              }
+              busSave(d);
+              toast('운행 시간을 추가했습니다 · 시간과 정거장을 고쳐 주세요');
+              stack[stack.length - 1].arg = { vid:v.id, edit:true };
+              renderTop();
+            });
+          });
+          qa('[data-b-stops]', body).forEach(function(b){
+            b.addEventListener('click', function(){ push('busStops', { vid:v.id, rid:b.getAttribute('data-b-stops') }); });
+          });
+          q('[data-b-del]', body).addEventListener('click', function(){
+            if(!window.confirm('이 차량을 삭제할까요? 지난 운행 기록은 남습니다.')) return;
+            var d = busDB();
+            d.vehicles = d.vehicles.filter(function(x){ return x.id !== v.id; });
+            busSave(d);
+            toast('차량을 삭제했습니다');
+            stack = stack.slice(0, -1);
+            renderTop();
+          });
+        }else{
+          var bar = document.createElement('div');
+          bar.className = 'v25-actions';
+          bar.innerHTML = '<button class="v25-btn ghost" type="button" data-b-vcancel="1">취소</button>'
+            + '<button class="v25-btn primary" type="button" data-b-vsave="1">저장</button>';
+          body.appendChild(bar);
+          q('[data-b-vcancel]', bar).addEventListener('click', function(){ back(); });
+          q('[data-b-vsave]', bar).addEventListener('click', function(){
+            var name = trim(q('#bvName', body).value, 20);
+            if(!name){ toast('버스 이름을 적어 주세요'); return; }
+            var d = busDB();
+            var rec = { id:v.id, name:name, no:trim(q('#bvNo', body).value, 20), days:trim(q('#bvDays', body).value, 30),
+                        driver:trim(q('#bvDriver', body).value, 20), runs:(v.runs || []) };
+            if(isNew){ rec.runs = [ { id:uid('br'), kind:'in', time:'09:00', stops:[{ name:'예시 정거장 A', kids:[] }] } ]; d.vehicles.push(rec); }
+            else{
+              for(var i = 0; i < d.vehicles.length; i++){ if(d.vehicles[i].id === v.id){ rec.runs = d.vehicles[i].runs || []; d.vehicles[i] = rec; } }
+            }
+            busSave(d);
+            toast(isNew ? '차량을 등록했습니다' : '차량 정보를 저장했습니다');
+            stack[stack.length - 1].arg = { vid:rec.id };
+            renderTop();
+          });
+        }
+      }
+    };
+  }
+
+  function viewBusStops(arg){
+    var v = vehById(arg.vid), r = runById(arg.vid, arg.rid);
+    if(!v || !r) return { title:'정거장', emo:'🚌', html:'' };
+    var h = '<div class="v25-mini" style="margin-bottom:8px">정거장과 원아를 고치고 저장하세요.</div>';
+    h += (r.stops || []).map(function(s, i){
+      return '<div class="v25-card">'
+        + '<div class="v25-field" style="margin-bottom:6px"><label>정거장 ' + (i + 1) + '</label>'
+        + '<input type="text" data-s-name="' + i + '" value="' + esc(s.name) + '"></div>'
+        + '<div class="v25-field" style="margin-bottom:0"><label>원아 (쉼표로 구분)</label>'
+        + '<input type="text" data-s-kids="' + i + '" value="' + esc((s.kids || []).join(', ')) + '"></div>'
+        + '</div>';
+    }).join('');
+    h += '<div style="display:flex;gap:6px"><button class="v25-btn ghost" type="button" data-s-add="1">＋ 정거장</button>'
+      + '<button class="v25-btn ghost" type="button" data-s-del="1">마지막 정거장 빼기</button></div>';
+    return {
+      title:'정거장 · 원아', emo:'🚌', sub:runName(r),
+      html:h,
+      after:function(body){
+        var bar = document.createElement('div');
+        bar.className = 'v25-actions';
+        bar.innerHTML = '<button class="v25-btn primary block" type="button" data-s-save="1">저장하기</button>';
+        body.appendChild(bar);
+        q('[data-s-add]', body).addEventListener('click', function(){
+          var d = busDB();
+          d.vehicles.forEach(function(x){ (x.runs || []).forEach(function(y){ if(y.id === r.id) y.stops.push({ name:'예시 정거장', kids:[] }); }); });
+          busSave(d); renderTop();
+        });
+        q('[data-s-del]', body).addEventListener('click', function(){
+          var d = busDB();
+          d.vehicles.forEach(function(x){ (x.runs || []).forEach(function(y){ if(y.id === r.id && y.stops.length > 1) y.stops.pop(); }); });
+          busSave(d); renderTop();
+        });
+        q('[data-s-save]', bar).addEventListener('click', function(){
+          var d = busDB();
+          d.vehicles.forEach(function(x){
+            (x.runs || []).forEach(function(y){
+              if(y.id !== r.id) return;
+              qa('[data-s-name]', body).forEach(function(el){
+                var i = +el.getAttribute('data-s-name');
+                y.stops[i].name = trim(el.value, 30) || ('예시 정거장 ' + (i + 1));
+              });
+              qa('[data-s-kids]', body).forEach(function(el){
+                var i = +el.getAttribute('data-s-kids');
+                y.stops[i].kids = el.value.split(',').map(function(t){ return trim(t, 20); }).filter(Boolean);
+              });
+            });
+          });
+          busSave(d); toast('정거장·원아를 저장했습니다'); back();
+        });
+      }
+    };
+  }
+
+  /* ============================================================
+     ③ 귀가동의서 — 손글씨 서명 + 수신확인
+     ============================================================ */
+  function picks(){ return arrOf(K.PICK); }
+  function pickById(id){ var a = picks(); for(var i=0;i<a.length;i++){ if(a[i].id === id) return a[i]; } return null; }
+  function savePick(r){
+    var a = picks(), hit = false;
+    for(var i = 0; i < a.length; i++){ if(a[i].id === r.id){ a[i] = r; hit = true; break; } }
+    if(!hit) a.unshift(r);
+    Store.save(K.PICK, a);
+  }
+  var PICK_NOTICE = '영유아의 귀가 시 위 보호자에게 인도하여 주세요. 위 보호자 이외의 다른 사람에게 인계할 때는 사전에 반드시 연락을 취하겠습니다.\n원에서는 부모가 희망하더라도 영유아를 혼자 귀가시키지 않습니다.';
+
+  function viewPickup(){
+    var a = picks();
+    var h = '<div class="v25-head-note">보호자가 손글씨로 서명한 귀가동의서입니다. 저장하면 <b>귀가동의확인대장</b>에 한 줄이 남아 운영일지에 자동 반영됩니다. 교사가 <b>수신확인</b>을 누르면 학부모님 이름이 함께 남습니다.</div>';
+    h += '<div style="margin-bottom:10px"><button class="v25-btn primary" type="button" data-pk-new="1">✍️ 귀가동의서 작성</button>'
+      + '<button class="v25-btn ghost" type="button" data-pk-reg="1" style="margin-left:6px">👥 등록 보호자</button></div>';
+    h += a.length ? a.map(function(r){
+      return '<div class="v25-card clk" data-pk-open="' + esc(r.id) + '">'
+        + '<span class="v25-badge ' + (r.received ? 'done' : 'on') + '">' + (r.received ? '✓ 수신확인 완료' : '제출됨') + '</span>'
+        + '<div class="v25-req-title">' + esc(r.child) + ' <span class="v25-mini">' + esc(r.cls) + '</span></div>'
+        + '<div class="v25-sub">' + esc(prettyDate(r.date)) + ' ' + esc(r.time || '') + ' · ' + esc(r.method || '') + '</div>'
+        + '<div class="v25-sub">보호자 ' + esc(r.guardName || '—') + ' (' + esc(r.guardRel || '—') + ')' + (r.received ? ' · 수신 ' + esc(r.received.name || '') : '') + '</div>'
+        + '</div>';
+    }).join('') : '<div class="v25-empty">작성된 귀가동의서가 없습니다.</div>';
+    return {
+      title:'귀가동의서', emo:'🏠', sub:'손글씨 서명 · 수신확인',
+      html:h,
+      after:function(body){
+        q('[data-pk-new]', body).addEventListener('click', function(){ push('pickForm', { id:'' }); });
+        q('[data-pk-reg]', body).addEventListener('click', function(){
+          closeAll();
+          try{
+            window.__v25Bypass = true;
+            if(window.__openModal) window.__openModal('pickup');
+          }finally{ window.__v25Bypass = false; }
+        });
+        qa('[data-pk-open]', body).forEach(function(b){
+          b.addEventListener('click', function(){ push('pickView', { id:b.getAttribute('data-pk-open') }); });
+        });
+      }
+    };
+  }
+
+  function viewPickForm(arg){
+    var rec = arg && arg.id ? pickById(arg.id) : null;
+    var isNew = !rec;
+    var isParent = !!(arg && arg.mode === 'parent');
+    var d = rec || {
+      id:uid('pp'), child:(isParent ? PARENT.child : ''), cls:'', date:todayK(), time:'', method:'도보',
+      guardName:'', guardRel:'엄마', guardTel:'', emgName:'', emgRel:'엄마', emgTel:'',
+      sign:'', by:'', at:''
+    };
+    var h = '';
+    h += '<div class="v25-grid2">'
+      + '<div class="v25-field"><label for="v25PkChild">원아 이름</label><select id="v25PkChild"' + ((isNew && !isParent) ? '' : ' disabled') + '>'
+      + '<option value="">선택</option>'
+      + kids().map(function(k){ return '<option value="' + esc(k.name) + '"' + (k.name === d.child ? ' selected' : '') + '>' + esc(k.name) + ' (' + esc(k.cls) + ')</option>'; }).join('')
+      + '</select></div>'
+      + '<div class="v25-field"><label for="v25PkCls">반</label><input id="v25PkCls" type="text" value="' + esc(d.cls || kidByName(d.child).cls) + '" readonly></div>'
+      + '</div>';
+    h += '<div class="v25-grid2">'
+      + '<div class="v25-field"><label for="v25PkDate">귀가 날짜</label><input id="v25PkDate" type="date" value="' + esc(d.date) + '"></div>'
+      + '<div class="v25-field"><label for="v25PkTime">귀가 시간</label><input id="v25PkTime" type="time" value="' + esc(d.time) + '"></div>'
+      + '</div>';
+    h += '<div class="v25-field"><label for="v25PkMethod">귀가 방법</label>'
+      + '<select id="v25PkMethod">' + ['도보','차량','보호자 직접','대리인'].map(function(o){ return '<option' + (o === d.method ? ' selected' : '') + '>' + o + '</option>'; }).join('') + '</select></div>';
+    h += '<div class="v25-h2"><b>보호자</b><span>인계받는 분</span></div>';
+    h += '<div class="v25-grid2">'
+      + '<div class="v25-field"><label for="v25PkGuardRel">관계</label><input id="v25PkGuardRel" type="text" value="' + esc(d.guardRel) + '" placeholder="예: 할머니"></div>'
+      + '<div class="v25-field"><label for="v25PkGuardName">보호자 이름</label><input id="v25PkGuardName" type="text" value="' + esc(d.guardName) + '" placeholder="예: 예시 보호자"></div>'
+      + '</div>';
+    h += '<div class="v25-field"><label for="v25PkGuardTel">보호자 연락처</label><input id="v25PkGuardTel" type="tel" value="' + esc(d.guardTel) + '" placeholder="010-0000-0000"></div>';
+    h += '<div class="v25-h2"><b>비상연락처</b><span>연락이 닿지 않을 때</span></div>';
+    h += '<div class="v25-grid2">'
+      + '<div class="v25-field"><label for="v25PkEmgRel">관계</label><input id="v25PkEmgRel" type="text" value="' + esc(d.emgRel) + '" placeholder="예: 엄마"></div>'
+      + '<div class="v25-field"><label for="v25PkEmgName">이름</label><input id="v25PkEmgName" type="text" value="' + esc(d.emgName) + '" placeholder="예: 예시 보호자"></div>'
+      + '</div>';
+    h += '<div class="v25-field"><label for="v25PkEmgTel">비상연락처</label><input id="v25PkEmgTel" type="tel" value="' + esc(d.emgTel) + '" placeholder="010-0000-0000"></div>';
+    h += '<div class="v25-head-note" style="white-space:pre-line">' + esc(PICK_NOTICE) + '</div>';
+    h += '<div style="text-align:center;font-size:13px;font-weight:700;color:var(--navy);margin:8px 0 12px">금일 자녀의 귀가를 선생님께 의뢰합니다</div>';
+    h += '<div class="v25-grid2" style="align-items:end">'
+      + '<div class="v25-field"><label for="v25PkSignName">학부모 이름</label><input id="v25PkSignName" type="text" value="' + esc(d.by || d.guardName) + '" placeholder="예: 예시 보호자"></div>'
+      + '<div class="v25-field"><label>작성일</label><input type="text" value="' + esc(fullDate(d.at ? String(d.at).slice(0, 10) : todayK())) + '" readonly></div>'
+      + '</div>';
+    h += '<div style="font-size:11.6px;font-weight:800;color:var(--muted);margin:4px 0 6px">보호자 손글씨 서명</div>';
+    h += '<div class="v25-sig' + (d.sign ? ' on' : '') + '" id="v25PkSigBox">'
+      + '<canvas id="v25PkSign" height="260"></canvas>'
+      + '<span class="ph">손가락(마우스)으로 서명해 주세요</span></div>';
+    h += '<div style="display:flex;gap:6px;margin-top:8px">'
+      + '<button class="v25-btn ghost" type="button" data-pk-clear="1">지우기</button>'
+      + (d.sign ? '<span class="v25-mini" style="align-self:center">서명 저장됨 · PNG</span>' : '<span class="v25-mini" style="align-self:center">손글씨로 서명한 뒤 저장해 주세요</span>')
+      + '</div>';
+    return {
+      title:'귀가동의서', emo:'✍️', sub:'보호자가 직접 서명합니다',
+      html:h,
+      after:function(body){
+        var cv = q('#v25PkSign', body), box = q('#v25PkSigBox', body);
+        var ctx = cv.getContext('2d');
+        function fit(){
+          var r = cv.getBoundingClientRect();
+          var w = Math.max(300, Math.round(r.width));
+          if(cv.width !== w * 2){ cv.width = w * 2; cv.height = 260; }
+          ctx.setTransform(2, 0, 0, 2, 0, 0);
+          ctx.lineWidth = 2.2; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#1E262E';
+        }
+        fit();
+        if(d.sign){
+          var img = new Image();
+          img.onload = function(){ try{ ctx.drawImage(img, 0, 0, cv.width / 2, 130); }catch(e){} };
+          img.src = d.sign;
+        }
+        var drawing = false, hasInk = !!d.sign;
+        function pos(ev){
+          var r = cv.getBoundingClientRect();
+          return { x: (ev.clientX - r.left), y: (ev.clientY - r.top) };
+        }
+        cv.addEventListener('pointerdown', function(ev){
+          ev.preventDefault();
+          try{ cv.setPointerCapture(ev.pointerId); }catch(e){}
+          drawing = true; hasInk = true; box.classList.add('on');
+          var p = pos(ev); ctx.beginPath(); ctx.moveTo(p.x, p.y);
+        });
+        cv.addEventListener('pointermove', function(ev){
+          if(!drawing) return;
+          ev.preventDefault();
+          var p = pos(ev); ctx.lineTo(p.x, p.y); ctx.stroke();
+        });
+        function end(){ drawing = false; }
+        cv.addEventListener('pointerup', end);
+        cv.addEventListener('pointercancel', end);
+        cv.addEventListener('pointerleave', end);
+        q('[data-pk-clear]', body).addEventListener('click', function(){
+          fit(); ctx.clearRect(0, 0, cv.width, cv.height); hasInk = false; d.sign = ''; box.classList.remove('on');
+        });
+        var bar = document.createElement('div');
+        bar.className = 'v25-actions';
+        bar.innerHTML = '<button class="v25-btn ghost" type="button" data-pk-cancel="1">취소</button>'
+          + '<button class="v25-btn primary" type="button" data-pk-save="1">저장</button>';
+        body.appendChild(bar);
+        q('[data-pk-cancel]', bar).addEventListener('click', back);
+        q('[data-pk-save]', bar).addEventListener('click', function(){
+          var child = q('#v25PkChild', body).value;
+          if(!child){ toast('원아를 선택해 주세요'); return; }
+          var name = trim(q('#v25PkSignName', body).value, 20);
+          if(!name){ toast('학부모 이름을 적어 주세요'); return; }
+          if(!hasInk && !d.sign){ toast('보호자 손글씨 서명을 먼저 해 주세요'); return; }
+          if(hasInk){ try{ d.sign = cv.toDataURL('image/png'); }catch(e){} }
+          if(!d.sign){ toast('보호자 손글씨 서명을 먼저 해 주세요'); return; }
+          d.child = child;
+          d.cls = kidByName(child).cls;
+          d.date = q('#v25PkDate', body).value || todayK();
+          d.time = q('#v25PkTime', body).value || '';
+          d.method = q('#v25PkMethod', body).value;
+          d.guardRel = trim(q('#v25PkGuardRel', body).value, 10);
+          d.guardName = trim(q('#v25PkGuardName', body).value, 20);
+          d.guardTel = trim(q('#v25PkGuardTel', body).value, 20);
+          d.emgRel = trim(q('#v25PkEmgRel', body).value, 10);
+          d.emgName = trim(q('#v25PkEmgName', body).value, 20);
+          d.emgTel = trim(q('#v25PkEmgTel', body).value, 20);
+          d.by = name;
+          d.at = new Date().toISOString();
+          savePick(d);
+          /* v22 운영일지 자동 반영 — 귀가동의확인대장에 한 줄 */
+          try{
+            if(window.LAW && typeof window.LAW.appendRow === 'function'){
+              window.LAW.appendRow('pickup', 'pk', {
+                date:d.date, nm:d.child, who:(d.guardRel ? d.guardRel + ' ' : '') + d.guardName,
+                rel:d.guardRel, time:d.time, sign:'동의', sib:'1',
+                note:['귀가 방법 ' + d.method, (d.emgTel ? '비상연락 ' + d.emgTel : '')].filter(Boolean).join(' · ')
+              });
+            }
+          }catch(e){}
+          toast('귀가동의서를 저장했습니다 · 귀가동의확인대장에 기록');
+          try{ if(typeof window.__v25ParentRefresh === 'function') window.__v25ParentRefresh(); }catch(e){}
+          stack[stack.length - 1] = { name:'pickView', arg:{ id:d.id } };
+          renderTop();
+        });
+      }
+    };
+  }
+
+  function viewPickView(arg){
+    var r = pickById(arg && arg.id);
+    if(!r) return { title:'귀가동의서', emo:'🏠', html:'<div class="v25-empty">귀가동의서를 찾을 수 없습니다.</div>' };
+    var h = '';
+    h += '<div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">'
+      + '<span class="av" style="width:44px;height:44px;border-radius:50%;background:var(--sage-soft);color:var(--sage-deep);display:grid;place-items:center;font-weight:800">'
+      + esc(String(r.child).replace('예시 원아 ', '')) + '</span>'
+      + '<div><div style="font-size:15px;font-weight:800;color:var(--navy)">' + esc(r.child) + '</div>'
+      + '<div class="v25-sub">' + esc(r.cls) + '</div></div></div>';
+    h += '<div class="v25-grid2"><div class="v25-field"><label>귀가 날짜</label><div class="v25-card" style="margin:0;font-weight:800">' + esc(prettyDate(r.date)) + '</div></div>'
+      + '<div class="v25-field"><label>귀가 시간</label><div class="v25-card" style="margin:0;font-weight:800">' + esc(r.time || '—') + '</div></div></div>';
+    h += '<div class="v25-field"><label>귀가 방법</label><div class="v25-card" style="margin:0;font-weight:700">' + esc(r.method || '—') + '</div></div>';
+    h += '<div class="v25-field"><label>보호자</label><div class="v25-card" style="margin:0;font-weight:700">' + esc(r.guardRel || '—') + ' · ' + esc(r.guardName || '—') + '<br>' + esc(r.guardTel || '—') + '</div></div>';
+    h += '<div class="v25-field"><label>비상연락처</label><div class="v25-card" style="margin:0;font-weight:700">' + esc(r.emgRel || '—') + ' · ' + esc(r.emgName || '—') + '<br>' + esc(r.emgTel || '—') + '</div></div>';
+    h += '<div class="v25-head-note" style="white-space:pre-line">' + esc(PICK_NOTICE) + '</div>';
+    h += '<div style="text-align:center;font-size:13px;font-weight:700;color:var(--navy);margin:6px 0 10px">금일 자녀의 귀가를 선생님께 의뢰합니다</div>';
+    h += '<div class="v25-grid2" style="align-items:center">'
+      + '<div><div class="v25-mini">' + esc(fullDate(String(r.at || '').slice(0, 10))) + '</div>'
+      + '<div style="font-size:14px;font-weight:800;color:var(--navy)">' + esc(r.by || '') + '</div></div>'
+      + (r.sign ? '<div style="text-align:right"><img alt="보호자 서명" src="' + esc(safeImg(r.sign)) + '" style="max-width:150px;max-height:86px"></div>' : '')
+      + '</div>';
+    if(r.received){
+      h += '<div class="v25-card" style="margin-top:12px;background:#F2F7EF;border-color:#D6E1CE">'
+        + '<div style="font-size:13px;font-weight:800;color:var(--sage-deep)">✓ 수신확인 완료</div>'
+        + '<div class="v25-sub" style="margin-top:3px">' + esc(r.received.name || '') + ' · ' + esc(String(r.received.at || '').slice(0, 16).replace('T', ' ')) + '</div>'
+        + '</div>';
+    }else{
+      h += '<div style="margin-top:12px"><button class="v25-btn block primary" type="button" data-pk-rcv="1">수신확인</button></div>';
+    }
+    return {
+      title:'귀가동의서 내용', emo:'🏠', sub:r.child + ' · ' + r.cls,
+      html:h,
+      after:function(body){
+        var b = q('[data-pk-rcv]', body);
+        if(b) b.addEventListener('click', function(){
+          r.received = { at:new Date().toISOString(), name:r.by || '' };
+          savePick(r);
+          toast('수신확인 · ' + (r.by || '학부모') + ' 이름을 남겼습니다');
+          renderTop();
+        });
+      }
+    };
+  }
+  function safeImg(u){
+    var s = String(u || '');
+    return /^data:image\/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(s) ? s : '';
+  }
+
+  /* ============================================================
+     ④ 입소서류
+     ============================================================ */
+  function DEF_ADM_DOCS(){
+    return {
+      basic:[
+        { id:'b1', name:'기본 정보', pv:false },
+        { id:'b2', name:'입학원서', pv:true },
+        { id:'b3', name:'주민등록등본', pv:false },
+        { id:'b4', name:'가족관계증명서', pv:false },
+        { id:'b5', name:'맞벌이증빙서류', pv:false },
+        { id:'b6', name:'다문화가족증명서', pv:false },
+        { id:'b7', name:'장애인등록증', pv:false }
+      ],
+      year:[
+        { id:'y1', name:'운영수요 조사서', pv:true },
+        { id:'y2', name:'부모동의 및 조사서', pv:true },
+        { id:'y3', name:'특별활동 참여 동의서', pv:true },
+        { id:'y4', name:'영유아 건강검진', pv:false },
+        { id:'y5', name:'예방접종증명서', pv:false },
+        { id:'y6', name:'재원 신청서', pv:true },
+        { id:'y7', name:'아동의 안전한 보호와 양육을 위한 보호자 동의서', pv:true }
+      ]
+    };
+  }
+  function DEF_ADM_SHEETS(){
+    return {
+      b2:{ title:'입학원서', intro:['아래와 같이 입학을 신청합니다.'], items:['원아 이름 · 생년월일 · 성별','보호자(관계) · 연락처','주소','입소 희망일 · 희망 반','차량 이용 여부','알레르기 · 건강 유의사항'] },
+      y1:{ title:'운영수요 조사서', intro:['2027학년도 운영수요를 파악하기 위한 조사서입니다. 해당되는 곳에 표시해 주세요.'], items:['맞벌이 여부 (맞벌이 / 외벌이)','희망 보육시간 (07:30~19:30 중)','연장보육 필요 여부','차량 이용 여부 (등원 / 하원)','방학 중 이용 여부'] },
+      y2:{ title:'부모동의 및 조사서', intro:['아래 사항에 대해 동의 여부를 표시해 주세요. 동의하지 않으셔도 불이익은 없습니다.'], items:['응급처치 및 응급의료 동의','사진 · 영상 촬영 및 활용 동의','보호자 외 인계(귀가동의)','개인정보 수집 · 이용 동의'] },
+      y3:{ title:'특별활동 참여 동의서', intro:['특별활동 참여 여부와 활동을 선택해 주세요.'], items:['참여 여부 (참여 / 미참여)','희망 활동 (체육 · 음악 · 미술 중)','활동 요일 · 시간 확인','보호자 서명'] },
+      y6:{ title:'재원 신청서', intro:['2027학년도 재원을 신청합니다.'], items:['원아 이름 · 현재 반','재원 기간 (2027. 3. ~ 2028. 2.)','희망 반 · 연령','보육료 납부 방법','보호자 연락처'] },
+      y7:{ title:'아동의 안전한 보호와 양육을 위한 보호자 동의서', intro:['아동의 안전한 보호와 양육을 위해 아래 사항에 동의해 주세요.'], items:['등 · 하원 인계 방법','보호자 외 인계 시 사전 연락','영유아 건강 상태 · 투약 의뢰','아동학대 예방 및 신고 안내 확인','보호자 서명'] }
+    };
+  }
+  function admDB(){
+    var d = objOf(K.ADM);
+    var changed = false;
+    if(!d.docs || !Array.isArray(d.docs.basic)){ d.docs = DEF_ADM_DOCS(); changed = true; }
+    if(!d.sheets || typeof d.sheets !== 'object'){ d.sheets = DEF_ADM_SHEETS(); changed = true; }
+    if(!Array.isArray(d.reqs)){ d.reqs = []; changed = true; }
+    if(!d.kids || !Array.isArray(d.kids)){ d.kids = []; changed = true; }
+    /* 기본 미리보기 본문이 비어 있으면 채운다 */
+    var def = DEF_ADM_SHEETS();
+    Object.keys(def).forEach(function(k){
+      if(!d.sheets[k] || !d.sheets[k].title){ d.sheets[k] = def[k]; changed = true; }
+    });
+    if(changed) Store.save(K.ADM, d);
+    return d;
+  }
+  function admSave(d){ Store.save(K.ADM, d); }
+  function admDocName(d, id){
+    var all = [].concat(d.docs.basic || [], d.docs.year || []);
+    for(var i = 0; i < all.length; i++){ if(all[i].id === id) return all[i]; }
+    return null;
+  }
+  function docLabel(d, id){ var o = admDocName(d, id); return o ? o.name : id; }
+
+  function viewAdm(){
+    var d = admDB();
+    var h = '<div class="v25-head-note">입소를 앞둔 원아와 재원중 원아에게 필요한 서류를 골라 요청합니다. 보낸 뒤 학부모 화면에서 작성·파일첨부·제출하면 이 화면에서 회신을 확인합니다.</div>';
+    h += '<div style="font-size:16px;font-weight:800;color:var(--navy);letter-spacing:-.03em;margin:6px 0 12px">서류를 요청할 원아를 선택해주세요.</div>';
+    h += '<button class="v25-big" type="button" data-a-kind="waiting" aria-pressed="' + (admState.kind === 'waiting') + '">'
+      + '<b>입소대기 원아</b><span>학부모 연락처로 요청하기</span></button>';
+    h += '<button class="v25-big" type="button" data-a-kind="enrolled" aria-pressed="' + (admState.kind === 'enrolled') + '">'
+      + '<b>재원중 원아</b><span>원아 선택해서 요청하기</span></button>';
+    h += '<div class="v25-h2"><b>보낸 요청</b><span>' + (d.reqs || []).length + '건</span></div>';
+    h += (d.reqs || []).length ? d.reqs.map(function(r){
+      var docs = (r.docs || []).length;
+      var rep = 0;
+      Object.keys(r.replies || {}).forEach(function(nm){ Object.keys(r.replies[nm] || {}).forEach(function(id){ if(r.replies[nm][id] && r.replies[nm][id].at) rep++; }); });
+      return '<div class="v25-card clk" data-a-req="' + esc(r.id) + '">'
+        + '<span class="v25-badge on">' + (r.kind === 'waiting' ? '입소대기' : '재원중') + '</span>'
+        + '<div class="v25-req-title">' + esc((r.kids || []).map(function(k){ return k.name; }).join(', ') || '원아') + '</div>'
+        + '<div class="v25-sub">' + esc(fullDate(String(r.at || '').slice(0, 10))) + ' · 서류 ' + docs + '종</div>'
+        + '<div class="v25-line"><span class="l">회신 ' + rep + '/' + ((r.kids || []).length * docs) + '건</span><span class="v25-pct">보기 <b>›</b></span></div>'
+        + '</div>';
+    }).join('') : '<div class="v25-empty">아직 보낸 입소서류 요청이 없습니다.</div>';
+    return {
+      title:'입소서류 요청', emo:'📁', sub:'원아 선택 → 서류 선택 → 요청',
+      html:h,
+      after:function(body){
+        qa('[data-a-kind]', body).forEach(function(b){
+          b.addEventListener('click', function(){ admState.kind = b.getAttribute('data-a-kind'); admState.kids = []; admState.docs = []; renderTop(); });
+        });
+        qa('[data-a-req]', body).forEach(function(b){
+          b.addEventListener('click', function(){ push('admReq', { id:b.getAttribute('data-a-req') }); });
+        });
+        var bar = document.createElement('div');
+        bar.className = 'v25-actions';
+        bar.innerHTML = '<button class="v25-btn primary block" type="button" data-a-next="1">다음</button>';
+        body.appendChild(bar);
+        q('[data-a-next]', bar).addEventListener('click', function(){
+          if(!admState.kind){ toast('입소대기 원아 또는 재원중 원아를 골라 주세요'); return; }
+          if(admState.kind === 'waiting') push('admWait');
+          else push('admEnrolled');
+        });
+      }
+    };
+  }
+  var admState = { kind:'', step:1, year:'2027학년도', sel:{}, waiting:[{ name:'', birth:'', tel:'' }], kids:[], docs:[] };
+
+  function viewAdmWait(){
+    var rows = admState.waiting && admState.waiting.length ? admState.waiting : [{ name:'', birth:'', tel:'' }];
+    var h = '<div style="font-size:16px;font-weight:800;color:var(--navy);letter-spacing:-.03em">원아 정보를 입력해주세요.</div>';
+    h += '<div class="v25-sub" style="margin:4px 0 14px">입력하신 학부모 연락처로 입소 서류가 요청돼요.</div>';
+    h += rows.map(function(r, i){
+      return '<div class="v25-card"><div style="font-size:12.5px;font-weight:800;color:var(--navy);margin-bottom:9px">원아 ' + (i + 1) + '</div>'
+        + '<div class="v25-field"><label>원아 이름</label><input type="text" data-w-name="' + i + '" value="' + esc(r.name) + '" placeholder="원아 이름"></div>'
+        + '<div class="v25-field"><label>원아 생년월일</label><input type="text" data-w-birth="' + i + '" value="' + esc(r.birth) + '" placeholder="20220101" inputmode="numeric"></div>'
+        + '<div class="v25-field" style="margin-bottom:0"><label>학부모 연락처</label><input type="tel" data-w-tel="' + i + '" value="' + esc(r.tel) + '" placeholder="010-0000-0000"></div>'
+        + (rows.length > 1 ? '<div style="text-align:right"><button class="v25-link" type="button" data-w-del="' + i + '">이 원아 빼기</button></div>' : '')
+        + '</div>';
+    }).join('');
+    h += '<button class="v25-btn block ghost" type="button" data-w-add="1">＋ 추가</button>';
+    return {
+      title:'입소서류 요청', emo:'📁', sub:'입소대기 원아 · 연락처로 요청',
+      html:h,
+      after:function(body){
+        function sync(){
+          qa('[data-w-name]', body).forEach(function(el){ admState.waiting[+el.getAttribute('data-w-name')].name = el.value; });
+          qa('[data-w-birth]', body).forEach(function(el){ admState.waiting[+el.getAttribute('data-w-birth')].birth = el.value; });
+          qa('[data-w-tel]', body).forEach(function(el){ admState.waiting[+el.getAttribute('data-w-tel')].tel = el.value; });
+        }
+        qa('[data-w-name], [data-w-birth], [data-w-tel]', body).forEach(function(el){
+          el.addEventListener('input', sync);
+        });
+        q('[data-w-add]', body).addEventListener('click', function(){ sync(); admState.waiting.push({ name:'', birth:'', tel:'' }); renderTop(); });
+        qa('[data-w-del]', body).forEach(function(b){
+          b.addEventListener('click', function(){ sync(); admState.waiting.splice(+b.getAttribute('data-w-del'), 1); renderTop(); });
+        });
+        var bar = document.createElement('div');
+        bar.className = 'v25-actions';
+        bar.innerHTML = '<button class="v25-btn primary block" type="button" data-w-next="1">다음</button>';
+        body.appendChild(bar);
+        q('[data-w-next]', bar).addEventListener('click', function(){
+          sync();
+          var ok = admState.waiting.filter(function(r){ return trim(r.name) && trim(r.tel); });
+          if(!ok.length){ toast('원아 이름과 학부모 연락처를 적어 주세요'); return; }
+          admState.kids = ok.map(function(r){ return { name:trim(r.name, 20), birth:trim(r.birth, 10), tel:trim(r.tel, 20), cls:'' }; });
+          push('admDocs');
+        });
+      }
+    };
+  }
+
+  function viewAdmEnrolled(){
+    var d = admDB();
+    var sel = admState.kids || [];
+    var h = '<div style="font-size:16px;font-weight:800;color:var(--navy);letter-spacing:-.03em;margin-bottom:12px">서류를 요청할 원아를 선택해주세요.</div>';
+    h += '<label class="v25-selall"><input type="checkbox" data-a-all="1"' + (sel.length === kids().length ? ' checked' : '') + '>'
+      + '<b>전체 선택</b><span>전체 ' + kids().length + '명</span></label>';
+    h += classNames().map(function(cls){
+      var ks = kidsOf(cls);
+      var on = ks.filter(function(k){ return sel.some(function(x){ return x.name === k.name; }); }).length;
+      return '<div class="v25-acc" data-open="1"><div class="v25-acc-h">'
+        + '<input type="checkbox" data-a-cls="' + esc(cls) + '"' + (on === ks.length && ks.length ? ' checked' : '') + '>'
+        + '<b>' + esc(cls) + '</b><span class="n">' + on + '명 선택</span>'
+        + '<span style="color:#B9B2A4">⌃</span></div><div class="v25-acc-b">'
+        + ks.map(function(k){
+            var badge = kidReqBadge(d, k.name);
+            return '<label class="v25-pick"><input type="checkbox" data-a-kid="' + esc(k.name) + '"' + (sel.some(function(x){ return x.name === k.name; }) ? ' checked' : '') + '>'
+              + '<span class="nm">' + esc(k.name) + '</span>'
+              + (badge ? '<span class="v25-badge">' + esc(badge) + '</span>' : '') + '</label>';
+          }).join('')
+        + '</div></div>';
+    }).join('');
+    return {
+      title:'입소서류 요청', emo:'📁', sub:'재원중 원아 · 원아 선택',
+      html:h,
+      after:function(body){
+        function toggle(name, on){
+          var a = admState.kids || [];
+          var i = -1;
+          for(var x = 0; x < a.length; x++){ if(a[x].name === name) i = x; }
+          if(on && i === -1){ var k = kidByName(name); a.push({ name:k.name, cls:k.cls, birth:'', tel:'' }); }
+          if(!on && i !== -1) a.splice(i, 1);
+          admState.kids = a;
+        }
+        qa('[data-a-kid]', body).forEach(function(cb){
+          cb.addEventListener('change', function(){ toggle(cb.getAttribute('data-a-kid'), cb.checked); renderTop(); });
+        });
+        qa('[data-a-cls]', body).forEach(function(cb){
+          cb.addEventListener('change', function(){
+            var cls = cb.getAttribute('data-a-cls');
+            kidsOf(cls).forEach(function(k){ toggle(k.name, cb.checked); });
+            renderTop();
+          });
+        });
+        q('[data-a-all]', body).addEventListener('change', function(e){
+          admState.kids = e.target.checked ? kids().map(function(k){ return { name:k.name, cls:k.cls, birth:'', tel:'' }; }) : [];
+          renderTop();
+        });
+        var bar = document.createElement('div');
+        bar.className = 'v25-actions';
+        bar.innerHTML = '<button class="v25-btn primary block" type="button" data-a-next2="1">다음</button>';
+        body.appendChild(bar);
+        q('[data-a-next2]', bar).addEventListener('click', function(){
+          if(!(admState.kids || []).length){ toast('원아를 한 명 이상 선택해 주세요'); return; }
+          push('admDocs');
+        });
+      }
+    };
+  }
+  function kidReqBadge(d, name){
+    var total = 0, rep = 0;
+    (d.reqs || []).forEach(function(r){
+      if(!(r.kids || []).some(function(k){ return k.name === name; })) return;
+      total += (r.docs || []).length;
+      var rr = (r.replies || {})[name] || {};
+      Object.keys(rr).forEach(function(id){ if(rr[id] && rr[id].at) rep++; });
+    });
+    return total ? '요청중(' + rep + '/' + total + ')' : '';
+  }
+
+  function viewAdmDocs(){
+    var d = admDB();
+    var h = '<div style="font-size:16px;font-weight:800;color:var(--navy);letter-spacing:-.03em;margin-bottom:12px">필요한 입소서류를 선택해주세요.</div>';
+    h += '<div class="v25-step"><i class="on"></i><i class="on"></i><i class="on"></i></div>';
+    h += '<div class="v25-mini" style="margin-bottom:10px">받을 원아 ' + (admState.kids || []).length + '명 · 원장·교사가 서류 항목과 미리보기 본문을 고칠 수 있습니다.</div>';
+    ['basic','year'].forEach(function(g){
+      var list = d.docs[g] || [];
+      var on = list.filter(function(x){ return admState.docs.indexOf(x.id) !== -1; }).length;
+      h += '<div class="v25-acc" data-open="1"><div class="v25-acc-h">'
+        + '<input type="checkbox" data-a-gall="' + g + '"' + (on === list.length && list.length ? ' checked' : '') + '>'
+        + '<b>' + (g === 'basic' ? '기본 서류' : '학년도 서류') + '</b>'
+        + '<span class="n">' + on + '개 선택</span><span style="color:#B9B2A4">⌃</span></div>'
+        + '<div class="v25-acc-b">'
+        + (g === 'year'
+            ? '<div class="v25-field" style="margin:6px 0 8px"><label>학년도 선택</label><select data-a-year="1">'
+              + ['2027학년도','2026학년도','2028학년도'].map(function(y){ return '<option' + (y === admState.year ? ' selected' : '') + '>' + y + '</option>'; }).join('')
+              + '</select></div>'
+            : '')
+        + list.map(function(x){
+            return '<div class="v25-pick" style="align-items:flex-start">'
+              + '<input type="checkbox" data-a-doc="' + esc(x.id) + '"' + (admState.docs.indexOf(x.id) !== -1 ? ' checked' : '') + '>'
+              + '<span class="nm" style="padding-top:1px">' + esc(x.name) + '</span>'
+              + '<button class="v25-link" type="button" data-a-ren="' + esc(x.id) + '" title="이름 수정">이름</button>'
+              + (x.pv ? '<button class="v25-link" type="button" data-a-pv="' + esc(x.id) + '">미리보기</button>' : '')
+              + '</div>';
+          }).join('')
+        + '<div style="text-align:right;padding:4px 0 8px"><button class="v25-link" type="button" data-a-add="' + g + '">＋ 서류 추가</button></div>'
+        + '</div></div>';
+    });
+    h += '<div class="v25-card" style="margin-top:12px"><div class="v25-mini">선택한 서류 <b>' + admState.docs.length + '종</b> · 받을 원아 <b>' + (admState.kids || []).length + '명</b></div></div>';
+    return {
+      title:'입소서류 요청', emo:'📁', sub:'서류 선택 · 요청하기',
+      html:h,
+      after:function(body){
+        qa('[data-a-doc]', body).forEach(function(cb){
+          cb.addEventListener('change', function(){
+            var id = cb.getAttribute('data-a-doc');
+            var i = admState.docs.indexOf(id);
+            if(cb.checked){ if(i === -1) admState.docs.push(id); }
+            else if(i !== -1){ admState.docs.splice(i, 1); }
+            renderTop();
+          });
+        });
+        qa('[data-a-gall]', body).forEach(function(cb){
+          cb.addEventListener('change', function(){
+            var list = d.docs[cb.getAttribute('data-a-gall')] || [];
+            list.forEach(function(x){
+              var i = admState.docs.indexOf(x.id);
+              if(cb.checked){ if(i === -1) admState.docs.push(x.id); }
+              else if(i !== -1){ admState.docs.splice(i, 1); }
+            });
+            renderTop();
+          });
+        });
+        var ys = q('[data-a-year]', body);
+        if(ys) ys.addEventListener('change', function(){ admState.year = ys.value; });
+        qa('[data-a-pv]', body).forEach(function(b){
+          b.addEventListener('click', function(){ push('admSheet', { id:b.getAttribute('data-a-pv'), edit:false }); });
+        });
+        qa('[data-a-ren]', body).forEach(function(b){
+          b.addEventListener('click', function(){
+            var id = b.getAttribute('data-a-ren');
+            var cur = admDocName(d, id);
+            var nm = window.prompt('서류 이름을 고쳐 주세요', cur ? cur.name : '');
+            if(nm == null) return;
+            nm = trim(nm, 40);
+            if(!nm) return;
+            var dd = admDB();
+            ['basic','year'].forEach(function(g){
+              (dd.docs[g] || []).forEach(function(x){ if(x.id === id) x.name = nm; });
+            });
+            admSave(dd);
+            toast('서류 이름을 고쳤습니다');
+            renderTop();
+          });
+        });
+        qa('[data-a-add]', body).forEach(function(b){
+          b.addEventListener('click', function(){
+            var g = b.getAttribute('data-a-add');
+            var nm = window.prompt('추가할 서류 이름을 적어 주세요', '예: 보호자 신분증 사본');
+            if(nm == null) return;
+            nm = trim(nm, 40);
+            if(!nm) return;
+            var dd = admDB();
+            dd.docs[g].push({ id:uid('d'), name:nm, pv:false });
+            admSave(dd);
+            toast('서류를 추가했습니다');
+            renderTop();
+          });
+        });
+        var bar = document.createElement('div');
+        bar.className = 'v25-actions';
+        bar.innerHTML = '<button class="v25-btn primary block" type="button" data-a-send="1">전송(요청하기)</button>';
+        body.appendChild(bar);
+        q('[data-a-send]', bar).addEventListener('click', function(){
+          if(!admState.docs.length){ toast('서류를 한 개 이상 골라 주세요'); return; }
+          var dd = admDB();
+          var r = {
+            id:uid('ar'), kind:admState.kind === 'waiting' ? 'waiting' : 'enrolled',
+            kids:(admState.kids || []).map(function(k){ return { name:k.name, cls:k.cls || '', birth:k.birth || '', tel:k.tel || '' }; }),
+            docs:admState.docs.map(function(id){ var o = admDocName(dd, id); return { id:id, name:o ? o.name : id }; }),
+            year:admState.year, at:new Date().toISOString(), replies:{}
+          };
+          dd.reqs.unshift(r);
+          admSave(dd);
+          toast(r.kids.length + '명에게 입소서류 ' + r.docs.length + '종을 요청했습니다');
+          stack = [{ name:'adm', arg:null }];
+          admState.docs = [];
+          renderTop();
+        });
+      }
+    };
+  }
+
+  var admSheetDraft = null;
+  function viewAdmSheet(arg){
+    var d = admDB();
+    var id = arg && arg.id;
+    var doc = admDocName(d, id);
+    var sh = d.sheets[id] || { title:doc ? doc.name : '서류', intro:[], items:[] };
+    var edit = !!(arg && arg.edit);
+    if(!edit) admSheetDraft = null;
+    else if(admSheetDraft && admSheetDraft.id === id){
+      sh = { title:admSheetDraft.data.title, intro:admSheetDraft.data.intro.slice(), items:admSheetDraft.data.items.slice() };
+    }
+    var h = '';
+    if(!edit){
+      h += '<div style="display:flex;justify-content:flex-end;margin-bottom:8px"><button class="v25-btn ghost" type="button" data-a-sedit="1" style="padding:7px 12px">✏️ 수정</button></div>';
+      h += '<div class="v25-a4"><h3>' + esc(sh.title) + '</h3>'
+        + '<div class="intro">' + (sh.intro || []).map(function(p){ return esc(p); }).join('\n') + '</div>'
+        + '<table><tr><th>구분</th><td>내용</td></tr>'
+        + '<tr><th>반</th><td></td></tr><tr><th>원아 이름</th><td></td></tr><tr><th>보호자</th><td></td></tr></table>'
+        + (sh.items || []).map(function(it){ return '<div class="q">○ ' + esc(it) + '</div><div class="box"></div>'; }).join('')
+        + '<div class="foot">' + esc(fullDate(todayK())) + '<b>초곡샬레어린이집</b></div></div>';
+      return {
+        title:'미리보기', emo:'📄', sub:sh.title,
+        html:h,
+        after:function(body){
+          q('[data-a-sedit]', body).addEventListener('click', function(){
+            stack[stack.length - 1].arg = { id:id, edit:true };
+            renderTop();
+          });
+        }
+      };
+    }
+    h += '<div class="v25-head-note">원장·교사가 서류 본문(제목·안내문·항목)을 고쳐 저장합니다. 저장한 본문은 미리보기와 학부모 회신 화면에 함께 쓰입니다.</div>';
+    h += '<div class="v25-field"><label>제목</label><input type="text" id="asTitle" value="' + esc(sh.title) + '"></div>';
+    h += '<div class="v25-field"><label>안내문</label><textarea id="asIntro">' + esc((sh.intro || []).join('\n')) + '</textarea></div>';
+    h += '<div class="v25-h2"><b>항목</b><span>' + (sh.items || []).length + '개</span></div>';
+    h += '<div id="asItems">' + (sh.items || []).map(function(it, i){
+      return '<div class="v25-field"><div style="display:flex;gap:6px"><input type="text" data-as-item="' + i + '" value="' + esc(it) + '">'
+        + '<button class="v25-btn ghost" type="button" data-as-del="' + i + '" style="padding:0 11px">✕</button></div></div>';
+    }).join('') + '</div>';
+    h += '<button class="v25-btn ghost" type="button" data-as-add="1">＋ 항목 추가</button>';
+    return {
+      title:'서류 본문 수정', emo:'✏️', sub:sh.title,
+      html:h,
+      after:function(body){
+        var cur = { title:sh.title, intro:(sh.intro || []).slice(), items:(sh.items || []).slice() };
+        admSheetDraft = { id:id, data:{ title:cur.title, intro:cur.intro.slice(), items:cur.items.slice() } };
+        function sync(){
+          cur.title = q('#asTitle', body).value;
+          cur.intro = q('#asIntro', body).value.split('\n');
+          qa('[data-as-item]', body).forEach(function(el){ cur.items[+el.getAttribute('data-as-item')] = el.value; });
+        }
+        q('#asTitle', body).addEventListener('input', sync);
+        q('#asIntro', body).addEventListener('input', sync);
+        qa('[data-as-item]', body).forEach(function(el){ el.addEventListener('input', sync); });
+        qa('[data-as-del]', body).forEach(function(b){
+          b.addEventListener('click', function(){
+            sync(); cur.items.splice(+b.getAttribute('data-as-del'), 1);
+            admSheetDraft = { id:id, data:{ title:cur.title, intro:cur.intro.slice(), items:cur.items.slice() } };
+            renderTop();
+          });
+        });
+        q('[data-as-add]', body).addEventListener('click', function(){
+          sync(); cur.items.push('새 항목');
+          admSheetDraft = { id:id, data:{ title:cur.title, intro:cur.intro.slice(), items:cur.items.slice() } };
+          renderTop();
+        });
+        var bar = document.createElement('div');
+        bar.className = 'v25-actions';
+        bar.innerHTML = '<button class="v25-btn primary block" type="button" data-as-save="1">저장</button>';
+        body.appendChild(bar);
+        q('[data-as-save]', bar).addEventListener('click', function(){
+          sync();
+          var dd = admDB();
+          dd.sheets[id] = { title:trim(cur.title, 60) || sh.title, intro:cur.intro.filter(function(x){ return trim(x); }), items:cur.items.filter(function(x){ return trim(x); }) };
+          admSave(dd);
+          admSheetDraft = null;
+          toast('서류 본문을 저장했습니다');
+          stack[stack.length - 1].arg = { id:id, edit:false };
+          renderTop();
+        });
+      }
+    };
+  }
+
+  function viewAdmReq(arg){
+    var d = admDB();
+    var r = (d.reqs || []).filter(function(x){ return x.id === (arg && arg.id); })[0];
+    if(!r) return { title:'입소서류', emo:'📁', html:'<div class="v25-empty">요청을 찾을 수 없습니다.</div>' };
+    var h = '<span class="v25-badge on">' + (r.kind === 'waiting' ? '입소대기' : '재원중') + '</span>'
+      + '<div class="v25-req-title">' + esc((r.kids || []).map(function(k){ return k.name; }).join(', ')) + '</div>'
+      + '<div class="v25-sub">' + esc(fullDate(String(r.at || '').slice(0, 10))) + ' · ' + esc(r.year || '') + '</div>';
+    h += '<div class="v25-h2"><b>요청한 서류</b><span>' + (r.docs || []).length + '종</span></div>';
+    h += (r.docs || []).map(function(x){ return '<div class="v25-pick"><span class="nm">' + esc(x.name) + '</span></div>'; }).join('');
+    h += '<div class="v25-h2"><b>회신 내역</b><span>학부모 작성 · 파일첨부</span></div>';
+    h += (r.kids || []).map(function(k){
+      var rr = (r.replies || {})[k.name] || {};
+      return '<div class="v25-card"><div style="font-size:13px;font-weight:800;color:var(--navy);margin-bottom:6px">' + esc(k.name) + ' <span class="v25-mini">' + esc(k.cls || '') + '</span></div>'
+        + (r.docs || []).map(function(x){
+            var a = rr[x.id];
+            return '<div class="v25-pick"><span class="nm" style="font-weight:700">' + esc(x.name) + '</span>'
+              + '<span class="st" style="color:' + (a && a.at ? '#4E7250' : '#9A9384') + '">' + (a && a.at ? '제출' : '미제출') + '</span>'
+              + (a && a.at ? '<button class="v25-link" type="button" data-a-reply="' + esc(k.name) + '|' + esc(x.id) + '">보기</button>' : '')
+              + '</div>';
+          }).join('')
+        + '</div>';
+    }).join('');
+    return {
+      title:'요청 · 회신', emo:'📁', sub:(r.kids || []).length + '명 · ' + (r.docs || []).length + '종',
+      html:h,
+      after:function(body){
+        qa('[data-a-reply]', body).forEach(function(b){
+          b.addEventListener('click', function(){
+            var p = b.getAttribute('data-a-reply').split('|');
+            var a = ((r.replies || {})[p[0]] || {})[p[1]];
+            push('admReplyView', { id:r.id, name:p[0], doc:p[1], readonly:true });
+          });
+        });
+      }
+    };
+  }
+  function viewAdmReplyView(arg){
+    var d = admDB();
+    var r = (d.reqs || []).filter(function(x){ return x.id === (arg && arg.id); })[0];
+    var a = r && ((r.replies || {})[arg.name] || {})[arg.doc];
+    var doc = r ? (r.docs || []).filter(function(x){ return x.id === arg.doc; })[0] : null;
+    var h = '<div class="v25-req-title">' + esc(arg.name) + ' · ' + esc(doc ? doc.name : '') + '</div>';
+    if(!a || !a.at){ h += '<div class="v25-empty">아직 제출하지 않았습니다.</div>'; }
+    else{
+      h += '<div class="v25-head-note">제출 ' + esc(String(a.at).slice(0, 16).replace('T', ' ')) + (a.by ? ' · ' + esc(a.by) : '') + '</div>';
+      if(a.text) h += '<div class="v25-field"><label>작성 내용</label><div class="v25-card" style="margin:0;white-space:pre-line;font-weight:600">' + esc(a.text) + '</div></div>';
+      if(a.file && a.file.name){
+        h += '<div class="v25-field"><label>첨부 파일</label><div class="v25-card" style="margin:0;font-weight:700">📎 ' + esc(a.file.name) + ' <span class="v25-mini">' + esc(a.file.size || '') + '</span>'
+          + (a.file.data && /^data:image\//.test(a.file.data) ? '<div style="margin-top:8px"><img alt="첨부 사진" src="' + esc(safeImg(a.file.data)) + '" style="max-width:100%;border-radius:8px"></div>' : '')
+          + '</div></div>';
+      }
+    }
+    return { title:'회신 내용', emo:'👀', sub:doc ? doc.name : '', html:h };
+  }
+
+  /* ============================================================
+     ⑤ 통합 점검표 (체크리스트)
+     ============================================================ */
+  function DEF_CHK_DOCS(){
+    return [
+      { id:'meal', name:'급식 분야 일별 점검', group:'won', ic:'🍴', tone:'#F5C86B',
+        items:['식재료 검수(온도·유통기한) 확인','조리실·조리기구 청결 상태','보존식 채취·보관 확인','식기·행주 소독 상태','조리 종사자 위생(복장·건강) 확인','배식 온도·보관 상태 확인'] },
+      { id:'safety', name:'안전 분야 일별 점검', group:'class', ic:'🔧', tone:'#8FB3E8',
+        items:['놀이기구 파손·날카로운 부분 확인','문·창문 안전장치 확인','콘센트·전선 안전 확인','계단·미끄럼 방지 상태','소화기·비상구 앞 장애물 확인','바닥 물기·장애물 정리'] },
+      { id:'self', name:'일별 자체 점검', group:'class', ic:'✅', tone:'#6FC7C0',
+        items:['출입문 잠금·출입 관리 확인','비상연락망 게시 확인','응급약품 비치·유효기간 확인','교실 환기·온도 확인','영유아 건강 이상 유무 확인'] },
+      { id:'month', name:'월별 점검', group:'won', ic:'🗓️', tone:'#5B8FD6',
+        items:['소방설비·대피로 월간 점검','놀이시설 월간 안전점검','전기·가스 설비 점검','급식 위생 월간 점검','교재·교구 파손 점검'] },
+      { id:'cctv', name:'월별 CCTV 자체점검', group:'won', ic:'🎥', tone:'#57C3A8',
+        items:['CCTV 6대 정상 작동 확인','녹화 영상 저장 상태 확인','영상 보관 기간(60일) 확인','접근 권한·비밀번호 관리 확인','CCTV 관리대장 기록 확인'] }
+    ];
+  }
+  function chkDB(){
+    var d = objOf(K.CHK);
+    var changed = false;
+    if(!d.settings || typeof d.settings !== 'object'){ d.settings = { meal:true, safety:true, self:false, month:true, cctv:true }; changed = true; }
+    if(!d.docs || !Array.isArray(d.docs)){ d.docs = DEF_CHK_DOCS(); changed = true; }
+    if(!d.checks || typeof d.checks !== 'object'){ d.checks = {}; changed = true; }
+    if(changed) Store.save(K.CHK, d);
+    return d;
+  }
+  function chkSave(d){ Store.save(K.CHK, d); }
+  function chkDoc(id){
+    var a = chkDB().docs;
+    for(var i = 0; i < a.length; i++){ if(a[i].id === id) return a[i]; }
+    return null;
+  }
+  var ckState = { date:'', cls:'' };
+  function ckDate(){ return ckState.date || todayK(); }
+
+  function weekOf(date){
+    var d = parseYMD(date) || new Date();
+    var start = new Date(d.getTime());
+    start.setDate(start.getDate() - start.getDay());
+    var out = [];
+    for(var i = 0; i < 7; i++){
+      var x = new Date(start.getTime()); x.setDate(start.getDate() + i);
+      out.push(dateKey(x));
+    }
+    return out;
+  }
+  function viewCheck(){
+    var d = chkDB();
+    var date = ckDate();
+    var p = String(date).split('-');
+    var cls = ckState.cls || classNames()[0];
+    var week = weekOf(date);
+    var h = '';
+    h += '<div style="display:flex;align-items:center;gap:8px;margin:2px 0 6px">'
+      + '<div style="font-size:17px;font-weight:800;color:var(--navy);letter-spacing:-.03em">' + esc(p[0]) + '년 ' + (+p[1]) + '월</div>'
+      + '<button class="v25-chip" type="button" data-ck-today="1">오늘</button>'
+      + '</div>';
+    h += '<div class="v25-cal">' + ['일','월','화','수','목','금','토'].map(function(x, i){
+      return '<div class="dw' + (i === 0 ? ' sun' : '') + '">' + x + '</div>';
+    }).join('') + '</div>';
+    h += '<div class="v25-cal" style="margin-top:0">' + week.map(function(ds){
+      var sel = ds === date;
+      var has = Object.keys(d.checks).some(function(k){ return k.indexOf(ds + '|') === 0; });
+      var sun = dowOf(ds) === '일';
+      return '<button class="d' + (sun ? ' sun' : '') + '" type="button" data-ck-day="' + ds + '" aria-pressed="' + sel + '">'
+        + (+String(ds).slice(8, 10)) + (has ? '<span class="dot"></span>' : '') + '</button>';
+    }).join('') + '</div>';
+    h += '<div class="v25-h2" style="margin-top:18px"><b>통합 점검표</b>'
+      + '<button class="v25-btn ghost" type="button" data-ck-set="1" style="width:34px;height:34px;padding:0;border-radius:50%">⚙️</button></div>';
+    /* 원 공통 */
+    var won = d.docs.filter(function(x){ return x.group === 'won' && d.settings[x.id]; });
+    h += '<div class="v25-card">'
+      + '<div class="v25-line" style="margin:0 0 4px"><span class="l" style="font-size:13px;color:var(--navy);font-weight:800">원 공통 점검표</span>'
+      + '<button class="v25-link" type="button" data-ck-pv="won">서류 미리보기</button></div>'
+      + (won.length ? won.map(function(x){
+          return '<div class="v25-checkitem"><span class="ic" style="background:' + esc(x.tone) + '22">' + esc(x.ic) + '</span>'
+            + '<span class="nm">' + esc(x.name) + '</span>'
+            + '<button class="v25-btn primary" type="button" data-ck-go="' + esc(x.id) + '" style="padding:7px 13px;font-size:11.6px">점검하기</button></div>';
+        }).join('') : '<div class="v25-mini" style="padding:6px 2px">설정에서 사용할 점검표를 켜 주세요.</div>')
+      + '</div>';
+    /* 반 기준 */
+    var clsDocs = d.docs.filter(function(x){ return x.group === 'class' && d.settings[x.id]; });
+    h += '<div class="v25-card">'
+      + '<div class="v25-line" style="margin:0 0 8px"><span class="l" style="font-size:13px;color:var(--navy);font-weight:800">반 기준 점검표</span>'
+      + '<button class="v25-link" type="button" data-ck-pv="class">서류 미리보기</button></div>'
+      + '<div class="v25-field" style="margin-bottom:8px"><select data-ck-cls="1">'
+      + classNames().map(function(c){ return '<option' + (c === cls ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('')
+      + '</select></div>'
+      + (clsDocs.length ? clsDocs.map(function(x){
+          return '<div class="v25-checkitem"><span class="ic" style="background:' + esc(x.tone) + '22">' + esc(x.ic) + '</span>'
+            + '<span class="nm">' + esc(x.name) + '</span>'
+            + '<button class="v25-btn primary" type="button" data-ck-go="' + esc(x.id) + '" style="padding:7px 13px;font-size:11.6px">점검하기</button></div>';
+        }).join('') : '<div class="v25-mini" style="padding:6px 2px">설정에서 사용할 점검표를 켜 주세요.</div>')
+      + '</div>';
+    h += '<div class="v25-mini" style="margin-top:10px">점검하기를 누르면 기존 <b>일일 안전 · 위생 · 미세먼지 점검표</b>로 이동합니다. 점검 항목은 그 화면의 <b>📋 점검 항목</b>에서 원장님이 고칠 수 있습니다.</div>';
+    return {
+      title:'체크리스트', emo:'✅', sub:'통합 점검표 · 원 공통 · 반 기준',
+      html:h,
+      after:function(body){
+        qa('[data-ck-day]', body).forEach(function(b){
+          b.addEventListener('click', function(){ ckState.date = b.getAttribute('data-ck-day'); renderTop(); });
+        });
+        q('[data-ck-today]', body).addEventListener('click', function(){ ckState.date = todayK(); renderTop(); });
+        q('[data-ck-set]', body).addEventListener('click', function(){ push('checkSet'); });
+        qa('[data-ck-pv]', body).forEach(function(b){
+          b.addEventListener('click', function(){ push('checkDocs', { group:b.getAttribute('data-ck-pv') }); });
+        });
+        var sel = q('[data-ck-cls]', body);
+        if(sel) sel.addEventListener('change', function(){ ckState.cls = sel.value; renderTop(); });
+        qa('[data-ck-go]', body).forEach(function(b){
+          b.addEventListener('click', function(){
+            var id = b.getAttribute('data-ck-go');
+            var dd = chkDB();
+            dd.checks[ckDate() + '|' + id] = { at:new Date().toISOString(), cls:id === 'meal' || id === 'month' || id === 'cctv' ? '원 공통' : cls, by:'예시 교사 A' };
+            chkSave(dd);
+            closeAll();
+            if(window.__goto) window.__goto('teacher:sec-check');
+            setTimeout(function(){
+              var dt = document.getElementById('ckDate');
+              if(dt){ dt.value = ckDate(); try{ dt.dispatchEvent(new Event('change', { bubbles:true })); }catch(e){} }
+              var cs = document.getElementById('ckClass');
+              if(cs && (id === 'safety' || id === 'self')){ cs.value = cls; try{ cs.dispatchEvent(new Event('change', { bubbles:true })); }catch(e){} }
+            }, 260);
+          });
+        });
+      }
+    };
+  }
+
+  function viewCheckSet(){
+    var d = chkDB();
+    var h = '<div style="font-size:15px;font-weight:800;color:var(--navy);letter-spacing:-.03em">사용하려는 점검표를 선택하세요</div>';
+    h += '<div class="v25-sub" style="margin:4px 0 10px">끄면 통합 점검표와 서류 미리보기에서 빠집니다.</div>';
+    h += d.docs.map(function(x){
+      return '<div class="v25-tgl">'
+        + '<span class="ic" style="background:' + esc(x.tone) + '22">' + esc(x.ic) + '</span>'
+        + '<span class="tx"><b>' + esc(x.name) + '</b><span>' + (x.group === 'won' ? '원 공통 점검표' : '반 기준 점검표') + '</span></span>'
+        + '<button class="v25-sw" type="button" role="switch" data-ck-sw="' + esc(x.id) + '" aria-checked="' + !!d.settings[x.id] + '" aria-label="' + esc(x.name) + ' 사용"></button>'
+        + '</div>';
+    }).join('');
+    return {
+      title:'점검표 설정', emo:'⚙️', sub:'통합 점검표에 쓸 점검표',
+      html:h,
+      after:function(body){
+        qa('[data-ck-sw]', body).forEach(function(b){
+          b.addEventListener('click', function(){
+            var id = b.getAttribute('data-ck-sw');
+            var dd = chkDB();
+            dd.settings[id] = !dd.settings[id];
+            chkSave(dd);
+            b.setAttribute('aria-checked', !!dd.settings[id]);
+          });
+        });
+        var bar = document.createElement('div');
+        bar.className = 'v25-actions';
+        bar.innerHTML = '<button class="v25-btn primary block" type="button" data-ck-done="1">완료</button>';
+        body.appendChild(bar);
+        q('[data-ck-done]', bar).addEventListener('click', function(){ back(); });
+      }
+    };
+  }
+
+  function viewCheckDocs(arg){
+    var d = chkDB();
+    var group = (arg && arg.group) || 'won';
+    var list = d.docs.filter(function(x){ return x.group === group && d.settings[x.id]; });
+    var h = '<div class="v25-doclist">' + list.map(function(x){
+      return '<button class="v25-docpick" type="button" data-ck-doc="' + esc(x.id) + '">'
+        + '<span class="ic" style="width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:' + esc(x.tone) + '22">' + esc(x.ic) + '</span>'
+        + '<b>' + esc(x.name) + '</b><span class="ar">›</span></button>';
+    }).join('') + '</div>';
+    return {
+      title:'서류 미리보기', emo:'📄', sub:group === 'won' ? '원 공통 점검표' : '반 기준 점검표',
+      html:h,
+      after:function(body){
+        qa('[data-ck-doc]', body).forEach(function(b){
+          b.addEventListener('click', function(){ push('checkPreview', { id:b.getAttribute('data-ck-doc') }); });
+        });
+        var bar = document.createElement('div');
+        bar.className = 'v25-actions';
+        bar.innerHTML = '<button class="v25-btn ghost block" type="button" data-ck-cancel="1">취소</button>';
+        body.appendChild(bar);
+        q('[data-ck-cancel]', bar).addEventListener('click', back);
+      }
+    };
+  }
+
+  function viewCheckPreview(arg){
+    var x = chkDoc(arg && arg.id);
+    if(!x) return { title:'점검표', emo:'📄', html:'' };
+    var date = ckDate();
+    var saved = chkDB().checks[date + '|' + x.id];
+    var h = '<div class="v25-a4">'
+      + '<h3>' + esc(x.name) + '</h3>'
+      + '<div class="meta">○ 점검일 : ' + esc(fullDate(date)) + '　○ 점검자 : ○○○○</div>'
+      + '<table><thead><tr><th style="width:6%">연번</th><th style="width:54%;text-align:center">점검 항목</th><th style="width:18%;text-align:center">점검 결과</th><th style="text-align:center">비고</th></tr></thead><tbody>'
+      + x.items.map(function(it, i){
+        return '<tr><td style="text-align:center">' + (i + 1) + '</td><td>' + esc(it) + '</td><td style="text-align:center">적 / 부</td><td></td></tr>';
+      }).join('')
+      + '</tbody></table>'
+      + '<div class="foot">위와 같이 점검하였음을 확인합니다.' + (saved ? '\n점검 기록 ' + esc(String(saved.at).slice(0, 10)) : '')
+      + '<b>초곡샬레어린이집</b></div></div>';
+    return { title:'점검표 미리보기', emo:'📄', sub:x.name, html:h };
+  }
+
+  /* ============================================================
+     학부모 화면 — 받은 신청·동의서 · 귀가동의서 · 입소서류 회신
+     ============================================================ */
+  function reqForParent(){
+    return reqs().filter(function(r){
+      return (r.targets || []).some(function(t){ return t.name === PARENT.child; });
+    });
+  }
+  function viewConsentAnswer(arg){
+    var r = reqById(arg && arg.id);
+    if(!r) return { title:'신청·동의서', emo:'📝', html:'<div class="v25-empty">서식을 찾을 수 없습니다.</div>' };
+    var blocks = (r.body && r.body.blocks) || [];
+    var mine = r.answers && r.answers[PARENT.child];
+    var h = '<div class="v25-req-title" style="font-size:16px">' + esc(r.title) + '</div>'
+      + '<div class="v25-sub">' + esc(PARENT.name) + ' · ' + esc(PARENT.child) + '</div>';
+    if(mine) h += '<div class="v25-head-note">이미 제출했습니다 · ' + esc(String(mine.at || '').slice(0, 16).replace('T', ' ')) + '</div>';
+    h += '<div class="v25-a4" style="margin-top:8px"><h3>' + esc(r.title) + '</h3>'
+      + '<div class="intro">' + ((r.body && r.body.intro) || []).map(function(p){ return esc(p); }).join('\n') + '</div>'
+      + ((r.body && r.body.meta) || []).map(function(m){ return '<div class="meta">○ ' + esc(m.l) + ' : ' + esc(m.v) + '</div>'; }).join('')
+      + '<table><tr><th>반 이름</th><td>' + esc(kidByName(PARENT.child).cls) + '</td><th>원아 이름</th><td>' + esc(PARENT.child) + '</td></tr></table>'
+      + '</div>';
+    h += '<div style="margin-top:12px">' + blocks.map(function(b, i){
+      var v = mine ? ((mine.values || {})[i] || '') : '';
+      var head = '<div class="v25-field"><label>' + esc(b.l) + '</label>';
+      if(b.t === 'choice'){
+        return head + (b.opts || []).map(function(o){
+          return '<label class="v25-pick"><input type="radio" name="ca' + i + '" value="' + esc(o) + '" data-ca="' + i + '"' + (v === o ? ' checked' : '') + '><span class="nm">' + esc(o) + '</span></label>';
+        }).join('') + '</div>';
+      }
+      if(b.t === 'scale'){
+        return head + ['매우 만족','만족','보통','불만족','매우 불만족'].map(function(o){
+          return '<label class="v25-pick"><input type="radio" name="ca' + i + '" value="' + esc(o) + '" data-ca="' + i + '"' + (v === o ? ' checked' : '') + '><span class="nm">' + esc(o) + '</span></label>';
+        }).join('') + '</div>';
+      }
+      if(b.t === 'multi'){
+        var arr = String(v || '').split(' / ').filter(Boolean);
+        return head + (b.opts || []).map(function(o){
+          return '<label class="v25-pick"><input type="checkbox" value="' + esc(o) + '" data-cam="' + i + '"' + (arr.indexOf(o) !== -1 ? ' checked' : '') + '><span class="nm">' + esc(o) + '</span></label>';
+        }).join('') + '</div>';
+      }
+      return head + '<textarea data-ca-text="' + i + '" placeholder="답변을 적어 주세요">' + esc(v) + '</textarea></div>';
+    }).join('') + '</div>';
+    return {
+      title:'받은 신청·동의서', emo:'📝', sub:r.title,
+      html:h,
+      after:function(body){
+        var bar = document.createElement('div');
+        bar.className = 'v25-actions';
+        bar.innerHTML = '<button class="v25-btn ghost" type="button" data-ca-close="1">닫기</button>'
+          + '<button class="v25-btn primary" type="button" data-ca-send="1">제출</button>';
+        body.appendChild(bar);
+        q('[data-ca-close]', bar).addEventListener('click', closeAll);
+        q('[data-ca-send]', bar).addEventListener('click', function(){
+          var values = {};
+          qa('[data-ca-text]', body).forEach(function(el){ values[el.getAttribute('data-ca-text')] = el.value; });
+          var groups = {};
+          qa('[data-ca]', body).forEach(function(el){ if(el.checked) groups[el.getAttribute('data-ca')] = el.value; });
+          Object.keys(groups).forEach(function(k){ values[k] = groups[k]; });
+          var multi = {};
+          qa('[data-cam]', body).forEach(function(el){
+            var k = el.getAttribute('data-cam');
+            multi[k] = multi[k] || [];
+            if(el.checked) multi[k].push(el.value);
+          });
+          Object.keys(multi).forEach(function(k){ values[k] = multi[k].join(' / '); });
+          var miss = 0;
+          blocks.forEach(function(b, i){ if(!trim(values[i] || '') && b.t !== 'multi') miss++; });
+          if(miss){ toast('답변하지 않은 항목이 있습니다'); return; }
+          var rr = reqById(r.id);
+          if(!rr) return;
+          rr.answers = rr.answers || {};
+          rr.answers[PARENT.child] = { at:new Date().toISOString(), by:PARENT.name, values:values };
+          saveReq(rr);
+          toast('제출했습니다 · 선생님이 확인합니다');
+          closeAll();
+          if(typeof window.__v25ParentRefresh === 'function') window.__v25ParentRefresh();
+        });
+      }
+    };
+  }
+
+  function viewPickFormParent(arg){
+    return viewPickForm(arg);
+  }
+
+  /* 학부모 입소서류 회신 */
+  function admReqsForParent(){
+    var d = admDB();
+    return (d.reqs || []).filter(function(r){
+      return (r.kids || []).some(function(k){ return k.name === PARENT.child; });
+    });
+  }
+  function viewAdmReply(arg){
+    var d = admDB();
+    var r = (d.reqs || []).filter(function(x){ return x.id === (arg && arg.id); })[0];
+    if(!r) return { title:'입소서류', emo:'📁', html:'<div class="v25-empty">요청을 찾을 수 없습니다.</div>' };
+    var rr = (r.replies || {})[PARENT.child] || {};
+    var h = '<div class="v25-req-title">' + esc(r.title || '입소서류 요청') + '</div>'
+      + '<div class="v25-sub">' + esc(PARENT.child) + ' · 서류 ' + (r.docs || []).length + '종</div>'
+      + '<div class="v25-head-note">작성한 내용을 적고, 필요하면 파일(사진·PDF)을 첨부해 제출해 주세요.</div>';
+    h += (r.docs || []).map(function(x){
+      var a = rr[x.id] || {};
+      return '<div class="v25-card" data-admdoc="' + esc(x.id) + '">'
+        + '<div class="v25-line" style="margin:0 0 6px"><span class="l" style="font-size:12.6px;color:var(--navy);font-weight:800">' + esc(x.name) + '</span>'
+        + '<span class="v25-badge ' + (a.at ? 'done' : '') + '">' + (a.at ? '제출' : '미제출') + '</span></div>'
+        + '<div class="v25-field" style="margin-bottom:6px"><textarea data-adm-text="' + esc(x.id) + '" placeholder="작성 내용 (예: ○○ 확인했습니다)">' + esc(a.text || '') + '</textarea></div>'
+        + '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">'
+        + '<input type="file" data-adm-file="' + esc(x.id) + '" accept="image/*,.pdf" style="font-size:11px;max-width:100%">'
+        + (a.file && a.file.name ? '<span class="v25-mini">📎 ' + esc(a.file.name) + '</span>' : '')
+        + '<button class="v25-btn primary" type="button" data-adm-sub="' + esc(x.id) + '" style="padding:7px 12px;font-size:11.4px;margin-left:auto">제출</button>'
+        + '</div></div>';
+    }).join('');
+    return {
+      title:'입소서류 회신', emo:'📁', sub:r.year || '',
+      html:h,
+      after:function(body){
+        qa('[data-adm-sub]', body).forEach(function(b){
+          b.addEventListener('click', function(){
+            var id = b.getAttribute('data-adm-sub');
+            var dd = admDB();
+            var rr2 = (dd.reqs.filter(function(x){ return x.id === r.id; })[0] || {});
+            rr2.replies = rr2.replies || {};
+            rr2.replies[PARENT.child] = rr2.replies[PARENT.child] || {};
+            var prev = rr2.replies[PARENT.child][id] || {};
+            var text = q('[data-adm-text="' + id + '"]', body).value;
+            var fileEl = q('[data-adm-file="' + id + '"]', body);
+            var file = prev.file || null;
+            function save(){
+              rr2.replies[PARENT.child][id] = { at:new Date().toISOString(), by:PARENT.name, text:text, file:file };
+              admSave(dd);
+              toast('제출했습니다 · 선생님이 확인합니다');
+              closeAll();
+              if(typeof window.__v25ParentRefresh === 'function') window.__v25ParentRefresh();
+            }
+            if(fileEl && fileEl.files && fileEl.files.length){
+              var f = fileEl.files[0];
+              if(f.size > 2 * 1024 * 1024){ toast('파일은 2MB까지 올릴 수 있습니다'); return; }
+              var rd = new FileReader();
+              rd.onload = function(){
+                file = { name:f.name, size:(Math.round(f.size / 1024) + 'KB'), data:String(rd.result || '') };
+                save();
+              };
+              rd.onerror = function(){ file = { name:f.name, size:(Math.round(f.size / 1024) + 'KB'), data:'' }; save(); };
+              rd.readAsDataURL(f);
+              return;
+            }
+            save();
+          });
+        });
+      }
+    };
+  }
+
+  /* ---------- 학부모 화면 구역 만들기 ---------- */
+  function parentSection(id, title, hint, inner){
+    var sec = document.createElement('section');
+    sec.className = 'section scroll-target';
+    sec.id = id;
+    sec.innerHTML = '<div class="section-head"><h2>' + title + '</h2><span class="hint">' + hint + '</span></div>'
+      + '<div class="card parent-pickup">' + inner + '</div>';
+    return sec;
+  }
+  function mountParent(){
+    var host = document.getElementById('view-parent');
+    if(!host) return;
+    if(!document.getElementById('sec-consent-p')){
+      var sec = parentSection('sec-consent-p', '📝 신청·동의서', '받은 서식 작성·제출',
+        '<p style="font-size:13px;line-height:1.78;color:var(--muted)">'
+        + '원에서 보낸 신청서·동의서를 이 화면에서 바로 작성해 제출할 수 있습니다. 제출하면 선생님의 <b>요청 현황</b>에 제출 인원과 제출률로 반영됩니다.</p>'
+        + '<div id="parentConsentList" style="margin-top:10px"></div>');
+      var before = document.getElementById('sec-notice');
+      if(before && before.parentNode) before.parentNode.insertBefore(sec, before);
+      else host.appendChild(sec);
+    }
+    if(!document.getElementById('sec-pickup-p')){
+      var sec2 = parentSection('sec-pickup-p', '🏠 귀가동의서', '손글씨 서명으로 제출',
+        '<p style="font-size:13px;line-height:1.78;color:var(--muted)">'
+        + '아이를 다른 분이 데려가는 날, 또는 귀가 방법을 미리 정해 두실 때 작성해 주세요. '
+        + '<b>보호자가 손글씨로 직접 서명</b>하면 선생님이 수신확인합니다.</p>'
+        + '<div id="parentPickupList" style="margin-top:10px"></div>'
+        + '<div style="margin-top:12px"><button class="btn primary" type="button" id="parentPickupNew">✍️ 귀가동의서 작성 (손글씨 서명)</button></div>');
+      var b2 = document.getElementById('sec-notice');
+      if(b2 && b2.parentNode) b2.parentNode.insertBefore(sec2, b2);
+      else host.appendChild(sec2);
+    }
+    if(!document.getElementById('sec-adm-p')){
+      var sec3 = parentSection('sec-adm-p', '📁 입소서류', '요청받은 서류 회신',
+        '<p style="font-size:13px;line-height:1.78;color:var(--muted)">'
+        + '원에서 요청한 입소서류를 작성하거나 파일로 첨부해 제출해 주세요. 제출한 서류는 선생님이 확인합니다.</p>'
+        + '<div id="parentAdmList" style="margin-top:10px"></div>');
+      var b3 = document.getElementById('sec-notice');
+      if(b3 && b3.parentNode) b3.parentNode.insertBefore(sec3, b3);
+      else host.appendChild(sec3);
+    }
+    refreshParent();
+    var bn = document.getElementById('parentConsentNew');
+    var bp = document.getElementById('parentPickupNew');
+    if(bp && !bp.__v25){ bp.__v25 = 1; bp.addEventListener('click', function(){ open('pickForm', { id:'', mode:'parent' }); }); }
+  }
+  function refreshParent(){
+    var cl = document.getElementById('parentConsentList');
+    if(cl){
+      var rs = reqForParent();
+      cl.innerHTML = rs.length ? rs.map(function(r){
+        var a = r.answers && r.answers[PARENT.child];
+        return '<div class="v25-card" style="margin-bottom:8px"><span class="v25-badge ' + (a ? 'done' : (r.status === '마감됨' ? 'warn' : 'on')) + '">'
+          + (a ? '제출 완료' : r.status) + '</span>'
+          + '<div class="v25-req-title" style="font-size:14px">' + esc(r.title) + '</div>'
+          + '<div class="v25-sub">' + esc(PARENT.child) + ' · 요청 ' + esc(prettyDate(String(r.at || '').slice(0, 10))) + '</div>'
+          + '<div style="margin-top:8px"><button class="v25-btn ' + (a ? 'ghost' : 'primary') + '" type="button" data-pc="' + esc(r.id) + '">'
+          + (a ? '내용 보기' : '작성하기') + '</button></div></div>';
+      }).join('') : '<div class="v25-empty">받은 신청·동의서가 없습니다.</div>';
+      qa('[data-pc]', cl).forEach(function(b){
+        b.addEventListener('click', function(){ open('consentAnswer', { id:b.getAttribute('data-pc') }); });
+      });
+    }
+    var pl = document.getElementById('parentPickupList');
+    if(pl){
+      var mine = picks().filter(function(r){ return r.child === PARENT.child; });
+      pl.innerHTML = mine.length ? mine.map(function(r){
+        return '<div class="v25-card" style="margin-bottom:8px"><span class="v25-badge ' + (r.received ? 'done' : 'on') + '">'
+          + (r.received ? '✓ 수신확인 완료' : '제출됨') + '</span>'
+          + '<div class="v25-req-title" style="font-size:14px">' + esc(prettyDate(r.date)) + ' ' + esc(r.time || '') + '</div>'
+          + '<div class="v25-sub">' + esc(r.method || '') + ' · ' + esc(r.by || '') + '</div>'
+          + (r.received ? '<div class="v25-sub">선생님 확인 · ' + esc(r.received.name || '') + '</div>' : '')
+          + '</div>';
+      }).join('') : '<div class="v25-empty">작성한 귀가동의서가 없습니다.</div>';
+    }
+    var al = document.getElementById('parentAdmList');
+    if(al){
+      var ar = admReqsForParent();
+      al.innerHTML = ar.length ? ar.map(function(r){
+        var rr = (r.replies || {})[PARENT.child] || {};
+        var done = Object.keys(rr).filter(function(k){ return rr[k] && rr[k].at; }).length;
+        return '<div class="v25-card" style="margin-bottom:8px"><span class="v25-badge on">입소서류</span>'
+          + '<div class="v25-req-title" style="font-size:14px">' + esc((r.docs || []).length + '종 서류 요청') + '</div>'
+          + '<div class="v25-sub">' + esc(r.year || '') + ' · 제출 ' + done + '/' + (r.docs || []).length + '건</div>'
+          + '<div style="margin-top:8px"><button class="v25-btn primary" type="button" data-pa="' + esc(r.id) + '">서류 제출</button></div></div>';
+      }).join('') : '<div class="v25-empty">요청받은 입소서류가 없습니다.</div>';
+      qa('[data-pa]', al).forEach(function(b){
+        b.addEventListener('click', function(){ open('admReply', { id:b.getAttribute('data-pa') }); });
+      });
+    }
+  }
+  window.__v25ParentRefresh = refreshParent;
+
+  /* ============================================================
+     화면 등록 · 공개 API
+     ============================================================ */
+  var VIEWS = {
+    consent:viewConsent,
+    consentPreview:viewConsentPreview,
+    consentEdit:viewConsentEdit,
+    consentReq:viewConsentReq,
+    consentPreview2:viewConsentPreview2,
+    consentAns:viewConsentAns,
+    consentAnswer:viewConsentAnswer,
+    bus:viewBus,
+    busRun:viewBusRun,
+    busBoard:viewBusBoard,
+    busTeacher:viewBusTeacher,
+    busSet:viewBusSet,
+    busVehicle:viewBusVehicle,
+    busStops:viewBusStops,
+    pickup:viewPickup,
+    pickForm:function(arg){
+      if(arg && arg.mode === 'parent') return viewPickFormParent(arg);
+      return viewPickForm(arg);
+    },
+    pickView:viewPickView,
+    adm:viewAdm,
+    admWait:viewAdmWait,
+    admEnrolled:viewAdmEnrolled,
+    admDocs:viewAdmDocs,
+    admSheet:viewAdmSheet,
+    admReq:viewAdmReq,
+    admReplyView:viewAdmReplyView,
+    admReply:viewAdmReply,
+    check:viewCheck,
+    checkSet:viewCheckSet,
+    checkDocs:viewCheckDocs,
+    checkPreview:viewCheckPreview
+  };
+
+  var KEYMAP = {
+    consent:'consent', consentForm:'consent', apply:'consent',
+    bus:'bus', buscheck:'bus',
+    pickup:'pickup', leave:'pickup',
+    admission:'adm', adm:'adm', admissiondoc:'adm',
+    checklist:'check', check:'check'
+  };
+  function open2(key, arg){
+    var k = String(key || '');
+    var v = KEYMAP[k] || (VIEWS[k] ? k : '');
+    if(!v) return false;
+    if(v === 'pickForm' && arg && arg.mode === 'parent'){ /* 학부모 작성 */ }
+    open(v, arg);
+    return true;
+  }
+
+  window.V25 = {
+    open:open2,
+    forms:function(){ return forms().map(function(f){ return { id:f.id, title:f.title }; }); },
+    requests:reqs,
+    key:K
+  };
+
+  /* ---------- 이어 붙이기: 홈 바로가기 · 검색 · 학부모 화면 ---------- */
+  function bootShortcut(){
+    var host = document.getElementById('v25Shortcut');
+    if(!host) return;
+    qa('[data-v25open]', host).forEach(function(b){
+      if(b.__v25) return;
+      b.__v25 = 1;
+      b.addEventListener('click', function(){ open2(b.getAttribute('data-v25open')); });
+    });
+  }
+  function lateParent(){
+    var tries = 0;
+    (function go(){
+      if(document.getElementById('view-parent')){ mountParent(); return; }
+      if(tries++ < 60) setTimeout(go, 100);
+    })();
+  }
+  if(document.readyState === 'complete'){ bootShortcut(); lateParent(); }
+  else window.addEventListener('load', function(){ bootShortcut(); lateParent(); });
+  /* 화면이 다시 그려져도 학부모 구역은 남는다 — 모드 전환 때 새로 채운다 */
+  document.addEventListener('click', function(e){
+    var t = e.target && e.target.closest ? e.target.closest('[data-view], .mode') : null;
+    if(!t) return;
+    setTimeout(function(){
+      if(document.getElementById('view-parent')) mountParent();
+    }, 320);
+  });
+
 })();
 
 </script>
