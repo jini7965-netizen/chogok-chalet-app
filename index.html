@@ -17017,14 +17017,21 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   }
   var V26_SVG = {};
   /* 기존 홈 도크의 아이콘 그림을 그대로 가져다 쓴다(한그루 그림 복제 아님) */
+  /* 홈 도크의 이름 → 아이콘 키 (도크 버튼은 여는 방식에 따라 data-* 속성이 달라 이름으로 잇는다) */
+  var V26_DOCK_LABEL = {
+    '알림장':'notebook', '사진앨범':'album', '공지사항':'notice', '교육계획안':'eduplan',
+    '식단표':'menu', '투약의뢰서':'med', '아동 출석체크':'attend', '귀가동의서':'pickup',
+    '일지기록':'journal', '보육일지':'daylog', '학부모 상담예약':'consult', '차량 탑승체크':'bus',
+    '식자재 검수일지':'food', '교직원 문서':'docs', '물품대장':'ledger', '통합안전점검표':'safety',
+    '교사출퇴근부':'attstaff', '평가제 참고자료':'evalref'
+  };
   function v26CollectIcons(){
     V26_SVG = {};
     Array.prototype.forEach.call(document.querySelectorAll('#homeDock .dock-item'), function(b){
       var id = b.getAttribute('data-feature'), box = b.querySelector('.dock-ico');
       if(!id){
-        /* 교육계획안은 도크에서 data-eduplan으로 열려 data-feature가 없다 */
-        var lab = (b.querySelector('.dock-label') || {}).textContent || '';
-        if(lab.indexOf('교육계획안') >= 0) id = 'eduplan';
+        var lab = ((b.querySelector('.dock-label') || {}).textContent || '').replace(/\s+/g, ' ').trim();
+        id = V26_DOCK_LABEL[lab] || '';
       }
       if(id && box) V26_SVG[id] = box.innerHTML;
     });
