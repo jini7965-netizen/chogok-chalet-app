@@ -4064,6 +4064,7 @@ body.print-a4.a4-preview #a4Print{display:block!important}
           <span class="eyebrow">학부모님께</span>
           <h1>👨‍👩‍👧 학부모용</h1>
           <p>공지와 이달의 행사, 원 운영안내를 한 곳에 모았습니다. 아이의 하루는 키즈노트로도 전달됩니다.</p>
+          <p style="margin-top:8px;font-size:12.6px;line-height:1.7;color:#8A5A3B;font-weight:700"><b>시험용 화면입니다. 실제 회신은 키즈노트로 받습니다.</b> 신청·동의서·귀가동의서·입소서류·투약의뢰서 작성은 한 기기에서 흐름을 보는 샘플이고, 여기서 쓴 내용은 이 기기에만 남습니다.</p>
         </div>
         <div class="ph-facts">
           <div><span>오늘</span><b id="parentToday">11월 26일 목요일</b></div>
@@ -4079,8 +4080,8 @@ body.print-a4.a4-preview #a4Print{display:block!important}
         </div>
         <div class="card parent-pickup">
           <p style="font-size:13px;line-height:1.78;color:var(--muted)">
-            아이에게 먹일 약이 있으면 등원 전에 투약의뢰서를 써 주세요. 약 종류·용량·횟수·시간을 적고
-            <b>보호자가 손글씨로 직접 서명</b>하면 선생님이 확인합니다. 실제 투약 뒤에는 선생님이 투약보고서를 남깁니다.
+            <b>시험용 화면입니다. 실제 회신은 키즈노트로 받습니다.</b> 아이에게 먹일 약이 있으면 등원 전에 투약의뢰서를 써 주세요. 약 종류·용량·횟수·시간을 적고
+            <b>보호자가 손글씨로 직접 서명</b>합니다. 실제 투약 뒤에는 선생님이 투약보고서를 남깁니다.
           </p>
           <div id="parentMedList" style="margin-top:10px"></div>
           <div style="margin-top:12px"><button class="btn primary" type="button" id="parentMedNew">✍️ 투약의뢰서 작성 (손글씨 서명)</button></div>
@@ -4794,7 +4795,10 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       $('#ckState').textContent = '마지막 저장 · ' + savedAtLabel(state.savedAt);
       if(!silent) toast('점검표를 저장했습니다');
     } else if(!silent){
-      toast('저장에 실패했습니다 (브라우저 저장소 차단)');
+      /* 메모 22-2·33-6 — 저장 실패 원인(용량 초과 / 브라우저 차단)을 구분해 안내 */
+      var code = 'unknown';
+      try{ var stt = window.Store.getStatus(); if(stt && stt.lastError) code = stt.lastError; }catch(e){}
+      toast('저장하지 못했습니다 · ' + (window.Store.errorText ? window.Store.errorText(code) : '잠시 뒤 다시 시도해 주세요'));
     }
   }
   $('#ckSave').addEventListener('click', function(){ saveCheck(false); });
@@ -6680,20 +6684,39 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
               l: lg, n: p[0] || '', m: p[1] || '', loc: p[2] || '', d: p[3] || '',
               q: Number(p[4] || 0) || 0,
               left: (p[5] === undefined || p[5] === '') ? null : Number(p[5]),
-              s: '정상', memo: ''
+              s: '정상', memo: '', checkedAt: '', disposed: null
             });
           });
         });
         return out;
       }
       var filter = '전체', q = '', page = 1, PER = 25;
+      /* 메모 33 — 수정·폐기·폐기 항목 보기 상태 */
+      var editingId = null, newPhoto = '', keepPhoto = '', photoCleared = false, showDisposed = false;
       function load(){
         var v = store.get(KEY, null);
         if(!Array.isArray(v)){ var seed = parseSeed(); store.set(KEY, seed); return seed; }
         return v;
       }
-      function qtyOf(x){ return (x.left !== null && x.left !== undefined) ? x.left : (x.q || 0); }
+      function leftOf(x){ return (x.left !== null && x.left !== undefined) ? x.left : (x.q || 0); }
+      function qtyOf(x){ return leftOf(x); }
       window.__LEDGER_ITEMS = function(){ return load(); }; /*docs-patch*/
+      /* 메모 33-6 — 교직원 문서 탭의 물품대장 캐시를 저장할 때마다 비운다 */
+      function bustLedgerCache(){
+        try{ if(typeof window.__LEDGER_INVALIDATE === 'function') window.__LEDGER_INVALIDATE(); }catch(e){}
+      }
+      function saveAll(all){
+        var ok = store.set(KEY, all);
+        if(ok) bustLedgerCache();
+        return ok;
+      }
+      /* 메모 33-6 — v15 저장 실패 원인(용량 초과 / 브라우저 차단) 구분 안내 */
+      function saveFailToast(){
+        var code = 'unknown';
+        try{ var stt = window.Store && window.Store.getStatus ? window.Store.getStatus() : null; if(stt && stt.lastError) code = stt.lastError; }catch(e){}
+        var msg = (window.Store && window.Store.errorText) ? window.Store.errorText(code) : '잠시 뒤 다시 시도해 주세요.';
+        toast('저장하지 못했습니다 · ' + msg);
+      }
       function fmtDate(s){ return String(s || '').replace(/-/g, '.'); }
       /* v16 — 검색 도우미
          품명·분류·보관 위치·규격(모델)·비고·상태·취득일을 한 덩어리로 만들어 찾는다.
@@ -6706,7 +6729,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         return t ? t.split(' ') : [];
       }
       function searchHay(x){
-        return searchNorm([x.n, x.l, x.loc, x.m, x.memo, x.s, x.d, fmtDate(x.d), KW.dateVariants(x.d)].join(' '));
+        return searchNorm([x.n, x.l, x.loc, x.m, x.memo, x.s, x.d, fmtDate(x.d), x.checkedAt, KW.dateVariants(x.d)].join(' '));
       }
       function searchHit(x, toks){
         if(!toks.length) return true;
@@ -6753,8 +6776,10 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
           + '<dl>'
           +   '<div><dt>분류</dt><dd>'+esc(it.l)+'</dd></div>'
           +   '<div><dt>보관 위치</dt><dd>'+esc(it.loc || '미기재')+'</dd></div>'
-          +   '<div><dt>수량</dt><dd>'+(qtyOf(it) ? qtyOf(it)+'개' : '—')+'</dd></div>'
+          +   '<div><dt>수량</dt><dd>'+leftOf(it)+'개'+(it.q !== leftOf(it) ? ' (구입 '+it.q+'개)' : '')+'</dd></div>'
           +   '<div><dt>취득일</dt><dd>'+esc(fmtDate(it.d))+'</dd></div>'
+          +   (it.checkedAt ? '<div><dt>최근 점검일</dt><dd>'+esc(fmtDate(it.checkedAt))+'</dd></div>' : '')
+          +   (it.disposed ? '<div><dt>폐기일</dt><dd>'+esc(fmtDate(it.disposed.date))+'</dd></div><div><dt>폐기 사유</dt><dd>'+esc(it.disposed.reason || '—')+'</dd></div>' : '')
           + '</dl>'
           + '<button type="button" class="btn ghost lg-lb-close">닫기</button>';
         $('.lg-lb-close', el).addEventListener('click', closePhoto);
@@ -6775,39 +6800,44 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
           +   '</div>'
           +   '<button class="btn primary" type="button" id="lgNew">＋ 새 물품 등록</button>'
           +   '<button class="btn ghost" type="button" id="lgCsv">⬇ CSV 내보내기</button>'
+          +   '<button class="btn ghost" type="button" id="lgDisposed" aria-pressed="false">🗂 폐기 항목 보기</button>'
           + '</div>'
           + '<div id="lgFormWrap" style="display:none;margin-top:12px">'
+          +   '<div class="subtitle" style="margin:0 0 8px"><span id="lgFormTitle">새 물품 등록</span><span>사진은 긴 변 720px로 줄여 저장</span></div>'
           +   '<div class="form-grid">'
           +     '<div class="field"><label for="lgName">품명</label><input id="lgName" type="text" placeholder="예: 공기청정기" autocomplete="off"></div>'
           +     '<div class="field"><label for="lgCat">분류</label><select id="lgCat">'+LEDGERS.map(function(l){ return '<option>'+l+'</option>'; }).join('')+'</select></div>'
           +     '<div class="field"><label for="lgModel">모델 · 규격</label><input id="lgModel" type="text" placeholder="예: 40평형" autocomplete="off"></div>'
-          +     '<div class="field"><label for="lgQty">수량</label><input id="lgQty" type="number" min="0" step="1" value="1" inputmode="numeric"></div>'
+          +     '<div class="field"><label for="lgQty">구입 수량</label><input id="lgQty" type="number" min="0" step="1" value="1" inputmode="numeric"><span class="hint" style="font-size:10.5px;font-weight:600">0도 그대로 저장됩니다</span></div>'
+          +     '<div class="field"><label for="lgLeft">남은 수량</label><input id="lgLeft" type="number" min="0" step="1" value="1" inputmode="numeric"><span class="hint" style="font-size:10.5px;font-weight:600">비우면 구입 수량과 같게 저장</span></div>'
           +     '<div class="field"><label for="lgGot">취득 · 구입일</label><input id="lgGot" type="date" value="'+todayK()+'"></div>'
           +     '<div class="field"><label for="lgLoc">보관 위치</label><input id="lgLoc" type="text" list="lgLocList" placeholder="예: 원무실 비품창고" autocomplete="off"><datalist id="lgLocList"></datalist></div>'
           +     '<div class="field"><label for="lgState">상태</label><select id="lgState">'+STATES.map(function(s){ return '<option>'+s+'</option>'; }).join('')+'</select></div>'
           +     '<div class="field"><label for="lgMemo">비고</label><input id="lgMemo" type="text" placeholder="예: 연 2회 필터 교체" autocomplete="off"></div>'
-          +     '<div class="field" style="grid-column:1/-1"><label for="lgPhoto">물품 사진</label><div class="lg-photo-field"><span class="lg-prev" id="lgPrev">사진 없음</span><input id="lgPhoto" type="file" accept="image/*"></div></div>'
+          +     '<div class="field" style="grid-column:1/-1"><label for="lgPhoto">물품 사진</label><div class="lg-photo-field"><span class="lg-prev" id="lgPhotoPrev">사진 없음</span><input id="lgPhoto" type="file" accept="image/*"><button class="btn ghost" type="button" id="lgPhotoDel" style="display:none">사진 지우기</button></div></div>'
           +   '</div>'
           +   '<div class="f-actions"><button class="btn primary" type="button" id="lgAdd">대장에 추가</button><button class="btn ghost" type="button" id="lgCancel">취소</button></div>'
           + '</div>'
           + '<div class="subtitle"><span>물품 목록</span><span id="lgCount">0종</span></div>'
-          + '<div class="scroll-x" id="lgTableWrap"><table class="lg-table"><thead><tr><th class="col-photo">사진</th><th>품명 · 모델</th><th>분류</th><th class="qty" style="text-align:right">수량</th><th>취득일</th><th>보관 위치</th><th>상태</th><th></th></tr></thead><tbody id="lgRows"></tbody></table></div>'
+          + '<div class="scroll-x" id="lgTableWrap"><table class="lg-table"><thead><tr><th class="col-photo">사진</th><th>품명 · 모델</th><th>분류</th><th class="qty" style="text-align:right">남은 수량</th><th>취득일 · 점검</th><th>보관 위치</th><th>상태</th><th></th></tr></thead><tbody id="lgRows"></tbody></table></div>'
           + '<div id="lgEmpty" class="kw-empty" hidden></div>'
           + '<div class="lg-pager"><button class="btn ghost" type="button" id="lgPrev">← 이전</button><span id="lgPage">1 / 1</span><button class="btn ghost" type="button" id="lgNext">다음 →</button></div>'
-          + '<div class="modal-note">공개용 샘플 목록입니다. 비품·교재교구 각 1~2건과 샘플 사진 1장을 담았습니다. 여기서 추가·상태 변경·삭제한 내용은 이 브라우저에 자동 저장되고, 한그루 원본은 바뀌지 않습니다.</div>',
+          + '<div class="modal-note" id="lgNote">공개용 샘플 목록입니다. 비품·교재교구 각 1~2건과 샘플 사진 1장을 담았습니다. 여기서 추가·수정·폐기·상태 변경한 내용은 이 브라우저에 자동 저장되고, 한그루 원본은 바뀌지 않습니다.</div>',
         after:function(root){
           $('#lgLocList', root).innerHTML = CLASSES.map(classLabel)
             .concat(['교무실','주방 안쪽 자료실','원무실','비품창고','급식실','운동장 · 놀이터','차량'])
             .map(function(v){ return '<option value="'+esc(v)+'">'; }).join('');
 
           var newPhoto = '';
-          $('#lgPhoto', root).addEventListener('change', function(){
-            var f = this.files && this.files[0];
-            var prev = $('#lgPrev', root);
-            if(!f){
-              newPhoto = ''; prev.classList.remove('has'); prev.textContent = '사진 없음'; return;
-            }
-            if(!/^image\//.test(f.type)){ toast('이미지 파일만 넣을 수 있습니다'); this.value = ''; return; }
+          function setPreview(src, emptyText){
+            var prev = $('#lgPhotoPrev', root);
+            if(!prev) return;
+            if(src){ var np = safeUrl(src); prev.innerHTML = np ? '<img src="'+esc(np)+'" alt="선택한 물품 사진 미리보기">' : urlBadHtml('사진 주소 차단'); prev.classList.add('has'); }
+            else { prev.textContent = emptyText || '사진 없음'; prev.classList.remove('has'); }
+          }
+          function readPhoto(f){
+            if(!f){ return; }
+            if(!/^image\//.test(f.type)){ toast('이미지 파일만 넣을 수 있습니다'); return; }
             var rd = new FileReader();
             rd.onload = function(){
               var img = new Image();
@@ -6817,32 +6847,89 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
                 var cv = document.createElement('canvas'); cv.width = w; cv.height = h;
                 cv.getContext('2d').drawImage(img, 0, 0, w, h);
                 newPhoto = cv.toDataURL('image/jpeg', 0.8);
-                var np = safeUrl(newPhoto);
-                prev.innerHTML = np ? '<img src="'+esc(np)+'" alt="선택한 물품 사진 미리보기">' : urlBadHtml('사진 주소 차단');
-                prev.classList.add('has');
+                photoCleared = false;
+                $('#lgPhotoDel', root).style.display = '';
+                setPreview(newPhoto);
               };
               img.onerror = function(){ toast('이미지를 읽지 못했습니다'); };
               img.src = rd.result;
             };
             rd.readAsDataURL(f);
+          }
+          $('#lgPhoto', root).addEventListener('change', function(){
+            var f = this.files && this.files[0];
+            if(!f){ return; }
+            readPhoto(f);
           });
+          $('#lgPhotoDel', root).addEventListener('click', function(){
+            newPhoto = ''; photoCleared = true;
+            $('#lgPhoto', root).value = '';
+            setPreview('', '사진 없음');
+            this.style.display = 'none';
+          });
+
+          function resetForm(){
+            editingId = null; newPhoto = ''; keepPhoto = ''; photoCleared = false;
+            ['lgName','lgModel','lgLoc','lgMemo'].forEach(function(id){ $('#'+id, root).value = ''; });
+            $('#lgPhoto', root).value = '';
+            $('#lgPhotoDel', root).style.display = 'none';
+            setPreview('', '사진 없음');
+            $('#lgQty', root).value = '1';
+            $('#lgLeft', root).value = '1';
+            $('#lgState', root).value = STATES[0];
+            $('#lgGot', root).value = todayK();
+            $('#lgFormTitle', root).textContent = '새 물품 등록';
+            $('#lgAdd', root).textContent = '대장에 추가';
+          }
+          function openEdit(it){
+            editingId = it.id; newPhoto = ''; photoCleared = false;
+            keepPhoto = photoOf(it) || '';
+            $('#lgName', root).value = it.n || '';
+            $('#lgCat', root).value = it.l || LEDGERS[0];
+            $('#lgModel', root).value = it.m || '';
+            $('#lgQty', root).value = String(it.q || 0);
+            $('#lgLeft', root).value = String(leftOf(it));
+            $('#lgGot', root).value = it.d || todayK();
+            $('#lgLoc', root).value = it.loc || '';
+            $('#lgState', root).value = it.s || STATES[0];
+            $('#lgMemo', root).value = it.memo || '';
+            $('#lgPhoto', root).value = '';
+            $('#lgPhotoDel', root).style.display = keepPhoto ? '' : 'none';
+            setPreview(keepPhoto, '사진 없음');
+            $('#lgFormTitle', root).textContent = '물품 수정';
+            $('#lgAdd', root).textContent = '수정 저장';
+            var w = $('#lgFormWrap', root);
+            w.style.display = 'block';
+            try{ w.scrollIntoView({ block:'nearest' }); }catch(e){}
+            $('#lgName', root).focus();
+          }
+          function numOr0(v){
+            var s = String(v == null ? '' : v).trim();
+            if(s === '') return 0;
+            var n = Number(s);
+            if(!isFinite(n) || n < 0) return 0;
+            return Math.round(n);
+          }
 
           function paint(){
             var all = load();
+            var active = all.filter(function(x){ return !x.disposed; });
+            var gone = all.filter(function(x){ return !!x.disposed; });
+            var base = showDisposed ? gone : active;
             var toks = searchToks(q), searching = toks.length > 0;
-            var totalQty = all.reduce(function(a,x){ return a + qtyOf(x); }, 0);
-            var need = all.filter(function(x){ return x.s === '점검필요'; }).length;
-            var out = all.filter(function(x){ return x.s === '폐기예정'; }).length;
-            var withPhoto = all.filter(function(x){ return !!photoOf(x); }).length;
-            $('#lgSum', root).innerHTML = '<span class="s">품목<b>'+all.length+'종</b></span>'
-              + '<span class="s">전체 수량<b>'+totalQty+'개</b></span>'
+            var totalQty = active.reduce(function(a,x){ return a + leftOf(x); }, 0);
+            var need = active.filter(function(x){ return x.s === '점검필요'; }).length;
+            var out = active.filter(function(x){ return x.s === '폐기예정'; }).length;
+            var withPhoto = active.filter(function(x){ return !!photoOf(x); }).length;
+            $('#lgSum', root).innerHTML = '<span class="s">품목<b>'+active.length+'종</b></span>'
+              + '<span class="s">남은 수량<b>'+totalQty+'개</b></span>'
               + '<span class="s">사진<b>'+withPhoto+'장</b></span>'
               + '<span class="s">점검필요<b>'+need+'건</b></span>'
-              + '<span class="s">폐기예정<b>'+out+'건</b></span>';
+              + '<span class="s">폐기<b>'+gone.length+'건</b></span>';
 
             var tabs = ['전체'].concat(LEDGERS);
             $('#lgTabs', root).innerHTML = tabs.map(function(t){
-              var n = all.filter(function(x){
+              var n = base.filter(function(x){
                 if(t !== '전체' && x.l !== t) return false;
                 return searchHit(x, toks);
               }).length;
@@ -6855,7 +6942,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
               });
             });
 
-            var list = all.filter(function(x){
+            var list = base.filter(function(x){
               if(filter !== '전체' && x.l !== filter) return false;
               return searchHit(x, toks);
             });
@@ -6868,22 +6955,35 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
             $('#lgPage', root).textContent = page + ' / ' + pages;
             $('#lgPrev', root).disabled = (page <= 1);
             $('#lgNext', root).disabled = (page >= pages);
+            var noteEl = $('#lgNote', root);
+            if(noteEl) noteEl.innerHTML = showDisposed
+              ? '폐기 처리한 물품입니다. 기본 목록에서는 숨겨지고, 여기서만 확인·완전 삭제할 수 있습니다.'
+              : '공개용 샘플 목록입니다. 비품·교재교구 각 1~2건과 샘플 사진 1장을 담았습니다. 여기서 추가·수정·폐기·상태 변경한 내용은 이 브라우저에 자동 저장되고, 한그루 원본은 바뀌지 않습니다.';
 
             var rowsHtml = slice.length ? slice.map(function(x){
               var ph = safeUrl(photoOf(x));
+              var left = leftOf(x);
               return '<tr'+(x.s === '점검필요' ? ' class="is-check"' : '')+'>'
                 + '<td class="col-photo">'+(ph
                     ? '<button type="button" class="lg-thumb" data-photo="'+esc(x.id)+'" aria-label="'+esc(x.n)+' 사진 크게 보기"><img src="'+esc(ph)+'" alt="" loading="lazy"></button>'
                     : (photoOf(x) ? urlBadHtml('사진 주소 차단') : '<span class="lg-nophoto" aria-label="사진 없음">없음</span>'))+'</td>'
-                + '<td class="nm"><b>'+esc(x.n)+'</b>'+(x.m ? '<span>'+esc(x.m)+'</span>' : '')+(x.memo ? '<span class="lg-memo">'+esc(x.memo)+'</span>' : '')+'</td>'
+                + '<td class="nm"><b>'+esc(x.n)+'</b>'+(x.m ? '<span>'+esc(x.m)+'</span>' : '')+(x.memo ? '<span class="lg-memo">'+esc(x.memo)+'</span>' : '')
+                +   (x.disposed ? '<span class="lg-memo">폐기 '+esc(fmtDate(x.disposed.date))+(x.disposed.reason ? ' · '+esc(x.disposed.reason) : '')+'</span>' : '')+'</td>'
                 + '<td><span class="badge'+(x.l === '비품' ? '' : (x.l === '교재교구' ? ' navy' : (x.l === '소모품' ? ' terra' : ' gray')))+'">'+esc(x.l)+'</span></td>'
-                + '<td class="qty"><b>'+(qtyOf(x) || '—')+'</b>'+(qtyOf(x) ? '<span>개</span>' : '')+'</td>'
-                + '<td class="date">'+esc(fmtDate(x.d))+'</td>'
+                + '<td class="qty"><b>'+left+'</b><span>개'+(x.q !== left ? ' · 구입 '+x.q : '')+'</span></td>'
+                + '<td class="date">'+esc(fmtDate(x.d))+(x.checkedAt ? '<span style="display:block;font-size:10.2px;color:#8A8375;font-weight:700">점검 '+esc(fmtDate(x.checkedAt))+'</span>' : '')+'</td>'
                 + '<td class="loc">'+esc(x.loc || '—')+'</td>'
-                + '<td><select data-id="'+esc(x.id)+'" data-v="'+esc(x.s)+'"  aria-label="'+esc(x.n)+' 상태">'
-                +   STATES.map(function(s){ return '<option'+(s === x.s ? ' selected' : '')+'>'+s+'</option>'; }).join('')
-                + '</select></td>'
-                + '<td class="del"><button class="link-btn" type="button" data-del="'+esc(x.id)+'">삭제</button></td>'
+                + '<td>'+(x.disposed
+                    ? '<span class="badge gray">폐기</span>'
+                    : '<select data-id="'+esc(x.id)+'" data-v="'+esc(x.s)+'"  aria-label="'+esc(x.n)+' 상태">'
+                      +   STATES.map(function(s){ return '<option'+(s === x.s ? ' selected' : '')+'>'+s+'</option>'; }).join('')
+                      + '</select>')+'</td>'
+                + '<td class="del">'
+                +   (x.disposed
+                    ? '<button class="link-btn" type="button" data-purge="'+esc(x.id)+'">완전 삭제</button>'
+                    : '<button class="link-btn" type="button" data-edit="'+esc(x.id)+'">수정</button>'
+                      + '<button class="link-btn" type="button" data-dispose="'+esc(x.id)+'" style="margin-left:6px;color:#B4693A">폐기</button>')
+                + '</td>'
                 + '</tr>';
             }).join('') : '';
 
@@ -6893,14 +6993,16 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
             var emptyEl = $('#lgEmpty', root);
             if(emptyEl){
               emptyEl.hidden = !!slice.length;
-              emptyEl.innerHTML = slice.length ? '' : (searching
+              emptyEl.innerHTML = slice.length ? '' : (showDisposed
+                  ? '폐기 처리한 물품이 없습니다.'
+                  : (searching
                   ? '<span class="kw-empty-msg">‘<b>'+esc(searchNorm(q))+'</b>’ 검색 결과가 없어요.</span>'
                     + '<span class="kw-empty-sub">다른 낱말로 찾거나 검색을 지워 보세요.</span>'
                     + '<button type="button" class="btn ghost kw-empty-reset" id="lgReset">검색 초기화</button>'
                   : (filter !== '전체'
                       ? '이 분류에 등록된 물품이 없습니다.'
                         + '<button type="button" class="btn ghost kw-empty-reset" id="lgReset">전체 보기</button>'
-                      : '등록된 물품이 없습니다.<br>‘새 물품 등록’으로 추가해 보세요.'));
+                      : '등록된 물품이 없습니다.<br>‘새 물품 등록’으로 추가해 보세요.')));
             }
 
             var resetBtn = $('#lgReset', root);
@@ -6910,21 +7012,46 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
             $$('#lgRows select[data-id]', root).forEach(function(sel){
               sel.addEventListener('change', function(){
                 var v = sel.value, all2 = load(), hit = null;
-                all2.forEach(function(x){ if(x.id === sel.dataset.id){ x.s = v; hit = x; } });
-                if(store.set(KEY, all2)){ paint(); toast((hit ? hit.n : '물품') + ' 상태를 ' + v + '(으)로 저장했습니다'); }
-                else toast('저장에 실패했습니다 (브라우저 저장소 차단)');
+                all2.forEach(function(x){ if(x.id === sel.dataset.id){ x.s = v; x.checkedAt = todayK(); hit = x; } });
+                if(saveAll(all2)){ paint(); toast((hit ? hit.n : '물품') + ' 상태를 ' + v + '(으)로 저장했습니다 · 점검일 ' + todayK()); }
+                else saveFailToast();
               });
             });
             $$('#lgRows [data-photo]', root).forEach(function(b){
               b.addEventListener('click', function(){ openPhoto(b.dataset.photo); });
             });
-            $$('#lgRows [data-del]', root).forEach(function(b){
+            $$('#lgRows [data-edit]', root).forEach(function(b){
               b.addEventListener('click', function(){
-                var it = load().filter(function(x){ return x.id === b.dataset.del; })[0];
+                var it = load().filter(function(x){ return x.id === b.dataset.edit; })[0];
+                if(it) openEdit(it);
+              });
+            });
+            /* 메모 33-4 — 삭제 대신 폐기 처리(폐기일·사유). 완전 삭제는 폐기 항목에서만 */
+            $$('#lgRows [data-dispose]', root).forEach(function(b){
+              b.addEventListener('click', function(){
+                var it = load().filter(function(x){ return x.id === b.dataset.dispose; })[0];
                 if(!it) return;
-                if(!window.confirm('이 물품을 대장에서 삭제할까요? 되돌릴 수 없습니다.\n\n' + it.n + ' · ' + it.l + ' · ' + (it.loc || '보관 위치 미기재'))) return;
-                if(store.set(KEY, load().filter(function(x){ return x.id !== it.id; }))){ paint(); toast('「' + it.n + '」을(를) 대장에서 삭제했습니다'); }
-                else toast('저장에 실패했습니다 (브라우저 저장소 차단)');
+                var dd = window.prompt('폐기일을 적어 주세요 (YYYY-MM-DD)', todayK());
+                if(dd == null) return;
+                var reason = window.prompt('폐기 사유를 적어 주세요', '');
+                if(reason == null) return;
+                var all2 = load();
+                all2.forEach(function(x){
+                  if(x.id !== it.id) return;
+                  x.disposed = { date: (String(dd).trim() || todayK()), reason: String(reason).trim(), at: todayK() };
+                  x.checkedAt = x.checkedAt || todayK();
+                });
+                if(saveAll(all2)){ paint(); toast('「' + it.n + '」을(를) 폐기 처리했습니다 · 기본 목록에서 숨김'); }
+                else saveFailToast();
+              });
+            });
+            $$('#lgRows [data-purge]', root).forEach(function(b){
+              b.addEventListener('click', function(){
+                var it = load().filter(function(x){ return x.id === b.dataset.purge; })[0];
+                if(!it) return;
+                if(!window.confirm('폐기 처리한 이 물품을 대장에서 완전히 지울까요? 되돌릴 수 없습니다.\n\n' + it.n + ' · ' + it.l + ' · 폐기 ' + fmtDate(it.disposed && it.disposed.date))) return;
+                if(saveAll(load().filter(function(x){ return x.id !== it.id; }))){ paint(); toast('「' + it.n + '」을(를) 대장에서 완전히 지웠습니다'); }
+                else saveFailToast();
               });
             });
           }
@@ -6966,43 +7093,84 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
           });
           $('#lgPrev', root).addEventListener('click', function(){ if(page > 1){ page--; paint(); } });
           $('#lgNext', root).addEventListener('click', function(){ page++; paint(); });
+          $('#lgDisposed', root).addEventListener('click', function(){
+            showDisposed = !showDisposed;
+            this.setAttribute('aria-pressed', showDisposed ? 'true' : 'false');
+            page = 1; paint();
+          });
           $('#lgNew', root).addEventListener('click', function(){
             var w = $('#lgFormWrap', root);
             var open = (w.style.display === 'none' || !w.style.display);
+            if(open && editingId) resetForm();
             w.style.display = open ? 'block' : 'none';
             if(open) $('#lgName', root).focus();
           });
-          $('#lgCancel', root).addEventListener('click', function(){ $('#lgFormWrap', root).style.display = 'none'; });
+          $('#lgCancel', root).addEventListener('click', function(){
+            $('#lgFormWrap', root).style.display = 'none';
+            resetForm();
+          });
           $('#lgAdd', root).addEventListener('click', function(){
             var name = $('#lgName', root).value.trim();
             if(!name){ toast('품명을 입력해 주세요'); $('#lgName', root).focus(); return; }
-            var qty = Number($('#lgQty', root).value);
-            if(!qty || qty < 0) qty = 1;
+            /* 메모 33-3 — 구입 수량과 남은 수량을 따로, 0도 그대로 */
+            var qNum = numOr0($('#lgQty', root).value);
+            var leftRaw = String($('#lgLeft', root).value == null ? '' : $('#lgLeft', root).value).trim();
+            var leftNum = leftRaw === '' ? qNum : numOr0(leftRaw);
+            function photoValue(old){
+              if(newPhoto) return newPhoto;
+              if(photoCleared) return '';
+              return old || '';
+            }
+            var all = load();
+            if(editingId){
+              var it = null;
+              all.forEach(function(x){ if(x.id === editingId) it = x; });
+              if(!it){ toast('수정할 물품을 찾지 못했습니다'); resetForm(); return; }
+              it.l = $('#lgCat', root).value; it.n = name; it.m = $('#lgModel', root).value.trim();
+              it.loc = $('#lgLoc', root).value.trim(); it.d = $('#lgGot', root).value || todayK();
+              it.q = qNum; it.left = leftNum; it.s = $('#lgState', root).value;
+              it.memo = $('#lgMemo', root).value.trim();
+              it.p = photoValue(it.p || photoOf(it));
+              it.updatedAt = todayK();
+              if(!saveAll(all)){ saveFailToast(); return; }
+              filter = '전체'; q = ''; page = 1;
+              $('#lgSearch', root).value = '';
+              syncClear();
+              $('#lgFormWrap', root).style.display = 'none';
+              resetForm();
+              paint();
+              toast('「' + name + '」 물품 정보를 수정했습니다');
+              return;
+            }
             var item = {
               id: uid('lg'), l: $('#lgCat', root).value, n: name, m: $('#lgModel', root).value.trim(),
               loc: $('#lgLoc', root).value.trim(), d: $('#lgGot', root).value || todayK(),
-              q: Math.round(qty), left: null, s: $('#lgState', root).value, memo: $('#lgMemo', root).value.trim(),
-              p: newPhoto
+              q: qNum, left: leftNum, s: $('#lgState', root).value, memo: $('#lgMemo', root).value.trim(),
+              p: photoValue(''), checkedAt: '', disposed: null
             };
-            var all = load(); all.unshift(item);
-            if(!store.set(KEY, all)){ toast('저장에 실패했습니다 (브라우저 저장소 차단)'); return; }
+            all.unshift(item);
+            if(!saveAll(all)){ saveFailToast(); return; }
             filter = '전체'; q = ''; page = 1;
             $('#lgSearch', root).value = '';
             syncClear();
-            ['lgName','lgModel','lgLoc','lgMemo'].forEach(function(id){ $('#'+id, root).value = ''; });
-            $('#lgPhoto', root).value = '';
-            newPhoto = '';
-            var pv = $('#lgPrev', root); pv.classList.remove('has'); pv.textContent = '사진 없음';
-            $('#lgQty', root).value = '1';
             $('#lgFormWrap', root).style.display = 'none';
+            resetForm();
             paint();
             toast(name + ' 물품을 대장에 추가했습니다');
           });
+          /* 메모 33-5 — CSV 수식 실행 방지: =, +, -, @ 로 시작하는 셀은 앞에 ' */
+          function csvCell(v){
+            var s = String(v == null ? '' : v);
+            if(/^[=+\-@]/.test(s)) s = "'" + s;
+            return '"' + s.replace(/"/g, '""') + '"';
+          }
           $('#lgCsv', root).addEventListener('click', function(){
-            var rows = [['분류','품명','모델·규격','수량','취득일','보관 위치','상태','비고']];
-            load().forEach(function(x){ rows.push([x.l, x.n, x.m, qtyOf(x), x.d, x.loc, x.s, x.memo]); });
+            var rows = [['분류','품명','모델·규격','구입 수량','남은 수량','취득일','보관 위치','상태','최근 점검일','폐기일','폐기 사유','비고']];
+            load().forEach(function(x){
+              rows.push([x.l, x.n, x.m, x.q || 0, leftOf(x), x.d, x.loc, x.disposed ? '폐기' : x.s, x.checkedAt || '', (x.disposed && x.disposed.date) || '', (x.disposed && x.disposed.reason) || '', x.memo]);
+            });
             var csv = '\ufeff' + rows.map(function(r){
-              return r.map(function(v){ return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }).join(','); }).join('\r\n');
+              return r.map(csvCell).join(','); }).join('\r\n');
             var a = document.createElement('a');
             a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8'}));
             a.download = '초곡샬레_물품대장.csv';
@@ -11469,6 +11637,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
 
   /* 물품대장 패널 */
   var ledgerCache = null;
+  /* 메모 33-6 — 물품대장 모달에서 저장할 때마다 이 캐시를 비운다 */
+  window.__LEDGER_INVALIDATE = function(){ ledgerCache = null; };
   function ledgerItems(){
     if(ledgerCache && ledgerCache.length) return ledgerCache;
     if(typeof window.__LEDGER_ITEMS !== 'function' && typeof window.__seedLedger === 'function'){
@@ -11482,9 +11652,12 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     return [];
   }
   function renderLedgerPane(){
-    var items = ledgerItems();
+    var allItems = ledgerItems();
+    /* 메모 33-4 — 폐기 처리한 물품은 기본 목록에서 숨긴다 */
+    var items = allItems.filter(function(x){ return !x.disposed; });
+    var nGone = allItems.length - items.length;
     var nPhoto = 0, nNoPhoto = 0;
-    items.forEach(function(x){ var src = (window.LEDGER_PHOTOS||{})[x.id]; if(src) nPhoto++; else nNoPhoto++; });
+    items.forEach(function(x){ var src = x.p || (window.LEDGER_PHOTOS||{})[x.id]; if(src) nPhoto++; else nNoPhoto++; });
     var byL = {};
     items.forEach(function(x){ byL[x.l] = (byL[x.l]||0)+1; });
     var rows = items.slice(0,14).map(function(x,i){
@@ -11495,9 +11668,11 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       + '<div><b>'+items.length+'</b><span>물품</span></div>'
       + '<div><b>'+nPhoto+'</b><span>사진</span></div>'
       + (nNoPhoto? '<div><b>'+nNoPhoto+'</b><span>사진 미등록</span></div>' : '')
+      + (nGone? '<div><b>'+nGone+'</b><span>폐기</span></div>' : '')
       + Object.keys(byL).map(function(k){ return '<div><b>'+byL[k]+'</b><span>'+esc(k)+'</span></div>'; }).join('')
       + '</div>'
-      + '<div class="docs-hint" style="margin-bottom:10px">비품대장과 교재교구대장 샘플을 합친 <b>'+items.length+'건</b>입니다. 사진 칸을 누르면 크게 보이고, 추가·상태 변경은 이 브라우저에 저장됩니다. A4 인쇄를 누르면 대장 전체가 공문서 양식으로 출력됩니다.</div>'
+      + '<div class="docs-hint" style="margin-bottom:10px">비품대장과 교재교구대장 샘플을 합친 <b>'+items.length+'건</b>입니다. 사진 칸을 누르면 크게 보이고, 추가·수정·폐기·상태 변경은 이 브라우저에 저장됩니다. A4 인쇄를 누르면 대장 전체가 공문서 양식으로 출력됩니다.'
+      + (nGone? ' 폐기 처리한 <b>'+nGone+'건</b>은 기본 목록에서 뺐습니다([물품대장 화면 열기] → 폐기 항목 보기).' : '') + '</div>'
       + '<div class="arch-scroll"><table class="ops-table"><thead><tr><th>연번</th><th>대장</th><th>품명</th><th>모델·규격</th><th>보관 장소</th><th>취득일</th><th class="num">수량</th><th>상태</th></tr></thead><tbody>'
       + rows + '</tbody></table></div>'
       + (items.length>14? '<div class="docs-hint" style="margin-top:8px">… 외 '+(items.length-14)+'건은 [물품대장 화면 열기]에서 검색·사진과 함께 보실 수 있습니다.</div>' : '');
@@ -13345,6 +13520,12 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
            학부모 회신(작성·파일첨부·제출) 확인 (chogok.v25.adm.v1)
    ㊵ v25 — 통합 점검표: 점검표 설정 5종 ON/OFF, 원 공통·반 기준 점검표, A4 서류 미리보기,
            점검하기는 기존 일일 안전점검 화면으로 이어짐 (chogok.v25.check.v1)
+   ㊶ v25 보완 — 메모 32: 학부모 회신 화면(신청·동의서·귀가동의서·입소서류·투약의뢰서)과 입소 안내 링크에
+           「시험용 화면입니다 · 실제 회신은 키즈노트로 받습니다」 표시. 앱 안에서 회신이 원으로
+           돌아오는 것처럼 보이는 문구를 지우고, 실제 회신은 키즈노트로 받는 것으로 정리
+   ㊷ v25 보완 — 메모 33: 물품대장 #lgPrev 중복 해결(사진 미리보기 #lgPhotoPrev), 행마다 수정,
+           구입·남은 수량 분리(0 허용), 폐기 처리(폐기일·사유)·기본 목록 숨김·폐기 항목에서 완전 삭제,
+           최근 점검일 기록, CSV 수식 방지, ledgerCache 비움, 저장 실패 원인 구분 안내
    ============================================================ */
 (function(){
   'use strict';
@@ -17674,7 +17855,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     medRepEdit = false;
     sheet('v24MedOverlay', medMode === 'parent' ? '투약의뢰서' : '투약의뢰서 · 투약보고서', '💊', '');
     medPaint();
-    openSheet('v24MedOverlay', medMode === 'parent' ? '보호자가 손글씨로 서명해 제출합니다' : '보호자 의뢰서 확인과 교사 투약보고서 작성');
+    openSheet('v24MedOverlay', medMode === 'parent' ? '시험용 화면입니다 · 실제 회신은 키즈노트로 받습니다' : '보호자 의뢰서 확인과 교사 투약보고서 작성');
     var b = bodyOf('v24MedOverlay');
     if(b && !b.getAttribute('data-bound')){
       b.setAttribute('data-bound', '1');
@@ -17699,6 +17880,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
                 + '<p>' + esc(r.date || '') + ' · ' + esc(r.time || '-') + ' · 보호자 ' + esc(r.parent || '-') + '</p></button>';
             }).join('') + '</div>'
           : '<div class="alb-empty">' + (medMode === 'parent' ? '아직 쓴 투약의뢰서가 없어요.<br><b>＋ 투약의뢰서 작성</b>으로 손글씨 서명을 해 주세요.' : '아직 받은 투약의뢰서가 없어요.<br><b>＋ 투약의뢰서 작성</b>으로 보호자 서명을 받아 두세요.') + '</div>')
+      + (medMode === 'parent' ? '<div class="v24-note" data-test-only="1"><b>시험용 화면입니다. 실제 회신은 키즈노트로 받습니다.</b> 여기서 쓴 의뢰서는 이 기기에만 저장됩니다.</div>' : '')
       + '<div class="v24-note">보호자의 손글씨 서명이 있는 의뢰서만 투약합니다. 실제 투약 뒤에는 교사가 <b>투약보고서</b>를 남겨 주세요.</div>';
   }
   function medRowHTML(label, val){
@@ -17759,7 +17941,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var d = medDraft || medBlank();
     var ns = classNames().slice();
     if(d.cls && ns.indexOf(d.cls) < 0) ns.unshift(d.cls);
-    return '<div class="v24-note">투약의뢰서는 <b>보호자가 직접 손글씨로 서명</b>해야 합니다. 약 종류·용량·횟수·시간을 약 봉투와 똑같이 적어 주세요.</div>'
+    return (medMode === 'parent' ? '<div class="v24-note" data-test-only="1"><b>시험용 화면입니다. 실제 회신은 키즈노트로 받습니다.</b> 여기서 저장한 내용은 이 기기에만 남습니다.</div>' : '')
+      + '<div class="v24-note">투약의뢰서는 <b>보호자가 직접 손글씨로 서명</b>해야 합니다. 약 종류·용량·횟수·시간을 약 봉투와 똑같이 적어 주세요.</div>'
       + '<div class="med-2">'
       +   '<label class="med-f"><span>원아 이름</span><input id="medChild" type="text" maxlength="20" value="' + esc(d.child) + '" placeholder="예: 예시 원아 1" autocomplete="off"></label>'
       +   '<label class="med-f"><span>반</span><select id="medCls">' + ns.map(function(n){ return '<option' + (n === d.cls ? ' selected' : '') + '>' + esc(n) + '</option>'; }).join('') + '</select></label>'
@@ -18152,12 +18335,16 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     }catch(e){}
     return { used:used, quota:STORAGE_QUOTA, pct:Math.min(100, Math.round(used / STORAGE_QUOTA * 100)), keys:n };
   }
+  /* 메모 33-6 — 저장공간 표시에 물품대장(물품 사진 포함) 용량을 함께 보여 준다 */
+  function ledgerBytes(){
+    try{ var s = Store.raw('chogok.ledger.v2'); return typeof s === 'string' ? bytesOfText(s) : 0; }catch(e){ return 0; }
+  }
   function storageBar(){
     var u = storageUsage();
     return '<div class="v25-usage" data-store-usage="' + u.used + '">'
       + '<div class="v25-usage-h"><b>저장공간 사용량</b><span>' + fmtBytes(u.used) + ' / 5MB · ' + u.pct + '%</span></div>'
       + '<div class="v25-usage-bar"><i style="width:' + u.pct + '%"></i></div>'
-      + '<div class="v25-usage-n">사진은 긴 변 1280px로 자동 줄여(JPEG) 저장하고, 문서(PDF·HWP)는 파일당 1MB 이하로 올려 주세요.</div>'
+      + '<div class="v25-usage-n">물품대장(물품 사진 포함) <b>' + fmtBytes(ledgerBytes()) + '</b> 포함 · 사진은 긴 변 1280px(물품 720px)로 줄여 저장하고, 문서(PDF·HWP)는 파일당 1MB 이하로 올려 주세요.</div>'
       + '</div>';
   }
 
@@ -18553,7 +18740,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var list = reqs();
     var tab = cTab;
     var h = '';
-    h += '<div class="v25-head-note">추천 서식은 교사가 그 자리에서 안내 문구·질문을 고쳐 보낼 수 있습니다. 보낸 뒤에는 <b>요청 현황</b>에서 제출 인원과 제출률을 확인합니다.</div>';
+    h += '<div class="v25-head-note">추천 서식은 교사가 그 자리에서 안내 문구·질문을 고쳐 보낼 수 있습니다. 학부모 화면은 <b>시험용</b>이라 이 기기에서 제출 흐름만 확인하고, 실제 회신은 <b>키즈노트</b>로 받습니다. 보낸 요청은 <b>요청 현황</b>에서 제출 인원과 제출률로 볼 수 있습니다.</div>';
     h += '<div class="v25-h2"><b>추천 서식 <span class="v25-count">' + forms().length + '</span></b><span>옆으로 넘겨 보세요</span></div>';
     h += '<div class="v25-hscroll">' + forms().map(thumbHTML).join('') + '</div>';
     h += '<div class="v25-tabs" role="tablist">'
@@ -18859,7 +19046,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
             return;
           }
           issuesBox.hidden = true; issuesBox.innerHTML = '';
-          if(!window.confirm('「' + trim(e.title, 40) + '」 서식을 ' + e.targets.length + '명에게 보냅니다. 보낼까요?')) return;
+          if(!window.confirm('「' + trim(e.title, 40) + '」 서식을 ' + e.targets.length + '명에게 보냅니다. 이 기기의 시험용 요청으로만 남고 실제 전달은 키즈노트로 해 주세요. 계속할까요?')) return;
           var isEdit = !!e.reqId && !e.correct;
           var r = {
             id: isEdit ? e.reqId : uid('cr'), formId: e.formId, title: trim(e.title, 60),
@@ -18881,7 +19068,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
           if(!e.reqId && !saveFormEdit({ id:e.formId, title:r.title, intro:e.intro, meta:e.meta, blocks:e.blocks })) return;
           cEdit = null; cTab = 'req'; cFilter = '전체';
           toast(isEdit ? '서식을 고쳤습니다 · 받은 답변은 그대로입니다'
-            : (e.correct ? '정정본을 ' + r.targets.length + '명에게 보냈습니다' : '신청·동의서를 ' + r.targets.length + '명에게 보냈습니다'));
+            : (e.correct ? '정정본을 ' + r.targets.length + '명에게 보냈습니다 (시험용 · 실제 전달은 키즈노트)' : '신청·동의서를 ' + r.targets.length + '명에게 보냈습니다 (시험용 · 실제 전달은 키즈노트)'));
           stack = stack.slice(0, 1);
           renderTop();
         });
@@ -19527,7 +19714,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
 
   function viewPickup(){
     var a = picks();
-    var h = '<div class="v25-head-note">보호자가 손글씨로 서명한 귀가동의서입니다. 저장하면 <b>귀가동의확인대장</b>에 한 줄이 남아 운영일지에 자동 반영됩니다. 교사가 <b>수신확인</b>을 누르면 학부모님 이름이 함께 남습니다.</div>';
+    var h = '<div class="v25-head-note">보호자가 손글씨로 서명한 귀가동의서입니다. 저장하면 <b>귀가동의확인대장</b>에 한 줄이 남아 운영일지에 자동 반영됩니다. 교사가 <b>수신확인</b>을 누르면 학부모님 이름이 함께 남습니다. 학부모 화면의 작성은 <b>시험용</b>이고, 실제 회신은 <b>키즈노트</b>로 받습니다.</div>';
     h += '<div style="margin-bottom:10px"><button class="v25-btn primary" type="button" data-pk-new="1">✍️ 귀가동의서 작성</button>'
       + '<button class="v25-btn ghost" type="button" data-pk-reg="1" style="margin-left:6px">👥 등록 보호자</button></div>';
     h += a.length ? a.map(function(r){
@@ -19567,6 +19754,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       sign:'', by:'', at:''
     };
     var h = '';
+    if(isParent) h += '<div class="v25-head-note" data-test-only="1"><b>시험용 화면입니다. 실제 회신은 키즈노트로 받습니다.</b> 여기서 저장한 내용은 이 기기에만 남고 원으로 전송되지 않습니다.</div>';
     h += '<div class="v25-grid2">'
       + '<div class="v25-field"><label for="v25PkChild">원아 이름</label><select id="v25PkChild"' + ((isNew && !isParent) ? '' : ' disabled') + '>'
       + '<option value="">선택</option>'
@@ -19686,7 +19874,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
               });
             }
           }catch(e){}
-          toast('귀가동의서를 저장했습니다 · 귀가동의확인대장에 기록');
+          toast(isParent ? '귀가동의서를 저장했습니다 (시험용 · 이 기기에만) · 실제 회신은 키즈노트' : '귀가동의서를 저장했습니다 · 귀가동의확인대장에 기록');
           try{ if(typeof window.__v25ParentRefresh === 'function') window.__v25ParentRefresh(); }catch(e){}
           stack[stack.length - 1] = { name:'pickView', arg:{ id:d.id } };
           renderTop();
@@ -19803,7 +19991,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
 
   function viewAdm(){
     var d = admDB();
-    var h = '<div class="v25-head-note">입소를 앞둔 원아와 재원중 원아에게 필요한 서류를 골라 요청합니다. 보낸 뒤 학부모 화면에서 작성·파일첨부·제출하면 이 화면에서 회신을 확인합니다.</div>';
+    var h = '<div class="v25-head-note">입소를 앞둔 원아와 재원중 원아에게 필요한 서류를 골라 요청하고, 준비 상황을 한곳에서 정리합니다. 학부모 화면은 <b>시험용</b>이고, 실제 서류 회신은 <b>키즈노트</b>로 받습니다.</div>';
     h += storageBar();
     h += '<div style="font-size:16px;font-weight:800;color:var(--navy);letter-spacing:-.03em;margin:6px 0 12px">서류를 요청할 원아를 선택해주세요.</div>';
     h += '<button class="v25-big" type="button" data-a-kind="waiting" aria-pressed="' + (admState.kind === 'waiting') + '">'
@@ -19849,7 +20037,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   function viewAdmWait(){
     var rows = admState.waiting && admState.waiting.length ? admState.waiting : [{ name:'', birth:'', tel:'' }];
     var h = '<div style="font-size:16px;font-weight:800;color:var(--navy);letter-spacing:-.03em">원아 정보를 입력해주세요.</div>';
-    h += '<div class="v25-sub" style="margin:4px 0 14px">연락처는 선생님 확인용으로 이 기기에 저장됩니다. 학부모께는 <b>안내 링크</b>를 문자·카톡으로 직접 보내 주세요.</div>';
+    h += '<div class="v25-sub" style="margin:4px 0 14px">연락처는 선생님 확인용으로 이 기기에 저장됩니다. 학부모께는 <b>안내 링크</b>를 문자·카톡으로 직접 보내 주세요. 서류 회신은 <b>키즈노트</b>로 받습니다.</div>';
     h += rows.map(function(r, i){
       return '<div class="v25-card"><div style="font-size:12.5px;font-weight:800;color:var(--navy);margin-bottom:9px">원아 ' + (i + 1) + '</div>'
         + '<div class="v25-field"><label>원아 이름</label><input type="text" data-w-name="' + i + '" value="' + esc(r.name) + '" placeholder="원아 이름"></div>'
@@ -20064,7 +20252,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
           };
           dd.reqs.unshift(r);
           if(!admSave(dd)) return;
-          toast(r.kids.length + '명에게 입소서류 ' + r.docs.length + '종을 요청했습니다');
+          toast(r.kids.length + '명에게 입소서류 ' + r.docs.length + '종을 요청했습니다 · 실제 안내는 키즈노트로 보내 주세요');
           /* 입소대기는 안내 링크를 바로 보낼 수 있게 요청 상세로 연다 */
           stack = (r.kind === 'waiting')
             ? [{ name:'adm', arg:null }, { name:'admReq', arg:{ id:r.id } }]
@@ -20109,7 +20297,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         }
       };
     }
-    h += '<div class="v25-head-note">원장·교사가 서류 본문(제목·안내문·항목)을 고쳐 저장합니다. 저장한 본문은 미리보기와 학부모 회신 화면에 함께 쓰입니다.</div>';
+    h += '<div class="v25-head-note">원장·교사가 서류 본문(제목·안내문·항목)을 고쳐 저장합니다. 저장한 본문은 미리보기와 시험용 학부모 화면에 함께 쓰입니다.</div>';
     h += '<div class="v25-field"><label>제목</label><input type="text" id="asTitle" value="' + esc(sh.title) + '"></div>';
     h += '<div class="v25-field"><label>안내문</label><textarea id="asIntro">' + esc((sh.intro || []).join('\n')) + '</textarea></div>';
     h += '<div class="v25-h2"><b>항목</b><span>' + (sh.items || []).length + '개</span></div>';
@@ -20178,10 +20366,10 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       var lk = admLinkFor(r);
       h += '<div class="v25-card" data-adm-link="1" style="background:#F7FBF5"><div style="font-size:12.4px;font-weight:800;color:var(--navy)">🔗 학부모 안내 링크</div>'
         + '<div class="v25-mini" style="word-break:break-all;margin:4px 0 8px" data-adm-linktext="1">' + esc(lk) + '</div>'
-        + '<div class="v25-mini" style="margin-bottom:8px">원아 이름·생년월일·연락처는 링크에 담기지 않습니다. 문자·카카오톡으로 직접 보내 주세요.</div>'
+        + '<div class="v25-mini" style="margin-bottom:8px">원아 이름·생년월일·연락처는 링크에 담기지 않습니다. 문자·카카오톡으로 직접 보내 주세요. 이 링크는 서류 안내용이고, 회신은 키즈노트로 받습니다.</div>'
         + '<button class="v25-btn ghost" type="button" data-adm-copy="1">안내 링크 복사</button></div>';
     }
-    h += '<div class="v25-h2"><b>회신 내역</b><span>학부모 작성 · 파일첨부</span></div>';
+    h += '<div class="v25-h2"><b>회신 내역</b><span>시험용 · 학부모 화면 제출</span></div>';
     h += (r.kids || []).map(function(k){
       var rr = (r.replies || {})[k.name] || {};
       return '<div class="v25-card"><div style="font-size:13px;font-weight:800;color:var(--navy);margin-bottom:6px">' + esc(k.name) + ' <span class="v25-mini">' + esc(k.cls || '') + '</span></div>'
@@ -20578,6 +20766,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var closed = r.status === '마감됨';
     var h = '<div class="v25-req-title" style="font-size:16px">' + esc(r.title) + '</div>'
       + '<div class="v25-sub">' + esc(PARENT.name) + ' · ' + esc(PARENT.child) + '</div>';
+    h += '<div class="v25-head-note" data-test-only="1"><b>시험용 화면입니다. 실제 회신은 키즈노트로 받습니다.</b> 여기서 제출한 내용은 이 기기에만 남고 원으로 전송되지 않습니다.</div>';
     if(closed) h += '<div class="v25-head-note" data-ca-closed="1"><b>마감되었습니다</b> · 선생님이 이 요청을 마감해 더 이상 제출·수정할 수 없습니다. 다시 받으실 때는 선생님께 말씀해 주세요.</div>';
     else if(mine) h += '<div class="v25-head-note">이미 제출했습니다 · ' + esc(String(mine.at || '').slice(0, 16).replace('T', ' ')) + '</div>';
     h += '<div class="v25-a4" style="margin-top:8px"><h3>' + esc(r.title) + '</h3>'
@@ -20642,7 +20831,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
           rr.answers = rr.answers || {};
           rr.answers[PARENT.child] = { at:nowIso(), by:PARENT.name, values:values };
           if(!saveReq(rr)) return;
-          toast('제출했습니다 · 선생님이 확인합니다');
+          toast('시험용으로 제출했습니다 · 이 기기에만 저장됩니다 (실제 회신은 키즈노트)');
           closeAll();
           if(typeof window.__v25ParentRefresh === 'function') window.__v25ParentRefresh();
         });
@@ -20729,7 +20918,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   function viewAdmLink(arg){
     var docs = admLinkDocs(arg && arg.docs);
     var defSheets = DEF_ADM_SHEETS();
-    var h = '<div class="v25-head-note">초곡샬레어린이집 입소서류 안내입니다. 아래 서류를 준비해 선생님께 제출해 주세요. 이 화면에는 원아 이름·연락처 같은 개인정보가 없습니다.</div>';
+    var h = '<div class="v25-head-note">초곡샬레어린이집 입소서류 <b>안내 전용</b> 화면입니다. 아래 서류를 준비해 <b>키즈노트</b>로 보내 주시거나 어린이집에 직접 제출해 주세요. 이 화면에서는 회신을 받지 않으며, 원아 이름·연락처 같은 개인정보가 없습니다.</div>';
     h += '<div class="v25-h2"><b>요청한 서류</b><span>' + docs.length + '종</span></div>';
     h += docs.length ? docs.map(function(x){
       var sh = defSheets[x.id] || { title:x.name, intro:[], items:[] };
@@ -20738,7 +20927,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         + (sh.items && sh.items.length ? '<div style="margin-top:6px">' + sh.items.map(function(it){ return '<div class="v25-mini">○ ' + esc(it) + '</div>'; }).join('') + '</div>' : '')
         + '</div>';
     }).join('') : '<div class="v25-empty">안내할 서류가 없습니다. 링크를 다시 확인해 주세요.</div>';
-    h += '<div class="v25-head-note" style="margin-top:10px">제출 방법 · 서류를 준비해 어린이집으로 보내 주시거나 선생님께 직접 전달해 주세요. 제출 기한은 선생님이 안내해 드린 날짜까지이며, 궁금한 점은 어린이집으로 연락해 주세요.</div>';
+    h += '<div class="v25-head-note" style="margin-top:10px">제출 방법 · 서류는 <b>키즈노트</b>로 보내 주시거나 어린이집으로 직접 전달해 주세요. 이 화면은 안내용이고, 입소대기·재원 모두 실제 회신은 키즈노트로 받습니다. 제출 기한은 선생님이 안내해 드린 날짜까지이며, 궁금한 점은 어린이집으로 연락해 주세요.</div>';
     h += '<div class="v25-mini" style="text-align:center;margin-top:14px">초곡샬레어린이집</div>';
     return { title:'입소서류 안내', emo:'📁', sub:'안내 링크 · 서류 준비', html:h };
   }
@@ -20759,6 +20948,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var show = (r.docs || []).filter(function(x){ return !admSensitive(x.name); });
     var h = '<div class="v25-req-title">' + esc(r.title || '입소서류 요청') + '</div>'
       + '<div class="v25-sub">' + esc(PARENT.child) + ' · 서류 ' + show.length + '종</div>';
+    h += '<div class="v25-head-note" data-test-only="1"><b>시험용 화면입니다. 실제 회신은 키즈노트로 받습니다.</b> 여기서 제출한 내용은 이 기기에만 남고 원으로 전송되지 않습니다.</div>';
     if(closed) h += '<div class="v25-head-note" data-adm-closed="1"><b>마감되었습니다</b> · 선생님이 이 요청을 마감해 더 이상 작성·제출할 수 없습니다.</div>';
     h += '<div class="v25-head-note">서류 본문을 읽고 항목을 적어 주세요. <b>사진 자동 압축</b>(긴 변 1280px · JPEG) · 문서(PDF·HWP·워드) 파일당 1MB 이하</div>';
     h += storageBar();
@@ -20838,7 +21028,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
               if(prev.at) entry.editedAt = nowIso();
               req.replies[PARENT.child][id] = entry;
               if(!admSave(dd)) return;
-              toast(prev.at ? '수정해 다시 제출했습니다 · 선생님이 확인합니다' : '제출했습니다 · 선생님이 확인합니다');
+              toast(prev.at ? '시험용으로 수정해 다시 제출했습니다 · 이 기기에만 저장됩니다' : '시험용으로 제출했습니다 · 이 기기에만 저장됩니다');
               closeAll();
               if(typeof window.__v25ParentRefresh === 'function') window.__v25ParentRefresh();
             }
@@ -20873,7 +21063,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(!document.getElementById('sec-consent-p')){
       var sec = parentSection('sec-consent-p', '📝 신청·동의서', '받은 서식 작성·제출',
         '<p style="font-size:13px;line-height:1.78;color:var(--muted)">'
-        + '원에서 보낸 신청서·동의서를 이 화면에서 바로 작성해 제출할 수 있습니다. 제출하면 선생님의 <b>요청 현황</b>에 제출 인원과 제출률로 반영됩니다.</p>'
+        + '<b>시험용 화면입니다. 실제 회신은 키즈노트로 받습니다.</b> 원에서 보낸 신청서·동의서를 이 화면에서 작성해 보는 샘플이고, 제출한 내용은 이 기기에만 남습니다.</p>'
         + '<div id="parentConsentList" style="margin-top:10px"></div>');
       var before = document.getElementById('sec-notice');
       if(before && before.parentNode) before.parentNode.insertBefore(sec, before);
@@ -20882,8 +21072,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(!document.getElementById('sec-pickup-p')){
       var sec2 = parentSection('sec-pickup-p', '🏠 귀가동의서', '손글씨 서명으로 제출',
         '<p style="font-size:13px;line-height:1.78;color:var(--muted)">'
-        + '아이를 다른 분이 데려가는 날, 또는 귀가 방법을 미리 정해 두실 때 작성해 주세요. '
-        + '<b>보호자가 손글씨로 직접 서명</b>하면 선생님이 수신확인합니다.</p>'
+        + '<b>시험용 화면입니다. 실제 회신은 키즈노트로 받습니다.</b> 아이를 다른 분이 데려가는 날, 또는 귀가 방법을 미리 정해 두실 때 작성해 주세요. '
+        + '보호자가 <b>손글씨로 직접 서명</b>하고, 여기서 저장한 내용은 이 기기에만 남습니다.</p>'
         + '<div id="parentPickupList" style="margin-top:10px"></div>'
         + '<div style="margin-top:12px"><button class="btn primary" type="button" id="parentPickupNew">✍️ 귀가동의서 작성 (손글씨 서명)</button></div>');
       var b2 = document.getElementById('sec-notice');
@@ -20893,7 +21083,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(!document.getElementById('sec-adm-p')){
       var sec3 = parentSection('sec-adm-p', '📁 입소서류', '요청받은 서류 회신',
         '<p style="font-size:13px;line-height:1.78;color:var(--muted)">'
-        + '원에서 요청한 입소서류를 작성하거나 파일로 첨부해 제출해 주세요. 제출한 서류는 선생님이 확인합니다.</p>'
+        + '<b>시험용 화면입니다. 실제 회신은 키즈노트로 받습니다.</b> 원에서 요청한 입소서류를 작성하거나 파일로 첨부하는 흐름을 이 기기에서만 확인합니다.</p>'
         + '<div id="parentAdmList" style="margin-top:10px"></div>');
       var b3 = document.getElementById('sec-notice');
       if(b3 && b3.parentNode) b3.parentNode.insertBefore(sec3, b3);
