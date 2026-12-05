@@ -16459,6 +16459,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       var lab = b.querySelector('.dock-label');
       var nm = String((lab ? lab.textContent : b.textContent) || '').replace(/\s+/g, ' ').trim();
       if(!nm) return;
+      /* 메모 39 — 새 첫 화면에서 뺀 「일지기록」은 검색 결과에도 나오지 않는다(카드 위치 i는 그대로 둔다) */
+      if(nm === '일지기록') return;
       items.push(v20Item({ name: nm, sub: '자주 쓰는 문서 · 업무', ico: '⚡', badge: '바로가기', group: 'menu', pri: 70,
         act: { k: 'dock', i: i } }));
     });
@@ -16953,7 +16955,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       items:[
         { id:'attend',   name:'아동 출석체크',   ico:'attend',   act:{k:'modal', key:'attend'},   covers:['attend'] },
         { id:'daylog',   name:'보육일지',        ico:'daylog',   act:{k:'modal', key:'daylog'},   covers:['daylog'] },
-        { id:'journal',  name:'일지기록',        ico:'journal',  act:{k:'modal', key:'journal'},  covers:['journal'] },
+        /* 메모 39 — 원장님 결정으로 「일지기록」 칸만 뺐다(기능·저장 데이터는 그대로, 되돌리려면 이 줄만 복원) */
         { id:'eduplan',  name:'교육계획안',      ico:'eduplan',  act:{k:'eduplan'},               covers:['eduplan'] },
         { id:'status',   name:'반·원아 현황',    ico:'🏫',       act:{k:'modal', key:'status'},   covers:[] },
         { id:'daily',    name:'하루 일과표',     ico:'🕖',       act:{k:'modal', key:'daily'},    covers:[] },
@@ -17000,7 +17002,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         { id:'fire',    name:'소방계획·훈련', ico:'🧯', act:{k:'docs', name:'소방계획·월별 훈련 기록'}, covers:[] }
       ]}
   ];
-  var V26_REQUIRED = ['notebook','album','notice','eduplan','menu','med','attend','pickup','journal',
+  /* 메모 39 — 일지기록은 원장님 결정으로 진입 경로 확인 목록에서도 뺐다(누락 아님) */
+  var V26_REQUIRED = ['notebook','album','notice','eduplan','menu','med','attend','pickup',
     'daylog','consult','bus','food','docs','ledger','safety','attstaff','evalref',
     'v25:consent','v25:adm',
     'ops:won','ops:oplog','ops:rules','ops:comm','ops:cctv','ops:staff','ops:edu'];
@@ -17049,6 +17052,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var out = [];
     a.forEach(function(x){ if(typeof x === 'string' && V26_ALL[x] && out.indexOf(x) < 0) out.push(x); });
     v26Fav = out.slice(0, V26_MAX_FAV);
+    /* 메모 39 — 메뉴에서 뺀 칸(일지기록)이 즐겨찾기 저장값에 남아 있으면 조용히 정리한다 */
+    if(out.length !== a.length || v26Fav.length !== out.length) v26SaveFav();
   }
   function v26SaveFav(){
     try{ return Store.save(V26_KEY, v26Fav.slice(0, V26_MAX_FAV)); }catch(e){ return false; }
