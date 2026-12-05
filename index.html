@@ -234,6 +234,10 @@ a{color:inherit}
 .switch[aria-checked="true"]::after{transform:translateX(19px)}
 
 .filter-row{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 14px;align-items:center}
+/* v26 — 예전 교사용 길 안내(필터 칩·타일 그리드)는 새 메뉴로 대체. 요소·동작은 그대로 두고 화면에서만 감춘다. */
+.v26-portal ~ .filter-row,.v26-portal ~ #teacherTiles{display:none!important}
+.teacher-stack.v26-single > .tsection{display:none}
+.teacher-stack.v26-single > .tsection.v26-on{display:block}
 .fchip{
   border:1px solid #E4DBC9;background:rgba(255,255,255,.7);cursor:pointer;
   font-size:13px;font-weight:700;color:#6C6859;padding:8px 14px;border-radius:999px;
@@ -945,6 +949,7 @@ a{color:inherit}
   body.print-cue .appbar,
   body.print-cue .site-footer,
   body.print-cue .portal-head,
+  body.print-cue .v26-portal,
   body.print-cue .filter-row,
   body.print-cue #teacherTiles,
   body.print-cue .tsection:not(#sec-cue),
@@ -963,6 +968,149 @@ a{color:inherit}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+/* ================= v26 — 교사용 포털 새 첫 화면 (클로드 메모 34) =================
+   메뉴 길 안내만 바꾼다. 각 기능 화면·동작·저장 키는 그대로 둔다. */
+/* 첫 화면이 한눈에 들어오도록 머리·즐겨찾기 높이를 줄인다. */
+#view-teacher .portal-head{padding:16px 18px;border-radius:20px}
+#view-teacher .portal-head h1{font-size:clamp(21px,2.4vw,25px);margin-top:6px}
+#view-teacher .portal-head p{font-size:12.5px;margin-top:4px}
+#view-teacher.v26-inner .portal-head{display:none}
+#view-teacher.v26-inner .vault-jump{display:none}
+@media(max-width:759px){
+  /* 좁은 화면에서는 머리글을 한 줄로 줄여 분류 카드가 먼저 보이게 */
+  #view-teacher .portal-head{padding:12px 14px;border-radius:16px;gap:8px}
+  #view-teacher .portal-head h1{font-size:19px;margin-top:5px}
+  #view-teacher .portal-head p{display:none}
+  #view-teacher .portal-head .eyebrow{font-size:10px;padding:4px 8px}
+  #view-teacher .portal-head [data-docsjump]{font-size:11.5px;padding:7px 11px;margin-top:8px}
+  #view-teacher.v26-inner .v26-fav{display:none}
+  /* 좁은 화면에서는 아래 '25년 이전 보관함' 줄을 접고 첫 화면 아래 버튼으로 연다 */
+  #view-teacher .vault-jump{display:none}
+}
+.v26-fav{padding:8px 11px}
+.v26-fav-empty{font-size:11.8px;line-height:1.4}
+.v26-card{padding:12px 14px}
+.v26-card-t b{font-size:16px}
+
+.v26-portal{margin:16px 0 4px}
+.v26-top{display:grid;gap:10px}
+#v26SearchHost{position:relative;z-index:45}
+.v26-fav{margin-top:10px;display:flex;align-items:center;gap:9px;flex-wrap:wrap;
+  border:1px solid var(--line);border-radius:16px;background:#fff;padding:10px 12px;box-shadow:var(--shadow)}
+.v26-fav-label{font-size:11.5px;font-weight:900;color:#7C7668;letter-spacing:.02em;flex:none}
+.v26-fav-list{display:flex;gap:6px;flex-wrap:wrap;min-width:0}
+.v26-fav-chip{display:inline-flex;align-items:center;background:#FBF6EC;border:1px solid #EADFCB;border-radius:999px;overflow:hidden}
+.v26-fav-go{border:0;background:transparent;font:inherit;font-size:12.5px;font-weight:800;color:#3F4A3C;padding:8px 3px 8px 12px;cursor:pointer;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v26-fav-go:hover{color:var(--sage-deep)}
+.v26-fav-x{border:0;background:transparent;font:inherit;font-size:11px;color:#A49C8B;padding:8px 10px 8px 5px;cursor:pointer;line-height:1}
+.v26-fav-x:hover{color:var(--terra-deep)}
+.v26-fav-empty{font-size:12px;color:#9A9384;font-weight:600;line-height:1.55}
+
+.v26-bar{display:none;align-items:center;gap:10px;margin:10px 0 0;position:sticky;z-index:40;
+  top:70px;padding:6px 0;background:linear-gradient(180deg,var(--cream) 72%,rgba(250,247,240,0))}
+.v26-portal[data-state="panel"] .v26-bar,
+.v26-portal[data-state="cat"] .v26-bar{top:70px}
+.v26-portal[data-state="cat"] .v26-bar,
+.v26-portal[data-state="panel"] .v26-bar{display:flex}
+.v26-back{border:1px solid #E1D7C4;background:#fff;color:var(--navy);font:inherit;font-size:12.5px;font-weight:800;
+  border-radius:999px;padding:8px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;box-shadow:var(--shadow)}
+.v26-back:hover{border-color:#D0C4AC;background:#FDFBF6}
+.v26-bartitle{font-size:12.5px;font-weight:800;color:#7C7668;letter-spacing:-.01em}
+
+.v26-main{margin-top:14px}
+.v26-sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 2px 10px;flex-wrap:wrap}
+.v26-sec-h h2{font-size:16.5px}
+.v26-sec-h .hint{font-size:11.5px;color:var(--muted-2);font-weight:700}
+.v26-cards{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.v26-card{display:flex;align-items:center;gap:14px;width:100%;text-align:left;font:inherit;cursor:pointer;
+  background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 15px;box-shadow:var(--shadow);
+  transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+.v26-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lift);border-color:#DFD4BF}
+.v26-card:active{transform:none}
+.v26-card-ico{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;
+  background:var(--sage-soft);color:var(--sage-deep)}
+.v26-card-ico svg{width:26px;height:26px;display:block}
+.v26-card-t{flex:1;min-width:0;display:block}
+.v26-card-t b{display:block;font-size:16.5px;font-weight:800;color:var(--navy);letter-spacing:-.03em;line-height:1.3}
+.v26-card-t span{display:block;margin-top:3px;font-size:12px;color:var(--muted-2);font-weight:700}
+.v26-card-go{flex:none;color:#C4BBAA;font-size:22px;line-height:1;font-weight:700}
+.v26-foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.v26-foot button{font:inherit;font-size:12.5px;font-weight:800;color:#5A6155;background:#fff;border:1px solid #E4DBC9;
+  border-radius:999px;padding:9px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.v26-foot button:hover{border-color:#D6C9B2;color:var(--navy)}
+
+/* 분류별 색 하나씩 */
+.v26-card[data-tone="terra"] .v26-card-ico,
+.v26-cat[data-tone="terra"] .v26-c-ico,
+.v26-item[data-tone="terra"] .v26-ico{background:var(--terra-soft);color:var(--terra-deep)}
+.v26-card[data-tone="ochre"] .v26-card-ico,
+.v26-cat[data-tone="ochre"] .v26-c-ico,
+.v26-item[data-tone="ochre"] .v26-ico{background:#F7EEDA;color:#8A6A2F}
+.v26-card[data-tone="navy"] .v26-card-ico,
+.v26-cat[data-tone="navy"] .v26-c-ico,
+.v26-item[data-tone="navy"] .v26-ico{background:#E8EDF1;color:#3A4B5B}
+.v26-card[data-tone="mauve"] .v26-card-ico,
+.v26-cat[data-tone="mauve"] .v26-c-ico,
+.v26-item[data-tone="mauve"] .v26-ico{background:#EFEAF3;color:#6E5F86}
+
+.v26-body{display:block}
+.v26-catlist{display:none}
+.v26-cathead{display:flex;align-items:center;gap:10px;margin:2px 2px 12px;flex-wrap:wrap}
+.v26-cathead h2{font-size:18px}
+.v26-cathead .v26-cat-desc{font-size:12px;color:var(--muted-2);font-weight:700}
+.v26-cathead .cnt{font-size:11.5px;font-weight:800;color:#7C7668;background:#F2EDE2;border-radius:999px;padding:3px 9px}
+.v26-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.v26-item{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+.v26-item:hover{transform:translateY(-2px);box-shadow:var(--shadow-lift);border-color:#DFD4BF}
+.v26-item-btn{display:flex;flex-direction:column;align-items:flex-start;gap:10px;width:100%;text-align:left;font:inherit;
+  cursor:pointer;background:transparent;border:0;padding:15px 13px 13px;border-radius:16px;min-height:104px}
+.v26-ico{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:var(--sage-soft);
+  color:var(--sage-deep);font-size:22px;line-height:1}
+.v26-ico svg{width:25px;height:25px;display:block}
+.v26-item-name{display:block;font-size:13.5px;font-weight:800;color:var(--navy);letter-spacing:-.02em;line-height:1.38;
+  word-break:keep-all;overflow-wrap:break-word;padding-right:20px}
+.v26-star{position:absolute;top:5px;right:5px;width:34px;height:34px;border:0;background:transparent;border-radius:50%;
+  color:#CFC5B0;font-size:17px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
+.v26-star:hover{background:#F7F2E6;color:#C08A2C}
+.v26-star[aria-pressed="true"]{color:#D9A13B}
+
+/* 좁은 화면 — 분류 카드 → 칸 모음 한 줄 이동 */
+@media(max-width:759px){
+  .v26-portal[data-state="home"] .v26-body{display:none}
+  .v26-portal[data-state="cat"] .v26-home{display:none}
+  .v26-portal[data-state="panel"] .v26-main{display:none}
+}
+@media(min-width:520px) and (max-width:759px){
+  .v26-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .v26-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+/* 아이패드·PC — 왼쪽 분류 목록 + 오른쪽 칸 모음 */
+@media(min-width:760px){
+  .v26-home{display:none}
+  .v26-portal[data-state="panel"] .v26-main{display:none}
+  .v26-portal[data-state="cat"] .v26-bar{display:none}
+  .v26-body{display:grid;grid-template-columns:238px minmax(0,1fr);gap:18px;align-items:start}
+  .v26-catlist{display:flex;flex-direction:column;gap:5px;position:sticky;top:84px;
+    background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px;box-shadow:var(--shadow)}
+  .v26-cat{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;cursor:pointer;
+    border:1px solid transparent;background:transparent;border-radius:12px;padding:10px;color:#4A4740}
+  .v26-cat:hover{background:#F8F5EC}
+  .v26-cat .v26-c-ico{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+    background:var(--sage-soft);color:var(--sage-deep)}
+  .v26-cat .v26-c-ico svg{width:20px;height:20px;display:block}
+  .v26-cat b{font-size:13.5px;font-weight:800;letter-spacing:-.02em;line-height:1.3;min-width:0}
+  .v26-cat .n{margin-left:auto;font-size:11px;color:#8A8577;font-weight:800;flex:none}
+  .v26-cat[aria-current="true"]{background:#EDF3E8;border-color:#D9E4D2;color:#2F4A32}
+  .v26-grid{grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:12px}
+}
+@media(max-width:560px){
+  .v26-card{padding:13px 14px;gap:12px}
+  .v26-card-ico{width:46px;height:46px}
+  .v26-item-btn{min-height:100px;padding:14px 12px 12px}
+  .v26-item-name{font-size:13px}
+}
+
 /* ================= v25 — 신청·동의서 · 안심승하차 · 귀가동의서 · 입소서류 · 통합 점검표 ================= */
 #view-home > .v25-shortcut + .org-card{margin-top:16px}
 @media (max-width:520px){#view-home > .v25-shortcut + .org-card{margin-top:13px}}
@@ -1243,7 +1391,7 @@ a{color:inherit}
   .doc{padding:16px}
 }
 @media print{
-  body.print-ops .appbar,body.print-ops .site-footer,body.print-ops .portal-head,
+  body.print-ops .appbar,body.print-ops .site-footer,body.print-ops .portal-head,body.print-ops .v26-portal,
   body.print-ops .filter-row,body.print-ops #teacherTiles,body.print-ops .lock-veil,
   body.print-ops .view:not(#view-teacher){display:none!important}
   body.print-ops .app-main{padding:0;max-width:none}
@@ -1706,6 +1854,7 @@ body.with-side{--side-w:238px}
 body.focus-mode .view .section:not(.is-focus),
 body.focus-mode .view .card.tsection:not(.is-focus):not(.docs-embed),
 body.focus-mode .view .portal-head,
+body.focus-mode .view .v26-portal,
 body.focus-mode .view #teacherTiles,
 body.focus-mode .view .filter-row,
 body.focus-mode .view .vault-jump{display:none!important}
@@ -3250,7 +3399,8 @@ body.print-a4.a4-preview #a4Print{display:block!important}
     'chogok.notebook.v2': 'personal', 'chogok.notice.v3': 'personal',
     'chogok.notices.v1': 'personal', 'chogok.daylog.v1': 'personal',
     'chogok.consult.v1': 'personal',
-    'chogok.ledger.v2': 'normal', 'chogok.food.v1': 'normal'
+    'chogok.ledger.v2': 'normal', 'chogok.food.v1': 'normal',
+    'chogok.v26.menu.fav.v1': 'normal'
   };
   function sensitivity(key){ return META[key] || 'normal'; }
 
@@ -3610,6 +3760,41 @@ body.print-a4.a4-preview #a4Print{display:block!important}
       <div class="panel-wrap">
         <div class="teacher-body" id="teacherBody">
 
+      <!-- v26 — 새 첫 화면: 검색 · 즐겨찾기 · 5개 분류 → 칸 모음 (메뉴 길 안내만) -->
+      <div class="v26-portal" id="v26Portal" data-state="home">
+        <div class="v26-top">
+          <div id="v26SearchHost"></div>
+          <div class="v26-fav" aria-label="즐겨찾기 메뉴">
+            <span class="v26-fav-label">⭐ 즐겨찾기</span>
+            <div class="v26-fav-list" id="v26FavList"></div>
+          </div>
+        </div>
+        <div class="v26-bar">
+          <button class="v26-back" type="button" id="v26Back" data-v26-back="1"><span aria-hidden="true">←</span> 처음으로</button>
+          <span class="v26-bartitle" id="v26BarTitle"></span>
+        </div>
+        <div class="v26-main">
+          <div class="v26-home" id="v26Home">
+            <div class="v26-sec-h">
+              <h2>업무 분류</h2>
+              <span class="hint" id="v26HomeHint">분류를 누르면 메뉴가 열립니다</span>
+            </div>
+            <div class="v26-cards" id="v26Cards"></div>
+            <div class="v26-foot">
+              <button type="button" data-v26-alldocs="1">📚 서류 전체 보기</button>
+              <button type="button" data-v26-vault="1">📁 25년 이전 한그루 보관함</button>
+            </div>
+          </div>
+          <div class="v26-body">
+            <nav class="v26-catlist" id="v26CatList" aria-label="업무 분류"></nav>
+            <div class="v26-catview" id="v26CatView">
+              <div class="v26-cathead" id="v26CatHead"></div>
+              <div class="v26-grid" id="v26Grid"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <button class="vault-jump" type="button" data-vault-open="all">
         <span class="vj-ico" aria-hidden="true">📁</span>
         <span class="vj-txt">
@@ -3628,7 +3813,7 @@ body.print-a4.a4-preview #a4Print{display:block!important}
 
           <div class="tile-grid" id="teacherTiles"></div>
 
-          <div class="teacher-stack">
+          <div class="teacher-stack" id="teacherStack">
 
             <!-- CUE CARD -->
             <!-- 임면보고 큐카드는 교직원관리 > 교사자료로 이동 (2026-11-27) -->
@@ -4392,6 +4577,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       tab.setAttribute('aria-selected', on ? 'true' : 'false');
     });
     if(!(opts && opts.keepScroll)) window.scrollTo({top:0,behavior:'instant' in document.documentElement.style ? 'instant' : 'auto'});
+    if(name === 'teacher' && window.V26 && window.V26.home && !(opts && opts.keepV26)){ try{ window.V26.home(); }catch(e){} }
     var vtab = document.getElementById('tab-vault');
     if(vtab) vtab.style.display = (name === 'parent') ? 'none' : '';
   }
@@ -4399,6 +4585,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var parts = String(target).split(':');
     var view = parts[0], id = parts[1];
     setView(view);
+    if(view === 'teacher' && id && window.V26 && window.V26.reveal){ try{ window.V26.reveal(id); }catch(e){} }
     if(id){
       var el = document.getElementById(id);
       if(el){
@@ -13323,6 +13510,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var d = document.getElementById('sec-docs'); if(d) d.classList.remove('doc-focus');
   }
   function focusSection(id){
+    if(window.V26 && window.V26.reveal && id){ try{ window.V26.reveal(id, {noScroll:true}); }catch(e){} }
     document.body.classList.add('focus-mode');
     $$('.is-focus').forEach(function(e){ e.classList.remove('is-focus'); });
     var el = document.getElementById(id);
@@ -13370,6 +13558,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     }
   }
   function body_focus(el){
+    if(window.V26 && window.V26.reveal && el && el.id){ try{ window.V26.reveal(el.id, {noScroll:true}); }catch(e){} }
     document.body.classList.add('focus-mode');
     $$('.is-focus').forEach(function(x){ x.classList.remove('is-focus'); });
     el.classList.add('is-focus');
@@ -13865,7 +14054,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     'chogok.v25.consent.forms.v1': 'object', 'chogok.v25.consent.req.v1': 'array',
     'chogok.v25.consent.draft.v1': 'array',
     'chogok.v25.bus.v1': 'object', 'chogok.v25.pickup.v1': 'array',
-    'chogok.v25.adm.v1': 'object', 'chogok.v25.check.v1': 'object'
+    'chogok.v25.adm.v1': 'object', 'chogok.v25.check.v1': 'object',
+    'chogok.v26.menu.fav.v1': 'array'
   };
   function typeOf(v){
     if(Array.isArray(v)) return 'array';
@@ -16725,6 +16915,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   function v20Init(){
     try{
       v20Mount('v20SearchHost', { scope: 'all' });
+      if(document.getElementById('v26SearchHost')) v20Mount('v26SearchHost', { scope: 'all', placeholder: '메뉴 · 서류 검색 (예: 출근부, ㅊㅌㄱㅂ)' });
       v20Mount('v20ParentSearchHost', { scope: 'parent', compact: true, placeholder: '학부모 화면 검색 (공지 · 운영안내)' });
     }catch(e){ if(window.__v9errs) window.__v9errs.push('v20: ' + e.message); }
   }
@@ -16747,6 +16938,360 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     invalidate: function(){ v20All = null; }
   };
 
+
+  /* ============================================================
+     v26 — 교사용 포털 새 첫 화면 (클로드 메모 34 · 2026-12-05)
+       · 검색(기존 v20 통합 검색 그대로) + 즐겨찾기 줄 + 5개 분류 → 칸 모음
+       · 메뉴 길 안내만 바꾼다 — 각 기능 화면·동작·저장 데이터는 건드리지 않는다
+       · 새로 저장하는 것은 즐겨찾기 하나뿐: chogok.v26.menu.fav.v1
+       · 외부 통신 0건 · fetch 0건 · 모든 문구는 esc()를 거친다
+     ============================================================ */
+  var V26_KEY = 'chogok.v26.menu.fav.v1';
+  var V26_MAX_FAV = 8;
+  var V26_CATS = [
+    { id:'care', name:'아동·보육', tone:'sage', ico:'attend', desc:'출석 · 일지 · 계획안 · 반 현황 · 입소서류',
+      items:[
+        { id:'attend',   name:'아동 출석체크',   ico:'attend',   act:{k:'modal', key:'attend'},   covers:['attend'] },
+        { id:'daylog',   name:'보육일지',        ico:'daylog',   act:{k:'modal', key:'daylog'},   covers:['daylog'] },
+        { id:'journal',  name:'일지기록',        ico:'journal',  act:{k:'modal', key:'journal'},  covers:['journal'] },
+        { id:'eduplan',  name:'교육계획안',      ico:'eduplan',  act:{k:'eduplan'},               covers:['eduplan'] },
+        { id:'status',   name:'반·원아 현황',    ico:'🏫',       act:{k:'modal', key:'status'},   covers:[] },
+        { id:'daily',    name:'하루 일과표',     ico:'🕖',       act:{k:'modal', key:'daily'},    covers:[] },
+        { id:'adm',      name:'입소서류',        ico:'📁',       act:{k:'v25', key:'adm'},        covers:['v25:adm'] }
+      ]},
+    { id:'family', name:'학부모 소통', tone:'terra', ico:'notebook', desc:'알림장 · 앨범 · 공지 · 신청·동의서',
+      items:[
+        { id:'notebook', name:'알림장',          ico:'notebook', act:{k:'modal', key:'notebook'}, covers:['notebook'] },
+        { id:'album',    name:'사진앨범',        ico:'album',    act:{k:'modal', key:'album'},    covers:['album'] },
+        { id:'notice',   name:'공지사항',        ico:'notice',   act:{k:'modal', key:'notice'},   covers:['notice'] },
+        { id:'consent',  name:'신청·동의서',     ico:'📝',       act:{k:'v25', key:'consent'},    covers:['v25:consent'] },
+        { id:'pickup',   name:'귀가동의서',      ico:'pickup',   act:{k:'modal', key:'pickup'},   covers:['pickup'] },
+        { id:'med',      name:'투약의뢰서',      ico:'med',      act:{k:'modal', key:'med'},      covers:['med'] },
+        { id:'consult',  name:'학부모 상담예약', ico:'consult',  act:{k:'modal', key:'consult'},  covers:['consult'] }
+      ]},
+    { id:'health', name:'건강·안전·위생', tone:'ochre', ico:'safety', desc:'점검 · 식단 · 검수 · 차량 · 인계',
+      items:[
+        { id:'safety',   name:'일일 안전점검',   ico:'safety', act:{k:'goto', sec:'sec-check'},   covers:['safety'] },
+        { id:'menu',     name:'식단표',          ico:'menu',   act:{k:'modal', key:'menu'},      covers:['menu'] },
+        { id:'food',     name:'식자재 검수일지', ico:'food',   act:{k:'modal', key:'food'},      covers:['food'] },
+        { id:'bus',      name:'차량 탑승체크',   ico:'bus',    act:{k:'v25', key:'bus'},         covers:['bus'] },
+        { id:'dust',     name:'미세먼지·환기 기준', ico:'🌿',  act:{k:'goto', sec:'sec-check'},   covers:[] },
+        { id:'handover', name:'등·하원 인계 지침', ico:'🛡️',  act:{k:'modal', key:'handover'},  covers:[] }
+      ]},
+    { id:'staffroom', name:'교직원', tone:'navy', ico:'attstaff', desc:'출퇴근 · 서식 · 교육자료 · 평가제',
+      items:[
+        { id:'attstaff', name:'교사출퇴근부(근무현황부)', ico:'attstaff', act:{k:'goto', sec:'sec-att'}, covers:['attstaff'] },
+        { id:'docs',     name:'교직원 문서(표준 서식)',   ico:'docs',     act:{k:'docs', cat:'B'},       covers:['docs'] },
+        { id:'library',  name:'교사교육 자료실', ico:'🏷️', act:{k:'modal', key:'library'},  covers:[] },
+        { id:'edu',      name:'교직원교육',      ico:'🎓', act:{k:'docs', name:'교직원교육'}, covers:['ops:edu'] },
+        { id:'evalref',  name:'평가제 참고자료', ico:'evalref', act:{k:'evalref'},            covers:['evalref'] }
+      ]},
+    { id:'ops', name:'운영관리', tone:'mauve', ico:'docs', desc:'원관리 · 일지 · 규정 · 회의 · 비품',
+      items:[
+        { id:'won',     name:'원관리',      ico:'🏫', act:{k:'docs', name:'원관리'},     covers:['ops:won'] },
+        { id:'oplog',   name:'운영일지',    ico:'🗓️', act:{k:'docs', name:'운영일지'},   covers:['ops:oplog'] },
+        { id:'rules',   name:'운영규정',    ico:'📜', act:{k:'docs', name:'운영규정'},   covers:['ops:rules'] },
+        { id:'comm',    name:'운영위원회',  ico:'🤝', act:{k:'docs', name:'운영위원회'}, covers:['ops:comm'] },
+        { id:'stafflog',name:'교직원 회의록', ico:'📝', act:{k:'docs', name:'교직원 회의록'}, covers:['ops:staff'] },
+        { id:'cctv',    name:'CCTV 관리',   ico:'🎥', act:{k:'docs', name:'CCTV 관리'},  covers:['ops:cctv'] },
+        { id:'ledger',  name:'물품대장',    ico:'ledger', act:{k:'modal', key:'ledger'}, covers:['ledger'] },
+        { id:'archive', name:'문서보관함',  ico:'🗄️', act:{k:'docs', name:'문서보관함'}, covers:[] },
+        { id:'events',  name:'행사 운영표', ico:'📊', act:{k:'modal', key:'events'}, covers:[] },
+        { id:'fire',    name:'소방계획·훈련', ico:'🧯', act:{k:'docs', name:'소방계획·월별 훈련 기록'}, covers:[] }
+      ]}
+  ];
+  var V26_REQUIRED = ['notebook','album','notice','eduplan','menu','med','attend','pickup','journal',
+    'daylog','consult','bus','food','docs','ledger','safety','attstaff','evalref',
+    'v25:consent','v25:adm',
+    'ops:won','ops:oplog','ops:rules','ops:comm','ops:cctv','ops:staff','ops:edu'];
+  var V26_SEC_LABEL = {
+    'sec-check':'일일 안전 · 위생 점검', 'sec-log':'운영일지 · 교직원 회의록', 'sec-att':'교사출퇴근부 · 근무현황부',
+    'sec-docs':'서류 · 기록 통합 메뉴', 'sec-ops':'운영관리 서류', 'sec-archive':'전체 서류 이관함'
+  };
+  var V26_ALL = {};
+  var v26State = 'home', v26Sel = '', v26Fav = [], v26Built = false;
+
+  function v26Cat(id){
+    for(var i = 0; i < V26_CATS.length; i++){ if(V26_CATS[i].id === id) return V26_CATS[i]; }
+    return null;
+  }
+  var V26_SVG = {};
+  /* 기존 홈 도크의 아이콘 그림을 그대로 가져다 쓴다(한그루 그림 복제 아님) */
+  function v26CollectIcons(){
+    V26_SVG = {};
+    Array.prototype.forEach.call(document.querySelectorAll('#homeDock .dock-item'), function(b){
+      var id = b.getAttribute('data-feature'), box = b.querySelector('.dock-ico');
+      if(!id){
+        /* 교육계획안은 도크에서 data-eduplan으로 열려 data-feature가 없다 */
+        var lab = (b.querySelector('.dock-label') || {}).textContent || '';
+        if(lab.indexOf('교육계획안') >= 0) id = 'eduplan';
+      }
+      if(id && box) V26_SVG[id] = box.innerHTML;
+    });
+  }
+  function v26Ico(it){
+    if(it && V26_SVG[it.ico]) return '<span class="v26-ico" aria-hidden="true">' + V26_SVG[it.ico] + '</span>';
+    return '<span class="v26-ico" aria-hidden="true">' + esc((it && it.ico) || '📄') + '</span>';
+  }
+  function v26CatIco(name){
+    return V26_SVG[name] || '';
+  }
+  function v26LoadFav(){
+    var a = Store.load(V26_KEY, []);
+    if(!Array.isArray(a)) a = [];
+    var out = [];
+    a.forEach(function(x){ if(typeof x === 'string' && V26_ALL[x] && out.indexOf(x) < 0) out.push(x); });
+    v26Fav = out.slice(0, V26_MAX_FAV);
+  }
+  function v26SaveFav(){
+    try{ return Store.save(V26_KEY, v26Fav.slice(0, V26_MAX_FAV)); }catch(e){ return false; }
+  }
+  function v26Toast(msg){
+    try{ if(typeof window.toast === 'function'){ window.toast(msg); return; } }catch(e){}
+    var t = document.getElementById('toast');
+    if(t){ t.textContent = msg; t.classList.add('show'); setTimeout(function(){ t.classList.remove('show'); }, 2000); }
+  }
+  function v26ToggleFav(id){
+    if(!V26_ALL[id]) return;
+    var i = v26Fav.indexOf(id);
+    if(i >= 0){ v26Fav.splice(i, 1); }
+    else {
+      if(v26Fav.length >= V26_MAX_FAV){ v26Toast('즐겨찾기는 ' + V26_MAX_FAV + '개까지 둘 수 있어요'); return; }
+      v26Fav.push(id);
+    }
+    v26SaveFav();
+    v26PaintFav();
+    v26PaintStars();
+  }
+  function v26PaintFav(){
+    var box = document.getElementById('v26FavList');
+    if(!box) return;
+    if(!v26Fav.length){
+      box.innerHTML = '<span class="v26-fav-empty">☆ 를 눌러 자주 쓰는 메뉴를 모아 두세요 (최대 ' + V26_MAX_FAV + '개)</span>';
+      return;
+    }
+    box.innerHTML = v26Fav.map(function(id){
+      var it = V26_ALL[id];
+      if(!it) return '';
+      return '<span class="v26-fav-chip">'
+        + '<button type="button" class="v26-fav-go" data-v26-item="' + esc(id) + '" title="' + esc(it.name) + '">' + esc(it.name) + '</button>'
+        + '<button type="button" class="v26-fav-x" data-v26-fav="' + esc(id) + '" aria-label="' + esc(it.name) + ' 즐겨찾기에서 빼기" title="빼기">✕</button>'
+        + '</span>';
+    }).join('');
+  }
+  function v26PaintStars(){
+    Array.prototype.forEach.call(document.querySelectorAll('#v26Grid [data-v26-fav]'), function(b){
+      var on = v26Fav.indexOf(b.getAttribute('data-v26-fav')) >= 0;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.textContent = on ? '★' : '☆';
+    });
+  }
+  function v26PaintCats(){
+    var cards = document.getElementById('v26Cards');
+    var list = document.getElementById('v26CatList');
+    if(cards) cards.innerHTML = V26_CATS.map(function(c){
+      return '<button type="button" class="v26-card" data-tone="' + c.tone + '" data-v26-cat="' + c.id + '">'
+        + '<span class="v26-card-ico" aria-hidden="true">' + v26CatIco(c.ico) + '</span>'
+        + '<span class="v26-card-t"><b>' + esc(c.name) + '</b><span>' + c.items.length + '개 메뉴</span></span>'
+        + '<span class="v26-card-go" aria-hidden="true">›</span></button>';
+    }).join('');
+    if(list) list.innerHTML = V26_CATS.map(function(c){
+      return '<button type="button" class="v26-cat" data-tone="' + c.tone + '" data-v26-cat="' + c.id + '" aria-current="false">'
+        + '<span class="v26-c-ico" aria-hidden="true">' + v26CatIco(c.ico) + '</span>'
+        + '<b>' + esc(c.name) + '</b><span class="n">' + c.items.length + '</span></button>';
+    }).join('');
+    var hint = document.getElementById('v26HomeHint');
+    if(hint) hint.textContent = V26_CATS.length + '개 분류 · ' + Object.keys(V26_ALL).length + '개 메뉴';
+  }
+  function v26PaintGrid(catId){
+    var c = v26Cat(catId) || V26_CATS[0];
+    if(!c) return;
+    v26Sel = c.id;
+    Array.prototype.forEach.call(document.querySelectorAll('#v26CatList [data-v26-cat]'), function(b){
+      b.setAttribute('aria-current', b.getAttribute('data-v26-cat') === c.id ? 'true' : 'false');
+    });
+    var head = document.getElementById('v26CatHead');
+    if(head) head.innerHTML = '<h2>' + esc(c.name) + '</h2><span class="cnt">' + c.items.length
+      + '개</span><span class="v26-cat-desc">' + esc(c.desc) + '</span>';
+    var grid = document.getElementById('v26Grid');
+    if(!grid) return;
+    grid.innerHTML = c.items.map(function(it){
+      var fav = v26Fav.indexOf(it.id) >= 0;
+      return '<div class="v26-item" data-tone="' + c.tone + '">'
+        + '<button type="button" class="v26-item-btn" data-v26-item="' + esc(it.id) + '">'
+        +   v26Ico(it)
+        +   '<span class="v26-item-name">' + esc(it.name) + '</span>'
+        + '</button>'
+        + '<button type="button" class="v26-star" data-v26-fav="' + esc(it.id) + '" aria-pressed="' + (fav ? 'true' : 'false') + '"'
+        +   ' aria-label="' + esc(it.name) + ' 즐겨찾기" title="즐겨찾기">' + (fav ? '★' : '☆') + '</button>'
+        + '</div>';
+    }).join('');
+  }
+  function v26SetState(state){
+    v26State = state;
+    var portal = document.getElementById('v26Portal');
+    if(portal) portal.setAttribute('data-state', state);
+    var view = document.getElementById('view-teacher');
+    if(view) view.classList.toggle('v26-inner', state !== 'home');
+    var t = document.getElementById('v26BarTitle');
+    if(t && state !== 'panel') t.textContent = '';
+  }
+  function v26GoCat(catId){
+    v26PaintGrid(catId);
+    v26SetState('cat');
+    try{ window.scrollTo({top:0, behavior:'auto'}); }catch(e){ window.scrollTo(0,0); }
+  }
+  function v26Home2(){
+    v26SetState('home');
+    var stack = document.getElementById('teacherStack');
+    if(stack){
+      Array.prototype.forEach.call(stack.children, function(el){ if(el.classList) el.classList.remove('v26-on'); });
+      stack.classList.add('v26-single');
+    }
+    v26PaintStars();
+    try{ window.scrollTo({top:0, behavior:'auto'}); }catch(e){ window.scrollTo(0,0); }
+  }
+  /* 기능 화면 열기 — 메뉴 길만 잇고 화면·동작은 그대로 쓴다 */
+  function v26Reveal(secId, opts){
+    var stack = document.getElementById('teacherStack');
+    var target = secId ? document.getElementById(secId) : null;
+    var host = target;
+    /* sec-ops·sec-archive는 서류 화면 안에 들어 있어, 그 화면(sec-docs)을 연다 */
+    while(host && stack && host.parentNode && host.parentNode !== stack) host = host.parentNode;
+    if(stack){
+      stack.classList.add('v26-single');
+      Array.prototype.forEach.call(stack.children, function(el){
+        if(!el.classList) return;
+        el.classList.toggle('v26-on', !!host && el === host);
+      });
+    }
+    v26SetState('panel');
+    var t = document.getElementById('v26BarTitle');
+    if(t) t.textContent = V26_SEC_LABEL[secId] || '';
+    if(!(opts && opts.noScroll)){
+      setTimeout(function(){
+        var el = document.getElementById(secId);
+        if(el){ try{ el.scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){} }
+      }, 40);
+    }
+    return true;
+  }
+  function v26Run(id){
+    var it = V26_ALL[id];
+    if(!it) return false;
+    var a = it.act || {};
+    if(a.k === 'modal'){ if(typeof window.__openModal === 'function') window.__openModal(a.key, a.arg); return true; }
+    if(a.k === 'v25'){ if(window.V25 && window.V25.open) window.V25.open(a.key); return true; }
+    if(a.k === 'eduplan'){ if(typeof window.__openEduPlan === 'function') window.__openEduPlan(); return true; }
+    if(a.k === 'evalref'){ if(typeof window.__openEvalRef === 'function') window.__openEvalRef(); return true; }
+    if(a.k === 'goto'){ return v26Reveal(a.sec); }
+    if(a.k === 'ops'){
+      v26Reveal('sec-ops', {noScroll:true});
+      setTimeout(function(){
+        var tb = document.querySelector('#opsTabs [data-tab="' + a.tab + '"]');
+        if(tb) tb.click();
+        var el = document.getElementById('sec-ops');
+        if(el){ try{ el.scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){} }
+      }, 70);
+      return true;
+    }
+    if(a.k === 'docs'){
+      v26Reveal('sec-docs', {noScroll:true});
+      setTimeout(function(){
+        if(a.cat){
+          var tb = document.querySelector('#docsTabs [data-cat="' + a.cat + '"]');
+          if(tb) tb.click();
+        }
+        var ok = false;
+        if(a.name){ try{ ok = !!(window.DOCS_A4 && window.DOCS_A4.openName && window.DOCS_A4.openName(a.name)); }catch(e){ ok = false; } }
+        if(a.name && !ok){
+          var q = document.getElementById('docsQ');
+          if(q){ q.value = a.name; try{ q.dispatchEvent(new Event('input', { bubbles:true })); }catch(e){} }
+        }
+        var el = document.getElementById('sec-docs');
+        if(el){ try{ el.scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){} }
+      }, 80);
+      return true;
+    }
+    return false;
+  }
+  function v26Click(e){
+    var t = e.target && e.target.closest ? e.target.closest('[data-v26-fav],[data-v26-item],[data-v26-cat],[data-v26-back],[data-v26-alldocs],[data-v26-vault]') : null;
+    if(!t) return;
+    if(t.hasAttribute('data-v26-fav')){ e.preventDefault(); v26ToggleFav(t.getAttribute('data-v26-fav')); return; }
+    if(t.hasAttribute('data-v26-cat')){ e.preventDefault(); v26GoCat(t.getAttribute('data-v26-cat')); return; }
+    if(t.hasAttribute('data-v26-item')){ e.preventDefault(); v26Run(t.getAttribute('data-v26-item')); return; }
+    if(t.hasAttribute('data-v26-back')){ e.preventDefault(); v26Home2(); return; }
+    if(t.hasAttribute('data-v26-alldocs')){ e.preventDefault(); v26Reveal('sec-docs'); return; }
+    if(t.hasAttribute('data-v26-vault')){
+      e.preventDefault();
+      var vb = document.querySelector('#view-teacher [data-vault-open]') || document.querySelector('[data-vault-open]');
+      if(vb) vb.click();
+      return;
+    }
+  }
+  function v26Init(){
+    if(v26Built) return;
+    v26Built = true;
+    v26CollectIcons();
+    V26_CATS.forEach(function(c){
+      c.items.forEach(function(it){ it.cat = c.id; V26_ALL[it.id] = it; });
+    });
+    v26LoadFav();
+    v26PaintCats();
+    v26PaintGrid(V26_CATS[0].id);
+    v26PaintFav();
+    var stack = document.getElementById('teacherStack');
+    if(stack) stack.classList.add('v26-single');
+    var portal = document.getElementById('v26Portal');
+    if(portal) portal.addEventListener('click', v26Click);
+    /* 옛 타일·머리의 바로가기도 새 메뉴와 같은 길로 (요소·동작은 그대로) */
+    var vt = document.getElementById('view-teacher');
+    if(vt) vt.addEventListener('click', function(e){
+      var t = e.target && e.target.closest ? e.target.closest('[data-docsjump],[data-docsjump-tile]') : null;
+      if(t){ v26Reveal('sec-docs'); return; }
+    });
+    var tiles = document.getElementById('teacherTiles');
+    if(tiles) tiles.addEventListener('click', function(e){
+      var t = e.target && e.target.closest ? e.target.closest('[data-goto]') : null;
+      if(!t) return;
+      var g = t.getAttribute('data-goto') || '';
+      if(g.indexOf('teacher:') === 0 && window.__goto) window.__goto(g);
+    });
+    v26SetState('home');
+    v26SyncBar();
+  }
+  /* 앱바 높이에 맞춰 '← 처음으로' 줄이 그 아래에 붙게 */
+  function v26SyncBar(){
+    var bar = document.querySelector('.v26-bar');
+    var ab = document.querySelector('.appbar');
+    if(bar) bar.style.top = ((ab ? ab.offsetHeight : 70) + 4) + 'px';
+  }
+  window.V26 = {
+    key: V26_KEY, maxFav: V26_MAX_FAV,
+    cats: V26_CATS,
+    items: function(){ return Object.keys(V26_ALL).map(function(k){ return V26_ALL[k]; }); },
+    item: function(id){ return V26_ALL[id] || null; },
+    fav: function(){ return v26Fav.slice(); },
+    toggleFav: v26ToggleFav,
+    run: v26Run,
+    open: function(catId){ if(catId) v26GoCat(catId); },
+    home: v26Home2,
+    goCat: v26GoCat,
+    reveal: v26Reveal,
+    state: function(){ return v26State; },
+    sel: function(){ return v26Sel; },
+    coverage: function(){
+      var have = {};
+      Object.keys(V26_ALL).forEach(function(k){
+        (V26_ALL[k].covers || []).forEach(function(x){ have[x] = 1; });
+      });
+      return { required: V26_REQUIRED.slice(), missing: V26_REQUIRED.filter(function(x){ return !have[x]; }) };
+    },
+    init: v26Init,
+    syncBar: v26SyncBar
+  };
+
   /* ============================================================
      시작
      ============================================================ */
@@ -16755,6 +17300,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     try{ Store.pinMigrate(); }catch(e){}
     buildHome();
     wireDocs();
+    /* v26 — 교사용 포털 새 첫 화면(검색·즐겨찾기·5개 분류) */
+    try{ v26Init(); }catch(e){ if(window.__v9errs) window.__v9errs.push('v26 init: ' + e.message); }
     /* v20 — 원 홈 통합 검색(검색창·최근 검색어·학부모 화면 검색) */
     try{ v20Init(); }catch(e){ if(window.__v9errs) window.__v9errs.push('v20 init: ' + e.message); }
     var mb = document.getElementById('modalBody');
