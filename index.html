@@ -4076,7 +4076,7 @@ body.print-a4.a4-preview #a4Print{display:block!important}
       <section class="section scroll-target" id="sec-med">
         <div class="section-head">
           <h2>💊 투약의뢰서</h2>
-          <span class="hint">보호자 손글씨 서명으로 제출</span>
+          <span class="hint">시험용 · 손글씨 서명</span>
         </div>
         <div class="card parent-pickup">
           <p style="font-size:13px;line-height:1.78;color:var(--muted)">
@@ -21061,7 +21061,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var host = document.getElementById('view-parent');
     if(!host) return;
     if(!document.getElementById('sec-consent-p')){
-      var sec = parentSection('sec-consent-p', '📝 신청·동의서', '받은 서식 작성·제출',
+      var sec = parentSection('sec-consent-p', '📝 신청·동의서', '시험용 · 작성 흐름',
         '<p style="font-size:13px;line-height:1.78;color:var(--muted)">'
         + '<b>시험용 화면입니다. 실제 회신은 키즈노트로 받습니다.</b> 원에서 보낸 신청서·동의서를 이 화면에서 작성해 보는 샘플이고, 제출한 내용은 이 기기에만 남습니다.</p>'
         + '<div id="parentConsentList" style="margin-top:10px"></div>');
@@ -21070,7 +21070,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       else host.appendChild(sec);
     }
     if(!document.getElementById('sec-pickup-p')){
-      var sec2 = parentSection('sec-pickup-p', '🏠 귀가동의서', '손글씨 서명으로 제출',
+      var sec2 = parentSection('sec-pickup-p', '🏠 귀가동의서', '시험용 · 손글씨 서명',
         '<p style="font-size:13px;line-height:1.78;color:var(--muted)">'
         + '<b>시험용 화면입니다. 실제 회신은 키즈노트로 받습니다.</b> 아이를 다른 분이 데려가는 날, 또는 귀가 방법을 미리 정해 두실 때 작성해 주세요. '
         + '보호자가 <b>손글씨로 직접 서명</b>하고, 여기서 저장한 내용은 이 기기에만 남습니다.</p>'
@@ -21081,7 +21081,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       else host.appendChild(sec2);
     }
     if(!document.getElementById('sec-adm-p')){
-      var sec3 = parentSection('sec-adm-p', '📁 입소서류', '요청받은 서류 회신',
+      var sec3 = parentSection('sec-adm-p', '📁 입소서류', '시험용 · 서류 작성 흐름',
         '<p style="font-size:13px;line-height:1.78;color:var(--muted)">'
         + '<b>시험용 화면입니다. 실제 회신은 키즈노트로 받습니다.</b> 원에서 요청한 입소서류를 작성하거나 파일로 첨부하는 흐름을 이 기기에서만 확인합니다.</p>'
         + '<div id="parentAdmList" style="margin-top:10px"></div>');
