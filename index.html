@@ -9624,7 +9624,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var wrap = el('vaultCats'); if(!wrap) return;
     wrap.innerHTML = CATS.map(function(c){
       var n = countCat(c.id);
-      return '<button class="vc' + (n ? '' : ' dloff') + '" type="button" role="tab" data-cat="' + c.id + '" aria-selected="' + (S.cat === c.id ? 'true' : 'false') + '">'
+      return '<button class="vc' + (n ? '' : ' empty') + '" type="button" role="tab" data-cat="' + c.id + '" aria-selected="' + (S.cat === c.id ? 'true' : 'false') + '">'
         + (c.id === 'all' ? '🗂 전체' : esc(c.i + ' ' + c.t)) + '<span>' + n + '</span></button>';
     }).join('');
   }
@@ -17835,7 +17835,6 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(had == null || had === '') dlSave();
     var body = document.getElementById('dlBody');
     if(body){
-      var mark = function(){};
       body.addEventListener('input', function(e){ if(e.target && e.target.getAttribute && e.target.getAttribute('data-dl-f')) dlEditField(e.target); });
       body.addEventListener('change', function(e){ if(e.target && e.target.getAttribute && e.target.getAttribute('data-dl-f')) dlEditField(e.target); });
     }
