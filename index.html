@@ -1111,8 +1111,76 @@ a{color:inherit}
   .v26-item-name{font-size:13px}
 }
 
+/* ================= v27 — 「📂 서류 바로 열기」 (클로드 메모 42·43 · 2026-12-14) ================= */
+#sec-doclinks{scroll-margin-top:150px}
+@media(min-width:760px){#sec-doclinks{scroll-margin-top:120px}}
+.dl-home-card{display:flex;align-items:center;gap:13px;width:100%;text-align:left;font-family:inherit;cursor:pointer;
+  margin:10px 0 0;padding:13px 15px;background:linear-gradient(180deg,#FFFFFF,#FBF8F1);border:1px solid #E3D9C6;border-radius:16px;
+  box-shadow:0 10px 22px -22px rgba(36,48,60,.85)}
+.dl-home-card:hover{transform:translateY(-2px);border-color:#D8CCB4}
+.dl-home-card:active{transform:none}
+.dl-home-ico{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:#EAF1E4;font-size:22px;line-height:1}
+.dl-home-t{flex:1;min-width:0;display:block}
+.dl-home-t b{display:block;font-size:15.5px;font-weight:800;color:var(--navy);letter-spacing:-.03em;line-height:1.3}
+.dl-home-t span{display:block;margin-top:3px;font-size:11.8px;color:var(--muted-2);font-weight:700;line-height:1.5}
+.dl-home-go{flex:none;color:#C4BBAA;font-size:21px;font-weight:700;line-height:1}
+.dl-tools{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+.dl-tools button{font:inherit;font-size:11.8px;font-weight:800;color:#5A6155;background:#fff;border:1px solid #E4DBC9;border-radius:999px;padding:7px 12px;cursor:pointer}
+.dl-tools button:hover{border-color:#D6C9B2;color:var(--navy)}
+.dl-tools button.on{background:#2F4A32;border-color:#2F4A32;color:#fff}
+.dl-tools .dl-count{margin-left:auto;font-size:11px;font-weight:800;color:#8A8577;background:#F2EDE2;border-radius:999px;padding:4px 10px}
+.dl-note{font-size:11.4px;line-height:1.7;color:var(--muted-2);font-weight:600;background:#FBF7EE;border:1px dashed #E3D9C4;border-radius:11px;padding:9px 11px;margin:0 0 13px}
+.dl-note b{color:#3F4A3C;font-weight:800}
+.dl-grp{margin:0 0 16px}
+.dl-ghead{display:flex;align-items:center;gap:9px;margin:0 2px 9px;flex-wrap:wrap}
+.dl-ghead>b{font-size:15px;font-weight:800;color:var(--navy);letter-spacing:-.03em}
+.dl-ghead .dl-gn{font-size:10.8px;font-weight:800;color:#7C7668;background:#F2EDE2;border-radius:999px;padding:3px 9px}
+.dl-ghead .dl-gname-in{flex:1;min-width:140px;border:1px solid #DED5C2;border-radius:9px;padding:7px 9px;font:inherit;font-size:12.5px;font-weight:800;color:var(--navy);background:#fff}
+.dl-ghead .dl-add{font:inherit;font-size:11.5px;font-weight:800;color:#4B6A44;background:#EAF3E3;border:1px solid #CFE0C6;border-radius:999px;padding:6px 11px;cursor:pointer}
+.dl-list{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.dl-item{display:grid;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 13px;box-shadow:0 8px 18px -20px rgba(36,48,60,.8);scroll-margin-top:120px}
+.dl-item.dl-flash{border-color:#BED3B1;box-shadow:0 0 0 3px #E4EFDA}
+.dl-item-t{min-width:0}
+.dl-item-t b{display:block;font-size:14px;font-weight:800;color:var(--navy);letter-spacing:-.02em;line-height:1.4;word-break:keep-all}
+.dl-item-t span{display:block;margin-top:3px;font-size:11.4px;color:var(--muted-2);font-weight:700;line-height:1.5;word-break:keep-all}
+.dl-item-t .dl-warn{color:#A9683F;font-weight:800}
+.dl-btns{display:flex;gap:6px;flex-wrap:wrap}
+.dl-btn{display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:12px;font-weight:800;border-radius:10px;padding:8px 12px;cursor:pointer;border:1px solid #E1D7C4;background:#fff;color:#3F4A3C}
+.dl-btn:hover{border-color:#D0C4AC;background:#FDFBF6}
+.dl-btn.dlv{background:#EAF1E4;border-color:#D3E1C9;color:#2F4A32}
+.dl-btn.dlh{background:#FBF3E4;border-color:#EBDCC0;color:#7A5A24}
+.dl-btn.dls{background:#E9EEF2;border-color:#D5DFE6;color:#33465A}
+.dl-btn.dla{background:#fff;border-style:dashed;color:#7C7668;font-weight:700}
+.dl-btn.dloff{opacity:.78}
+.dl-erow{background:#fff;border:1px solid #E1D7C4;border-radius:13px;padding:11px 12px;display:grid;gap:8px}
+.dl-erow.dl-flash{border-color:#BED3B1;box-shadow:0 0 0 3px #E4EFDA}
+.dl-erow-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.dl-erow-h b{font-size:12.5px;font-weight:800;color:var(--navy);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dl-erow-h .dl-kind{font-size:10.5px;font-weight:800;color:#7C7668;background:#F4F0E6;border-radius:999px;padding:2px 8px}
+.dl-erow-h button{font:inherit;font-size:11.5px;font-weight:800;border:1px solid #E1D7C4;background:#FDFBF6;border-radius:8px;padding:5px 9px;cursor:pointer;color:#5A6155}
+.dl-erow-h button.dl-del{color:#A2564A;border-color:#EBD3CD;background:#FDF6F4}
+.dl-erow-acts{display:inline-flex;gap:5px;margin-left:auto;flex:none}
+.dl-erow label{display:block;font-size:10.8px;font-weight:800;color:#7C7668}
+.dl-erow input,.dl-erow select{width:100%;margin-top:3px;border:1px solid #DED5C2;border-radius:9px;padding:8px 9px;font:inherit;font-size:12px;background:#fff;color:#2F352C}
+.dl-erow input::placeholder{color:#B3AB9A}
+.dl-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.dl-ask{display:flex;gap:7px;align-items:center;flex-wrap:wrap;background:#FDF6F4;border:1px solid #EBD3CD;border-radius:11px;padding:9px 11px;margin:0 0 12px;font-size:11.8px;font-weight:800;color:#8C4A3E}
+.dl-ask button{font:inherit;font-size:11.5px;font-weight:800;border-radius:9px;padding:6px 11px;cursor:pointer;border:1px solid #E1D7C4;background:#fff;color:#5A6155}
+.dl-ask button.yes{background:#A2564A;border-color:#A2564A;color:#fff}
+.dl-emptybox{font-size:12px;color:#9A9384;font-weight:700;line-height:1.6;padding:10px 2px}
+.dl-open-btn{font:inherit;font-size:11.5px;font-weight:800;color:#33465A;background:#E9EEF2;border:1px solid #D5DFE6;border-radius:9px;padding:6px 10px;cursor:pointer;white-space:nowrap}
+.dl-open-btn:hover{background:#DFE8EF}
+.v26-foot .dl-foot-btn{color:#2F4A32;background:#EAF1E4;border-color:#D3E1C9;font-weight:800}
+@media(min-width:760px){.dl-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){
+  .dl-home-t b{font-size:14.5px}
+  .dl-item{padding:11px 12px}
+  .dl-two{grid-template-columns:minmax(0,1fr)}
+}
+
 /* ================= v25 — 신청·동의서 · 안심승하차 · 귀가동의서 · 입소서류 · 통합 점검표 ================= */
 #view-home > .v25-shortcut + .org-card{margin-top:16px}
+.dock-card .dl-home-card{margin:10px 0 12px;box-shadow:none;background:#FBF8F1}
 @media (max-width:520px){#view-home > .v25-shortcut + .org-card{margin-top:13px}}
 .v25-shortcut{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:9px 0 0}
 .v25-sc-btn{display:flex;align-items:center;justify-content:center;gap:4px;border:1px solid #DFD7C7;background:#fff;border-radius:12px;padding:9px 4px;cursor:pointer;font-family:inherit;box-shadow:0 8px 18px -20px rgba(36,48,60,.7)}
@@ -3400,7 +3468,8 @@ body.print-a4.a4-preview #a4Print{display:block!important}
     'chogok.notices.v1': 'personal', 'chogok.daylog.v1': 'personal',
     'chogok.consult.v1': 'personal',
     'chogok.ledger.v2': 'normal', 'chogok.food.v1': 'normal',
-    'chogok.v26.menu.fav.v1': 'normal'
+    'chogok.v26.menu.fav.v1': 'normal',
+    'chogok.v27.doclinks.v1': 'normal'
   };
   function sensitivity(key){ return META[key] || 'normal'; }
 
@@ -3608,6 +3677,16 @@ body.print-a4.a4-preview #a4Print{display:block!important}
           <h2><span class="emo" aria-hidden="true">⚡</span> 자주 쓰는 문서 · 업무</h2>
           <span class="hint">18개 · 눌러서 바로 열기</span>
         </div>
+
+      <!-- v27 — 「서류 바로 열기」(클로드 메모 42·43) : 세 묶음 서류 목록으로 바로 -->
+      <button class="dl-home-card" type="button" id="dlHomeCard" data-dl-open="1" aria-describedby="dlHomeSub">
+        <span class="dl-home-ico" aria-hidden="true">📂</span>
+        <span class="dl-home-t">
+          <b>서류 바로 열기</b>
+          <span id="dlHomeSub">운영 서류 · 법정 필수문서 · 대장·시트 — 한글 양식·PDF로 바로 열기</span>
+        </span>
+        <span class="dl-home-go" aria-hidden="true">›</span>
+      </button>
         <div class="dock" id="homeDock"></div>
       </div>
 
@@ -3781,6 +3860,7 @@ body.print-a4.a4-preview #a4Print{display:block!important}
             </div>
             <div class="v26-cards" id="v26Cards"></div>
             <div class="v26-foot">
+              <button type="button" class="dl-foot-btn" data-dl-open="1">📂 서류 바로 열기</button>
               <button type="button" data-v26-alldocs="1">📚 서류 전체 보기</button>
               <button type="button" data-v26-vault="1">📁 25년 이전 한그루 보관함</button>
             </div>
@@ -3830,6 +3910,7 @@ body.print-a4.a4-preview #a4Print{display:block!important}
                   <button class="btn ghost" type="button" id="ckClsBtn" style="padding:7px 11px;font-size:11.5px">⚙️ 반 관리</button>
                   <button class="btn ghost" type="button" id="ckItemBtn" style="padding:7px 11px;font-size:11.5px">📋 점검 항목</button>
                   <button class="btn ghost" type="button" id="ckV25Btn" style="padding:7px 11px;font-size:11.5px">✅ 통합 점검표</button>
+                  <button class="dl-open-btn" type="button" data-dl-jump="safe_day">📄 한글 양식 열기</button>
                   <span class="pill" id="checkPill">미점검</span>
                 </div>
               </div>
@@ -3950,6 +4031,7 @@ body.print-a4.a4-preview #a4Print{display:block!important}
                 </div>
                 <div class="tsection-actions">
                   <span class="att-lockbadge" id="attLockBadge">🔒 원장 수정 권한 잠김</span>
+                  <button class="dl-open-btn" type="button" data-dl-jump="attstaff">📄 한글 양식 열기</button>
                   <button class="btn" type="button" id="attUnlockBtn">🔓 원장 권한 해제</button>
                   <button class="btn ghost" type="button" id="attLockBtn" hidden>잠그기</button>
                   <button class="btn ghost" type="button" id="attPinChangeBtn" hidden>PIN 변경</button>
@@ -4031,6 +4113,7 @@ body.print-a4.a4-preview #a4Print{display:block!important}
                 <div class="att-top">
                   <div class="att-card">
                     <h3 style="font-size:13.5px;margin-bottom:10px;color:#3F4A3C">휴가신청서 작성</h3>
+                    <div style="display:flex;justify-content:flex-end;margin:-4px 0 8px"><button class="dl-open-btn" type="button" data-dl-jump="leave">📄 휴가신청서 한글 양식</button></div>
                     <div class="att-form" id="attLeaveForm">
                       <div>
                         <label for="lvName">교직원</label>
@@ -4108,6 +4191,28 @@ body.print-a4.a4-preview #a4Print{display:block!important}
               </div>
             </section>
 
+<!-- ============================================================ v27 서류 바로 열기 -->
+<section class="card tsection scroll-target" id="sec-doclinks">
+  <div class="tsection-head">
+    <div>
+      <span class="eyebrow">v27 · 첫 화면 카드 · 서류 바로 열기</span>
+      <h2>📂 서류 바로 열기</h2>
+      <p>자주 쓰는 운영 서류 · 법정 필수문서 · 대장을 <b>세 묶음</b>으로 모았습니다. 서류마다 <b>[보기]</b>는 PDF, <b>[한글로 수정]</b>은 한글(HWP) 파일을 열고, 대장·시트는 <b>[열기]</b>로 구글 시트를 엽니다. <b>링크는 이 기기에만 저장</b>하고 공개 주소 코드에는 넣지 않습니다.</p>
+    </div>
+  </div>
+
+  <div class="dl-tools">
+    <button type="button" id="dlEditBtn" data-dl-edit="1">✏️ 링크 편집</button>
+    <button type="button" id="dlResetBtn" data-dl-reset="1">↺ 목록 기본값</button>
+    <button type="button" id="dlHomeBtn" data-dl-home="1">🏠 첫 화면으로</button>
+    <span class="dl-count" id="dlCount">서류 0개</span>
+  </div>
+
+  <div class="dl-note" id="dlNote"><b>링크 넣는 방법</b> — ✏️ 링크 편집을 누르고 각 칸에 구글 드라이브·시트 주소를 붙여 넣으면 바로 저장됩니다(묶음 이름·순서·추가·삭제도 여기서). 아이폰·아이패드는 한글(HWP) 파일을 미리 보지 못해 <b>보기(PDF)</b>를 함께 두었습니다. 주소는 이 기기 저장소에만 남고 <b>전체 백업</b>에 함께 들어갑니다. 공개 주소의 화면 코드에는 링크가 들어가지 않습니다.</div>
+
+  <div id="dlBody"></div>
+</section>
+
 <section class="card tsection scroll-target" id="sec-docs">
   <div class="tsection-head">
     <div>
@@ -4158,6 +4263,7 @@ body.print-a4.a4-preview #a4Print{display:block!important}
     </div>
     <div class="tsection-actions">
       <span class="ops-src" id="opsSrc">공개용 샘플 데이터 · 한그루 ERP · 키즈노트 전자문서+ 형식</span>
+      <button class="dl-open-btn" type="button" data-dl-jump="oplog">📄 한글 양식 열기</button>
     </div>
   </div>
 
@@ -8380,6 +8486,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     else if(S.tab==='edu') p.innerHTML = panelEdu();
     Array.prototype.forEach.call(panelsEl.children, function(x){ x.classList.toggle('on', x.id==='ops-'+S.tab); });
     if(S.tab==='oplog' && S.form.oplog) jgBind(p, !!S.editId);
+    try{ if(window.DL && window.DL.afterOps) window.DL.afterOps(S.tab, p); }catch(e){}
     var qEl = p.querySelector('input[id^="opsQ-"]');
     if(qEl){
       qEl.addEventListener('input', function(){
@@ -9513,7 +9620,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var wrap = el('vaultCats'); if(!wrap) return;
     wrap.innerHTML = CATS.map(function(c){
       var n = countCat(c.id);
-      return '<button class="vc' + (n ? '' : ' empty') + '" type="button" role="tab" data-cat="' + c.id + '" aria-selected="' + (S.cat === c.id ? 'true' : 'false') + '">'
+      return '<button class="vc' + (n ? '' : ' dloff') + '" type="button" role="tab" data-cat="' + c.id + '" aria-selected="' + (S.cat === c.id ? 'true' : 'false') + '">'
         + (c.id === 'all' ? '🗂 전체' : esc(c.i + ' ' + c.t)) + '<span>' + n + '</span></button>';
     }).join('');
   }
@@ -10936,6 +11043,13 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       + '<button type="button" class="btn ghost" data-law-reset="'+esc(s.id)+'">비우기</button>'
       + '</div>';
     var v = d0.v;
+    /* v27 — 이 서식과 같은 항목의 「한글 양식 열기」로 이어진다(목록이 두 갈래로 갈라지지 않게) */
+    try{
+      if(window.DL && window.DL.docBtn){
+        var _dlb = window.DL.docBtn(s.id);
+        if(_dlb){ var _dlacts = headEl.querySelector('.acts'); if(_dlacts) _dlacts.insertAdjacentHTML('beforeend', _dlb); }
+      }
+    }catch(e){}
     var h = '<div class="law-form">' + (s.notice?'<div class="law-notice">'+s.notice+'</div>':'');
     (s.sections||[]).forEach(function(sec){ h += sectionHtml(sec, v); });
     h += '<div class="law-status" id="lawStatus"></div></div>';
@@ -14055,7 +14169,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     'chogok.v25.consent.draft.v1': 'array',
     'chogok.v25.bus.v1': 'object', 'chogok.v25.pickup.v1': 'array',
     'chogok.v25.adm.v1': 'object', 'chogok.v25.check.v1': 'object',
-    'chogok.v26.menu.fav.v1': 'array'
+    'chogok.v26.menu.fav.v1': 'array',
+    'chogok.v27.doclinks.v1': 'object'
   };
   function typeOf(v){
     if(Array.isArray(v)) return 'array';
@@ -17009,7 +17124,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     'ops:won','ops:oplog','ops:rules','ops:comm','ops:cctv','ops:staff','ops:edu'];
   var V26_SEC_LABEL = {
     'sec-check':'일일 안전 · 위생 점검', 'sec-log':'운영일지 · 교직원 회의록', 'sec-att':'교사출퇴근부 · 근무현황부',
-    'sec-docs':'서류 · 기록 통합 메뉴', 'sec-ops':'운영관리 서류', 'sec-archive':'전체 서류 이관함'
+    'sec-docs':'서류 · 기록 통합 메뉴', 'sec-ops':'운영관리 서류', 'sec-archive':'전체 서류 이관함',
+    'sec-doclinks':'📂 서류 바로 열기'
   };
   var V26_ALL = {};
   var v26State = 'home', v26Sel = '', v26Fav = [], v26Built = false;
@@ -17305,6 +17421,461 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   };
 
   /* ============================================================
+     v27 — 「📂 서류 바로 열기」 (클로드 메모 42·43 · 2026-12-14)
+       · 첫 화면 카드 · 교사용 포털 바로가기 → 서류를 세 묶음으로 연다
+       · 서류마다 [보기](PDF) · [한글로 수정](HWP), 대장·시트는 [열기](시트)
+       · 링크 목록은 앱 안에서만 저장(Store 키 1개 · 전체 백업 포함)
+       · 공개 코드·공개 주소에는 실제 드라이브 링크를 넣지 않는다(기본값 모두 빈 링크)
+       · 기존 법정 서식 화면의 「한글 양식 열기」와 같은 항목으로 이어진다
+       · 외부 통신 0건 · fetch 0건 · 문구는 dlEsc() · 주소는 safeUrl()
+     ============================================================ */
+  var DL_KEY = 'chogok.v27.doclinks.v1';
+  var DL_MAX = { name: 60, note: 140, url: 1200, items: 60 };
+  var dlData = null, dlEdit = false, dlAskReset = false, dlSaveT = null;
+
+  function dlEsc(s){
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function dlTxt(v, max){
+    var s = String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim();
+    return s.slice(0, max || 60);
+  }
+  /* 주소는 safeUrl()을 지난 값만 쓴다 — 위험한 스킴은 빈 값으로 떨어뜨린다 */
+  function dlUrl(u){
+    var s = String(u == null ? '' : u).trim().slice(0, DL_MAX.url);
+    if(!s) return '';
+    try{ if(typeof safeUrl === 'function') return safeUrl(s) || ''; }catch(e){ return ''; }
+    return '';
+  }
+  function dlId(v, prefix){
+    var s = String(v == null ? '' : v).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40);
+    if(!s) s = (prefix || 'x') + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36);
+    return s;
+  }
+  function dlToast(msg){
+    try{ if(typeof window.toast === 'function'){ window.toast(msg); return; } }catch(e){}
+    var t = document.getElementById('toast');
+    if(t){ t.textContent = msg; t.classList.add('show'); setTimeout(function(){ t.classList.remove('show'); }, 2200); }
+  }
+
+  /* 기본 목록 — 링크는 모두 빈 값(공개 코드에 실제 주소 0건). 원장님이 앱 안에서 채운다 */
+  function dlDefGroups(){
+    return [
+      { id:'oper', name:'① 운영 서류', desc:'행사 · 일지 · 출퇴근 · CCTV · 사진 모음집', items:[
+        { id:'evreport',    name:'행사계획 및 평가보고서',            note:'행사 계획안 · 평가보고서 · 행사 사진', kind:'doc' },
+        { id:'oplog',       name:'어린이집 운영일지',                  note:'출결 · 교직원 복무 · 급간식 4끼',      kind:'doc' },
+        { id:'attstaff',    name:'교사 출퇴근부(근무현황부)',          note:'월별 출퇴근 · 근무현황 집계',            kind:'doc' },
+        { id:'leave',       name:'휴가신청서',                        note:'연차 · 반차 · 병가 · 대체교사',          kind:'doc' },
+        { id:'cctv_check',  name:'CCTV 월별 자체점검일지',             note:'월 1회 점검 · 60일 보관 확인',          kind:'doc' },
+        { id:'cctv_log',    name:'영상정보(CCTV) 열람·제공 관리대장',  note:'열람·제공 기록 · 3년 보관',            kind:'doc' },
+        { id:'eventphotos', name:'월별 행사 사진 모음집 (3~2월)',      note:'3월~2월 행사 사진 모음',                kind:'doc' }
+      ]},
+      { id:'legal', name:'② 법정 필수문서', desc:'매일·매달 쓰는 안전·급식·아동 대장', items:[
+        { id:'safe_day',   name:'일일 통합안전점검표',        note:'급식·안전·차량 · 월~토',        kind:'doc' },
+        { id:'safe_month', name:'월별 통합안전점검표',        note:'시설·놀이시설 · 월 1회',        kind:'doc' },
+        { id:'fire',       name:'소방대피훈련일지',          note:'월 1회 훈련 · 사진 2칸',        kind:'doc' },
+        { id:'food',       name:'식자재 검수·보존식 관리일지', note:'검수 · 검식 · 보존식 144시간',   kind:'doc' },
+        { id:'med',        name:'영유아 투약 확인대장',       note:'투약의뢰서 · 시간 · 담당자',    kind:'doc' },
+        { id:'pickup',     name:'영유아 귀가동의 확인대장',   note:'인계자 · 관계 · 서명',          kind:'doc' },
+        { id:'daylog',     name:'일일 보육일지',              note:'반별 보육 · 급간식 · 특이사항', kind:'doc' }
+      ]},
+      { id:'sheets', name:'③ 대장·시트', desc:'구글 시트로 함께 쓰는 대장', items:[
+        { id:'ledger', name:'교구대장 (대여체크)', note:'교구 539건 · 대여·반납 체크', kind:'sheet' }
+      ]}
+    ];
+  }
+
+  /* 항목 id → 이미 앱에 있는 화면(같은 서류가 두 갈래로 갈라지지 않게 잇는다) */
+  var DL_APP = {
+    oplog:       { k:'ops',   tab:'oplog' },
+    attstaff:    { k:'att',   tab:'time' },
+    leave:       { k:'att',   tab:'leave' },
+    cctv_check:  { k:'ops',   tab:'cctv' },
+    cctv_log:    { k:'doc',   name:'영상정보 열람대장' },
+    safe_day:    { k:'doc',   name:'통합안전점검표(일별)' },
+    safe_month:  { k:'doc',   name:'통합안전점검표(월별)·놀이시설점검' },
+    fire:        { k:'doc',   name:'소방계획·월별 훈련 기록' },
+    food:        { k:'doc',   name:'급식일지 및 식자재 검수일지' },
+    med:         { k:'doc',   name:'투약확인대장' },
+    pickup:      { k:'doc',   name:'귀가동의확인대장' },
+    daylog:      { k:'doc',   name:'보육일지' },
+    ledger:      { k:'modal', key:'ledger' }
+  };
+  /* 법정 서식 화면(sec-docs)의 서식 id → 서류 바로 열기 항목 id */
+  var DL_DOCITEM = {
+    cctv_view:'cctv_log', safety_daily:'safe_day', safety_month:'safe_month',
+    fire:'fire', meal:'food', keepfood:'food', med:'med', pickup:'pickup', journal:'daylog'
+  };
+
+  function dlGroup(gid){
+    if(!dlData || !dlData.groups) return null;
+    for(var i = 0; i < dlData.groups.length; i++){ if(dlData.groups[i].id === gid) return dlData.groups[i]; }
+    return null;
+  }
+  function dlItemOf(iid){
+    if(!dlData || !dlData.groups) return null;
+    for(var i = 0; i < dlData.groups.length; i++){
+      var g = dlData.groups[i];
+      for(var j = 0; j < g.items.length; j++){ if(g.items[j].id === iid) return { g:g, it:g.items[j], i:j }; }
+    }
+    return null;
+  }
+  function dlAllItems(){
+    var out = [];
+    (dlData && dlData.groups ? dlData.groups : []).forEach(function(g){ g.items.forEach(function(it){ out.push(it); }); });
+    return out;
+  }
+
+  function dlLoad(){
+    var raw = null;
+    try{ raw = Store.load(DL_KEY, null); }catch(e){ raw = null; }
+    var src = raw && typeof raw === 'object' && Array.isArray(raw.groups) ? raw.groups : null;
+    if(!src){ dlData = { v:1, groups: dlDefGroups() }; return; }
+    var out = [], seen = {};
+    src.slice(0, 8).forEach(function(g){
+      if(!g || typeof g !== 'object') return;
+      var gid = dlId(g.id, 'g');
+      if(seen['g:' + gid]) return; seen['g:' + gid] = 1;
+      var items = [];
+      (Array.isArray(g.items) ? g.items : []).slice(0, DL_MAX.items).forEach(function(it){
+        if(!it || typeof it !== 'object') return;
+        var iid = dlId(it.id, 'i');
+        if(seen['i:' + iid]) return; seen['i:' + iid] = 1;
+        items.push({
+          id: iid, name: dlTxt(it.name, DL_MAX.name) || '이름 없는 서류', note: dlTxt(it.note, DL_MAX.note),
+          kind: it.kind === 'sheet' ? 'sheet' : 'doc',
+          pdf: dlUrl(it.pdf), hwp: dlUrl(it.hwp), sheet: dlUrl(it.sheet)
+        });
+      });
+      out.push({ id: gid, name: dlTxt(g.name, 40) || '묶음', items: items });
+    });
+    dlData = { v:1, groups: out.length ? out : dlDefGroups() };
+  }
+
+  function dlSave(){
+    if(dlSaveT){ clearTimeout(dlSaveT); dlSaveT = null; }
+    try{
+      var ok = Store.save(DL_KEY, {
+        v: 1, savedAt: new Date().toISOString(),
+        groups: dlData.groups.map(function(g){
+          return { id: g.id, name: g.name, items: g.items.map(function(it){
+            return { id: it.id, name: it.name, note: it.note, kind: it.kind,
+                     pdf: dlUrl(it.pdf), hwp: dlUrl(it.hwp), sheet: dlUrl(it.sheet) };
+          }) };
+        })
+      });
+      if(!ok){ dlToast('저장하지 못했습니다 — 브라우저 저장 공간을 확인해 주세요'); return false; }
+      return true;
+    }catch(e){ dlToast('저장하지 못했습니다'); return false; }
+  }
+  function dlSchedule(){
+    if(dlSaveT) clearTimeout(dlSaveT);
+    dlSaveT = setTimeout(function(){ dlSaveT = null; dlSave(); }, 500);
+  }
+
+  /* ---------- 그리기 ---------- */
+  function dlViewRow(it){
+    var isSheet = it.kind === 'sheet';
+    var has = isSheet ? !!dlUrl(it.sheet) : !!(dlUrl(it.pdf) || dlUrl(it.hwp));
+    var h = '<div class="dl-item" id="dl-' + dlEsc(it.id) + '" data-dl-item="' + dlEsc(it.id) + '">'
+      + '<div class="dl-item-t"><b>' + dlEsc(it.name) + '</b>'
+      + (it.note ? '<span>' + dlEsc(it.note) + '</span>' : '')
+      + (has ? '' : '<span class="dl-warn">링크를 붙여 넣어 주세요</span>')
+      + '</div><div class="dl-btns">';
+    if(isSheet){
+      h += '<button type="button" class="dl-btn dls' + (dlUrl(it.sheet) ? '' : ' dloff') + '" data-dl-go="' + dlEsc(it.id) + '" data-dl-k="sheet">🔗 열기</button>';
+    } else {
+      h += '<button type="button" class="dl-btn dlv' + (dlUrl(it.pdf) ? '' : ' dloff') + '" data-dl-go="' + dlEsc(it.id) + '" data-dl-k="pdf">📄 보기</button>'
+        + '<button type="button" class="dl-btn dlh' + (dlUrl(it.hwp) ? '' : ' dloff') + '" data-dl-go="' + dlEsc(it.id) + '" data-dl-k="hwp">✏️ 한글로 수정</button>';
+    }
+    if(DL_APP[it.id]) h += '<button type="button" class="dl-btn dla" data-dl-app="' + dlEsc(it.id) + '">앱에서 열기</button>';
+    h += '</div></div>';
+    return h;
+  }
+  function dlEditRow(g, it, i){
+    var a = ' data-dl-g="' + dlEsc(g.id) + '" data-dl-i="' + dlEsc(it.id) + '"';
+    return '<div class="dl-erow" id="dl-' + dlEsc(it.id) + '" data-dl-item="' + dlEsc(it.id) + '">'
+      + '<div class="dl-erow-h"><b>' + (i + 1) + '. ' + dlEsc(it.name) + '</b>'
+      + '<span class="dl-kind">' + (it.kind === 'sheet' ? '시트·대장' : '문서(HWP·PDF)') + '</span>'
+      + '<span class="dl-erow-acts">'
+      + '<button type="button" data-dl-mv="up"' + a + (i === 0 ? ' disabled' : '') + '>↑</button>'
+      + '<button type="button" data-dl-mv="down"' + a + (i >= g.items.length - 1 ? ' disabled' : '') + '>↓</button>'
+      + '<button type="button" class="dl-del" data-dl-del="1"' + a + '>삭제</button></span></div>'
+      + '<label>서류 이름<input type="text" data-dl-f="name"' + a + ' value="' + dlEsc(it.name) + '" maxlength="' + DL_MAX.name + '"></label>'
+      + '<label>한 줄 설명<input type="text" data-dl-f="note"' + a + ' value="' + dlEsc(it.note) + '" maxlength="' + DL_MAX.note + '"></label>'
+      + '<div class="dl-two"><label>종류<select data-dl-f="kind"' + a + '>'
+      +   '<option value="doc"' + (it.kind === 'sheet' ? '' : ' selected') + '>문서(HWP·PDF)</option>'
+      +   '<option value="sheet"' + (it.kind === 'sheet' ? ' selected' : '') + '>시트·대장</option></select></label>'
+      + '<label>보기(PDF) 링크<input type="url" inputmode="url" data-dl-f="pdf"' + a + ' value="' + dlEsc(it.pdf) + '" placeholder="https://… PDF 주소" autocomplete="off" spellcheck="false"></label></div>'
+      + '<label>한글로 수정(HWP) 링크<input type="url" inputmode="url" data-dl-f="hwp"' + a + ' value="' + dlEsc(it.hwp) + '" placeholder="https://… HWP 주소" autocomplete="off" spellcheck="false"></label>'
+      + '<label>시트 링크<input type="url" inputmode="url" data-dl-f="sheet"' + a + ' value="' + dlEsc(it.sheet) + '" placeholder="https://… 구글 시트 주소" autocomplete="off" spellcheck="false"></label>'
+      + '</div>';
+  }
+  function dlRender(){
+    var body = document.getElementById('dlBody');
+    if(!body) return;
+    if(!dlData) dlLoad();
+    var h = '', n = 0;
+    if(dlAskReset){
+      h += '<div class="dl-ask">목록 이름·순서를 기본값으로 되돌릴까요? (넣어 둔 링크는 그대로 둡니다)'
+        + '<button type="button" class="yes" data-dl-reset-yes="1">되돌리기</button>'
+        + '<button type="button" data-dl-reset-no="1">취소</button></div>';
+    }
+    dlData.groups.forEach(function(g){
+      h += '<div class="dl-grp" data-dl-g="' + dlEsc(g.id) + '">';
+      if(dlEdit){
+        h += '<div class="dl-ghead"><input class="dl-gname-in" type="text" data-dl-f="gname" data-dl-g="' + dlEsc(g.id) + '" value="' + dlEsc(g.name) + '" maxlength="40" aria-label="묶음 이름">'
+          + '<span class="dl-gn">' + g.items.length + '개</span>'
+          + '<button type="button" class="dl-add" data-dl-add="' + dlEsc(g.id) + '">＋ 서류 추가</button></div>';
+      } else {
+        h += '<div class="dl-ghead"><b>' + dlEsc(g.name) + '</b><span class="dl-gn">' + g.items.length + '개</span></div>';
+      }
+      h += '<div class="dl-list">';
+      if(!g.items.length) h += '<div class="dl-emptybox">아직 서류가 없습니다. ✏️ 링크 편집에서 <b>＋ 서류 추가</b>로 넣어 주세요.</div>';
+      g.items.forEach(function(it, i){
+        n++;
+        h += dlEdit ? dlEditRow(g, it, i) : dlViewRow(it);
+      });
+      h += '</div></div>';
+    });
+    body.innerHTML = h;
+    var c = document.getElementById('dlCount');
+    if(c) c.textContent = '서류 ' + n + '개 · 묶음 ' + dlData.groups.length + '개';
+    var eb = document.getElementById('dlEditBtn');
+    if(eb){ eb.textContent = dlEdit ? '✅ 편집 끝내기' : '✏️ 링크 편집'; eb.classList.toggle('on', !!dlEdit); }
+  }
+
+  /* ---------- 첫 화면·서식 화면에서 같은 항목으로 이어 주기 ---------- */
+  function dlFlash(id){
+    var el = document.getElementById('dl-' + id);
+    if(!el) return false;
+    try{ el.scrollIntoView({ behavior:'smooth', block:'center' }); }catch(e){ el.scrollIntoView(); }
+    el.classList.add('dl-flash');
+    setTimeout(function(){ el.classList.remove('dl-flash'); }, 1800);
+    return true;
+  }
+  function dlJump(id){
+    dlEdit = false; dlAskReset = false; dlRender();
+    try{ if(window.__goto) window.__goto('teacher:sec-doclinks'); }catch(e){}
+    setTimeout(function(){
+      if(!dlFlash(id)){
+        var s = document.getElementById('sec-doclinks');
+        if(s){ try{ s.scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){} }
+      }
+    }, 280);
+    return true;
+  }
+  function dlOpenSection(){
+    try{ if(window.__goto) window.__goto('teacher:sec-doclinks'); }catch(e){}
+    return true;
+  }
+  function dlApp(id){
+    var a = DL_APP[id];
+    if(!a){ dlToast('앱 화면이 연결되지 않은 서류입니다'); return false; }
+    if(a.k === 'ops'){
+      if(window.V26 && window.V26.reveal) window.V26.reveal('sec-ops', { noScroll:true });
+      setTimeout(function(){
+        var tb = document.querySelector('#opsTabs [data-tab="' + a.tab + '"]');
+        if(tb) tb.click();
+        var el = document.getElementById('sec-ops');
+        if(el){ try{ el.scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){} }
+      }, 90);
+      return true;
+    }
+    if(a.k === 'att'){
+      if(window.V26 && window.V26.reveal) window.V26.reveal('sec-att', { noScroll:true });
+      setTimeout(function(){
+        var tb = document.querySelector('[data-att-tab="' + a.tab + '"]');
+        if(tb) tb.click();
+        var el = document.getElementById('sec-att');
+        if(el){ try{ el.scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){} }
+      }, 90);
+      return true;
+    }
+    if(a.k === 'doc'){
+      if(window.V26 && window.V26.reveal) window.V26.reveal('sec-docs', { noScroll:true });
+      setTimeout(function(){
+        try{ if(window.DOCS_A4 && window.DOCS_A4.openName) window.DOCS_A4.openName(a.name); }catch(e){}
+        var d = document.getElementById('docsDetail');
+        if(d){ try{ d.scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){} }
+      }, 100);
+      return true;
+    }
+    if(a.k === 'modal'){
+      try{ if(window.__openModal) window.__openModal(a.key); return true; }catch(e){}
+      return false;
+    }
+    return false;
+  }
+  /* 서류 화면(docs)의 머리·운영관리 탭에 붙는 버튼 */
+  function dlDocBtn(formId){
+    var iid = DL_DOCITEM[formId];
+    if(!iid || !dlItemOf(iid)) return '';
+    return '<button type="button" class="dl-open-btn" data-dl-jump="' + dlEsc(iid) + '">📄 한글 양식 열기</button>';
+  }
+  function dlAfterOps(tab, panel){
+    if(!panel) return;
+    var map = { oplog:'oplog', cctv:'cctv_check' };
+    var iid = map[tab];
+    if(!iid || !dlItemOf(iid)) return;
+    if(panel.querySelector('[data-dl-jump="' + iid + '"]')) return;
+    var bar = document.createElement('div');
+    bar.className = 'dl-tools';
+    bar.innerHTML = '<button type="button" class="dl-open-btn" data-dl-jump="' + dlEsc(iid) + '">📄 ' + (tab === 'cctv' ? 'CCTV 자체점검일지' : '운영일지') + ' 한글 양식</button>';
+    panel.insertBefore(bar, panel.firstChild);
+  }
+
+  /* ---------- 열기·편집 ---------- */
+  function dlGo(id, k){
+    var f = dlItemOf(id);
+    if(!f){ return; }
+    var url = dlUrl(f.it[k]);
+    if(!url){
+      dlToast('링크를 붙여 넣어 주세요 — ✏️ 링크 편집에서 넣을 수 있습니다');
+      dlEdit = true; dlRender();
+      var box = document.querySelector('#dl-' + id + ' [data-dl-f="' + (k === 'pdf' ? 'pdf' : k === 'hwp' ? 'hwp' : 'sheet') + '"]');
+      if(box){ try{ box.focus(); }catch(e){} }
+      return;
+    }
+    try{ window.open(url, '_blank', 'noopener'); }
+    catch(e){ try{ window.location.href = url; }catch(e2){} }
+  }
+  function dlEditField(el){
+    var f = el.getAttribute('data-dl-f');
+    if(!f) return;
+    if(f === 'gname'){
+      var g = dlGroup(el.getAttribute('data-dl-g'));
+      if(!g) return;
+      g.name = dlTxt(el.value, 40) || g.name;
+      dlSchedule();
+      return;
+    }
+    var iid = el.getAttribute('data-dl-i');
+    var fnd = iid ? dlItemOf(iid) : null;
+    if(!fnd) return;
+    var it = fnd.it;
+    if(f === 'name') it.name = String(el.value || '').slice(0, DL_MAX.name);
+    else if(f === 'note') it.note = String(el.value || '').slice(0, DL_MAX.note);
+    else if(f === 'kind') it.kind = el.value === 'sheet' ? 'sheet' : 'doc';
+    else if(f === 'pdf' || f === 'hwp' || f === 'sheet') it[f] = String(el.value || '').slice(0, DL_MAX.url);
+    dlSchedule();
+  }
+  function dlAdd(gid){
+    var g = dlGroup(gid);
+    if(!g) return;
+    var n = 1, id = '';
+    do{ id = 'u' + Date.now().toString(36) + n++; }while(dlItemOf(id));
+    g.items.push({ id: id, name: '새 서류', note: '', kind: (g.id === 'sheets' ? 'sheet' : 'doc'), pdf:'', hwp:'', sheet:'' });
+    dlEdit = true;
+    dlSave();
+    dlRender();
+    var box = document.querySelector('#dl-' + id + ' [data-dl-f="name"]');
+    if(box){ try{ box.focus(); box.select && box.select(); }catch(e){} }
+    dlToast('서류를 추가했습니다 — 이름과 링크를 적어 주세요');
+  }
+  function dlMove(gid, iid, dir){
+    var g = dlGroup(gid);
+    if(!g) return;
+    var i = -1;
+    for(var k = 0; k < g.items.length; k++){ if(g.items[k].id === iid){ i = k; break; } }
+    if(i < 0) return;
+    var j = dir === 'up' ? i - 1 : i + 1;
+    if(j < 0 || j >= g.items.length) return;
+    var t = g.items[i]; g.items[i] = g.items[j]; g.items[j] = t;
+    dlSave(); dlRender(); dlFlash(iid);
+  }
+  function dlDelete(gid, iid){
+    var g = dlGroup(gid);
+    if(!g) return;
+    var out = g.items.filter(function(x){ return x.id !== iid; });
+    if(out.length === g.items.length) return;
+    g.items = out;
+    dlSave(); dlRender();
+    dlToast('서류를 삭제했습니다');
+  }
+  function dlResetNow(){
+    var keep = {};
+    dlData.groups.forEach(function(g){ g.items.forEach(function(it){ keep[it.id] = it; }); });
+    var def = dlDefGroups(), used = {};
+    def.forEach(function(g){
+      g.items.forEach(function(it){
+        used[it.id] = 1;
+        var o = keep[it.id];
+        if(o){ it.pdf = o.pdf || ''; it.hwp = o.hwp || ''; it.sheet = o.sheet || ''; }
+      });
+    });
+    /* 원장님이 직접 추가한 서류는 잃지 않게 원래 묶음(없으면 마지막 묶음) 끝에 남긴다 */
+    dlData.groups.forEach(function(g){
+      g.items.forEach(function(it){
+        if(used[it.id]) return;
+        var t = null;
+        for(var i = 0; i < def.length; i++){ if(def[i].id === g.id){ t = def[i]; break; } }
+        if(!t) t = def[def.length - 1];
+        t.items.push({ id: it.id, name: it.name, note: it.note, kind: it.kind, pdf: it.pdf, hwp: it.hwp, sheet: it.sheet });
+      });
+    });
+    dlData.groups = def;
+    dlAskReset = false;
+    dlSave(); dlRender();
+    dlToast('목록 이름·순서를 기본값으로 되돌렸습니다');
+  }
+
+  /* ---------- 이벤트 ---------- */
+  function dlInit(){
+    var had = null;
+    try{ had = Store.raw(DL_KEY); }catch(e){ had = null; }
+    dlLoad();
+    dlRender();
+    /* 처음 여는 기기에는 기본 목록을 한 번 저장해 둔다 — 전체 백업에 목록이 늘 함께 들어간다(링크는 빈 값) */
+    if(had == null || had === '') dlSave();
+    var body = document.getElementById('dlBody');
+    if(body){
+      var mark = function(){};
+      body.addEventListener('input', function(e){ if(e.target && e.target.getAttribute && e.target.getAttribute('data-dl-f')) dlEditField(e.target); });
+      body.addEventListener('change', function(e){ if(e.target && e.target.getAttribute && e.target.getAttribute('data-dl-f')) dlEditField(e.target); });
+    }
+    document.addEventListener('click', function(e){
+      var t = e.target && e.target.closest ? e.target.closest('[data-dl-open],[data-dl-jump],[data-dl-app],[data-dl-edit],[data-dl-reset],[data-dl-reset-yes],[data-dl-reset-no],[data-dl-add],[data-dl-mv],[data-dl-del],[data-dl-go],[data-dl-home]') : null;
+      if(!t) return;
+      if(t.hasAttribute('data-dl-open')){ e.preventDefault(); dlOpenSection(); return; }
+      if(t.hasAttribute('data-dl-jump')){ e.preventDefault(); dlJump(t.getAttribute('data-dl-jump')); return; }
+      if(t.hasAttribute('data-dl-app')){ e.preventDefault(); dlApp(t.getAttribute('data-dl-app')); return; }
+      if(t.hasAttribute('data-dl-edit')){
+        e.preventDefault(); dlSchedule(); dlEdit = !dlEdit; dlAskReset = false; dlRender();
+        return;
+      }
+      if(t.hasAttribute('data-dl-reset')){ e.preventDefault(); dlAskReset = !dlAskReset; dlRender(); return; }
+      if(t.hasAttribute('data-dl-reset-yes')){ e.preventDefault(); dlResetNow(); return; }
+      if(t.hasAttribute('data-dl-reset-no')){ e.preventDefault(); dlAskReset = false; dlRender(); return; }
+      if(t.hasAttribute('data-dl-add')){ e.preventDefault(); dlAdd(t.getAttribute('data-dl-add')); return; }
+      if(t.hasAttribute('data-dl-mv')){ e.preventDefault(); dlMove(t.getAttribute('data-dl-g'), t.getAttribute('data-dl-i'), t.getAttribute('data-dl-mv')); return; }
+      if(t.hasAttribute('data-dl-del')){ e.preventDefault(); dlDelete(t.getAttribute('data-dl-g'), t.getAttribute('data-dl-i')); return; }
+      if(t.hasAttribute('data-dl-go')){ e.preventDefault(); dlGo(t.getAttribute('data-dl-go'), t.getAttribute('data-dl-k')); return; }
+      if(t.hasAttribute('data-dl-home')){ e.preventDefault(); try{ if(window.__goto) window.__goto('home'); }catch(err){} return; }
+    });
+  }
+
+  window.DL = {
+    key: DL_KEY,
+    groups: function(){ return dlData ? dlData.groups : []; },
+    items: function(){ return dlAllItems(); },
+    item: function(id){ var f = dlItemOf(id); return f ? f.it : null; },
+    editing: function(){ return !!dlEdit; },
+    setEdit: function(on){ dlEdit = !!on; dlRender(); },
+    render: dlRender,
+    save: dlSave,
+    load: dlLoad,
+    jump: dlJump,
+    open: dlOpenSection,
+    app: dlApp,
+    docBtn: dlDocBtn,
+    afterOps: dlAfterOps,
+    defGroups: dlDefGroups,
+    init: dlInit
+  };
+
+  /* ============================================================
      시작
      ============================================================ */
   function start(){
@@ -17314,6 +17885,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     wireDocs();
     /* v26 — 교사용 포털 새 첫 화면(검색·즐겨찾기·5개 분류) */
     try{ v26Init(); }catch(e){ if(window.__v9errs) window.__v9errs.push('v26 init: ' + e.message); }
+    /* v27 — 「서류 바로 열기」 목록·링크 편집 (Store 키 1개, 이 기기에만) */
+    try{ DL.init(); }catch(e){ if(window.__v9errs) window.__v9errs.push('v27 init: ' + e.message); }
     /* v20 — 원 홈 통합 검색(검색창·최근 검색어·학부모 화면 검색) */
     try{ v20Init(); }catch(e){ if(window.__v9errs) window.__v9errs.push('v20 init: ' + e.message); }
     var mb = document.getElementById('modalBody');
