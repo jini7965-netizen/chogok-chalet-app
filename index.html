@@ -1180,7 +1180,11 @@ a{color:inherit}
 
 /* ================= v25 — 신청·동의서 · 안심승하차 · 귀가동의서 · 입소서류 · 통합 점검표 ================= */
 #view-home > .v25-shortcut + .org-card{margin-top:16px}
-.dock-card .dl-home-card{margin:10px 0 12px;box-shadow:none;background:#FBF8F1}
+.dock-card .dl-home-card{margin:5px 0 6px;padding:6px 11px;gap:9px;box-shadow:none;background:#FBF8F1}
+.dock-card .dl-home-ico{width:30px;height:30px;border-radius:9px;font-size:15px}
+.dock-card .dl-home-t b{font-size:13.5px;line-height:1.25}
+.dock-card .dl-home-t span{font-size:10.4px;margin-top:0;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dock-card .dl-home-go{font-size:18px}
 @media (max-width:520px){#view-home > .v25-shortcut + .org-card{margin-top:13px}}
 .v25-shortcut{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:9px 0 0}
 .v25-sc-btn{display:flex;align-items:center;justify-content:center;gap:4px;border:1px solid #DFD7C7;background:#fff;border-radius:12px;padding:9px 4px;cursor:pointer;font-family:inherit;box-shadow:0 8px 18px -20px rgba(36,48,60,.7)}
@@ -3683,7 +3687,7 @@ body.print-a4.a4-preview #a4Print{display:block!important}
         <span class="dl-home-ico" aria-hidden="true">📂</span>
         <span class="dl-home-t">
           <b>서류 바로 열기</b>
-          <span id="dlHomeSub">운영 서류 · 법정 필수문서 · 대장·시트 — 한글 양식·PDF로 바로 열기</span>
+          <span id="dlHomeSub">운영 · 법정 · 대장 서류를 한글·PDF로 바로</span>
         </span>
         <span class="dl-home-go" aria-hidden="true">›</span>
       </button>
