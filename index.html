@@ -15991,8 +15991,11 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         });
       }).catch(function(err){
         stop();
-        if(err && err.code) reject(err);
-        else if(err && err.name === 'AbortError') reject({ code:'timeout' });
+        /* 우리가 시간이 넘어 멈춘 경우가 먼저다 — 브라우저는 AbortError(코드 20)나 TypeError("Failed to fetch")로
+           알려 주기도 하고, 그때 err.code 는 숫자라 아래 코드 분기에 걸려 "닿지 못했습니다"로 잘못 나가기 쉽다 */
+        var aborted = !!(ctl && ctl.signal && ctl.signal.aborted);
+        if(aborted || (err && err.name === 'AbortError')) reject({ code:'timeout' });
+        else if(err && typeof err.code === 'string') reject(err);
         else reject({ code:'network' });
       });
     });
@@ -16414,6 +16417,12 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   function syncDoPushAll(){
     var c = syncConnFromForm();
     if(!c) return;
+    /* 방금 저장한 기록을 올리는 중이면 겹쳐 보내지 않는다 — 구글이 '다른 저장을 처리 중'으로 거절한다 */
+    if(CS.busy){
+      csLog('다른 기록을 올리는 중입니다. 끝난 뒤 다시 눌러 주세요.', true);
+      syncToast('지금 올리는 중입니다 · 잠시 뒤 다시 눌러 주세요');
+      return;
+    }
     syncBusy('v28PushAll', '올리는 중…');
     csLog('이 기기 기록을 구글로 올리는 중…');
     csPushAll(c).then(function(n){
