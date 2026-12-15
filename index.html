@@ -15857,7 +15857,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     url: '웹 앱 주소가 올바르지 않습니다. 구글 스크립트의 웹 앱 주소(…/exec)를 그대로 넣어 주세요.',
     config: '웹 앱 주소와 원내 비밀키를 먼저 넣어 주세요.',
     unauthorized: '원내 비밀키가 맞지 않습니다. 구글 스크립트 속성(SYNC_TOKEN) 값과 같은지 확인해 주세요.',
-    network: '구글에 닿지 못했습니다. 인터넷 연결과 웹 앱 배포 설정(액세스: 모든 사용자)을 확인해 주세요.',
+    network: '구글에 닿지 못했습니다. 인터넷 연결과 웹 앱 배포 설정(액세스: 모든 사용자), 붙여 넣은 주소(…/exec)를 확인해 주세요.',
     http: '구글 웹 앱이 오류로 답했습니다. 잠시 뒤 다시 시도해 주세요.',
     badjson: '구글 웹 앱이 예상과 다른 답을 보냈습니다. 배포 주소가 …/exec 인지 확인해 주세요.',
     server: '구글 쪽에서 거절했습니다.',
@@ -16132,9 +16132,15 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     return step(0).then(function(){
       CS.busy = false;
       if(failed){
-        CS.state = 'error'; CS.lastErr = syncErrText(failed);
+        var msg = syncErrText(failed);
+        var same = (msg === CS.lastErr);
+        CS.state = 'error'; CS.lastErr = msg;
         syncSaveMeta(); csPaint();
-        syncToast('☁️ 동기화 대기 · ' + CS.lastErr);
+        /* 같은 이유로 계속 실패할 때 30초마다 토스트가 뜨지 않게 5분에 한 번만 알린다 */
+        if(!same || !CS.lastToastAt || (Date.now() - CS.lastToastAt) > 300000){
+          CS.lastToastAt = Date.now();
+          syncToast('☁️ 동기화 대기 · ' + msg);
+        }
       }else{
         CS.state = 'synced'; CS.lastErr = '';
         CS.lastAt = Date.now(); syncSaveMeta(); csPaint();
