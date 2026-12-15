@@ -806,6 +806,115 @@ a{color:inherit}
 .lg-prev{flex:none;width:54px;height:54px;border-radius:12px;border:1px dashed #E1D7C5;background:#FBF7EF;display:grid;place-items:center;color:#BBB2A0;font-size:9.5px;font-weight:800;overflow:hidden}
 .lg-prev img{width:100%;height:100%;object-fit:cover}
 .lg-prev.has{border-style:solid;border-color:#E7DDCB}
+
+/* ==========================================================================
+   v27b — 교구대장: 보육 영역 · 대여 체크 · 줄에서 바로 사진 · 모바일 카드
+   ========================================================================== */
+.lg-table{min-width:1000px}
+.lg-areasel{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:#8A8577;letter-spacing:.02em}
+.lg-areasel select{font:inherit;font-size:12.5px;font-weight:800;min-height:44px;max-width:196px;border:1px solid #E4DBC9;border-radius:11px;padding:9px 10px;background:#fff;color:var(--navy)}
+.lg-persel{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:#8A8577;margin-left:4px}
+.lg-persel select{font:inherit;font-size:12px;font-weight:800;border:1px solid #E4DBC9;border-radius:9px;padding:5px 7px;background:#fff;color:var(--navy)}
+.lg-shotin{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+.lg-photocell{display:flex;flex-direction:column;align-items:center;gap:4px}
+.lg-shot{display:inline-flex;align-items:center;justify-content:center;gap:3px;min-height:28px;padding:2px 7px;border:1px solid #D7E2D0;border-radius:9px;background:#F3F8EF;color:#3F6240;font:inherit;font-size:10px;font-weight:800;white-space:nowrap;cursor:pointer}
+.lg-shot:hover{background:#E8F1E2;border-color:var(--sage)}
+.lg-table .ar{font-size:11px;color:#5A564D;font-weight:700;min-width:104px}
+.lg-area{display:inline-block;font-size:10.2px;font-weight:800;color:#3F6240;background:#F1F6EC;border:1px solid #DCE7D4;border-radius:8px;padding:2px 7px;white-space:nowrap}
+.lg-area.off{color:#A49C8B;background:#F7F4EC;border-color:#E7E0D0}
+.lg-table .rent{min-width:96px;white-space:nowrap}
+.lg-rentbtn{min-height:30px;padding:3px 9px;border:1px solid #DCE3D6;border-radius:999px;background:#F3F8EF;color:#3F6240;font:inherit;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
+.lg-rentbtn.on{background:#FBE9DE;border-color:#F0D6C6;color:#9A5A3A}
+.lg-rentwho{display:block;font-size:10px;font-weight:700;color:#8A8375;margin-top:2px;max-width:110px;white-space:normal;line-height:1.35}
+.lg-rentrow td{padding:0 0 8px;border-bottom:1px solid #F0E8DA}
+.lg-rentedit{display:flex;flex-wrap:wrap;gap:7px;align-items:flex-end;background:#FBF7EF;border:1px solid #E7DECB;border-radius:11px;padding:9px 10px}
+.lg-rentedit label{display:flex;flex-direction:column;gap:3px;font-size:10.5px;font-weight:800;color:#8A8577}
+.lg-rentedit input{font:inherit;font-size:12.5px;font-weight:700;min-height:36px;border:1px solid #E4DBC9;border-radius:9px;padding:6px 9px;background:#fff;color:var(--navy)}
+.lg-rentedit .btn{min-height:36px}
+/* 모바일 카드 목록 — 표 대신 한눈에 눌리는 카드 */
+.lg-cards{display:none;flex-direction:column;gap:9px}
+.lg-card{border:1px solid #EDE4D4;border-radius:14px;background:#fff;padding:11px 12px}
+.lg-card.is-check{border-color:#EBCDBF;background:#FEFAF7}
+.lg-card-top{display:flex;gap:10px;align-items:flex-start}
+.lg-card-pic{flex:none}
+.lg-card-main{flex:1 1 auto;min-width:0}
+.lg-card-main>b{display:block;font-size:13.5px;font-weight:800;color:var(--navy);letter-spacing:-.02em;line-height:1.35}
+.lg-card-sub{display:block;font-size:11px;color:var(--muted-2);font-weight:700;margin-top:1px}
+.lg-card-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.lg-card-meta{font-size:11px;color:#6E6A5D;font-weight:700;margin-top:5px;line-height:1.5}
+.lg-card-meta b{color:var(--navy);font-weight:800}
+.lg-card-memo{font-size:11px;color:var(--terra-deep);font-weight:700;margin-top:6px;line-height:1.45}
+.lg-card-state{font:inherit;font-size:11.5px;font-weight:800;border:1px solid #E4DBC9;border-radius:8px;padding:4px 6px;background:#fff;color:var(--navy)}
+.lg-card-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;padding-top:9px;border-top:1px dashed #EFE7D8}
+.lg-card-acts .ep-btn{flex:1 1 auto;min-height:40px}
+.lg-card-acts .link-btn{min-height:40px;padding:8px 11px;border:1px solid #E4DBC9;border-radius:10px;background:#fff;font-size:11.8px;font-weight:800}
+
+/* ==========================================================================
+   v27b — 월별 행사 사진 모음집 (3월~2월): 달 탭 · 행사 카드 · 바로 사진 · A4
+   ========================================================================== */
+.ep-tabs{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:2px 0 10px;margin:0 -2px}
+.ep-tab{flex:none;min-height:40px;padding:8px 13px;border:1px solid #E4DBC9;border-radius:999px;background:#fff;font:inherit;font-size:12.5px;font-weight:800;color:#6E6A5D;cursor:pointer;white-space:nowrap}
+.ep-tab[aria-selected="true"]{background:var(--sage);border-color:var(--sage);color:#fff;box-shadow:0 10px 20px -18px rgba(68,92,70,.95)}
+.ep-tab .n{display:inline-block;margin-left:5px;font-size:10.5px;font-weight:800;opacity:.8}
+.ep-tools{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.ep-sum{display:flex;gap:7px;flex-wrap:wrap}
+.ep-sum .s{font-size:11.5px;font-weight:800;background:#fff;border:1px solid #ECE3D4;border-radius:11px;padding:6px 10px;color:#5A564D}
+.ep-sum .s b{color:var(--navy);font-size:12.5px;margin-left:4px}
+.ep-actbar{display:flex;gap:6px;flex-wrap:wrap}
+.ep-list{display:flex;flex-direction:column;gap:10px}
+.ep-card{border:1px solid #EDE4D4;border-radius:14px;background:#fff;padding:12px 13px}
+.ep-card-h{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.ep-card-h b{font-size:13.5px;font-weight:800;color:var(--navy);letter-spacing:-.02em;line-height:1.4}
+.ep-date{flex:none;font-size:11px;font-weight:800;color:#8A8577;background:#F6F1E7;border:1px solid #EDE4D3;border-radius:8px;padding:3px 8px;white-space:nowrap}
+.ep-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:7px 12px;margin:9px 0 0}
+.ep-meta dt{font-size:10px;font-weight:800;color:#8A8577;letter-spacing:.03em}
+.ep-meta dd{margin:1px 0 0;font-size:11.8px;font-weight:700;color:#4E4A42;line-height:1.5;word-break:break-word}
+.ep-photos{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.ep-thumbwrap{position:relative;display:inline-block}
+.ep-thumb{display:block;width:66px;height:66px;padding:0;border:1px solid #E7DDCB;border-radius:11px;overflow:hidden;background:#FBF6EC;cursor:zoom-in}
+.ep-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.ep-thumbx{position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:50%;border:1px solid #E9D3C6;background:#fff;color:#B4693A;font:inherit;font-size:13px;font-weight:800;line-height:1;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 6px -3px rgba(0,0,0,.4)}
+.ep-noimg{display:grid;place-items:center;width:66px;height:66px;border:1px dashed #E1D7C5;border-radius:11px;background:#FBF7EF;color:#BBB2A0;font-size:10px;font-weight:800}
+.ep-addpic{min-height:66px;padding:0 12px;border:1px dashed #D7E2D0;border-radius:11px;background:#F7FBF4;color:#3F6240;font:inherit;font-size:11.5px;font-weight:800;cursor:pointer}
+.ep-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;padding-top:9px;border-top:1px dashed #EFE7D8}
+.ep-btn{min-height:38px;padding:8px 12px;border:1px solid #E4DBC9;border-radius:10px;background:#fff;font:inherit;font-size:11.8px;font-weight:800;color:#5C5B52;cursor:pointer}
+.ep-btn:hover{border-color:var(--sage);color:var(--sage-deep)}
+.ep-btn.danger{color:#B4693A;border-color:#EBD3C5}
+.ep-form{border:1px solid #DCE7D4;border-radius:14px;background:#F8FBF5;padding:12px 13px 4px;margin-bottom:12px}
+.ep-form-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+.ep-form-h b{font-size:13px;font-weight:800;color:var(--navy)}
+.ep-form-h span{font-size:11px;font-weight:700;color:#7C7668}
+.ep-hint{font-size:10.5px;font-weight:700;color:#8A8577;margin-left:4px}
+.ep-form textarea{font:inherit;font-size:13px;font-weight:600;border:1px solid #E4DBC9;border-radius:10px;padding:9px 11px;background:#fff;color:var(--navy);width:100%;resize:vertical}
+.ep-pend{position:relative;display:inline-block}
+.ep-pend img{display:block;width:62px;height:62px;object-fit:cover;border-radius:10px;border:1px solid #E7DDCB;background:#fff}
+.ep-pend button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:1px solid #E9D3C6;background:#fff;color:#B4693A;font:inherit;font-size:12px;font-weight:800;line-height:1;display:grid;place-items:center;cursor:pointer}
+.ep-pendhint{font-size:11px;font-weight:700;color:#8A8577}
+.ep-empty{width:100%}
+.ep-lb{position:fixed;inset:0;z-index:210;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(30,36,30,.72);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.ep-lb.show{display:flex}
+.ep-lb-card{width:min(92vw,520px);max-height:92vh;display:flex;flex-direction:column;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 30px 70px -24px rgba(0,0,0,.55)}
+.ep-lb-img{display:grid;place-items:center;background:#F6F1E7;overflow:auto;flex:1 1 auto;min-height:120px}
+.ep-lb-img img{display:block;max-width:100%;max-height:62vh;width:auto;height:auto}
+.ep-lb-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-top:1px solid var(--line-soft)}
+.ep-lb-bar button{width:36px;height:36px;border-radius:50%;border:1px solid #E4DBC9;background:#fff;font:inherit;font-size:18px;font-weight:800;color:#5C5B52;cursor:pointer}
+.ep-lb-cap{font-size:11.8px;font-weight:800;color:var(--navy);text-align:center;flex:1 1 auto}
+.ep-lb-close{margin:0 12px 12px;min-height:42px;border:1px solid #E4DBC9;border-radius:11px;background:#fff;font:inherit;font-size:12.5px;font-weight:800;color:#5C5B52;cursor:pointer}
+.ep-prevbar{position:fixed;top:12px;right:12px;z-index:330;display:flex;align-items:center;gap:7px;background:#fff;border:1px solid #E4DBC9;border-radius:999px;padding:5px 6px 5px 15px;box-shadow:0 12px 30px -16px rgba(0,0,0,.45);font-size:12px;font-weight:800;color:#4E4A42}
+.ep-prevbar button{min-height:36px;border:1px solid #E4DBC9;border-radius:999px;background:#fff;font:inherit;font-size:12px;font-weight:800;color:#4E4A42;padding:6px 12px;cursor:pointer}
+.ep-prevbar .ep-prevgo{background:var(--sage);border-color:var(--sage);color:#fff}
+@media print{.ep-prevbar{display:none!important}}
+/* 행사 사진 기록부 A4 */
+.ep-a4 .a4-tbl td{vertical-align:top}
+.ep-a4 .ep-a4-txt{font-size:7.6pt;color:#333;margin-top:.8mm;line-height:1.4}
+.ep-a4 .ep-a4-pic{text-align:center}
+.ep-a4 .ep-a4-pic img{display:inline-block;width:13mm;height:13mm;object-fit:cover;border:.4pt solid #555;margin:.6mm;vertical-align:top}
+.ep-a4 .ep-a4-none{display:inline-block;font-size:7pt;color:#666}
+@media (max-width:700px){
+  #lgTableWrap{display:none}
+  .lg-cards{display:flex}
+  .ep-acts .ep-btn{flex:1 1 30%}
+}
 .gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
 .gal-item{
   position:relative;padding:0;border:1px solid #EDE4D4;border-radius:14px;overflow:hidden;cursor:pointer;
@@ -3473,7 +3582,8 @@ body.print-a4.a4-preview #a4Print{display:block!important}
     'chogok.consult.v1': 'personal',
     'chogok.ledger.v2': 'normal', 'chogok.food.v1': 'normal',
     'chogok.v26.menu.fav.v1': 'normal',
-    'chogok.v27.doclinks.v1': 'normal'
+    'chogok.v27.doclinks.v1': 'normal',
+    'chogok.v27.eventphotos.v1': 'normal'
   };
   function sensitivity(key){ return META[key] || 'normal'; }
 
@@ -5449,7 +5559,535 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     };
   }
 
+  /* ============================================================
+     v27b — ⑤ 월별 행사 사진 모음집 (3월~2월) — 앱 안에서 바로 쓰기
+       · 저장 키 chogok.v27.eventphotos.v1 (Store.load / Store.save)
+       · 사진은 브라우저 Canvas 로 긴 변 720px · JPEG 0.78 로 줄여 저장
+       · A4 공문서(담당 · 원장 결재란) 미리보기 · 인쇄
+     ============================================================ */
+  var EP_KEY = 'chogok.v27.eventphotos.v1';
+  var EP_MONTHS = [3,4,5,6,7,8,9,10,11,12,1,2];
+  var EP_MAXP = 8, EP_LONG = 720, EP_Q = 0.78;
+  /* 화면 상태 — 창을 닫았다 열어도 고른 달·편집 중인 행사를 기억한다 */
+  var EP = { month:null, editing:null, pending:[], shot:null };
+  var epCache = null, epLb = null;
+
+  function epNowMonth(){
+    var m = new Date().getMonth() + 1;
+    return EP_MONTHS.indexOf(m) >= 0 ? m : 3;
+  }
+  function epTxt(v, max){
+    return String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').slice(0, max || 120);
+  }
+  function epMonthOf(v){
+    var n = Number(v);
+    if(EP_MONTHS.indexOf(n) >= 0) return n;
+    var s = String(v == null ? '' : v).replace(/[^0-9]/g, '');
+    n = Number(s);
+    return EP_MONTHS.indexOf(n) >= 0 ? n : 3;
+  }
+  function epSeed(){
+    return { v:1, savedAt:'', events:[
+      { id:'ep-seed-1', m:3, d:'3월 15일', name:'봄맞이 산책 (예시)',
+        body:'가까운 공원을 걸으며 봄꽃과 새싹을 관찰하고, 교실로 돌아와 본 것을 그림으로 남겼습니다.',
+        tools:'유모차 · 돋보기 · 돗자리', loc:'교무실', memo:'공개용 예시 1건', photos:[] },
+      { id:'ep-seed-2', m:5, d:'5월 5일', name:'어린이날 잔치 (예시)',
+        body:'반별로 작은 운동회를 열고 부모님께 사진을 보내 드렸습니다.',
+        tools:'파라슈트 · 공 · 리본', loc:'주방 안쪽 자료실', memo:'공개용 예시 1건', photos:[] }
+    ]};
+  }
+  function epNormEvent(x, i){
+    if(!x || typeof x !== 'object') return null;
+    var ev = {
+      id: String(x.id || ('ep' + (i + 1))).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40) || ('ep' + (i + 1)),
+      m: epMonthOf(x.m != null ? x.m : x.month),
+      d: epTxt(x.d != null ? x.d : x.date, 24),
+      name: epTxt(x.name != null ? x.name : x.title, 60) || '행사',
+      body: String(x.body != null ? x.body : (x.text || '')).slice(0, 1200),
+      tools: epTxt(x.tools, 80),
+      loc: epTxt(x.loc, 40),
+      memo: epTxt(x.memo, 80),
+      photos: []
+    };
+    var ph = x.photos || x.images || [];
+    if(Array.isArray(ph)){
+      ph.slice(0, EP_MAXP).forEach(function(p){
+        var s = '';
+        try{ s = safeUrl(p) || ''; }catch(e){ s = ''; }
+        if(s) ev.photos.push(s);
+      });
+    }
+    return ev;
+  }
+  function epNorm(raw){
+    var src = raw && typeof raw === 'object' ? raw : null;
+    var arr = null;
+    if(Array.isArray(src)) arr = src;
+    else if(src && Array.isArray(src.events)) arr = src.events;
+    else if(src && Array.isArray(src.rows)) arr = src.rows;
+    if(!arr) return epSeed();
+    var out = { v:1, savedAt: (src && src.savedAt) || '', events: [] };
+    var seen = {};
+    arr.forEach(function(x, i){
+      var ev = epNormEvent(x, i);
+      if(!ev) return;
+      if(seen[ev.id]){ var b = ev.id, n = 2; while(seen[b + '_' + n]) n++; ev.id = b + '_' + n; }
+      seen[ev.id] = 1;
+      out.events.push(ev);
+    });
+    return out;
+  }
+  function epLoad(){
+    if(epCache) return epCache;
+    var raw = null;
+    try{ raw = Store.load(EP_KEY, null); }catch(e){ raw = null; }
+    epCache = epNorm(raw);
+    if(raw == null){ try{ Store.save(EP_KEY, epCache); }catch(e){} }
+    return epCache;
+  }
+  function epFailToast(){
+    var code = 'unknown';
+    try{ var st = window.Store && Store.getStatus ? Store.getStatus() : null; if(st && st.lastError) code = st.lastError; }catch(e){}
+    var msg = (window.Store && Store.errorText) ? Store.errorText(code) : '잠시 뒤 다시 시도해 주세요.';
+    toast('저장하지 못했습니다 · ' + msg);
+  }
+  function epSave(d){
+    try{
+      var ok = Store.save(EP_KEY, { v:1, savedAt: new Date().toISOString(), events: d.events });
+      if(!ok){ epFailToast(); return false; }
+      epCache = d;
+      return true;
+    }catch(e){ epFailToast(); return false; }
+  }
+  function epFind(id){
+    var d = epLoad();
+    for(var i = 0; i < d.events.length; i++){ if(d.events[i].id === id) return d.events[i]; }
+    return null;
+  }
+  function epOrder(a, b){
+    var ia = EP_MONTHS.indexOf(a.m), ib = EP_MONTHS.indexOf(b.m);
+    if(ia < 0) ia = 99;
+    if(ib < 0) ib = 99;
+    if(ia !== ib) return ia - ib;
+    return String(a.d || '').localeCompare(String(b.d || ''), 'ko');
+  }
+  /* 사진 줄이기 — 긴 변 720px · JPEG 0.78 */
+  function epShrink(f, cb){
+    if(!f) return;
+    if(!/^image\//.test(f.type || '')){ toast('이미지 파일만 넣을 수 있습니다'); return; }
+    var rd = new FileReader();
+    rd.onload = function(){
+      var img = new Image();
+      img.onload = function(){
+        var w = img.width, h = img.height;
+        if(w > EP_LONG || h > EP_LONG){ var r = Math.min(EP_LONG / w, EP_LONG / h); w = Math.round(w * r); h = Math.round(h * r); }
+        var cv = document.createElement('canvas');
+        cv.width = Math.max(1, w || 1); cv.height = Math.max(1, h || 1);
+        cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+        var out = '';
+        try{ out = cv.toDataURL('image/jpeg', EP_Q); }catch(e){ out = ''; }
+        cb(out);
+      };
+      img.onerror = function(){ toast('이미지를 읽지 못했습니다'); };
+      img.src = rd.result;
+    };
+    rd.readAsDataURL(f);
+  }
+  /* 사진 여러 장을 차례로 줄여 모은다 */
+  function epShrinkAll(files, max, cb){
+    var outs = [], list = Array.prototype.slice.call(files || []), i = 0;
+    (function next(){
+      if(i >= list.length || outs.length >= max){ cb(outs); return; }
+      var f = list[i++];
+      epShrink(f, function(src){
+        if(src) outs.push(src);
+        next();
+      });
+    })();
+  }
+  function epSignTable(){
+    return '<table class="a4-sign"><tbody>'
+      + '<tr><th rowspan="2" class="v">결<br>재</th><th>담당</th><th>원장</th></tr>'
+      + '<tr><td></td><td></td></tr>'
+      + '</tbody></table>';
+  }
+  function epA4Sheet(month){
+    var d = epLoad();
+    var list = d.events.filter(function(e){ return month == null || e.m === month; }).sort(epOrder);
+    var rows = list.length ? list.map(function(e){
+      var pics = e.photos.slice(0, 3).map(function(p){
+        var s = safeUrl(p);
+        return s ? '<img src="'+esc(s)+'" alt="">' : '';
+      }).join('');
+      return '<tr>'
+        + '<td class="c">'+e.m+'월</td>'
+        + '<td class="c">'+esc(e.d || '—')+'</td>'
+        + '<td><b>'+esc(e.name)+'</b>'+(e.body ? '<div class="ep-a4-txt">'+esc(e.body)+'</div>' : '')+'</td>'
+        + '<td>'+esc(e.tools || '—')+'</td>'
+        + '<td>'+esc(e.loc || '—')+'</td>'
+        + '<td class="ep-a4-pic">'+(pics || '<span class="ep-a4-none">사진 없음</span>')
+        +   (e.photos.length > 3 ? '<span class="ep-a4-none">외 '+(e.photos.length - 3)+'장</span>' : '')+'</td>'
+        + '</tr>';
+    }).join('') : '<tr><td class="c" colspan="6">기록된 행사가 없습니다.</td></tr>';
+    return '<div class="a4-sheet ep-a4">'
+      + '<div class="a4-head"><div class="a4-titles"><h1>월별 행사 사진 기록부</h1>'
+      +   '<div class="sub">'+(month == null ? '2026학년도 3월 ~ 2027년 2월 전체' : '2026학년도 '+month+'월')
+      +     ' · 초곡샬레어린이집 · 행사 ' + list.length + '건</div></div>'
+      +   epSignTable() + '</div>'
+      + '<div class="a4-body"><table class="a4-tbl"><colgroup>'
+      +   '<col style="width:13mm"><col style="width:22mm"><col><col style="width:30mm"><col style="width:26mm"><col style="width:46mm">'
+      + '</colgroup><thead><tr><th>월</th><th>날짜</th><th>행사 · 내용</th><th>사용 교구</th><th>보관 위치</th><th>사진</th></tr></thead>'
+      + '<tbody>' + rows + '</tbody></table></div>'
+      + '<div class="a4-foot">초곡샬레어린이집</div></div>';
+  }
+  function epA4Close(){
+    document.body.classList.remove('print-a4');
+    document.body.classList.remove('a4-preview');
+    var a = document.getElementById('a4Print');
+    if(a) a.innerHTML = '';
+  }
+  function epA4Open(month){
+    var area = document.getElementById('a4Print');
+    if(!area){ area = document.createElement('div'); area.id = 'a4Print'; document.body.appendChild(area); }
+    area.innerHTML = epA4Sheet(month);
+    document.body.classList.add('print-a4');
+    document.body.classList.add('a4-preview');
+    var bar = document.createElement('div');
+    bar.className = 'ep-prevbar';
+    bar.innerHTML = '<b>A4 미리보기</b>'
+      + '<button type="button" class="ep-prevgo">🖨️ 인쇄</button>'
+      + '<button type="button" class="ep-prevclose">닫기</button>';
+    area.appendChild(bar);
+    bar.querySelector('.ep-prevgo').addEventListener('click', function(){ try{ window.print(); }catch(e){} });
+    bar.querySelector('.ep-prevclose').addEventListener('click', epA4Close);
+    return true;
+  }
+  /* 사진 크게 보기 */
+  function epLbEnsure(){
+    if(epLb) return epLb;
+    epLb = document.createElement('div');
+    epLb.className = 'ep-lb';
+    epLb.setAttribute('role', 'dialog');
+    epLb.setAttribute('aria-modal', 'true');
+    epLb.setAttribute('aria-label', '행사 사진 크게 보기');
+    epLb.innerHTML = '<div class="ep-lb-card">'
+      + '<div class="ep-lb-img"><img alt=""></div>'
+      + '<div class="ep-lb-bar"><button type="button" class="ep-lb-prev" aria-label="이전 사진">‹</button>'
+      + '<span class="ep-lb-cap"></span>'
+      + '<button type="button" class="ep-lb-next" aria-label="다음 사진">›</button></div>'
+      + '<button type="button" class="ep-lb-close">닫기</button></div>';
+    epLb.addEventListener('click', function(e){ if(e.target === epLb) epLbClose(); });
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape' && epLb.classList.contains('show')){ e.stopPropagation(); epLbClose(); }
+    }, true);
+    document.body.appendChild(epLb);
+    return epLb;
+  }
+  function epLbClose(){
+    if(!epLb) return;
+    epLb.classList.remove('show');
+    document.body.style.overflow = document.getElementById('modal').classList.contains('show') ? 'hidden' : '';
+  }
+  var epLbState = { id:null, i:0 };
+  function epLbRender(){
+    if(!epLb) return;
+    var ev = epFind(epLbState.id);
+    if(!ev || !ev.photos.length){ epLbClose(); return; }
+    if(epLbState.i < 0) epLbState.i = ev.photos.length - 1;
+    if(epLbState.i >= ev.photos.length) epLbState.i = 0;
+    var src = safeUrl(ev.photos[epLbState.i]);
+    if(!src){ epLbClose(); return; }
+    var img = epLb.querySelector('img');
+    img.src = src;
+    img.alt = ev.name + ' 사진';
+    epLb.querySelector('.ep-lb-cap').textContent = ev.name + ' · ' + (epLbState.i + 1) + ' / ' + ev.photos.length;
+    epLb.querySelector('.ep-lb-prev').style.visibility = ev.photos.length > 1 ? 'visible' : 'hidden';
+    epLb.querySelector('.ep-lb-next').style.visibility = ev.photos.length > 1 ? 'visible' : 'hidden';
+  }
+  function epLbOpen(id, i){
+    var el = epLbEnsure();
+    epLbState.id = id; epLbState.i = Number(i) || 0;
+    epLbRender();
+    el.querySelector('.ep-lb-prev').onclick = function(){ epLbState.i--; epLbRender(); };
+    el.querySelector('.ep-lb-next').onclick = function(){ epLbState.i++; epLbRender(); };
+    el.querySelector('.ep-lb-close').onclick = epLbClose;
+    document.body.style.overflow = 'hidden';
+    el.classList.add('show');
+  }
+
   var MODALS = {
+    /* ⑤ 월별 행사 사진 모음집 (3월~2월) — 행사 · 사진 · 교구 · 보관 위치를 앱 안에서 바로 */
+    eventphotos: function(){
+      var d0 = epLoad();
+      /* 처음 열 때 — 이번 달에 기록이 있으면 이번 달, 없으면 기록이 있는 첫 달 */
+      if(EP.month == null){
+        var curM = epNowMonth();
+        var hasCur = d0.events.filter(function(e){ return e.m === curM; }).length > 0;
+        EP.month = hasCur || !d0.events.length ? curM : d0.events.slice().sort(epOrder)[0].m;
+      }
+      return {
+        title:'월별 행사 사진 모음집 (3월~2월)',
+        size:'wide',
+        html:'<div class="ep-tabs" id="epTabs" role="tablist" aria-label="월 고르기"></div>'
+          + '<div class="ep-tools">'
+          +   '<div class="ep-sum" id="epSum"></div>'
+          +   '<div class="ep-actbar">'
+          +     '<button type="button" class="btn primary" id="epAdd">＋ 행사 추가</button>'
+          +     '<button type="button" class="btn ghost" id="epPrintCur">🖨️ 이 달 A4</button>'
+          +     '<button type="button" class="btn ghost" id="epPrintAll">🖨️ 전체 A4</button>'
+          +   '</div>'
+          + '</div>'
+          + '<div id="epFormHost"></div>'
+          + '<div class="ep-list" id="epList"></div>'
+          + '<input type="file" id="epFile" class="lg-shotin" accept="image/*" multiple aria-hidden="true" tabindex="-1">'
+          + '<div class="modal-note" id="epNote">3월~2월 행사마다 <b>사진 · 사용 교구 · 보관 위치</b>를 적어 두면 행사 사진 모음집이 됩니다. 사진은 긴 변 720px JPEG로 줄여 이 브라우저에 저장되고, 공개 화면에는 실제 원아 사진이 들어 있지 않습니다.</div>',
+        after:function(root){
+          function pendingHTML(){
+            return EP.pending.map(function(src, i){
+              return '<span class="ep-pend"><img src="'+esc(safeUrl(src))+'" alt=""><button type="button" data-ep-drop="'+i+'" aria-label="이 사진 빼기">×</button></span>';
+            }).join('');
+          }
+          function bindDrop(host){
+            $$('[data-ep-drop]', host).forEach(function(b){
+              b.addEventListener('click', function(){
+                var i = Number(b.getAttribute('data-ep-drop'));
+                EP.pending.splice(i, 1);
+                renderPending();
+              });
+            });
+          }
+          function renderPending(){
+            var host = $('#epPending', root);
+            if(!host) return;
+            host.innerHTML = pendingHTML() + '<span class="ep-pendhint">' + (EP.pending.length ? EP.pending.length + ' / ' + EP_MAXP + '장' : '사진 없음') + '</span>';
+            bindDrop(host);
+          }
+          function formHTML(){
+            var isNew = EP.editing === 'new';
+            var ev = isNew
+              ? { m: EP.month, d:'', name:'', body:'', tools:'', loc:'', memo:'' }
+              : (epFind(EP.editing) || { m: EP.month, d:'', name:'', body:'', tools:'', loc:'', memo:'' });
+            return '<div class="ep-form">'
+              + '<div class="ep-form-h"><b>'+(isNew ? '행사 추가' : '행사 수정')+'</b><span>'+(isNew ? EP.month + '월에 더합니다' : (ev.m + '월 행사'))+'</span></div>'
+              + '<div class="form-grid">'
+              +   '<div class="field"><label for="epName">행사명</label><input id="epName" type="text" value="'+esc(ev.name)+'" placeholder="예: 봄맞이 산책" maxlength="60" autocomplete="off"></div>'
+              +   '<div class="field"><label for="epMonthIn">월</label><select id="epMonthIn">'+EP_MONTHS.map(function(m){ return '<option value="'+m+'"'+(m === ev.m ? ' selected' : '')+'>'+m+'월</option>'; }).join('')+'</select></div>'
+              +   '<div class="field"><label for="epDate">날짜</label><input id="epDate" type="text" value="'+esc(ev.d)+'" placeholder="예: 3월 15일" maxlength="24" autocomplete="off"></div>'
+              +   '<div class="field"><label for="epTools">사용 교구</label><input id="epTools" type="text" value="'+esc(ev.tools)+'" placeholder="예: 블록 · 돋보기" maxlength="60" autocomplete="off"></div>'
+              +   '<div class="field"><label for="epLoc">보관 위치</label><input id="epLoc" type="text" list="epLocList" value="'+esc(ev.loc)+'" placeholder="예: 교무실 · 주방 안쪽 자료실" maxlength="40" autocomplete="off"><datalist id="epLocList">'
+              +     ['교무실','주방 안쪽 자료실','원무실','비품창고','급식실','운동장 · 놀이터'].map(function(v){ return '<option value="'+esc(v)+'">'; }).join('')
+              +   '</datalist></div>'
+              +   '<div class="field" style="grid-column:1/-1"><label for="epBody">내용 · 소감</label><textarea id="epBody" rows="3" maxlength="1200" placeholder="행사에서 한 일 · 아이들 반응 · 아쉬웠던 점">'+esc(ev.body)+'</textarea></div>'
+              +   '<div class="field" style="grid-column:1/-1"><label for="epMemo">비고</label><input id="epMemo" type="text" value="'+esc(ev.memo)+'" maxlength="80" autocomplete="off"></div>'
+              +   '<div class="field" style="grid-column:1/-1"><label for="epFiles">사진 <span class="ep-hint">폰 사진첩·카메라에서 여러 장 고를 수 있습니다 · 최대 '+EP_MAXP+'장</span></label>'
+              +     '<input id="epFiles" type="file" accept="image/*" multiple></div>'
+              + '</div>'
+              + '<div class="ep-photos" id="epPending"></div>'
+              + '<div class="f-actions"><button type="button" class="btn primary" id="epSave">저장</button><button type="button" class="btn ghost" id="epCancel">취소</button></div>'
+              + '</div>';
+          }
+          function paintForm(){
+            var host = $('#epFormHost', root);
+            if(!host) return;
+            if(!EP.editing){ host.innerHTML = ''; return; }
+            host.innerHTML = formHTML();
+            renderPending();
+            var fi = $('#epFiles', root);
+            if(fi) fi.addEventListener('change', function(){
+              var files = this.files;
+              if(!files || !files.length) return;
+              var room = EP_MAXP - EP.pending.length;
+              if(room <= 0){ toast('사진은 한 행사에 ' + EP_MAXP + '장까지 붙일 수 있습니다'); return; }
+              epShrinkAll(files, room, function(outs){
+                outs.forEach(function(src){ if(EP.pending.length < EP_MAXP) EP.pending.push(src); });
+                renderPending();
+                toast(outs.length + '장을 더했습니다 · 저장을 눌러 주세요');
+              });
+            });
+            var sv = $('#epSave', root);
+            if(sv) sv.addEventListener('click', function(){
+              var name = $('#epName', root).value.trim();
+              if(!name){ toast('행사명을 입력해 주세요'); $('#epName', root).focus(); return; }
+              var data = epLoad();
+              var m = Number($('#epMonthIn', root).value) || EP.month;
+              var dTxt = $('#epDate', root).value.trim();
+              /* 날짜에 「9월 20일」처럼 달을 적었으면 그 달로 옮긴다(월 고르기를 건드리지 않은 때만) */
+              var dm = /^\s*(1[0-2]|[1-9])\s*월/.exec(dTxt);
+              if(dm && Number($('#epMonthIn', root).value) === EP.month){
+                var am = Number(dm[1]);
+                if(EP_MONTHS.indexOf(am) >= 0) m = am;
+              }
+              var obj = {
+                id: '', m: m, d: dTxt, name: name,
+                body: $('#epBody', root).value.trim(), tools: $('#epTools', root).value.trim(),
+                loc: $('#epLoc', root).value.trim(), memo: $('#epMemo', root).value.trim(),
+                photos: EP.pending.slice(0, EP_MAXP)
+              };
+              if(EP.editing === 'new'){
+                obj.id = 'ep' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+                data.events.push(obj);
+              } else {
+                var old = null;
+                data.events.forEach(function(x){ if(x.id === EP.editing) old = x; });
+                if(!old){ toast('수정할 행사를 찾지 못했습니다'); EP.editing = null; paintForm(); return; }
+                obj.id = old.id;
+                for(var k in obj){ old[k] = obj[k]; }
+              }
+              if(!epSave(data)) return;
+              EP.month = m; EP.editing = null; EP.pending = [];
+              paint();
+              toast('「' + name + '」 행사를 저장했습니다');
+            });
+            var cc = $('#epCancel', root);
+            if(cc) cc.addEventListener('click', function(){ EP.editing = null; EP.pending = []; paintForm(); });
+          }
+          function epCardHTML(e){
+            var pics = e.photos.map(function(src, i){
+              var s = safeUrl(src);
+              if(!s) return '';
+              return '<span class="ep-thumbwrap">'
+                + '<button type="button" class="ep-thumb" data-ep-view="'+esc(e.id)+'" data-ep-i="'+i+'" aria-label="'+esc(e.name)+' 사진 크게 보기"><img src="'+esc(s)+'" alt="" loading="lazy"></button>'
+                + '<button type="button" class="ep-thumbx" data-ep-x="'+esc(e.id)+'" data-ep-i="'+i+'" aria-label="이 사진 빼기">×</button>'
+                + '</span>';
+            }).join('');
+            return '<article class="ep-card" data-ep="'+esc(e.id)+'">'
+              + '<div class="ep-card-h"><b>'+esc(e.name)+'</b><span class="ep-date">'+esc(e.d || (e.m + '월'))+'</span></div>'
+              + '<dl class="ep-meta">'
+              +   '<div><dt>내용 · 소감</dt><dd>'+(e.body ? esc(e.body) : '—')+'</dd></div>'
+              +   '<div><dt>사용 교구</dt><dd>'+(e.tools ? esc(e.tools) : '—')+'</dd></div>'
+              +   '<div><dt>보관 위치</dt><dd>'+(e.loc ? esc(e.loc) : '—')+'</dd></div>'
+              +   (e.memo ? '<div><dt>비고</dt><dd>'+esc(e.memo)+'</dd></div>' : '')
+              + '</dl>'
+              + '<div class="ep-photos">'+(pics || '<span class="ep-noimg">사진 없음</span>')
+              +   '<button type="button" class="ep-addpic" data-ep-shot="'+esc(e.id)+'">📷 사진 추가</button>'
+              + '</div>'
+              + '<div class="ep-acts">'
+              +   '<button type="button" class="ep-btn" data-ep-shot="'+esc(e.id)+'">📷 사진</button>'
+              +   '<button type="button" class="ep-btn" data-ep-edit="'+esc(e.id)+'">✏️ 수정</button>'
+              +   '<button type="button" class="ep-btn danger" data-ep-del="'+esc(e.id)+'">🗑️ 삭제</button>'
+              + '</div>'
+              + '</article>';
+          }
+          function paint(){
+            var d = epLoad();
+            var month = EP.month;
+            $('#epTabs', root).innerHTML = EP_MONTHS.map(function(m){
+              var n = d.events.filter(function(e){ return e.m === m; }).length;
+              return '<button type="button" class="ep-tab" role="tab" data-epm="'+m+'" aria-selected="'+(m === month)+'">'+m+'월'+(n ? '<span class="n">'+n+'</span>' : '')+'</button>';
+            }).join('');
+            $$('#epTabs [data-epm]', root).forEach(function(b){
+              b.addEventListener('click', function(){
+                EP.month = Number(b.getAttribute('data-epm'));
+                EP.editing = null; EP.pending = [];
+                paint();
+              });
+            });
+            /* 고른 달이 화면 밖에 있으면 달 탭 줄만 가운데로 옮긴다(창 전체는 움직이지 않는다) */
+            (function(){
+              var wrap = $('#epTabs', root), sel = $('#epTabs [aria-selected="true"]', root);
+              if(!wrap || !sel) return;
+              wrap.scrollLeft = Math.max(0, sel.offsetLeft - (wrap.clientWidth - sel.offsetWidth) / 2);
+            })();
+            var list = d.events.filter(function(e){ return e.m === month; }).sort(epOrder);
+            var pics = list.reduce(function(a, e){ return a + e.photos.length; }, 0);
+            $('#epSum', root).innerHTML = '<span class="s">'+month+'월<b>'+list.length+'건</b></span>'
+              + '<span class="s">사진<b>'+pics+'장</b></span>'
+              + '<span class="s">전체<b>'+d.events.length+'건</b></span>';
+            $('#epList', root).innerHTML = list.length
+              ? list.map(epCardHTML).join('')
+              : '<div class="kw-empty ep-empty">'+month+'월에 기록한 행사가 없습니다.<br>「＋ 행사 추가」로 첫 행사를 적어 보세요.'
+                + '<button type="button" class="btn ghost kw-empty-reset" id="epEmptyAdd">＋ '+month+'월 행사 추가</button></div>';
+            var ea = $('#epEmptyAdd', root);
+            if(ea) ea.addEventListener('click', function(){ openNew(); });
+
+            $$('#epList [data-ep-view]', root).forEach(function(b){
+              b.addEventListener('click', function(){ epLbOpen(b.getAttribute('data-ep-view'), Number(b.getAttribute('data-ep-i')) || 0); });
+            });
+            $$('#epList [data-ep-x]', root).forEach(function(b){
+              b.addEventListener('click', function(){
+                var id = b.getAttribute('data-ep-x'), idx = Number(b.getAttribute('data-ep-i')) || 0;
+                var ev = epFind(id);
+                if(!ev) return;
+                if(!window.confirm('이 사진을 모음집에서 뺄까요?')) return;
+                var data = epLoad();
+                var target = null;
+                data.events.forEach(function(x){ if(x.id === id) target = x; });
+                if(!target) return;
+                target.photos.splice(idx, 1);
+                if(epSave(data)){ paint(); toast('사진 1장을 뺐습니다'); }
+              });
+            });
+            $$('#epList [data-ep-shot]', root).forEach(function(b){
+              b.addEventListener('click', function(){
+                EP.shot = b.getAttribute('data-ep-shot');
+                var fi = $('#epFile', root);
+                try{ fi.value = ''; fi.click(); }catch(e){ toast('이 기기에서는 사진 넣기를 열 수 없습니다'); }
+              });
+            });
+            $$('#epList [data-ep-edit]', root).forEach(function(b){
+              b.addEventListener('click', function(){
+                var ev = epFind(b.getAttribute('data-ep-edit'));
+                if(!ev) return;
+                EP.editing = ev.id; EP.pending = ev.photos.slice(0, EP_MAXP);
+                paintForm();
+                var host = $('#epFormHost', root);
+                if(host){ try{ host.scrollIntoView({ block:'nearest' }); }catch(e){} }
+                var nm = $('#epName', root);
+                if(nm) nm.focus();
+              });
+            });
+            $$('#epList [data-ep-del]', root).forEach(function(b){
+              b.addEventListener('click', function(){
+                var id = b.getAttribute('data-ep-del');
+                var ev = epFind(id);
+                if(!ev) return;
+                if(!window.confirm('「' + ev.name + '」 행사를 지울까요? 사진 ' + ev.photos.length + '장도 함께 지워지고 되돌릴 수 없습니다.')) return;
+                var data = epLoad();
+                data.events = data.events.filter(function(x){ return x.id !== id; });
+                if(epSave(data)){
+                  if(EP.editing === id){ EP.editing = null; EP.pending = []; }
+                  paint();
+                  toast('「' + ev.name + '」 행사를 지웠습니다');
+                }
+              });
+            });
+          }
+          function openNew(){
+            EP.editing = 'new'; EP.pending = [];
+            paintForm();
+            var host = $('#epFormHost', root);
+            if(host){ try{ host.scrollIntoView({ block:'nearest' }); }catch(e){} }
+            var nm = $('#epName', root);
+            if(nm) nm.focus();
+          }
+          $('#epAdd', root).addEventListener('click', openNew);
+          $('#epPrintCur', root).addEventListener('click', function(){ epA4Open(EP.month); });
+          $('#epPrintAll', root).addEventListener('click', function(){ epA4Open(null); });
+
+          /* 줄에서 바로 붙이는 사진 — 수정 창을 열지 않고 그 행사에 더한다 */
+          var fileEl = $('#epFile', root);
+          fileEl.addEventListener('change', function(){
+            var files = this.files;
+            if(!files || !files.length || !EP.shot) return;
+            var ev = epFind(EP.shot);
+            if(!ev){ toast('사진을 붙일 행사를 찾지 못했습니다'); return; }
+            var room = EP_MAXP - ev.photos.length;
+            if(room <= 0){ toast('사진은 한 행사에 ' + EP_MAXP + '장까지 붙일 수 있습니다'); return; }
+            var id = EP.shot;
+            epShrinkAll(files, room, function(outs){
+              if(!outs.length) return;
+              var data = epLoad(), target = null;
+              data.events.forEach(function(x){ if(x.id === id) target = x; });
+              if(!target) return;
+              outs.forEach(function(src){ if(target.photos.length < EP_MAXP) target.photos.push(src); });
+              if(epSave(data)){ paint(); toast('「' + target.name + '」에 사진 ' + outs.length + '장을 붙였습니다'); }
+            });
+          });
+
+          paint();
+        }
+      };
+    },
     events: function(){
       var rows = EVENTS.map(function(e){
         return '<tr><td class="d">11/'+two(e.d)+' ('+WD[(e.d-1)%7]+')</td><td><b>'+e.title+'</b></td><td>'+e.who+'</td></tr>';
@@ -6960,14 +7598,27 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       };
     },
 
-    /* 14) 물품대장 · 한그루 대장 이관 */
+    /* 14) 교구대장 (대여체크) · 물품대장 — 앱 안에서 바로 수정 · 사진 · 대여 체크
+       · 저장 키 chogok.ledger.v2 (배열) — 기존 백업 파일과 100% 호환
+       · 각 항목: id·l(분류)·n(품명)·m(모델)·loc(보관위치)·d(취득일)·q(구매수량)·left(남은수량)
+                  ·s(상태)·memo(비고)·p(사진)·checkedAt·disposed
+                  + area(보육 영역 10가지) + rent({status:보관중|대여중, who, date})
+       · 539건이 들어와도 검색·영역 필터·쪽 넘김이 버벅이지 않게 한 번에 걸러 25/50/100건만 그린다. */
     ledger: function(){
       var LEDGERS = ['비품','교재교구','소모품','도서'];
       var STATES = ['정상','점검필요','폐기예정'];
+      /* 보육 영역 — 교구대장의 10가지 영역 */
+      var AREAS = ['쌓기·블록','악기·음률','소꿉·가게·요리','역할·인형','퍼즐·조작·수','언어·도서',
+                   '미술·만들기','과학·탐구·감각','대근육·신체·바깥놀이','생활·위생·원운영'];
+      var RENT_IN = '대여중', RENT_OUT = '보관중';
       var KEY = 'chogok.ledger.v2';
-      /* 공개용 샘플 물품 목록
-         형식: 품명|모델명·규격|구입처(보관 장소)|취득일|구매 수량|남은 수량 */
-      var RAW = {"비품":"예시 물품|규격 A|교무실|0000-00-00|1|1\n예시 물품|규격 B|교무실|0000-00-00|2|2","교재교구":"예시 교구|규격 C|잎새1|0000-00-00|1|1","소모품":"","도서":""};
+      /* 공개용 샘플 물품 목록 — 개인정보·실데이터 0건(예시 3건)
+         형식: 품명|모델명·규격|구입처(보관 장소)|취득일|구매 수량|남은 수량|보육 영역 */
+      var RAW = {
+        "비품":"예시 물품|규격 A|교무실|0000-00-00|1|1|생활·위생·원운영\n예시 물품|규격 B|교무실|0000-00-00|2|2|",
+        "교재교구":"예시 교구|규격 C|잎새1|0000-00-00|1|1|쌓기·블록",
+        "소모품":"", "도서":""
+      };
       function parseSeed(){
         var out = [];
         LEDGERS.forEach(function(lg){
@@ -6981,22 +7632,94 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
               l: lg, n: p[0] || '', m: p[1] || '', loc: p[2] || '', d: p[3] || '',
               q: Number(p[4] || 0) || 0,
               left: (p[5] === undefined || p[5] === '') ? null : Number(p[5]),
-              s: '정상', memo: '', checkedAt: '', disposed: null
+              area: p[6] || '',
+              s: '정상', memo: '', p: '', checkedAt: '', disposed: null,
+              rent: { status: RENT_OUT, who: '', date: '' }
             });
           });
         });
         return out;
       }
-      var filter = '전체', q = '', page = 1, PER = 25;
+      var filter = '전체', areaFilter = '전체', q = '', page = 1, PER = 25;
       /* 메모 33 — 수정·폐기·폐기 항목 보기 상태 */
       var editingId = null, newPhoto = '', keepPhoto = '', photoCleared = false, showDisposed = false;
+      /* v27b — 줄에서 바로 붙이는 대여 정보 · 사진 */
+      var rentEditing = null, shotId = null;
+      /* 복원 파일 형식이 배열이 아니어서 읽지 못한 경우 안내용 */
+      var loadBad = false;
+
+      function numOf(v, dflt){
+        if(v === null || v === undefined || v === '') return dflt;
+        var n = Number(v);
+        return isFinite(n) ? n : dflt;
+      }
+      function txt(v, max){
+        return String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]/g, ' ').slice(0, max || 120);
+      }
+      function normRent(r){
+        if(typeof r === 'string') r = { status: r };
+        if(!r || typeof r !== 'object') r = {};
+        var st = String(r.status || '').indexOf('대여') === 0 ? RENT_IN : RENT_OUT;
+        return { status: st, who: txt(r.who || r.name || '', 40), date: txt(r.date || '', 20) };
+      }
+      /* 백업 파일(539건)이 어떤 모양으로 들어와도 받아들인다 — 모르는 칸은 그대로 보존 */
+      function normItem(x, i){
+        if(!x || typeof x !== 'object') return null;
+        var it = {}, k;
+        for(k in x){ if(Object.prototype.hasOwnProperty.call(x, k) && k !== '__proto__' && k !== 'constructor') it[k] = x[k]; }
+        it.id = String(x.id || ('lg' + (i + 1)));
+        it.l = LEDGERS.indexOf(x.l) >= 0 ? x.l : LEDGERS[0];
+        it.n = txt(x.n == null ? '' : x.n, 120);
+        it.m = txt(x.m == null ? '' : x.m, 120);
+        it.loc = txt(x.loc == null ? '' : x.loc, 120);
+        it.d = txt(x.d == null ? '' : x.d, 24);
+        it.q = numOf(x.q, 0);
+        it.left = (x.left === null || x.left === undefined || x.left === '') ? null : numOf(x.left, 0);
+        it.s = STATES.indexOf(x.s) >= 0 ? x.s : '정상';
+        it.memo = txt(x.memo == null ? '' : x.memo, 300);
+        it.p = String(x.p || x.photo || '');
+        it.area = txt(x.area == null ? '' : x.area, 40);
+        it.rent = normRent(x.rent);
+        it.checkedAt = txt(x.checkedAt || '', 24);
+        it.disposed = (x.disposed && typeof x.disposed === 'object')
+          ? { date: txt(x.disposed.date || x.disposed.at || '', 24), reason: txt(x.disposed.reason || '', 160), at: txt(x.disposed.at || '', 24) }
+          : null;
+        return it;
+      }
+      function normAll(v){
+        var arr = null;
+        if(Array.isArray(v)) arr = v;
+        else if(v && typeof v === 'object' && Array.isArray(v.items)) arr = v.items;
+        else if(v && typeof v === 'object' && Array.isArray(v.rows)) arr = v.rows;
+        if(!arr) return null;
+        var out = [], seen = {};
+        arr.forEach(function(x, i){
+          var it = normItem(x, i);
+          if(!it) return;
+          if(seen[it.id]){
+            var base = it.id, n = 2;
+            while(seen[base + '_' + n]) n++;
+            it.id = base + '_' + n;
+          }
+          seen[it.id] = 1;
+          out.push(it);
+        });
+        return out;
+      }
       function load(){
         var v = store.get(KEY, null);
-        if(!Array.isArray(v)){ var seed = parseSeed(); store.set(KEY, seed); return seed; }
-        return v;
+        if(v === null || v === undefined){
+          loadBad = false;
+          var seed = parseSeed();
+          store.set(KEY, seed);
+          return seed;
+        }
+        var out = normAll(v);
+        if(out === null){ loadBad = true; return []; }   /* 형식이 다르면 덮어쓰지 않고 그대로 둔다 */
+        loadBad = false;
+        return out;
       }
       function leftOf(x){ return (x.left !== null && x.left !== undefined) ? x.left : (x.q || 0); }
-      function qtyOf(x){ return leftOf(x); }
       window.__LEDGER_ITEMS = function(){ return load(); }; /*docs-patch*/
       /* 메모 33-6 — 교직원 문서 탭의 물품대장 캐시를 저장할 때마다 비운다 */
       function bustLedgerCache(){
@@ -7015,9 +7738,11 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         toast('저장하지 못했습니다 · ' + msg);
       }
       function fmtDate(s){ return String(s || '').replace(/-/g, '.'); }
+      function rentOf(x){ return (x && x.rent) ? x.rent : normRent(null); }
+      function isRented(x){ return rentOf(x).status === RENT_IN; }
+      function areaOf(x){ return String((x && x.area) || ''); }
       /* v16 — 검색 도우미
-         품명·분류·보관 위치·규격(모델)·비고·상태·취득일을 한 덩어리로 만들어 찾는다.
-         대소문자와 앞뒤·연속 공백은 무시하고, 낱말이 여러 개면 모두 들어 있는 항목만 남긴다. */
+         품명·분류·보관 위치·규격(모델)·비고·상태·취득일·보육 영역·대여자를 한 덩어리로 만들어 찾는다. */
       function searchNorm(s){
         return String(s == null ? '' : s).toLowerCase().replace(/\s+/g, ' ').trim();
       }
@@ -7026,7 +7751,9 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         return t ? t.split(' ') : [];
       }
       function searchHay(x){
-        return searchNorm([x.n, x.l, x.loc, x.m, x.memo, x.s, x.d, fmtDate(x.d), x.checkedAt, KW.dateVariants(x.d)].join(' '));
+        var rc = rentOf(x);
+        return searchNorm([x.n, x.l, x.loc, x.m, x.memo, x.s, x.d, fmtDate(x.d), x.checkedAt,
+          areaOf(x), rc.who, rc.date, KW.dateVariants(x.d)].join(' '));
       }
       function searchHit(x, toks){
         if(!toks.length) return true;
@@ -7068,13 +7795,16 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         var el = ensureLightbox();
         $('img', el).src = src;
         $('img', el).alt = it.n + ' 사진';
+        var rc = rentOf(it);
         $('.lg-lb-cap', el).innerHTML = '<b>'+esc(it.n)+'</b>'
           + (it.m ? '<span>'+esc(it.m)+'</span>' : '')
           + '<dl>'
           +   '<div><dt>분류</dt><dd>'+esc(it.l)+'</dd></div>'
+          +   '<div><dt>보육 영역</dt><dd>'+esc(areaOf(it) || '미지정')+'</dd></div>'
           +   '<div><dt>보관 위치</dt><dd>'+esc(it.loc || '미기재')+'</dd></div>'
-          +   '<div><dt>수량</dt><dd>'+leftOf(it)+'개'+(it.q !== leftOf(it) ? ' (구입 '+it.q+'개)' : '')+'</dd></div>'
+          +   '<div><dt>남은 수량</dt><dd>'+leftOf(it)+'개'+(it.q !== leftOf(it) ? ' (구입 '+it.q+'개)' : '')+'</dd></div>'
           +   '<div><dt>취득일</dt><dd>'+esc(fmtDate(it.d))+'</dd></div>'
+          +   '<div><dt>대여</dt><dd>'+esc(rc.status)+(rc.status === RENT_IN ? (rc.who ? ' · '+esc(rc.who) : '') + (rc.date ? ' · '+esc(fmtDate(rc.date)) : '') : '')+'</dd></div>'
           +   (it.checkedAt ? '<div><dt>최근 점검일</dt><dd>'+esc(fmtDate(it.checkedAt))+'</dd></div>' : '')
           +   (it.disposed ? '<div><dt>폐기일</dt><dd>'+esc(fmtDate(it.disposed.date))+'</dd></div><div><dt>폐기 사유</dt><dd>'+esc(it.disposed.reason || '—')+'</dd></div>' : '')
           + '</dl>'
@@ -7083,18 +7813,90 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         document.body.style.overflow = 'hidden';
         el.classList.add('show');
       }
+      /* 사진 줄이기 — 긴 변 720px · JPEG 0.78 (폰 사진첩·카메라 그대로) */
+      function shrinkPhoto(f, cb){
+        if(!f){ return; }
+        if(!/^image\//.test(f.type || '')){ toast('이미지 파일만 넣을 수 있습니다'); return; }
+        var rd = new FileReader();
+        rd.onload = function(){
+          var img = new Image();
+          img.onload = function(){
+            var max = 720, w = img.width, h = img.height;
+            if(w > max || h > max){ var r = Math.min(max / w, max / h); w = Math.round(w * r); h = Math.round(h * r); }
+            var cv = document.createElement('canvas');
+            cv.width = Math.max(1, w || 1); cv.height = Math.max(1, h || 1);
+            cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+            var out = '';
+            try{ out = cv.toDataURL('image/jpeg', 0.78); }catch(e){ out = ''; }
+            cb(out);
+          };
+          img.onerror = function(){ toast('이미지를 읽지 못했습니다'); };
+          img.src = rd.result;
+        };
+        rd.readAsDataURL(f);
+      }
+      /* 영역 목록 — 기본 10가지 + 저장된 자료에만 있는 영역 */
+      function areaOptions(all){
+        var names = AREAS.slice();
+        all.forEach(function(x){ var a = areaOf(x); if(a && names.indexOf(a) < 0) names.push(a); });
+        return names;
+      }
+      /* 표와 카드에 같은 줄이 함께 그려지므로, 지금 화면에 보이는 칸을 먼저 고른다 */
+      function vis(elRoot, sel){
+        var list = $$(sel, elRoot);
+        for(var i = 0; i < list.length; i++){ if(list[i].offsetParent !== null) return list[i]; }
+        return list[0] || null;
+      }
+      function rentEditorHTML(x){
+        var rc = rentOf(x);
+        return '<div class="lg-rentedit">'
+          + '<label>대여자<input type="text" data-rent-who="'+esc(x.id)+'" value="'+esc(rc.who)+'" placeholder="예: 풀잎반" maxlength="40" autocomplete="off"></label>'
+          + '<label>대여일<input type="date" data-rent-date="'+esc(x.id)+'" value="'+esc(rc.date || todayK())+'"></label>'
+          + '<button type="button" class="btn primary lg-rentsave" data-rent-save="'+esc(x.id)+'">저장</button>'
+          + '<button type="button" class="btn ghost" data-rent-close="'+esc(x.id)+'">닫기</button>'
+          + '</div>';
+      }
+      function photoCellHTML(x, ph, bare){
+        return '<div class="lg-photocell">'
+          + (ph
+              ? '<button type="button" class="lg-thumb" data-photo="'+esc(x.id)+'" aria-label="'+esc(x.n)+' 사진 크게 보기"><img src="'+esc(ph)+'" alt="" loading="lazy"></button>'
+              : (photoOf(x) ? urlBadHtml('사진 주소 차단') : '<span class="lg-nophoto" aria-label="사진 없음">없음</span>'))
+          + (bare ? '' : '<button type="button" class="lg-shot" data-shot="'+esc(x.id)+'" aria-label="'+esc(x.n)+' 사진 붙이기" title="사진 붙이기">📷 사진</button>')
+          + '</div>';
+      }
+      function rentChipHTML(x){
+        var rc = rentOf(x), on = rc.status === RENT_IN;
+        return '<button type="button" class="lg-rentbtn'+(on ? ' on' : '')+'" data-rent="'+esc(x.id)+'" aria-pressed="'+(on ? 'true' : 'false')+'" title="눌러서 대여중 · 보관중 바꾸기">'
+          + (on ? '대여중' : RENT_OUT) + '</button>'
+          + (on ? '<span class="lg-rentwho">'+esc(rc.who || '대여자 미기재')+(rc.date ? ' · '+esc(fmtDate(rc.date)) : '')+'</span>' : '');
+      }
+      function stateCellHTML(x){
+        return x.disposed
+          ? '<span class="badge gray">폐기</span>'
+          : '<select data-id="'+esc(x.id)+'" data-v="'+esc(x.s)+'" aria-label="'+esc(x.n)+' 상태">'
+            +   STATES.map(function(s){ return '<option'+(s === x.s ? ' selected' : '')+'>'+s+'</option>'; }).join('')
+            + '</select>';
+      }
+      function actsHTML(x){
+        return x.disposed
+          ? '<button class="link-btn" type="button" data-purge="'+esc(x.id)+'">완전 삭제</button>'
+          : '<button class="link-btn" type="button" data-edit="'+esc(x.id)+'">✏️ 수정</button>'
+            + '<button class="link-btn" type="button" data-dispose="'+esc(x.id)+'" style="margin-left:6px;color:#B4693A">폐기</button>';
+      }
+
       return {
-        title:'물품대장 · 원내 비품',
+        title:'교구대장 · 대여체크',
         size:'wide',
         html:'<div class="sum" id="lgSum"></div>'
           + '<div class="seg" id="lgTabs" role="group" aria-label="대장별 보기"></div>'
           + '<div class="lg-tools">'
           +   '<div class="kw-search"><span class="kw-field"><span class="kw-ico" aria-hidden="true">🔍</span>'
-          +     '<input id="lgSearch" type="search" placeholder="품명 · 분류 · 보관 위치 · 비고 검색" autocomplete="off" enterkeyhint="search" aria-label="물품 검색">'
+          +     '<input id="lgSearch" type="search" placeholder="품명 · 영역 · 보관 위치 · 대여자 검색" autocomplete="off" enterkeyhint="search" aria-label="물품 검색">'
           +     '<button type="button" class="kw-clear" id="lgClear" aria-label="검색어 지우기" title="검색어 지우기" hidden>✕</button>'
           +   '</span>'
           +     '<button type="button" class="kw-go" id="lgGo" aria-label="검색" title="검색 실행"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.6" fill="none" stroke="currentColor" stroke-width="2"/><line x1="15.7" y1="15.7" x2="20.6" y2="20.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>'
           +   '</div>'
+          +   '<label class="lg-areasel" for="lgArea"><span>보육 영역</span><select id="lgArea" aria-label="보육 영역으로 보기"></select></label>'
           +   '<button class="btn primary" type="button" id="lgNew">＋ 새 물품 등록</button>'
           +   '<button class="btn ghost" type="button" id="lgCsv">⬇ CSV 내보내기</button>'
           +   '<button class="btn ghost" type="button" id="lgDisposed" aria-pressed="false">🗂 폐기 항목 보기</button>'
@@ -7104,6 +7906,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
           +   '<div class="form-grid">'
           +     '<div class="field"><label for="lgName">품명</label><input id="lgName" type="text" placeholder="예: 공기청정기" autocomplete="off"></div>'
           +     '<div class="field"><label for="lgCat">분류</label><select id="lgCat">'+LEDGERS.map(function(l){ return '<option>'+l+'</option>'; }).join('')+'</select></div>'
+          +     '<div class="field"><label for="lgAreaIn">보육 영역</label><select id="lgAreaIn"><option value="">미지정</option>'+AREAS.map(function(a){ return '<option value="'+esc(a)+'">'+esc(a)+'</option>'; }).join('')+'</select></div>'
           +     '<div class="field"><label for="lgModel">모델 · 규격</label><input id="lgModel" type="text" placeholder="예: 40평형" autocomplete="off"></div>'
           +     '<div class="field"><label for="lgQty">구입 수량</label><input id="lgQty" type="number" min="0" step="1" value="1" inputmode="numeric"><span class="hint" style="font-size:10.5px;font-weight:600">0도 그대로 저장됩니다</span></div>'
           +     '<div class="field"><label for="lgLeft">남은 수량</label><input id="lgLeft" type="number" min="0" step="1" value="1" inputmode="numeric"><span class="hint" style="font-size:10.5px;font-weight:600">비우면 구입 수량과 같게 저장</span></div>'
@@ -7115,17 +7918,25 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
           +   '</div>'
           +   '<div class="f-actions"><button class="btn primary" type="button" id="lgAdd">대장에 추가</button><button class="btn ghost" type="button" id="lgCancel">취소</button></div>'
           + '</div>'
-          + '<div class="subtitle"><span>물품 목록</span><span id="lgCount">0종</span></div>'
-          + '<div class="scroll-x" id="lgTableWrap"><table class="lg-table"><thead><tr><th class="col-photo">사진</th><th>품명 · 모델</th><th>분류</th><th class="qty" style="text-align:right">남은 수량</th><th>취득일 · 점검</th><th>보관 위치</th><th>상태</th><th></th></tr></thead><tbody id="lgRows"></tbody></table></div>'
+          + '<input type="file" id="lgShot" class="lg-shotin" accept="image/*" aria-hidden="true" tabindex="-1">'
+          + '<div class="subtitle"><span>교구 목록</span><span id="lgCount">0종</span></div>'
+          + '<div class="scroll-x" id="lgTableWrap"><table class="lg-table"><thead><tr><th class="col-photo">사진</th><th>품명 · 모델</th><th>분류</th><th>보육 영역</th><th class="qty" style="text-align:right">남은 수량</th><th>대여</th><th>취득일 · 점검</th><th>보관 위치</th><th>상태</th><th></th></tr></thead><tbody id="lgRows"></tbody></table></div>'
+          + '<div class="lg-cards" id="lgCards"></div>'
           + '<div id="lgEmpty" class="kw-empty" hidden></div>'
-          + '<div class="lg-pager"><button class="btn ghost" type="button" id="lgPrev">← 이전</button><span id="lgPage">1 / 1</span><button class="btn ghost" type="button" id="lgNext">다음 →</button></div>'
-          + '<div class="modal-note" id="lgNote">공개용 샘플 목록입니다. 비품·교재교구 각 1~2건과 샘플 사진 1장을 담았습니다. 여기서 추가·수정·폐기·상태 변경한 내용은 이 브라우저에 자동 저장되고, 한그루 원본은 바뀌지 않습니다.</div>',
+          + '<div class="lg-pager">'
+          +   '<button class="btn ghost" type="button" id="lgFirst" aria-label="첫 쪽">« 처음</button>'
+          +   '<button class="btn ghost" type="button" id="lgPrev">← 이전</button>'
+          +   '<span id="lgPage">1 / 1</span>'
+          +   '<button class="btn ghost" type="button" id="lgNext">다음 →</button>'
+          +   '<button class="btn ghost" type="button" id="lgLast" aria-label="끝 쪽">끝 »</button>'
+          +   '<label class="lg-persel">쪽당<select id="lgPer" aria-label="쪽당 보기 수"><option value="25" selected>25</option><option value="50">50</option><option value="100">100</option></select></label>'
+          + '</div>'
+          + '<div class="modal-note" id="lgNote">공개용 예시 3건입니다. 원내 교구대장(539건)은 <b>💾 백업 · 복원</b>으로 <b>chogok.ledger.v2</b>를 복원하면 이 화면에 그대로 나타나고, 여기서 고친 내용·붙인 사진·대여 체크는 이 브라우저에 자동 저장됩니다. 한그루 원본은 바뀌지 않습니다.</div>',
         after:function(root){
           $('#lgLocList', root).innerHTML = CLASSES.map(classLabel)
             .concat(['교무실','주방 안쪽 자료실','원무실','비품창고','급식실','운동장 · 놀이터','차량'])
             .map(function(v){ return '<option value="'+esc(v)+'">'; }).join('');
 
-          var newPhoto = '';
           function setPreview(src, emptyText){
             var prev = $('#lgPhotoPrev', root);
             if(!prev) return;
@@ -7133,25 +7944,12 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
             else { prev.textContent = emptyText || '사진 없음'; prev.classList.remove('has'); }
           }
           function readPhoto(f){
-            if(!f){ return; }
-            if(!/^image\//.test(f.type)){ toast('이미지 파일만 넣을 수 있습니다'); return; }
-            var rd = new FileReader();
-            rd.onload = function(){
-              var img = new Image();
-              img.onload = function(){
-                var max = 720, w = img.width, h = img.height;
-                if(w > max || h > max){ var r = Math.min(max / w, max / h); w = Math.round(w * r); h = Math.round(h * r); }
-                var cv = document.createElement('canvas'); cv.width = w; cv.height = h;
-                cv.getContext('2d').drawImage(img, 0, 0, w, h);
-                newPhoto = cv.toDataURL('image/jpeg', 0.8);
-                photoCleared = false;
-                $('#lgPhotoDel', root).style.display = '';
-                setPreview(newPhoto);
-              };
-              img.onerror = function(){ toast('이미지를 읽지 못했습니다'); };
-              img.src = rd.result;
-            };
-            rd.readAsDataURL(f);
+            shrinkPhoto(f, function(src){
+              if(!src) return;
+              newPhoto = src; photoCleared = false;
+              $('#lgPhotoDel', root).style.display = '';
+              setPreview(newPhoto);
+            });
           }
           $('#lgPhoto', root).addEventListener('change', function(){
             var f = this.files && this.files[0];
@@ -7171,6 +7969,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
             $('#lgPhoto', root).value = '';
             $('#lgPhotoDel', root).style.display = 'none';
             setPreview('', '사진 없음');
+            if($('#lgAreaIn', root)) $('#lgAreaIn', root).value = '';
             $('#lgQty', root).value = '1';
             $('#lgLeft', root).value = '1';
             $('#lgState', root).value = STATES[0];
@@ -7183,6 +7982,13 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
             keepPhoto = photoOf(it) || '';
             $('#lgName', root).value = it.n || '';
             $('#lgCat', root).value = it.l || LEDGERS[0];
+            if($('#lgAreaIn', root)){
+              var as = $('#lgAreaIn', root), av = areaOf(it);
+              if(av && !as.querySelector('option[value="'+av.replace(/"/g, '\\"')+'"]')){
+                var op = document.createElement('option'); op.value = av; op.textContent = av; as.appendChild(op);
+              }
+              as.value = av;
+            }
             $('#lgModel', root).value = it.m || '';
             $('#lgQty', root).value = String(it.q || 0);
             $('#lgLeft', root).value = String(leftOf(it));
@@ -7208,6 +8014,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
             return Math.round(n);
           }
 
+          /* 화면 다시 그리기 — 목록(표·모바일 카드) 두 가지를 같은 자료로 함께 그린다 */
           function paint(){
             var all = load();
             var active = all.filter(function(x){ return !x.disposed; });
@@ -7216,18 +8023,26 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
             var toks = searchToks(q), searching = toks.length > 0;
             var totalQty = active.reduce(function(a,x){ return a + leftOf(x); }, 0);
             var need = active.filter(function(x){ return x.s === '점검필요'; }).length;
-            var out = active.filter(function(x){ return x.s === '폐기예정'; }).length;
             var withPhoto = active.filter(function(x){ return !!photoOf(x); }).length;
+            var rentedN = active.filter(isRented).length;
             $('#lgSum', root).innerHTML = '<span class="s">품목<b>'+active.length+'종</b></span>'
               + '<span class="s">남은 수량<b>'+totalQty+'개</b></span>'
               + '<span class="s">사진<b>'+withPhoto+'장</b></span>'
+              + '<span class="s">대여중<b>'+rentedN+'개</b></span>'
               + '<span class="s">점검필요<b>'+need+'건</b></span>'
               + '<span class="s">폐기<b>'+gone.length+'건</b></span>';
+
+            function areaHit(x){
+              if(areaFilter === '전체') return true;
+              if(areaFilter === '미지정') return !areaOf(x);
+              return areaOf(x) === areaFilter;
+            }
 
             var tabs = ['전체'].concat(LEDGERS);
             $('#lgTabs', root).innerHTML = tabs.map(function(t){
               var n = base.filter(function(x){
                 if(t !== '전체' && x.l !== t) return false;
+                if(!areaHit(x)) return false;
                 return searchHit(x, toks);
               }).length;
               return '<button type="button" data-t="'+esc(t)+'" aria-pressed="'+(filter === t)+'">'+esc(t)+' <span style="opacity:.55">'+n+'</span></button>';
@@ -7239,8 +8054,24 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
               });
             });
 
+            /* 보육 영역 고르기 — 자료에 있는 영역만 목록에 더한다 */
+            var areaSel = $('#lgArea', root);
+            if(areaSel){
+              var names = areaOptions(all), sig = names.join('|');
+              if(areaSel.getAttribute('data-sig') !== sig){
+                areaSel.setAttribute('data-sig', sig);
+                areaSel.innerHTML = '<option value="전체">전체 영역</option>'
+                  + names.map(function(a){ return '<option value="'+esc(a)+'">'+esc(a)+'</option>'; }).join('')
+                  + '<option value="미지정">영역 미지정</option>';
+              }
+              var keep = ['전체','미지정'].concat(names);
+              if(keep.indexOf(areaFilter) < 0) areaFilter = '전체';
+              areaSel.value = areaFilter;
+            }
+
             var list = base.filter(function(x){
               if(filter !== '전체' && x.l !== filter) return false;
+              if(!areaHit(x)) return false;
               return searchHit(x, toks);
             });
             var pages = Math.max(1, Math.ceil(list.length / PER));
@@ -7251,62 +8082,89 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
             $('#lgCount', root).textContent = list.length ? (list.length + '종 · ' + (from+1) + '–' + (from+slice.length)) : '0종';
             $('#lgPage', root).textContent = page + ' / ' + pages;
             $('#lgPrev', root).disabled = (page <= 1);
+            $('#lgFirst', root).disabled = (page <= 1);
             $('#lgNext', root).disabled = (page >= pages);
+            $('#lgLast', root).disabled = (page >= pages);
             var noteEl = $('#lgNote', root);
-            if(noteEl) noteEl.innerHTML = showDisposed
-              ? '폐기 처리한 물품입니다. 기본 목록에서는 숨겨지고, 여기서만 확인·완전 삭제할 수 있습니다.'
-              : '공개용 샘플 목록입니다. 비품·교재교구 각 1~2건과 샘플 사진 1장을 담았습니다. 여기서 추가·수정·폐기·상태 변경한 내용은 이 브라우저에 자동 저장되고, 한그루 원본은 바뀌지 않습니다.';
+            if(noteEl) noteEl.innerHTML = loadBad
+              ? '<b>복원한 대장을 읽지 못했습니다.</b> 저장된 값이 <b>[ … ]</b>(배열) 또는 <b>{ "items":[ … ] }</b> 형식인지 확인해 주세요. 다른 형식이면 기존 기록을 지우지 않고 그대로 둡니다.'
+              : (showDisposed
+                ? '폐기 처리한 물품입니다. 기본 목록에서는 숨겨지고, 여기서만 확인·완전 삭제할 수 있습니다.'
+                : '공개용 예시 3건입니다. 원내 교구대장(539건)은 <b>💾 백업 · 복원</b>으로 <b>chogok.ledger.v2</b>를 복원하면 이 화면에 그대로 나타나고, 여기서 고친 내용·붙인 사진·대여 체크는 이 브라우저에 자동 저장됩니다. 한그루 원본은 바뀌지 않습니다.');
 
             var rowsHtml = slice.length ? slice.map(function(x){
               var ph = safeUrl(photoOf(x));
               var left = leftOf(x);
               return '<tr'+(x.s === '점검필요' ? ' class="is-check"' : '')+'>'
-                + '<td class="col-photo">'+(ph
-                    ? '<button type="button" class="lg-thumb" data-photo="'+esc(x.id)+'" aria-label="'+esc(x.n)+' 사진 크게 보기"><img src="'+esc(ph)+'" alt="" loading="lazy"></button>'
-                    : (photoOf(x) ? urlBadHtml('사진 주소 차단') : '<span class="lg-nophoto" aria-label="사진 없음">없음</span>'))+'</td>'
+                + '<td class="col-photo">'+photoCellHTML(x, ph)+'</td>'
                 + '<td class="nm"><b>'+esc(x.n)+'</b>'+(x.m ? '<span>'+esc(x.m)+'</span>' : '')+(x.memo ? '<span class="lg-memo">'+esc(x.memo)+'</span>' : '')
                 +   (x.disposed ? '<span class="lg-memo">폐기 '+esc(fmtDate(x.disposed.date))+(x.disposed.reason ? ' · '+esc(x.disposed.reason) : '')+'</span>' : '')+'</td>'
                 + '<td><span class="badge'+(x.l === '비품' ? '' : (x.l === '교재교구' ? ' navy' : (x.l === '소모품' ? ' terra' : ' gray')))+'">'+esc(x.l)+'</span></td>'
+                + '<td class="ar">'+(areaOf(x) ? '<span class="lg-area">'+esc(areaOf(x))+'</span>' : '<span class="lg-area off">미지정</span>')+'</td>'
                 + '<td class="qty"><b>'+left+'</b><span>개'+(x.q !== left ? ' · 구입 '+x.q : '')+'</span></td>'
+                + '<td class="rent">'+(x.disposed ? '<span class="lg-rentwho">—</span>' : rentChipHTML(x))+'</td>'
                 + '<td class="date">'+esc(fmtDate(x.d))+(x.checkedAt ? '<span style="display:block;font-size:10.2px;color:#8A8375;font-weight:700">점검 '+esc(fmtDate(x.checkedAt))+'</span>' : '')+'</td>'
                 + '<td class="loc">'+esc(x.loc || '—')+'</td>'
-                + '<td>'+(x.disposed
-                    ? '<span class="badge gray">폐기</span>'
-                    : '<select data-id="'+esc(x.id)+'" data-v="'+esc(x.s)+'"  aria-label="'+esc(x.n)+' 상태">'
-                      +   STATES.map(function(s){ return '<option'+(s === x.s ? ' selected' : '')+'>'+s+'</option>'; }).join('')
-                      + '</select>')+'</td>'
-                + '<td class="del">'
-                +   (x.disposed
-                    ? '<button class="link-btn" type="button" data-purge="'+esc(x.id)+'">완전 삭제</button>'
-                    : '<button class="link-btn" type="button" data-edit="'+esc(x.id)+'">수정</button>'
-                      + '<button class="link-btn" type="button" data-dispose="'+esc(x.id)+'" style="margin-left:6px;color:#B4693A">폐기</button>')
-                + '</td>'
-                + '</tr>';
+                + '<td>'+stateCellHTML(x)+'</td>'
+                + '<td class="del">'+actsHTML(x)+'</td>'
+                + '</tr>'
+                + ((!x.disposed && rentEditing === x.id)
+                    ? '<tr class="lg-rentrow"><td colspan="10">'+rentEditorHTML(x)+'</td></tr>' : '');
+            }).join('') : '';
+
+            var cardsHtml = slice.length ? slice.map(function(x){
+              var ph = safeUrl(photoOf(x));
+              var left = leftOf(x);
+              return '<article class="lg-card'+(x.s === '점검필요' ? ' is-check' : '')+'" data-card="'+esc(x.id)+'">'
+                + '<div class="lg-card-top">'
+                +   '<div class="lg-card-pic">'+photoCellHTML(x, ph, true)+'</div>'
+                +   '<div class="lg-card-main">'
+                +     '<b>'+esc(x.n)+'</b>'
+                +     (x.m ? '<span class="lg-card-sub">'+esc(x.m)+'</span>' : '')
+                +     '<div class="lg-card-tags">'
+                +       '<span class="badge'+(x.l === '비품' ? '' : (x.l === '교재교구' ? ' navy' : (x.l === '소모품' ? ' terra' : ' gray')))+'">'+esc(x.l)+'</span>'
+                +       '<span class="lg-area'+(areaOf(x) ? '' : ' off')+'">'+esc(areaOf(x) || '영역 미지정')+'</span>'
+                +     '</div>'
+                +     '<div class="lg-card-meta">남은 <b>'+left+'</b>개 · '+esc(x.loc || '보관 위치 미기재')+' · '+esc(fmtDate(x.d) || '취득일 미기재')+'</div>'
+                +     '<div class="lg-card-meta">'+stateCellHTML(x).replace('<select ', '<select class="lg-card-state" ')+'</div>'
+                +   '</div>'
+                + '</div>'
+                + (x.memo ? '<div class="lg-card-memo">'+esc(x.memo)+'</div>' : '')
+                + '<div class="lg-card-acts">'
+                +   '<button type="button" class="ep-btn" data-shot="'+esc(x.id)+'">📷 사진</button>'
+                +   (x.disposed ? '' : '<button type="button" class="ep-btn'+(isRented(x) ? ' on' : '')+'" data-rent="'+esc(x.id)+'">'+(isRented(x) ? '대여중 ↔ 반납' : '대여중으로')+'</button>')
+                +   actsHTML(x)
+                + '</div>'
+                + ((!x.disposed && rentEditing === x.id) ? rentEditorHTML(x) : '')
+                + '</article>';
             }).join('') : '';
 
             $('#lgRows', root).innerHTML = rowsHtml;
-            var tableWrap = $('#lgTableWrap', root);
-            if(tableWrap) tableWrap.style.display = slice.length ? '' : 'none';
+            $('#lgCards', root).innerHTML = cardsHtml;
             var emptyEl = $('#lgEmpty', root);
             if(emptyEl){
               emptyEl.hidden = !!slice.length;
-              emptyEl.innerHTML = slice.length ? '' : (showDisposed
+              emptyEl.innerHTML = slice.length ? '' : (loadBad
+                  ? '<span class="kw-empty-msg"><b>복원한 대장을 읽지 못했습니다.</b></span>'
+                    + '<span class="kw-empty-sub">저장된 값이 배열 형식인지 확인해 주세요. 기존 기록은 지우지 않았습니다.</span>'
+                  : (showDisposed
                   ? '폐기 처리한 물품이 없습니다.'
                   : (searching
                   ? '<span class="kw-empty-msg">‘<b>'+esc(searchNorm(q))+'</b>’ 검색 결과가 없어요.</span>'
                     + '<span class="kw-empty-sub">다른 낱말로 찾거나 검색을 지워 보세요.</span>'
                     + '<button type="button" class="btn ghost kw-empty-reset" id="lgReset">검색 초기화</button>'
-                  : (filter !== '전체'
-                      ? '이 분류에 등록된 물품이 없습니다.'
+                  : ((filter !== '전체' || areaFilter !== '전체')
+                      ? '이 분류·영역에 등록된 물품이 없습니다.'
                         + '<button type="button" class="btn ghost kw-empty-reset" id="lgReset">전체 보기</button>'
-                      : '등록된 물품이 없습니다.<br>‘새 물품 등록’으로 추가해 보세요.')));
+                      : '등록된 물품이 없습니다.<br>‘새 물품 등록’으로 추가해 보세요.'))));
             }
 
             var resetBtn = $('#lgReset', root);
             if(resetBtn) resetBtn.addEventListener('click', function(){ clearSearch(true); });
             syncClear();
 
-            $$('#lgRows select[data-id]', root).forEach(function(sel){
+            /* ---- 상태 바꾸기 ---- */
+            $$('#lgRows select[data-id], #lgCards select[data-id]', root).forEach(function(sel){
               sel.addEventListener('change', function(){
                 var v = sel.value, all2 = load(), hit = null;
                 all2.forEach(function(x){ if(x.id === sel.dataset.id){ x.s = v; x.checkedAt = todayK(); hit = x; } });
@@ -7314,17 +8172,64 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
                 else saveFailToast();
               });
             });
-            $$('#lgRows [data-photo]', root).forEach(function(b){
+            /* ---- 사진 크게 보기 ---- */
+            $$('#lgRows [data-photo], #lgCards [data-photo]', root).forEach(function(b){
               b.addEventListener('click', function(){ openPhoto(b.dataset.photo); });
             });
-            $$('#lgRows [data-edit]', root).forEach(function(b){
+            /* ---- 수정 ---- */
+            $$('#lgRows [data-edit], #lgCards [data-edit]', root).forEach(function(b){
               b.addEventListener('click', function(){
                 var it = load().filter(function(x){ return x.id === b.dataset.edit; })[0];
                 if(it) openEdit(it);
               });
             });
-            /* 메모 33-4 — 삭제 대신 폐기 처리(폐기일·사유). 완전 삭제는 폐기 항목에서만 */
-            $$('#lgRows [data-dispose]', root).forEach(function(b){
+            /* ---- v27b 줄에서 바로 사진 붙이기 (수정 창을 열지 않는다) ---- */
+            var shotEl = $('#lgShot', root);
+            $$('#lgRows [data-shot], #lgCards [data-shot]', root).forEach(function(b){
+              b.addEventListener('click', function(){
+                shotId = b.dataset.shot;
+                try{ shotEl.value = ''; shotEl.click(); }catch(e){ toast('이 기기에서는 사진 넣기를 열 수 없습니다'); }
+              });
+            });
+            /* ---- v27b 대여 체크 — 누르면 대여중, 다시 누르면 반납 ---- */
+            $$('#lgRows [data-rent], #lgCards [data-rent]', root).forEach(function(b){
+              b.addEventListener('click', function(){
+                var id = b.dataset.rent, all2 = load(), it = null;
+                all2.forEach(function(x){ if(x.id === id) it = x; });
+                if(!it) return;
+                var rc = rentOf(it);
+                if(rc.status === RENT_IN){
+                  it.rent = { status: RENT_OUT, who: '', date: '' };
+                  if(saveAll(all2)){ rentEditing = null; paint(); toast('「' + it.n + '」 반납 완료 · 보관중으로 바꿨습니다'); }
+                  else saveFailToast();
+                  return;
+                }
+                it.rent = { status: RENT_IN, who: rc.who || '', date: rc.date || todayK() };
+                if(!saveAll(all2)){ saveFailToast(); return; }
+                rentEditing = id; paint();
+                var f = vis(root, '[data-rent-who="'+id+'"]');
+                if(f){ try{ f.focus(); }catch(e){} }
+                toast('「' + it.n + '」 대여중으로 표시했습니다 · 대여자와 날짜를 적어 주세요');
+              });
+            });
+            $$('[data-rent-save]', root).forEach(function(b){
+              b.addEventListener('click', function(){
+                var id = b.dataset.rentSave, all2 = load(), it = null;
+                all2.forEach(function(x){ if(x.id === id) it = x; });
+                if(!it) return;
+                var wEl = vis(root, '[data-rent-who="'+id+'"]'), dEl = vis(root, '[data-rent-date="'+id+'"]');
+                var who = String((wEl && wEl.value) || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+                var dd = String((dEl && dEl.value) || '').trim() || todayK();
+                it.rent = { status: RENT_IN, who: who, date: dd };
+                if(saveAll(all2)){ rentEditing = null; paint(); toast('「' + it.n + '」 대여 정보를 저장했습니다' + (who ? ' · ' + who : '')); }
+                else saveFailToast();
+              });
+            });
+            $$('[data-rent-close]', root).forEach(function(b){
+              b.addEventListener('click', function(){ rentEditing = null; paint(); });
+            });
+            /* ---- 폐기 ---- */
+            $$('#lgRows [data-dispose], #lgCards [data-dispose]', root).forEach(function(b){
               b.addEventListener('click', function(){
                 var it = load().filter(function(x){ return x.id === b.dataset.dispose; })[0];
                 if(!it) return;
@@ -7337,12 +8242,13 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
                   if(x.id !== it.id) return;
                   x.disposed = { date: (String(dd).trim() || todayK()), reason: String(reason).trim(), at: todayK() };
                   x.checkedAt = x.checkedAt || todayK();
+                  x.rent = { status: RENT_OUT, who: '', date: '' };
                 });
                 if(saveAll(all2)){ paint(); toast('「' + it.n + '」을(를) 폐기 처리했습니다 · 기본 목록에서 숨김'); }
                 else saveFailToast();
               });
             });
-            $$('#lgRows [data-purge]', root).forEach(function(b){
+            $$('#lgRows [data-purge], #lgCards [data-purge]', root).forEach(function(b){
               b.addEventListener('click', function(){
                 var it = load().filter(function(x){ return x.id === b.dataset.purge; })[0];
                 if(!it) return;
@@ -7353,12 +8259,28 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
             });
           }
 
+          /* ---- 바로 사진 붙이기: 고른 사진을 줄여 그 물품에 저장 ---- */
+          var shotEl = $('#lgShot', root);
+          shotEl.addEventListener('change', function(){
+            var f = this.files && this.files[0];
+            if(!f || !shotId){ return; }
+            var target = shotId;
+            shrinkPhoto(f, function(src){
+              if(!src) return;
+              var all = load(), hit = null;
+              all.forEach(function(x){ if(x.id === target){ x.p = src; x.updatedAt = todayK(); hit = x; } });
+              if(!hit){ toast('사진을 붙일 물품을 찾지 못했습니다'); return; }
+              if(saveAll(all)){ paint(); toast('「' + hit.n + '」에 사진을 붙였습니다'); }
+              else saveFailToast();
+            });
+          });
+
           var searchEl = $('#lgSearch', root);
           var clearEl = $('#lgClear', root);
           function syncClear(){ if(clearEl) clearEl.hidden = !searchNorm(searchEl.value); }
           function clearSearch(resetFilter){
             q = ''; page = 1;
-            if(resetFilter) filter = '전체';
+            if(resetFilter){ filter = '전체'; areaFilter = '전체'; }
             searchEl.value = '';
             syncClear();
             paint();
@@ -7377,7 +8299,6 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
           var goEl = $('#lgGo', root);
           function runSearch(){
             q = searchNorm(searchEl.value); page = 1; syncClear(); paint();
-            /* 목록이 바뀌었음을 스크린리더에도 알리고, 모바일 키보드는 내린다 */
             try{
               var lb = $('#lgCount', root);
               if(lb) lb.setAttribute('aria-live', 'polite');
@@ -7388,8 +8309,22 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
           searchEl.addEventListener('keydown', function(e){
             if(e.key === 'Enter' || e.keyCode === 13){ e.preventDefault(); runSearch(); }
           });
+          /* 영역 고르기 · 쪽 넘김 · 쪽당 보기 수 */
+          var areaSelEl = $('#lgArea', root);
+          if(areaSelEl) areaSelEl.addEventListener('change', function(){
+            areaFilter = areaSelEl.value || '전체'; page = 1; paint();
+          });
           $('#lgPrev', root).addEventListener('click', function(){ if(page > 1){ page--; paint(); } });
           $('#lgNext', root).addEventListener('click', function(){ page++; paint(); });
+          $('#lgFirst', root).addEventListener('click', function(){ page = 1; paint(); });
+          $('#lgLast', root).addEventListener('click', function(){
+            var n = Math.max(1, Math.ceil(load().filter(function(x){ return !x.disposed; }).length / PER));
+            page = n; paint();
+          });
+          var perEl = $('#lgPer', root);
+          if(perEl) perEl.addEventListener('change', function(){
+            PER = Number(perEl.value) || 25; page = 1; paint();
+          });
           $('#lgDisposed', root).addEventListener('click', function(){
             showDisposed = !showDisposed;
             this.setAttribute('aria-pressed', showDisposed ? 'true' : 'false');
@@ -7413,6 +8348,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
             var qNum = numOr0($('#lgQty', root).value);
             var leftRaw = String($('#lgLeft', root).value == null ? '' : $('#lgLeft', root).value).trim();
             var leftNum = leftRaw === '' ? qNum : numOr0(leftRaw);
+            var areaVal = $('#lgAreaIn', root) ? $('#lgAreaIn', root).value : '';
             function photoValue(old){
               if(newPhoto) return newPhoto;
               if(photoCleared) return '';
@@ -7426,11 +8362,12 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
               it.l = $('#lgCat', root).value; it.n = name; it.m = $('#lgModel', root).value.trim();
               it.loc = $('#lgLoc', root).value.trim(); it.d = $('#lgGot', root).value || todayK();
               it.q = qNum; it.left = leftNum; it.s = $('#lgState', root).value;
+              it.area = areaVal;
               it.memo = $('#lgMemo', root).value.trim();
               it.p = photoValue(it.p || photoOf(it));
               it.updatedAt = todayK();
               if(!saveAll(all)){ saveFailToast(); return; }
-              filter = '전체'; q = ''; page = 1;
+              filter = '전체'; areaFilter = '전체'; q = ''; page = 1;
               $('#lgSearch', root).value = '';
               syncClear();
               $('#lgFormWrap', root).style.display = 'none';
@@ -7443,11 +8380,12 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
               id: uid('lg'), l: $('#lgCat', root).value, n: name, m: $('#lgModel', root).value.trim(),
               loc: $('#lgLoc', root).value.trim(), d: $('#lgGot', root).value || todayK(),
               q: qNum, left: leftNum, s: $('#lgState', root).value, memo: $('#lgMemo', root).value.trim(),
-              p: photoValue(''), checkedAt: '', disposed: null
+              area: areaVal, p: photoValue(''), checkedAt: '', disposed: null,
+              rent: { status: RENT_OUT, who: '', date: '' }
             };
             all.unshift(item);
             if(!saveAll(all)){ saveFailToast(); return; }
-            filter = '전체'; q = ''; page = 1;
+            filter = '전체'; areaFilter = '전체'; q = ''; page = 1;
             $('#lgSearch', root).value = '';
             syncClear();
             $('#lgFormWrap', root).style.display = 'none';
@@ -7462,18 +8400,20 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
             return '"' + s.replace(/"/g, '""') + '"';
           }
           $('#lgCsv', root).addEventListener('click', function(){
-            var rows = [['분류','품명','모델·규격','구입 수량','남은 수량','취득일','보관 위치','상태','최근 점검일','폐기일','폐기 사유','비고']];
+            var rows = [['분류','품명','모델·규격','보육 영역','구입 수량','남은 수량','대여 상태','대여자','대여일','취득일','보관 위치','상태','최근 점검일','폐기일','폐기 사유','비고']];
             load().forEach(function(x){
-              rows.push([x.l, x.n, x.m, x.q || 0, leftOf(x), x.d, x.loc, x.disposed ? '폐기' : x.s, x.checkedAt || '', (x.disposed && x.disposed.date) || '', (x.disposed && x.disposed.reason) || '', x.memo]);
+              var rc = rentOf(x);
+              rows.push([x.l, x.n, x.m, areaOf(x), x.q || 0, leftOf(x), rc.status, rc.who, rc.date, x.d, x.loc,
+                x.disposed ? '폐기' : x.s, x.checkedAt || '', (x.disposed && x.disposed.date) || '', (x.disposed && x.disposed.reason) || '', x.memo]);
             });
             var csv = '\ufeff' + rows.map(function(r){
               return r.map(csvCell).join(','); }).join('\r\n');
             var a = document.createElement('a');
             a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8'}));
-            a.download = '초곡샬레_물품대장.csv';
+            a.download = '초곡샬레_교구대장.csv';
             document.body.appendChild(a); a.click();
             setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1200);
-            toast('물품대장 ' + load().length + '건을 CSV로 내보냈습니다');
+            toast('교구대장 ' + load().length + '건을 CSV로 내보냈습니다');
           });
           paint();
         }
@@ -14174,7 +15114,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     'chogok.v25.bus.v1': 'object', 'chogok.v25.pickup.v1': 'array',
     'chogok.v25.adm.v1': 'object', 'chogok.v25.check.v1': 'object',
     'chogok.v26.menu.fav.v1': 'array',
-    'chogok.v27.doclinks.v1': 'object'
+    'chogok.v27.doclinks.v1': 'object',
+    'chogok.v27.eventphotos.v1': 'object'
   };
   function typeOf(v){
     if(Array.isArray(v)) return 'array';
@@ -17504,7 +18445,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     med:         { k:'doc',   name:'투약확인대장' },
     pickup:      { k:'doc',   name:'귀가동의확인대장' },
     daylog:      { k:'doc',   name:'보육일지' },
-    ledger:      { k:'modal', key:'ledger' }
+    ledger:      { k:'modal', key:'ledger' },
+    eventphotos: { k:'modal', key:'eventphotos' }
   };
   /* 법정 서식 화면(sec-docs)의 서식 id → 서류 바로 열기 항목 id */
   var DL_DOCITEM = {
