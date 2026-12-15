@@ -15897,7 +15897,11 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     return n;
   }
   function syncSaveMeta(){
-    try{ Store.save('chogok.sync.meta.v1', { lastAt: CS.lastAt ? new Date(CS.lastAt).toISOString() : '', lastErr: CS.lastErr || '' }); }catch(e){}
+    try{ Store.save('chogok.sync.meta.v1', {
+      lastAt: CS.lastAt ? new Date(CS.lastAt).toISOString() : '',
+      pulledAt: CS.pulledAt ? new Date(CS.pulledAt).toISOString() : '',
+      lastErr: CS.lastErr || ''
+    }); }catch(e){}
   }
 
   /* ---------- 주소 검사 — 구글 스크립트 웹 앱만 (이 기기 시험용 localhost 예외) ---------- */
@@ -16001,7 +16005,9 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var keys = (payload && payload.keys && typeof payload.keys === 'object') ? payload.keys : {};
     var meta = (payload && payload.meta && typeof payload.meta === 'object') ? payload.meta : {};
     var applied = [], kept = [], blocked = [];
-    var dirty = syncDirtyMap();
+    var dirty = syncDirtyMap(), dirtyChanged = false;
+    /* 연결한 뒤 첫 pull — 이 기기에 있던 기본값보다 구글에 있는 기록이 기준이다 */
+    var first = !CS.pulledAt;
     CS.applying = true;
     try{
       Object.keys(keys).forEach(function(k){
@@ -16009,22 +16015,29 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         var v = keys[k];
         if(typeof v !== 'string' || !v) return;
         if(!syncValueOk(k, v)){ blocked.push(k); return; }
-        if(Store.raw(k) === v) return;
+        if(Store.raw(k) === v){ if(dirty[k]){ delete dirty[k]; dirtyChanged = true; } return; }
         var mine = Date.parse(dirty[k] || '') || 0;
         var theirs = Date.parse(meta[k] || '') || 0;
-        /* 이 기기에 아직 올리지 않은 새 기록이 더 최근이면 덮어쓰지 않는다 */
-        if(mine && (!theirs || mine > theirs)){ kept.push(k); return; }
-        if(Store.setRaw(k, v)) applied.push(k); else blocked.push(k);
+        /* 이 기기에 아직 올리지 않은 새 기록이 더 최근이면 덮어쓰지 않는다(첫 pull 은 예외) */
+        if(!first && mine && (!theirs || mine > theirs)){ kept.push(k); return; }
+        if(Store.setRaw(k, v)){
+          applied.push(k);
+          if(dirty[k]){ delete dirty[k]; dirtyChanged = true; }
+        }else{
+          blocked.push(k);
+        }
       });
     }finally{
       CS.applying = false;
     }
+    if(dirtyChanged) syncSetDirty(dirty);
     return { applied: applied, kept: kept, blocked: blocked, seen: Object.keys(keys).length };
   }
 
   /* ---------- 상태 ---------- */
   function syncHhmm(ms){ var d = new Date(ms); return two(d.getHours()) + ':' + two(d.getMinutes()); }
-  var CS = { state:'idle', lastAt:0, lastErr:'', lastPullAt:0, timer:null, busy:false, applying:false, inited:false };
+  var CS = { state:'idle', lastAt:0, lastErr:'', lastPullAt:0, pulledAt:0, lastToastAt:0,
+             timer:null, busy:false, applying:false, inited:false };
 
   function syncStatusLine(){
     var c = syncCfg();
@@ -16096,6 +16109,9 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     csMarkDirty(key);
     CS.state = 'wait';
     csPaint();
+    /* 연결한 뒤 아직 구글 기록을 한 번도 받지 않았으면 올리지 않는다
+       — 이 기기의 기본값이 원장님 구글 기록을 덮어쓰지 않게, 먼저 받고 나서 올린다 */
+    if(!CS.pulledAt) return;
     if(CS.timer) clearTimeout(CS.timer);
     CS.timer = setTimeout(function(){ CS.timer = null; csFlush(); }, SYNC_DEBOUNCE);
   }
@@ -16178,7 +16194,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     }
     return step().then(function(){
       CS.busy = false; CS.state = 'synced'; CS.lastErr = '';
-      CS.lastAt = Date.now(); syncSetDirty({}); syncSaveMeta(); csPaint();
+      CS.lastAt = Date.now(); CS.pulledAt = CS.pulledAt || Date.now();
+      syncSetDirty({}); syncSaveMeta(); csPaint();
       return saved;
     }).catch(function(err){
       CS.busy = false;
@@ -16211,26 +16228,36 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     }catch(e){}
     return false;
   }
-  function csAutoPull(force){
+  function csAutoPull(force, opts){
+    var o = opts || {};
     if(!syncReady()) return;
-    if(syncDialogOpen()) return;
+    if(!o.ignoreDialog && syncDialogOpen()) return;
     if(!force && CS.lastPullAt && (Date.now() - CS.lastPullAt) < SYNC_PULL_GAP) return;
     CS.lastPullAt = Date.now();
-    csFlush().then(function(){
+    (CS.pulledAt ? csFlush() : Promise.resolve(0)).then(function(){
       return syncPull();
     }).then(function(j){
       var r = syncApply(j);
-      CS.lastAt = Date.now(); CS.lastErr = ''; CS.state = 'synced';
+      CS.lastAt = Date.now(); CS.pulledAt = Date.now(); CS.lastErr = ''; CS.state = 'synced';
       syncSaveMeta(); csPaint();
       if(r.applied.length){
         CS.pulled = (CS.pulled || 0) + r.applied.length;
-        syncToast('☁️ 구글에서 최신 기록 ' + r.applied.length + '개를 불러왔습니다');
-        syncReloadSoon();
+        if(o.quiet){
+          /* 설정 창을 보는 중에 화면이 새로 고쳐지지 않게 — 창을 닫을 때 반영한다 */
+          CS.pendingReload = true;
+          csLog('구글에 있던 기록 ' + r.applied.length + '개를 받았습니다. 이 창을 닫으면 화면에 보입니다.');
+        }else{
+          syncToast('☁️ 구글에서 최신 기록 ' + r.applied.length + '개를 불러왔습니다');
+          syncReloadSoon();
+        }
+      }else if(o.quiet){
+        csLog('구글에서 받을 새 기록이 없습니다(이 기기가 최신).');
       }
       if(r.kept.length) csFlush();
     }).catch(function(err){
       CS.state = 'error'; CS.lastErr = syncErrText(err);
       syncSaveMeta(); csPaint();
+      if(o.quiet) csLog('구글 기록 확인 실패 — ' + syncErrText(err), true);
     });
   }
 
@@ -16340,6 +16367,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       if(!f.enabled) csLog('지금은 자동 저장이 꺼져 있습니다. 위의 「저장할 때마다 구글로 바로 올리기」를 켜면 실시간으로 올라갑니다.');
       csPaint();
       syncToast('☁️ 구글 연결을 확인하고 저장했습니다');
+      /* 연결 직후 한 번 받아 이 기기 기준을 맞춘다 — 창을 보는 중이라 화면은 새로 고치지 않고, 닫을 때 반영 */
+      setTimeout(function(){ csAutoPull(true, { ignoreDialog:true, quiet:true }); }, 300);
     }).catch(function(err){
       CS.state = 'error'; CS.lastErr = syncErrText(err);
       csLog('연결 확인 실패 — ' + syncErrText(err), true);
@@ -16354,7 +16383,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     csLog('구글에서 불러오는 중…');
     syncPull(c).then(function(j){
       var r = syncApply(j);
-      CS.lastPullAt = Date.now(); CS.lastAt = Date.now(); CS.lastErr = '';
+      CS.lastPullAt = Date.now(); CS.lastAt = Date.now(); CS.pulledAt = Date.now(); CS.lastErr = '';
       CS.state = 'synced';
       syncSaveMeta(); csPaint();
       csLog('불러왔습니다 — 반영 ' + r.applied.length + '개'
@@ -16419,6 +16448,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       syncPing(c).then(function(){
         CS.state = 'synced'; CS.lastErr = ''; csPaint();
         csLog('연결했습니다 — 이제 저장할 때마다 구글로 올라갑니다.');
+        if(!CS.pulledAt) csLog('「⬇️ 구글에서 최신 불러오기」를 누르면 원장님 기록이 이 기기로 옵니다.');
         syncToast('☁️ 연결 파일로 구글에 연결했습니다');
       }).catch(function(err){
         CS.state = 'error'; CS.lastErr = syncErrText(err); csPaint();
@@ -16506,6 +16536,11 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var ov = document.getElementById('v28SyncOv');
     if(ov) ov.classList.remove('show');
     document.body.style.overflow = '';
+    /* 설정 창을 보는 동안 받아 둔 기록이 있으면 창을 닫을 때 화면에 반영한다 */
+    if(CS.pendingReload){
+      CS.pendingReload = false;
+      setTimeout(function(){ try{ location.reload(); }catch(e){} }, 250);
+    }
   }
   function syncToast(m){
     try{ toastMsg(m); }catch(e){}
@@ -16520,6 +16555,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       var m = Store.load('chogok.sync.meta.v1', null);
       if(m && typeof m === 'object'){
         CS.lastAt = Date.parse(m.lastAt || '') || 0;
+        CS.pulledAt = Date.parse(m.pulledAt || '') || 0;
         CS.lastErr = typeof m.lastErr === 'string' ? m.lastErr : '';
       }
     }catch(e){}
@@ -16533,6 +16569,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     setInterval(function(){
       if(!syncReady()) return;
       if(document.hidden) return;
+      if(!CS.pulledAt){ csAutoPull(true); return; }
       if(syncDirtyCount() && !CS.busy) csFlush();
     }, 30000);
   }
@@ -19852,7 +19889,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     flush: csFlush, pushAll: function(){ return csPushAll(syncCfg()); },
     autoPull: function(f){ csAutoPull(f !== false); },
     state: function(){ return { state: CS.state, ready: syncReady(), lastAt: CS.lastAt, lastErr: CS.lastErr,
-      dirty: syncDirtyCount(), busy: CS.busy, keys: platformKeys().length }; },
+      dirty: syncDirtyCount(), busy: CS.busy, keys: platformKeys().length, pulledAt: CS.pulledAt }; },
     statusLine: syncStatusLine, errText: syncErrText, localKey: syncLocalKey, keyOk: syncKeyOk,
     dirtyMap: syncDirtyMap, setDirty: syncSetDirty,
     /* auto 테스트용 — 주소·비밀키를 이 기기에 바로 넣는다(화면 입력과 같은 저장 경로) */
