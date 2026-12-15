@@ -15839,8 +15839,9 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
        · 어느 때도 앱 사용을 막지 않는다(이 기기 저장이 먼저, 구글은 뒤)
      ============================================================ */
   var SYNC_DEBOUNCE = 800;          /* 저장 → 구글로 올리기까지 쉬는 시간 */
-  var SYNC_BATCH = 1500000;         /* 한 번에 올리는 묶음 크기(글자 수) — 사진이 많아도 나눠 올린다 */
-  var SYNC_TIMEOUT = 20000;         /* 한 번의 요청을 기다리는 시간 */
+  var SYNC_BATCH = 500000;          /* 한 번에 올리는 묶음 크기(글자 수) — 사진이 많아도 나눠 올린다 */
+  var SYNC_BATCH_KEYS = 8;          /* 한 번에 올리는 키 개수 — 앱스 스크립트가 키 하나에 1.6~1.8초(드라이브 저장+시트 기록) 걸려 8개면 10~15초 */
+  var SYNC_TIMEOUT = 90000;         /* 한 번의 요청을 기다리는 시간 — 앱스 스크립트 1회 실행 여유(90초) */
   var SYNC_PULL_GAP = 60000;        /* 화면을 다시 열었을 때 pull을 다시 할 최소 간격 */
 
   /* 설정·대기 목록은 '이 기기의 연결 정보'라서 백업·구글 업로드·복원에서 모두 뺀다 */
@@ -15861,7 +15862,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     http: '구글 웹 앱이 오류로 답했습니다. 잠시 뒤 다시 시도해 주세요.',
     badjson: '구글 웹 앱이 예상과 다른 답을 보냈습니다. 배포 주소가 …/exec 인지 확인해 주세요.',
     server: '구글 쪽에서 거절했습니다.',
-    timeout: '구글이 제때 답하지 않았습니다. 잠시 뒤 다시 시도해 주세요.',
+    timeout: '구글 응답이 오래 걸려 멈췄습니다. 잠시 후 다시 시도해 주세요.',
     store: '이 기기에 설정을 저장하지 못했습니다.'
   };
   var SYNC_SERVER_ERR = {
@@ -16183,7 +16184,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(!names.length) return Promise.resolve(0);
     var batches = [], cur = {}, size = 0;
     names.forEach(function(k){
-      if(Object.keys(cur).length && (size + box[k].length > SYNC_BATCH || Object.keys(cur).length >= 30)){
+      if(Object.keys(cur).length && (size + box[k].length > SYNC_BATCH || Object.keys(cur).length >= SYNC_BATCH_KEYS)){
         batches.push(cur); cur = {}; size = 0;
       }
       cur[k] = box[k]; size += box[k].length;
