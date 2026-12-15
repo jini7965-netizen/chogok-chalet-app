@@ -3397,6 +3397,14 @@ body.print-a4.a4-preview #a4Print{display:block!important}
       setTimeout(function(){ t.classList.remove('show'); }, 2600);
     }catch(e){}
   }
+  /* v28 — 저장이 성공할 때마다 알린다(구글 실시간 연동이 이 신호로 자동 업로드한다) */
+  var WRITE_HOOKS = [];
+  function onWrite(fn){ if(typeof fn === 'function') WRITE_HOOKS.push(fn); }
+  function emitWrite(key){
+    for(var i = 0; i < WRITE_HOOKS.length; i++){
+      try{ WRITE_HOOKS[i](key); }catch(e){}
+    }
+  }
   function touch(){
     st.pendingCount = Object.keys(QUEUE).length;
     /* 저장하지 못한 건이 남아 있거나 마지막 저장이 실패했으면 완료라고 말하지 않는다 */
@@ -3649,6 +3657,7 @@ body.print-a4.a4-preview #a4Print{display:block!important}
     if(RT.timer){ clearTimeout(RT.timer); RT.timer = null; }
     st.lastKey = key; st.lastError = '';
     touch();
+    emitWrite(key);
     return true;
   }
   /* 백업·복원은 원문 문자열을 그대로 옮긴다(형식 손실 없음) */
@@ -3659,6 +3668,7 @@ body.print-a4.a4-preview #a4Print{display:block!important}
     delete QUEUE[key];
     st.lastKey = key; st.lastError = '';
     touch();
+    emitWrite(key);
     return true;
   }
   function remove(key){
@@ -3760,6 +3770,7 @@ body.print-a4.a4-preview #a4Print{display:block!important}
     load: load, save: save, list: list, remove: remove,
     upsert: upsert, removeRecord: removeRecord,
     raw: raw, setRaw: setRaw,
+    onWrite: onWrite, emitWrite: emitWrite,
     getStatus: getStatus, flush: flush,
     keys: function(){ return list(KEY_PREFIX); },
     sensitivity: sensitivity, meta: META, purgePersonal: purgePersonal,
@@ -4790,6 +4801,105 @@ body.print-a4.a4-preview #a4Print{display:block!important}
 @media (max-width:600px){
   .dl-row{grid-template-columns:80px 60px 1fr}
   .nt-imgs img{width:92px;height:70px}
+}
+</style>
+<style id="v28-sync-style">
+/* ================= v28 — ☁️ 구글 실시간 연동 ================= */
+.v28-card[data-state="on"]{border-color:#CBDCC6;box-shadow:0 12px 30px -26px rgba(68,92,70,.95)}
+.v28-card[data-state="warn"]{border-color:#EBCB9E}
+.v28-card[data-state="wait"]{border-color:#E6DCC2}
+.v28-sync-state{
+  display:flex;align-items:flex-start;gap:9px;
+  background:#FDFBF6;border:1px solid var(--line-soft);border-radius:12px;padding:10px 12px;
+  font-size:12px;line-height:1.55;color:var(--muted);font-weight:600;
+}
+.v28-sync-state[data-state="on"]{background:#F1F6EE;border-color:#D8E6CE;color:#3F5B41}
+.v28-sync-state[data-state="warn"]{background:#FDF2E4;border-color:#F1D5AC;color:#8A5A2B}
+.v28-sync-state[data-state="wait"]{background:#FBF7EC;border-color:#EEE0C4;color:#7C6A3F}
+.v28-sync-state b{display:block;font-size:12.5px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+.v28-sync-state[data-state="on"] b{color:#3F5B41}
+.v28-sync-state[data-state="warn"] b{color:#7A4C20}
+.v28-st{min-width:0}
+.v28-st span{display:block;font-size:11.3px;margin-top:1px}
+.v28-dot{
+  flex:none;width:9px;height:9px;margin-top:4px;border-radius:50%;background:#C6BCA6;
+}
+.v28-sync-state[data-state="on"] .v28-dot{background:#5E8E5C;box-shadow:0 0 0 3px rgba(94,142,92,.16)}
+.v28-sync-state[data-state="warn"] .v28-dot{background:#D08A3A;box-shadow:0 0 0 3px rgba(208,138,58,.16)}
+.v28-sync-state[data-state="wait"] .v28-dot{background:#C9A34E;box-shadow:0 0 0 3px rgba(201,163,78,.16)}
+
+.v28-sync-ov .v9-modal-card{max-width:660px}
+.v28-sync-ov .v9-modal-head{gap:7px}
+.v28-sync-ov .v9-modal-head .modal-nav{height:44px;min-height:44px}
+.v28-sync-ov .v9-x{width:44px;height:44px;font-size:18px;border-radius:12px}
+.v28-card .v9-card-head .btn{min-height:44px}
+.v28-sbox{
+  display:flex;align-items:flex-start;gap:9px;flex-wrap:wrap;
+  border:1px solid #E3DCCB;background:#FFFDF8;border-radius:12px;padding:11px 12px;
+  font-size:12px;line-height:1.55;color:var(--muted);font-weight:600;
+}
+.v28-sbox[data-state="on"]{background:#F1F6EE;border-color:#D5E4CA;color:#3F5B41}
+.v28-sbox[data-state="warn"]{background:#FDF2E4;border-color:#F1D5AC;color:#8A5A2B}
+.v28-sbox[data-state="wait"]{background:#FBF7EC;border-color:#EEE0C4;color:#7C6A3F}
+.v28-sbox .v28-dot{margin-top:5px}
+.v28-sbox[data-state="on"] .v28-dot{background:#5E8E5C;box-shadow:0 0 0 3px rgba(94,142,92,.16)}
+.v28-sbox[data-state="warn"] .v28-dot{background:#D08A3A;box-shadow:0 0 0 3px rgba(208,138,58,.16)}
+.v28-sbox[data-state="wait"] .v28-dot{background:#C9A34E;box-shadow:0 0 0 3px rgba(201,163,78,.16)}
+.v28-sbox-t{flex:1 1 190px;min-width:0}
+.v28-sbox-t b{display:block;font-size:12.8px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+.v28-sbox[data-state="on"] .v28-sbox-t b{color:#3F5B41}
+.v28-sbox[data-state="warn"] .v28-sbox-t b{color:#7A4C20}
+.v28-sbox-t span{display:block;font-size:11.3px;margin-top:2px}
+.v28-sbox-n{flex:none;font-size:11px;font-weight:700;color:var(--muted-2);white-space:nowrap;margin-top:2px}
+.v28-sbox-n b{color:var(--navy);font-weight:800}
+.v28-sbox-n em{font-style:normal;color:#9A6A22;font-weight:800}
+.v28-meta{font-size:11.3px;line-height:1.6;color:var(--muted-2);font-weight:600;margin-top:7px}
+.v28-meta b{color:var(--navy);font-weight:800}
+.v28-hint{font-size:10.5px;font-weight:700;color:var(--muted-2);letter-spacing:0;margin-left:4px}
+.v28-field{margin-top:9px}
+.v28-field label{display:block;font-size:11.5px;font-weight:800;color:#3F4A3C;margin-bottom:5px}
+.v28-field label span{font-weight:700;color:var(--muted-2);font-size:10.5px}
+.v28-input{
+  width:100%;box-sizing:border-box;font:inherit;font-size:12.5px;font-weight:600;color:var(--ink);
+  background:#fff;border:1px solid #E1D7C4;border-radius:11px;padding:11px 12px;min-height:44px;
+  -webkit-appearance:none;appearance:none;
+}
+.v28-input:focus{outline:2px solid #C9DCC0;outline-offset:1px;border-color:#B9CDB0}
+.v28-tokrow{display:flex;gap:7px;align-items:stretch}
+.v28-tokrow .v28-input{flex:1 1 auto;min-width:0}
+.v28-tokshow{flex:none;min-height:44px;justify-content:center;white-space:nowrap}
+.v28-on{
+  display:flex;align-items:flex-start;gap:9px;margin-top:12px;padding:11px 12px;
+  background:#fff;border:1px solid #E1D7C4;border-radius:12px;font-size:12px;line-height:1.55;color:#4C4A42;font-weight:600;
+}
+.v28-on input{margin-top:2px;width:18px;height:18px;accent-color:var(--sage);flex:none}
+.v28-on b{color:var(--navy);font-weight:800}
+.v28-on em{font-style:normal;color:var(--muted-2);font-weight:700}
+.v28-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+.v28-acts .btn{min-height:44px}
+.v28-acts-main .btn{flex:1 1 200px;justify-content:center}
+.v28-import{position:relative;overflow:hidden}
+.v28-import input{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.v28-log{
+  margin-top:11px;max-height:150px;overflow:auto;border:1px solid #E7DFCE;border-radius:11px;
+  background:#FFFDF8;padding:8px 10px;font-size:11.3px;line-height:1.7;color:var(--muted);font-weight:600;
+}
+.v28-log:empty{display:none}
+.v28-guide{margin-top:12px;border:1px solid #E7DFCE;border-radius:12px;background:#FFFDF8;padding:10px 12px}
+.v28-guide summary{font-size:12px;font-weight:800;color:var(--navy);cursor:pointer;letter-spacing:-.02em}
+.v28-guide ol{margin:9px 0 0 16px;padding:0;font-size:11.6px;line-height:1.75;color:#4C4A42;font-weight:600}
+.v28-guide li{margin-bottom:3px}
+.v28-guide b{color:var(--navy);font-weight:800}
+.v28-guide-note{margin-top:9px;padding-top:8px;border-top:1px dashed #E7DFCE;font-size:11.3px;line-height:1.65;color:var(--muted);font-weight:600}
+.v28-logline{white-space:pre-wrap;word-break:break-word}
+.v28-logline.warn{color:#8A5A2B;font-weight:800}
+@media (max-width:700px){
+  .v28-acts .btn{flex:1 1 100%;justify-content:center}
+  .v28-tokrow .v28-tokshow{flex:0 0 68px}
+  .v28-sbox-n{width:100%;margin-top:2px}
+}
+@media print{
+  .v28-card,.v28-sync-ov{display:none!important}
 }
 </style>
 <script id="NOTICE_2026" type="application/json">{"updated":"2026-11-27","src":"샘플 공지사항(가명 예시)","rows":[["2026-11-26","잎새반1","예시 교사 A","[샘플] 김장놀이 안내","오늘은 친구들과 함께 김장놀이를 해보았어요.\n배추와 무를 살펴보고 작은 손으로 김치를 담가보았답니다.\n이 화면은 공개용 샘플이며 실제 공지 내용은 담겨 있지 않습니다.",[],[],0,0,0,1,1]]}</script>
@@ -14920,7 +15030,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
 
   /* v14 ⑲ — Store.list()가 사전순으로 정렬해 돌려준다(순서 고정). PIN은 백업 대상에서 뺀다. */
   function platformKeys(){
-    return Store.list('chogok.').filter(function(k){ return k !== PIN_KEY; });
+    /* v28 — 이 기기의 연결 설정(주소·비밀키·대기 목록)은 백업·구글 업로드에서 뺀다 */
+    return Store.list('chogok.').filter(function(k){ return !syncLocalKey(k); });
   }
   function backupSize(){
     var keys = platformKeys(), bytes = 0;
@@ -15187,7 +15298,9 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
      v10 ⑥ 복원 키 화이트리스트 — 자기 소유 프로퍼티이면서 'chogok.'로 시작하는 키만
      ============================================================ */
   /* v14 ⑳ — PIN은 복원으로 덮어쓸 수 없다. 화이트리스트 단계에서 막는다. */
-  var BLOCKED_KEYS = ['__proto__', 'constructor', 'prototype', 'chogok.att.pin.v1'];
+  /* v28 — 연결 설정(주소·비밀키)은 복원으로 바꿀 수 없다(다른 서버로 연결을 돌리는 것을 막는다) */
+  var BLOCKED_KEYS = ['__proto__', 'constructor', 'prototype', 'chogok.att.pin.v1',
+    'chogok.sync.cfg.v1', 'chogok.sync.dirty.v1', 'chogok.sync.meta.v1'];
 
   function isRestorableKey(key, box){
     if(typeof key !== 'string' || !key) return false;
@@ -15717,6 +15830,708 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   }
 
   /* ============================================================
+     v28 — ☁️ 구글 실시간 연동 (Apps Script 웹 앱 + 원내 비밀키)
+       · 앱 화면은 그대로, 저장은 원장님 구글 드라이브로
+       · 설정(웹 앱 주소·원내 비밀키·기기 이름)은 이 기기에만 저장한다
+         → 전체 백업 · 복원 · 구글로 올리기에서 뺀다(PIN과 같은 규칙)
+       · Store.save / Store.setRaw 가 성공할 때마다 800ms 뒤 자동 push
+       · 앱을 열면 pull 1회 — 구글 쪽이 더 새 항목만 조용히 반영한다
+       · 어느 때도 앱 사용을 막지 않는다(이 기기 저장이 먼저, 구글은 뒤)
+     ============================================================ */
+  var SYNC_DEBOUNCE = 800;          /* 저장 → 구글로 올리기까지 쉬는 시간 */
+  var SYNC_BATCH = 1500000;         /* 한 번에 올리는 묶음 크기(글자 수) — 사진이 많아도 나눠 올린다 */
+  var SYNC_TIMEOUT = 20000;         /* 한 번의 요청을 기다리는 시간 */
+  var SYNC_PULL_GAP = 60000;        /* 화면을 다시 열었을 때 pull을 다시 할 최소 간격 */
+
+  /* 설정·대기 목록은 '이 기기의 연결 정보'라서 백업·구글 업로드·복원에서 모두 뺀다 */
+  function syncLocalKey(k){
+    return k === 'chogok.sync.cfg.v1' || k === 'chogok.sync.dirty.v1'
+      || k === 'chogok.sync.meta.v1' || k === PIN_KEY;
+  }
+  function syncKeyOk(k){
+    return typeof k === 'string' && k.indexOf('chogok.') === 0 && k.length <= 80
+      && /^[a-zA-Z0-9._-]+$/.test(k) && !syncLocalKey(k);
+  }
+
+  var SYNC_ERR = {
+    url: '웹 앱 주소가 올바르지 않습니다. 구글 스크립트의 웹 앱 주소(…/exec)를 그대로 넣어 주세요.',
+    config: '웹 앱 주소와 원내 비밀키를 먼저 넣어 주세요.',
+    unauthorized: '원내 비밀키가 맞지 않습니다. 구글 스크립트 속성(SYNC_TOKEN) 값과 같은지 확인해 주세요.',
+    network: '구글에 닿지 못했습니다. 인터넷 연결과 웹 앱 배포 설정(액세스: 모든 사용자)을 확인해 주세요.',
+    http: '구글 웹 앱이 오류로 답했습니다. 잠시 뒤 다시 시도해 주세요.',
+    badjson: '구글 웹 앱이 예상과 다른 답을 보냈습니다. 배포 주소가 …/exec 인지 확인해 주세요.',
+    server: '구글 쪽에서 거절했습니다.',
+    timeout: '구글이 제때 답하지 않았습니다. 잠시 뒤 다시 시도해 주세요.',
+    store: '이 기기에 설정을 저장하지 못했습니다.'
+  };
+  function syncErrText(err){
+    var code = (err && err.code) || 'network';
+    if(code === 'server' && err && err.error) return '구글 쪽에서 거절했습니다 (' + String(err.error).slice(0, 40) + ')';
+    if(code === 'http' && err && err.status) return '구글 웹 앱이 ' + err.status + ' 오류로 답했습니다.';
+    return SYNC_ERR[code] || SYNC_ERR.network;
+  }
+
+  /* ---------- 설정 (이 기기 안에만) ---------- */
+  function syncCfg(){
+    var c = null;
+    try{ c = Store.load('chogok.sync.cfg.v1', null); }catch(e){ c = null; }
+    if(!c || typeof c !== 'object' || Array.isArray(c)) c = {};
+    return {
+      url: typeof c.url === 'string' ? c.url : '',
+      token: typeof c.token === 'string' ? c.token : '',
+      deviceName: typeof c.deviceName === 'string' ? c.deviceName : '',
+      enabled: c.enabled === true,
+      at: typeof c.at === 'string' ? c.at : ''
+    };
+  }
+  function syncSaveCfg(c){ return Store.save('chogok.sync.cfg.v1', c) === true; }
+  function syncDirtyMap(){
+    var d = null;
+    try{ d = Store.load('chogok.sync.dirty.v1', null); }catch(e){ d = null; }
+    return (d && typeof d === 'object' && !Array.isArray(d)) ? d : {};
+  }
+  function syncSetDirty(d){ return Store.save('chogok.sync.dirty.v1', d || {}) === true; }
+  function syncDirtyCount(){
+    var d = syncDirtyMap(), n = 0;
+    Object.keys(d).forEach(function(k){ if(syncKeyOk(k)) n++; });
+    return n;
+  }
+  function syncSaveMeta(){
+    try{ Store.save('chogok.sync.meta.v1', { lastAt: CS.lastAt ? new Date(CS.lastAt).toISOString() : '', lastErr: CS.lastErr || '' }); }catch(e){}
+  }
+
+  /* ---------- 주소 검사 — 구글 스크립트 웹 앱만 (이 기기 시험용 localhost 예외) ---------- */
+  function syncUrlInfo(u0){
+    var u = String(u0 == null ? '' : u0).trim();
+    if(!u) return { ok:false, base:'', why:'' };
+    var p = null;
+    try{ p = new URL(u); }catch(e){ return { ok:false, base:'', why:SYNC_ERR.url }; }
+    if(p.protocol !== 'https:' && p.protocol !== 'http:') return { ok:false, base:'', why:SYNC_ERR.url };
+    if(p.username || p.password) return { ok:false, base:'', why:SYNC_ERR.url };
+    var host = String(p.hostname || '').toLowerCase();
+    var path = String(p.pathname || '');
+    if(p.protocol === 'https:'){
+      if(host !== 'script.google.com') return { ok:false, base:'', why:'연결은 구글 스크립트 웹 앱(script.google.com) 주소만 받습니다.' };
+      if(!/^\/(?:a\/macros\/[^/]+\/)?macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(path)){
+        return { ok:false, base:'', why:'웹 앱 주소는 …/macros/s/…/exec 형식이어야 합니다. 배포할 때 나온 주소를 그대로 붙여 넣어 주세요.' };
+      }
+    }else if(host !== 'localhost' && host !== '127.0.0.1' && host !== '::1'){
+      return { ok:false, base:'', why:'https 주소만 연결합니다.' };
+    }
+    return { ok:true, base:p.origin + path, why:'' };
+  }
+  function syncReady(){
+    var c = syncCfg();
+    return !!(c.enabled && c.token && syncUrlInfo(c.url).ok);
+  }
+
+  /* ---------- 통신 ---------- */
+  function syncQs(o){
+    var out = [];
+    Object.keys(o).forEach(function(k){
+      if(o[k] == null || o[k] === '') return;
+      out.push(encodeURIComponent(k) + '=' + encodeURIComponent(String(o[k])));
+    });
+    return out.join('&');
+  }
+  function syncFetch(opts){
+    var o = opts || {}, conn = o.conn || syncCfg();
+    var info = syncUrlInfo(conn.url);
+    if(!info.ok) return Promise.reject({ code:'url' });
+    if(!conn.token) return Promise.reject({ code:'config' });
+    var action = o.action || 'ping';
+    var params = { action: action, token: conn.token };
+    if(o.key) params.key = o.key;
+    var url = info.base + '?' + syncQs(params);
+    var init = { method:'GET', cache:'no-store', redirect:'follow' };
+    /* 올리기는 본문이 필요하다 — 앱스 스크립트가 사전 확인(OPTIONS)을 요구하지 않도록 text/plain 으로 보낸다 */
+    if(o.keys || typeof o.value === 'string'){
+      url = info.base;
+      init = {
+        method:'POST', cache:'no-store', redirect:'follow',
+        headers:{ 'Content-Type':'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          token: conn.token, action: action,
+          key: o.key || '', value: typeof o.value === 'string' ? o.value : '',
+          keys: o.keys || null, device: conn.deviceName || 'app'
+        })
+      };
+    }
+    var ctl = null;
+    try{ if(window.AbortController){ ctl = new AbortController(); init.signal = ctl.signal; } }catch(e){ ctl = null; }
+    var timer = null;
+    function stop(){ if(timer){ clearTimeout(timer); timer = null; } }
+    return new Promise(function(resolve, reject){
+      if(ctl){ timer = setTimeout(function(){ try{ ctl.abort(); }catch(e){} }, SYNC_TIMEOUT); }
+      fetch(url, init).then(function(res){
+        stop();
+        if(!res || !res.ok){ reject({ code:'http', status: res ? res.status : 0 }); return null; }
+        return res.text().then(function(txt){
+          var j = null;
+          try{ j = JSON.parse(String(txt || '')); }catch(e){ reject({ code:'badjson' }); return; }
+          if(!j || typeof j !== 'object' || Array.isArray(j)){ reject({ code:'badjson' }); return; }
+          if(j.ok !== true){
+            if(j.error === 'unauthorized'){ reject({ code:'unauthorized' }); return; }
+            reject({ code:'server', error: String(j.error || '') }); return;
+          }
+          resolve(j);
+        });
+      }).catch(function(err){
+        stop();
+        if(err && err.code) reject(err);
+        else if(err && err.name === 'AbortError') reject({ code:'timeout' });
+        else reject({ code:'network' });
+      });
+    });
+  }
+  function syncPing(conn){ return syncFetch({ action:'ping', conn: conn }); }
+  function syncPull(conn){ return syncFetch({ action:'pull', conn: conn }); }
+  function syncPush(key, value, conn){ return syncFetch({ action:'push', key:key, value:value, conn: conn }); }
+
+  /* ---------- 받은 기록을 이 기기에 반영 ---------- */
+  function syncValueOk(key, txt){
+    var v = null;
+    try{ v = JSON.parse(txt); }catch(e){ return false; }
+    if(v === null) return false;
+    var want = KEY_TYPES[key];
+    if(want && typeOf(v) !== want) return false;
+    return true;
+  }
+  function syncApply(payload){
+    var keys = (payload && payload.keys && typeof payload.keys === 'object') ? payload.keys : {};
+    var meta = (payload && payload.meta && typeof payload.meta === 'object') ? payload.meta : {};
+    var applied = [], kept = [], blocked = [];
+    var dirty = syncDirtyMap();
+    CS.applying = true;
+    try{
+      Object.keys(keys).forEach(function(k){
+        if(!syncKeyOk(k)){ blocked.push(k); return; }
+        var v = keys[k];
+        if(typeof v !== 'string' || !v) return;
+        if(!syncValueOk(k, v)){ blocked.push(k); return; }
+        if(Store.raw(k) === v) return;
+        var mine = Date.parse(dirty[k] || '') || 0;
+        var theirs = Date.parse(meta[k] || '') || 0;
+        /* 이 기기에 아직 올리지 않은 새 기록이 더 최근이면 덮어쓰지 않는다 */
+        if(mine && (!theirs || mine > theirs)){ kept.push(k); return; }
+        if(Store.setRaw(k, v)) applied.push(k); else blocked.push(k);
+      });
+    }finally{
+      CS.applying = false;
+    }
+    return { applied: applied, kept: kept, blocked: blocked, seen: Object.keys(keys).length };
+  }
+
+  /* ---------- 상태 ---------- */
+  function syncHhmm(ms){ var d = new Date(ms); return two(d.getHours()) + ':' + two(d.getMinutes()); }
+  var CS = { state:'idle', lastAt:0, lastErr:'', lastPullAt:0, timer:null, busy:false, applying:false, inited:false };
+
+  function syncStatusLine(){
+    var c = syncCfg();
+    if(!c.url || !c.token){
+      return { tone:'off', text:'연결 안 됨', sub:'웹 앱 주소와 원내 비밀키를 넣으면 시작됩니다' };
+    }
+    var info = syncUrlInfo(c.url);
+    if(!info.ok){
+      return { tone:'warn', text:'주소를 다시 확인해 주세요', sub:'구글 스크립트 웹 앱 주소(…/exec)를 넣어 주세요' };
+    }
+    if(!c.enabled){
+      return { tone:'off', text:'자동 저장 꺼짐', sub:'이 기기에서만 자동 저장을 껐습니다 · 「연동 설정」에서 켤 수 있습니다' };
+    }
+    if(CS.state === 'error') return { tone:'warn', text:'동기화 확인 필요', sub:CS.lastErr || SYNC_ERR.network };
+    if(CS.busy || CS.state === 'syncing') return { tone:'on', text:'동기화 중…', sub:'구글로 올리는 중입니다' };
+    var n = syncDirtyCount();
+    if(n) return { tone:'wait', text:'동기화 대기 ' + n + '건', sub:'연결되면 바로 올립니다 · 이 기기에는 저장돼 있습니다' };
+    if(CS.lastAt) return { tone:'on', text:'실시간 연결됨', sub:'마지막 동기화 ' + syncHhmm(CS.lastAt) + ' · 저장하면 바로 올라갑니다' };
+    return { tone:'wait', text:'연결됨 · 아직 동기화 전', sub:'「지금 이 기기 기록 구글로 올리기」를 한 번 눌러 주세요' };
+  }
+  function syncStatusBoxHTML(){
+    var l = syncStatusLine(), c = syncCfg();
+    var n = platformKeys().length, dirty = syncDirtyCount();
+    return '<div class="v28-sbox" data-state="' + l.tone + '">'
+      + '<span class="v28-dot" aria-hidden="true"></span>'
+      + '<span class="v28-sbox-t"><b>' + esc(l.text) + '</b><span>' + esc(l.sub || '') + '</span></span>'
+      + '<span class="v28-sbox-n">' + (dirty ? ('대기 <em>' + dirty + '건</em>') : '') + '</span>'
+      + '</div>'
+      + '<div class="v28-meta">이 기기 기록 <b>' + n + '개</b> 항목'
+      +   (c.deviceName ? ' · 기기 이름 <b>' + esc(c.deviceName) + '</b>' : '')
+      +   (c.at ? ' · 연결 ' + esc(String(c.at).slice(0, 10)) : '') + '</div>';
+  }
+  function csPaint(){
+    var line = syncStatusLine();
+    var card = document.getElementById('v28SyncCard');
+    if(card) card.setAttribute('data-state', line.tone);
+    var box = document.getElementById('v28SyncState');
+    if(box){
+      box.setAttribute('data-state', line.tone);
+      box.innerHTML = '<span class="v28-dot" aria-hidden="true"></span>'
+        + '<span class="v28-st"><b>' + esc(line.text) + '</b><span>' + esc(line.sub || '') + '</span></span>';
+    }
+    var m = document.getElementById('v28SyncStatus');
+    if(m) m.innerHTML = syncStatusBoxHTML();
+    try{ if(window.V28 && window.V28.paintHook) window.V28.paintHook(line); }catch(e){}
+  }
+  function csLog(text, warn){
+    var box = document.getElementById('v28SyncLog');
+    if(!box) return;
+    var d = new Date();
+    var line = document.createElement('div');
+    line.className = 'v28-logline' + (warn ? ' warn' : '');
+    line.textContent = two(d.getHours()) + ':' + two(d.getMinutes()) + '  ' + String(text || '');
+    box.appendChild(line);
+    while(box.children.length > 12) box.removeChild(box.firstChild);
+    box.scrollTop = box.scrollHeight;
+  }
+
+  /* ---------- 자동 올리기 (저장될 때마다 800ms 디바운스) ---------- */
+  function csMarkDirty(key){
+    var d = syncDirtyMap();
+    d[key] = new Date().toISOString();
+    syncSetDirty(d);
+  }
+  function csOnWrite(key){
+    if(CS.applying) return;
+    if(!syncKeyOk(key)) return;
+    if(!syncReady()) return;
+    csMarkDirty(key);
+    CS.state = 'wait';
+    csPaint();
+    if(CS.timer) clearTimeout(CS.timer);
+    CS.timer = setTimeout(function(){ CS.timer = null; csFlush(); }, SYNC_DEBOUNCE);
+  }
+  function csFlush(){
+    if(!syncReady()){ return Promise.resolve(0); }
+    if(CS.busy) return Promise.resolve(0);
+    var dirty = syncDirtyMap();
+    var keys = Object.keys(dirty).filter(syncKeyOk);
+    if(!keys.length){
+      if(CS.state !== 'error'){ CS.state = 'synced'; }
+      csPaint();
+      return Promise.resolve(0);
+    }
+    CS.busy = true; CS.state = 'syncing'; csPaint();
+    var conn = syncCfg(), done = 0, failed = null;
+    function step(i){
+      if(i >= keys.length || failed) return Promise.resolve();
+      var k = keys[i], at = dirty[k];
+      var v = Store.raw(k);
+      if(v == null || v === ''){ 
+        var d0 = syncDirtyMap(); delete d0[k]; syncSetDirty(d0);
+        return step(i + 1);
+      }
+      return syncPush(k, v, conn).then(function(){
+        var d = syncDirtyMap();
+        if(d[k] === at){ delete d[k]; syncSetDirty(d); }
+        done++;
+        return step(i + 1);
+      }).catch(function(err){
+        failed = err || { code:'network' };
+        return null;
+      });
+    }
+    return step(0).then(function(){
+      CS.busy = false;
+      if(failed){
+        CS.state = 'error'; CS.lastErr = syncErrText(failed);
+        syncSaveMeta(); csPaint();
+        syncToast('☁️ 동기화 대기 · ' + CS.lastErr);
+      }else{
+        CS.state = 'synced'; CS.lastErr = '';
+        CS.lastAt = Date.now(); syncSaveMeta(); csPaint();
+      }
+      return done;
+    });
+  }
+  function csPushAll(conn){
+    var c = conn || syncCfg();
+    var keys = platformKeys(), box = {}, total = 0;
+    keys.forEach(function(k){
+      var r = Store.raw(k);
+      if(typeof r === 'string' && r){ box[k] = r; total += r.length; }
+    });
+    var names = Object.keys(box);
+    if(!names.length) return Promise.resolve(0);
+    var batches = [], cur = {}, size = 0;
+    names.forEach(function(k){
+      if(Object.keys(cur).length && (size + box[k].length > SYNC_BATCH || Object.keys(cur).length >= 30)){
+        batches.push(cur); cur = {}; size = 0;
+      }
+      cur[k] = box[k]; size += box[k].length;
+    });
+    if(Object.keys(cur).length) batches.push(cur);
+    var saved = 0, i = 0;
+    CS.busy = true; CS.state = 'syncing'; csPaint();
+    function step(){
+      if(i >= batches.length) return Promise.resolve();
+      var b = batches[i++];
+      return syncFetch({ action:'pushAll', keys: b, conn: c }).then(function(j){
+        saved += Number(j.saved) || Object.keys(b).length;
+        csLog('올리는 중… ' + saved + ' / ' + names.length + '개');
+        return step();
+      });
+    }
+    return step().then(function(){
+      CS.busy = false; CS.state = 'synced'; CS.lastErr = '';
+      CS.lastAt = Date.now(); syncSetDirty({}); syncSaveMeta(); csPaint();
+      return saved;
+    }).catch(function(err){
+      CS.busy = false;
+      CS.state = 'error'; CS.lastErr = syncErrText(err);
+      syncSaveMeta(); csPaint();
+      var e = new Error('pushAll'); e.code = (err && err.code) || 'network'; e.saved = saved;
+      throw e;
+    });
+  }
+
+  /* ---------- 화면 새로 고침 (구글에서 받은 기록을 반영한 뒤) ---------- */
+  function syncReloadSoon(){
+    var key = 'chogok.sync.reloadAt', last = 0;
+    try{ last = Number(window.sessionStorage.getItem(key) || 0) || 0; }catch(e){ last = 0; }
+    if(Date.now() - last < 20000){
+      csPaint();
+      syncToast('☁️ 새로 받은 기록이 있습니다 · 화면을 새로 고치면 보입니다');
+      return;
+    }
+    try{ window.sessionStorage.setItem(key, String(Date.now())); }catch(e){}
+    setTimeout(function(){ try{ location.reload(); }catch(e){} }, 900);
+  }
+
+  /* ---------- 앱을 열 때 / 화면으로 돌아올 때 ---------- */
+  function syncDialogOpen(){
+    try{
+      if(document.querySelector('.v9-modal.show, #modal.show, #v28SyncOv.show')) return true;
+      var a = document.activeElement;
+      if(a && a.tagName && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return true;
+    }catch(e){}
+    return false;
+  }
+  function csAutoPull(force){
+    if(!syncReady()) return;
+    if(syncDialogOpen()) return;
+    if(!force && CS.lastPullAt && (Date.now() - CS.lastPullAt) < SYNC_PULL_GAP) return;
+    CS.lastPullAt = Date.now();
+    csFlush().then(function(){
+      return syncPull();
+    }).then(function(j){
+      var r = syncApply(j);
+      CS.lastAt = Date.now(); CS.lastErr = ''; CS.state = 'synced';
+      syncSaveMeta(); csPaint();
+      if(r.applied.length){
+        CS.pulled = (CS.pulled || 0) + r.applied.length;
+        syncToast('☁️ 구글에서 최신 기록 ' + r.applied.length + '개를 불러왔습니다');
+        syncReloadSoon();
+      }
+      if(r.kept.length) csFlush();
+    }).catch(function(err){
+      CS.state = 'error'; CS.lastErr = syncErrText(err);
+      syncSaveMeta(); csPaint();
+    });
+  }
+
+  /* ---------- 설정 창 ---------- */
+  function syncDeviceGuess(){
+    var ua = String((navigator && navigator.userAgent) || '');
+    if(/iPad/.test(ua) || (/Macintosh/.test(ua) && (navigator.maxTouchPoints || 0) > 1)) return '아이패드';
+    if(/iPhone|iPod/.test(ua)) return '아이폰';
+    if(/Android/.test(ua)) return '안드로이드';
+    return '이 기기';
+  }
+  function syncModalHTML(){
+    var c = syncCfg();
+    var dev = c.deviceName || syncDeviceGuess();
+    return ''
+      + '<div id="v28SyncStatus">' + syncStatusBoxHTML() + '</div>'
+      + '<h4>연결 설정 <span class="v28-hint">원장님 구글에서 한 번만 만들어 두면 됩니다</span></h4>'
+      + '<div class="v28-field"><label for="v28Url">웹 앱 주소 <span>(Apps Script · …/exec)</span></label>'
+      +   '<input type="url" id="v28Url" class="v28-input" spellcheck="false" autocomplete="off" inputmode="url" placeholder="https://script.google.com/macros/s/…/exec"></div>'
+      + '<div class="v28-field"><label for="v28Token">원내 비밀키 <span>(원장님만 아는 값)</span></label>'
+      +   '<div class="v28-tokrow"><input type="password" id="v28Token" class="v28-input" spellcheck="false" autocomplete="off" placeholder="원내 비밀키">'
+      +   '<button type="button" class="btn ghost v28-tokshow" id="v28TokShow" aria-pressed="false">보기</button></div></div>'
+      + '<div class="v28-field"><label for="v28Device">내 기기 이름 <span>(누가 올렸는지 구분)</span></label>'
+      +   '<input type="text" id="v28Device" class="v28-input" maxlength="20" placeholder="예: 원장님 아이폰, 새싹반"></div>'
+      + '<label class="v28-on" for="v28Enabled"><input type="checkbox" id="v28Enabled">'
+      +   '<span><b>이 기기에서 저장할 때마다 구글로 바로 올리기</b> <em>(실시간 자동 저장)</em></span></label>'
+      + '<div class="v28-acts v28-acts-main">'
+      +   '<button class="btn primary" type="button" id="v28Ping">연결 확인 &amp; 저장</button>'
+      +   '<button class="btn" type="button" id="v28Pull">⬇️ 구글에서 최신 불러오기</button>'
+      +   '<button class="btn" type="button" id="v28PushAll">⬆️ 지금 이 기기 기록 구글로 올리기</button>'
+      + '</div>'
+      + '<div id="v28SyncLog" class="v28-log" aria-live="polite"></div>'
+      + '<h4>선생님 기기에 연결하기</h4>'
+      + '<div class="v28-acts">'
+      +   '<button class="btn" type="button" id="v28Export">🔗 선생님용 연결 파일 내보내기</button>'
+      +   '<label class="btn ghost v28-import">📥 연결 파일 불러오기<input type="file" id="v28ImportFile" accept=".json,application/json"></label>'
+      + '</div>'
+      + '<div class="v9-note">연결 파일에는 <b>웹 앱 주소와 원내 비밀키</b>가 들어 있습니다. 카톡으로 선생님께 보내면 선생님은 <b>연결 파일 불러오기</b>만 누르면 바로 연결됩니다. <b>우리 원 선생님에게만</b> 보내 주세요.</div>'
+      + '<div class="v9-warn"><span aria-hidden="true">🔒</span><span><b>주소·비밀키·기록은 공개 화면 코드에 들어가지 않습니다.</b> 이 설정은 <b>이 기기 안에만</b> 저장되고, 전체 백업 파일에도 담지 않습니다. 비밀키를 바꾸시려면 구글 스크립트 속성(SYNC_TOKEN)만 바꾸면 지금까지 쓰던 기기는 바로 연결이 끊깁니다.</span></div>'
+      + '<div class="v28-acts"><button class="btn ghost" type="button" id="v28Off">연결 해제 (이 기기만)</button></div>'
+      + '<details class="v28-guide"><summary>처음 한 번 준비하는 방법 (원장님 구글에서)</summary>'
+      +   '<ol>'
+      +     '<li>구글 시트를 열고 <b>확장 프로그램 → Apps Script</b>를 누릅니다.</li>'
+      +     '<li>원장님이 받으신 <b>연동 코드</b>를 그대로 붙여 넣고 저장합니다.</li>'
+      +     '<li><b>프로젝트 설정 → 스크립트 속성</b>에 <b>SYNC_TOKEN</b> 이름으로 <b>원내 비밀키</b>(원장님만 아는 값)를 넣습니다.</li>'
+      +     '<li><b>배포 → 새 배포 → 웹 앱</b> · 실행: <b>나</b> · 액세스: <b>모든 사용자</b> 로 배포합니다.</li>'
+      +     '<li>나온 <b>웹 앱 주소(…/exec)</b>를 위 칸에 붙여 넣고 <b>연결 확인 &amp; 저장</b>을 누릅니다.</li>'
+      +   '</ol>'
+      +   '<div class="v28-guide-note">선생님 기기는 이 과정이 필요 없습니다 — 원장님이 <b>연결 파일</b>을 보내면 <b>연결 파일 불러오기</b> 한 번으로 끝납니다.</div>'
+      + '</details>';
+  }
+  function syncFillForm(c){
+    var cfg = c || syncCfg();
+    var u = document.getElementById('v28Url');
+    var t = document.getElementById('v28Token');
+    var d = document.getElementById('v28Device');
+    var e = document.getElementById('v28Enabled');
+    if(u) u.value = cfg.url || '';
+    if(t) t.value = cfg.token || '';
+    if(d) d.value = cfg.deviceName || syncDeviceGuess();
+    if(e) e.checked = cfg.enabled === true;
+  }
+  function syncReadForm(){
+    var v = function(id){ var el = document.getElementById(id); return el ? String(el.value || '') : ''; };
+    var e = document.getElementById('v28Enabled');
+    return { url: v('v28Url').trim(), token: v('v28Token').trim(), deviceName: v('v28Device').trim(), enabled: !!(e && e.checked) };
+  }
+  function syncConnFromForm(quiet){
+    var f = syncReadForm();
+    var info = syncUrlInfo(f.url);
+    if(!f.url){ if(!quiet) csLog(SYNC_ERR.url, true); return null; }
+    if(!info.ok){ if(!quiet) csLog(info.why || SYNC_ERR.url, true); return null; }
+    if(!f.token){ if(!quiet) csLog('원내 비밀키를 넣어 주세요.', true); return null; }
+    var c = { url: info.base, token: f.token, deviceName: f.deviceName || syncDeviceGuess(), enabled: f.enabled, at: (syncCfg().at || '') };
+    if(!syncSaveCfg(c)){ if(!quiet) csLog(SYNC_ERR.store, true); return null; }
+    return c;
+  }
+  function syncBusy(id, label){
+    var b = document.getElementById(id);
+    if(!b) return;
+    if(!b.getAttribute('data-label')) b.setAttribute('data-label', b.textContent);
+    b.disabled = true;
+    if(label) b.textContent = label;
+  }
+  function syncIdle(id){
+    var b = document.getElementById(id);
+    if(!b) return;
+    b.disabled = false;
+    var l = b.getAttribute('data-label');
+    if(l) b.textContent = l;
+    b.removeAttribute('data-label');
+  }
+  function syncDoConnect(){
+    var f = syncReadForm();
+    var info = syncUrlInfo(f.url);
+    if(!f.url){ csLog('웹 앱 주소를 넣어 주세요.', true); return; }
+    if(!info.ok){ csLog(info.why || SYNC_ERR.url, true); return; }
+    if(!f.token){ csLog('원내 비밀키를 넣어 주세요.', true); return; }
+    var conn = { url: info.base, token: f.token, deviceName: f.deviceName || syncDeviceGuess(), enabled: false };
+    syncBusy('v28Ping', '확인 중…');
+    csLog('연결을 확인하는 중…');
+    syncPing(conn).then(function(){
+      var c = { url: info.base, token: f.token, deviceName: conn.deviceName, enabled: f.enabled, at: new Date().toISOString() };
+      if(!syncSaveCfg(c)) throw { code:'store' };
+      CS.state = 'synced'; CS.lastErr = '';
+      csLog('연결 확인 성공 — 이 기기(' + c.deviceName + ')에 저장했습니다.');
+      if(!f.enabled) csLog('지금은 자동 저장이 꺼져 있습니다. 위의 「저장할 때마다 구글로 바로 올리기」를 켜면 실시간으로 올라갑니다.');
+      csPaint();
+      syncToast('☁️ 구글 연결을 확인하고 저장했습니다');
+    }).catch(function(err){
+      CS.state = 'error'; CS.lastErr = syncErrText(err);
+      csLog('연결 확인 실패 — ' + syncErrText(err), true);
+      csPaint();
+      syncToast('연결 확인 실패 · ' + syncErrText(err));
+    }).then(function(){ syncIdle('v28Ping'); });
+  }
+  function syncDoPull(){
+    var c = syncConnFromForm();
+    if(!c) return;
+    syncBusy('v28Pull', '불러오는 중…');
+    csLog('구글에서 불러오는 중…');
+    syncPull(c).then(function(j){
+      var r = syncApply(j);
+      CS.lastPullAt = Date.now(); CS.lastAt = Date.now(); CS.lastErr = '';
+      CS.state = 'synced';
+      syncSaveMeta(); csPaint();
+      csLog('불러왔습니다 — 반영 ' + r.applied.length + '개'
+        + (r.kept.length ? (' · 이 기기가 더 새로워 그대로 둔 ' + r.kept.length + '개') : '')
+        + (r.blocked.length ? (' · 제외 ' + r.blocked.length + '개') : ''));
+      if(r.applied.length){
+        syncToast('☁️ 구글에서 ' + r.applied.length + '개 항목을 불러왔습니다 · 화면을 새로 고칩니다');
+        syncReloadSoon();
+      }else{
+        syncToast('☁️ 새로 받을 기록이 없습니다 (이 기기가 최신)');
+      }
+      if(r.kept.length) csFlush();
+    }).catch(function(err){
+      CS.state = 'error'; CS.lastErr = syncErrText(err); csPaint();
+      csLog('불러오기 실패 — ' + syncErrText(err), true);
+      syncToast('불러오기 실패 · ' + syncErrText(err));
+    }).then(function(){ syncIdle('v28Pull'); });
+  }
+  function syncDoPushAll(){
+    var c = syncConnFromForm();
+    if(!c) return;
+    syncBusy('v28PushAll', '올리는 중…');
+    csLog('이 기기 기록을 구글로 올리는 중…');
+    csPushAll(c).then(function(n){
+      csLog('이 기기 기록 ' + n + '개 항목을 구글로 올렸습니다.');
+      syncToast('☁️ ' + n + '개 항목을 구글에 올렸습니다');
+    }).catch(function(err){
+      csLog('올리기 실패 — ' + syncErrText(err) + (err && err.saved ? (' (그 전까지 ' + err.saved + '개는 올라갔습니다)') : ''), true);
+      syncToast('올리기 실패 · ' + syncErrText(err));
+    }).then(function(){ syncIdle('v28PushAll'); });
+  }
+  function syncDoExport(){
+    var c = syncConnFromForm();
+    if(!c) return;
+    var data = { app:'chogok-chalet-sync', v:1, url: c.url, token: c.token, madeAt: new Date().toISOString() };
+    var name = '초곡샬레_구글연동_연결파일.json';
+    if(downloadJSON(data, name)){
+      csLog('선생님용 연결 파일을 내보냈습니다 · 카톡으로 보내면 선생님은 「연결 파일 불러오기」만 누르면 됩니다.');
+      syncToast('연결 파일을 내보냈습니다');
+    }else{
+      csLog('파일을 만들지 못했습니다. 브라우저의 다운로드가 막혀 있지 않은지 확인해 주세요.', true);
+    }
+  }
+  function syncDoImport(file){
+    if(!file) return;
+    var fr = new FileReader();
+    fr.onload = function(){
+      var d = null;
+      try{ d = JSON.parse(String(fr.result || '')); }catch(e){ d = null; }
+      if(!d || typeof d !== 'object' || d.app !== 'chogok-chalet-sync'){
+        csLog('연결 파일이 아닙니다. 「초곡샬레_구글연동_연결파일.json」을 골라 주세요.', true);
+        return;
+      }
+      var info = syncUrlInfo(d.url);
+      if(!info.ok){ csLog('연결 파일의 웹 앱 주소가 올바르지 않습니다.', true); return; }
+      var tok = typeof d.token === 'string' ? d.token.trim() : '';
+      if(!tok){ csLog('연결 파일에 원내 비밀키가 없습니다.', true); return; }
+      var c = { url: info.base, token: tok, deviceName: syncDeviceGuess(), enabled: true, at: new Date().toISOString() };
+      if(!syncSaveCfg(c)){ csLog(SYNC_ERR.store, true); return; }
+      syncFillForm(c);
+      csLog('연결 파일을 읽었습니다 — ' + c.deviceName + '에 저장하고 연결을 확인합니다…');
+      syncPing(c).then(function(){
+        CS.state = 'synced'; CS.lastErr = ''; csPaint();
+        csLog('연결했습니다 — 이제 저장할 때마다 구글로 올라갑니다.');
+        syncToast('☁️ 연결 파일로 구글에 연결했습니다');
+      }).catch(function(err){
+        CS.state = 'error'; CS.lastErr = syncErrText(err); csPaint();
+        csLog('연결 확인 실패 — ' + syncErrText(err), true);
+      });
+    };
+    fr.readAsText(file);
+  }
+  function syncDoOff(){
+    var c = syncCfg();
+    var off = { url:'', token:'', deviceName: c.deviceName || '', enabled:false, at:'' };
+    syncSaveCfg(off); syncSetDirty({});
+    CS.state = 'idle'; CS.lastErr = '';
+    csPaint();
+    syncFillForm(off);
+    return true;
+  }
+  function syncBind(){
+    var on = function(id, ev, fn){
+      var el = document.getElementById(id);
+      if(el) el.addEventListener(ev, fn);
+    };
+    on('v28Ping', 'click', syncDoConnect);
+    on('v28Pull', 'click', syncDoPull);
+    on('v28PushAll', 'click', syncDoPushAll);
+    on('v28Export', 'click', syncDoExport);
+    on('v28Off', 'click', function(){
+      if(!window.confirm('이 기기에서만 구글 실시간 연동을 끕니다. 이 기기에 저장된 기록은 그대로 남습니다.\n\n계속할까요?')) return;
+      syncDoOff();
+      csLog('이 기기에서 연결을 해제했습니다. 기록은 이 기기에 그대로 있습니다.');
+      syncToast('☁️ 이 기기에서 연결을 해제했습니다');
+    });
+    on('v28TokShow', 'click', function(){
+      var t = document.getElementById('v28Token'), b = document.getElementById('v28TokShow');
+      if(!t || !b) return;
+      var show = t.type === 'password';
+      t.type = show ? 'text' : 'password';
+      b.setAttribute('aria-pressed', show ? 'true' : 'false');
+      b.textContent = show ? '숨기기' : '보기';
+    });
+    var fi = document.getElementById('v28ImportFile');
+    if(fi) fi.addEventListener('change', function(){
+      var f = fi.files && fi.files[0];
+      if(f) syncDoImport(f);
+      fi.value = '';
+    });
+  }
+  function buildSyncOverlay(){
+    if(document.getElementById('v28SyncOv')) return;
+    var d = document.createElement('div');
+    d.className = 'v9-modal v28-sync-ov';
+    d.id = 'v28SyncOv';
+    d.setAttribute('role', 'dialog');
+    d.setAttribute('aria-modal', 'true');
+    d.innerHTML = '<div class="v9-modal-card v28-sync-card-modal">'
+      + '<div class="v9-modal-head"><b id="v28SyncTitle">☁️ 구글 실시간 연동</b>'
+      +   '<button class="modal-nav mn-close" type="button" data-v28-close="1">닫기</button>'
+      +   '<button class="v9-x" type="button" data-v28-close="1" aria-label="닫기">×</button></div>'
+      + '<div class="v9-modal-body" id="v28SyncBody"></div>'
+      + '<div class="modal-foot"><button class="modal-nav mn-close" type="button" data-v28-close="1">닫기 ✕</button></div>'
+      + '</div>';
+    document.body.appendChild(d);
+    d.addEventListener('click', function(e){
+      if(e.target === d){ closeSync(); return; }
+      var t = e.target;
+      if(t && t.closest && t.closest('[data-v28-close]')){ closeSync(); }
+    });
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape' && d.classList.contains('show')) closeSync();
+    });
+  }
+  function openSync(){
+    buildSyncOverlay();
+    var body = document.getElementById('v28SyncBody');
+    if(body) body.innerHTML = syncModalHTML();
+    syncBind();
+    syncFillForm();
+    var ov = document.getElementById('v28SyncOv');
+    if(ov) ov.classList.add('show');
+    document.body.style.overflow = 'hidden';
+    csPaint();
+    setTimeout(function(){ var u = document.getElementById('v28Url'); if(u && !u.value) u.focus(); }, 60);
+  }
+  function closeSync(){
+    var ov = document.getElementById('v28SyncOv');
+    if(ov) ov.classList.remove('show');
+    document.body.style.overflow = '';
+  }
+  function syncToast(m){
+    try{ toastMsg(m); }catch(e){}
+  }
+
+  /* ---------- 시작 ---------- */
+  function csInit(){
+    if(CS.inited) return;
+    CS.inited = true;
+    try{ if(Store.onWrite) Store.onWrite(csOnWrite); }catch(e){}
+    try{
+      var m = Store.load('chogok.sync.meta.v1', null);
+      if(m && typeof m === 'object'){
+        CS.lastAt = Date.parse(m.lastAt || '') || 0;
+        CS.lastErr = typeof m.lastErr === 'string' ? m.lastErr : '';
+      }
+    }catch(e){}
+    csPaint();
+    if(syncReady()){ setTimeout(function(){ csAutoPull(true); }, 900); }
+    window.addEventListener('online', function(){ if(syncReady()) csFlush(); });
+    document.addEventListener('visibilitychange', function(){
+      if(!document.hidden && syncReady()) csAutoPull(false);
+    });
+    /* 주기적 재시도 — 대기 중인 기록이 있으면 30초마다 한 번 (화면을 켜 둔 동안) */
+    setInterval(function(){
+      if(!syncReady()) return;
+      if(document.hidden) return;
+      if(syncDirtyCount() && !CS.busy) csFlush();
+    }, 30000);
+  }
+
+  /* ============================================================
      ④ 역할별 오늘 할 일
      ============================================================ */
   var ROLE_KEY = 'chogok.v9.todo.role';
@@ -15830,10 +16645,22 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       +   '</div>'
       +   '<div class="v9-bkstatus" id="v9BkStatus"></div>'
       +   '<div id="v9BkWarn"></div>'
+      + '</div>'
+      + '<div class="v9-card v28-card" id="v28SyncCard" data-state="off">'
+      +   '<div class="v9-card-head">'
+      +     '<div><span class="eyebrow sage">실시간 저장</span>'
+      +       '<h2>☁️ 구글 실시간 연동</h2>'
+      +       '<div class="sub">선생님 기기에서 저장하면 원장님 구글 드라이브로 바로 모입니다 · 사진·서류 링크·교구대장까지</div></div>'
+      +     '<button class="btn primary" type="button" id="v28SyncOpen">연동 설정 열기</button>'
+      +   '</div>'
+      +   '<div class="v28-sync-state" id="v28SyncState" data-state="off"></div>'
       + '</div>';
     $('#v9BackupOpen').addEventListener('click', openBackup);
+    var so = document.getElementById('v28SyncOpen');
+    if(so) so.addEventListener('click', openSync);
     paintTodo();
     refreshBackup();
+    csPaint();
   }
 
   /* ============================================================
@@ -18938,6 +19765,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     try{ DL.init(); }catch(e){ if(window.__v9errs) window.__v9errs.push('v27 init: ' + e.message); }
     /* v20 — 원 홈 통합 검색(검색창·최근 검색어·학부모 화면 검색) */
     try{ v20Init(); }catch(e){ if(window.__v9errs) window.__v9errs.push('v20 init: ' + e.message); }
+    /* v28 — 구글 실시간 연동(설정은 이 기기에만, 저장할 때마다 자동 업로드) */
+    try{ csInit(); }catch(e){ if(window.__v9errs) window.__v9errs.push('v28 init: ' + e.message); }
     var mb = document.getElementById('modalBody');
     if(mb){
       new MutationObserver(function(){ decorateModal(); }).observe(mb, { childList:true, subtree:true });
@@ -18981,7 +19810,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 
-  window.V9 = { backup: openBackup, publish: openPublish, agg: agg, exportBackup: doExport, a4Body: a4BodyFrom, refresh: function(){ paintTodo(); refreshBackup(); renderChips(); } };
+  window.V9 = { backup: openBackup, publish: openPublish, agg: agg, exportBackup: doExport, a4Body: a4BodyFrom, refresh: function(){ paintTodo(); refreshBackup(); renderChips(); csPaint(); } };
   window.V10 = { backup: openBackup, exportBackup: doExport, payload: backupPayload, encrypt: encryptPayload, decrypt: decryptEnvelope, receivable: receivable, keyOk: isRestorableKey, applyRestore: applyRestore, iter: ENC.ITER, minPw: ENC.MIN_PW };
   window.V11 = { backup: openBackup, exportBackup: doExport, payload: backupPayload, encrypt: encryptPayload,
     decrypt: decryptEnvelope, receivable: receivable, keyOk: isRestorableKey, applyRestore: applyRestore,
@@ -19009,6 +19838,27 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   /* v15 ㉓~㉕ — PIN 해시·오류 코드·마이그레이션 고정 */
   window.V15 = { store: Store, storeStatus: storeStatusText, pinKey: PIN_KEY,
     errorText: Store.errorText, migrationStamp: Store.migrationStamp };
+  /* v28 — ☁️ 구글 실시간 연동 (자동 테스트가 이 창구로 흐름을 확인한다) */
+  window.V28 = {
+    open: openSync, close: closeSync,
+    cfg: syncCfg, saveCfg: syncSaveCfg, urlInfo: syncUrlInfo, ready: syncReady,
+    ping: syncPing, pull: syncPull, apply: syncApply, push: syncPush,
+    flush: csFlush, pushAll: function(){ return csPushAll(syncCfg()); },
+    autoPull: function(f){ csAutoPull(f !== false); },
+    state: function(){ return { state: CS.state, ready: syncReady(), lastAt: CS.lastAt, lastErr: CS.lastErr,
+      dirty: syncDirtyCount(), busy: CS.busy, keys: platformKeys().length }; },
+    statusLine: syncStatusLine, errText: syncErrText, localKey: syncLocalKey, keyOk: syncKeyOk,
+    dirtyMap: syncDirtyMap, setDirty: syncSetDirty,
+    /* auto 테스트용 — 주소·비밀키를 이 기기에 바로 넣는다(화면 입력과 같은 저장 경로) */
+    connect: function(url, token, device, enabled){
+      var info = syncUrlInfo(url);
+      if(!info.ok || !token) return false;
+      return syncSaveCfg({ url: info.base, token: String(token), deviceName: String(device || syncDeviceGuess()),
+        enabled: enabled !== false, at: new Date().toISOString() });
+    },
+    off: syncDoOff,
+    store: Store, platformKeys: platformKeys
+  };
 })();
 
 </script>
