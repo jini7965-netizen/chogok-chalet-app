@@ -3958,9 +3958,6 @@ body.print-a4.a4-preview #a4Print{display:block!important}
         <button class="mode" role="tab" id="tab-parent" aria-selected="false" aria-controls="view-parent" data-view="parent">
           <span class="ico" aria-hidden="true">👨‍👩‍👧</span><span class="lbl-full">학부모용</span><span class="lbl-short">학부모용</span>
         </button>
-        <button class="mode vault-mode" role="tab" id="tab-vault" aria-selected="false" aria-controls="view-vault" data-view="vault" title="한그루에서 옮긴 2025년 이전 문서 보관함">
-          <span class="ico" aria-hidden="true">📁</span><span class="lbl-full">25년 이전 보관함</span><span class="lbl-short">보관함</span>
-        </button>
       </nav>
     </div>
   </header>
@@ -4037,15 +4034,6 @@ body.print-a4.a4-preview #a4Print{display:block!important}
       </div>
 
       <div id="v9HomeTop"></div>
-
-      <button class="vault-jump slim" type="button" data-vault-open="all">
-        <span class="vj-ico" aria-hidden="true">📁</span>
-        <span class="vj-txt">
-          <b>25년 이전 한그루 보관함</b>
-          <span>한그루에서 옮긴 2023~2025년 문서 <b data-vault-total>3</b>건 · 연도별 열람 · A4 인쇄</span>
-        </span>
-        <span class="vj-go">열기 <span aria-hidden="true">→</span></span>
-      </button>
 
       <section class="section">
         <div class="section-head">
@@ -4161,7 +4149,6 @@ body.print-a4.a4-preview #a4Print{display:block!important}
             <div class="v26-foot">
               <button type="button" class="dl-foot-btn" data-dl-open="1">📂 서류 바로 열기</button>
               <button type="button" data-v26-alldocs="1">📚 서류 전체 보기</button>
-              <button type="button" data-v26-vault="1">📁 25년 이전 한그루 보관함</button>
             </div>
           </div>
           <div class="v26-body">
@@ -4174,14 +4161,6 @@ body.print-a4.a4-preview #a4Print{display:block!important}
         </div>
       </div>
 
-      <button class="vault-jump" type="button" data-vault-open="all">
-        <span class="vj-ico" aria-hidden="true">📁</span>
-        <span class="vj-txt">
-          <b>📁 25년 이전 한그루 보관함</b>
-          <span>한그루에서 불러온 2025년까지의 문서 <b data-vault-total>3</b>건 — 관찰일지·발달평가, 교직원·운영위 회의록, 동의서·서류 목록(샘플). <b>연도별</b>로 골라 열람·검색하고 A4 공문서(결재란 포함)로 인쇄합니다.</span>
-        </span>
-        <span class="vj-go">보관함 열기 <span aria-hidden="true">→</span></span>
-      </button>
           <div class="filter-row" role="group" aria-label="업무 카테고리">
             <button class="fchip" data-filter="all" aria-pressed="true">전체 <span class="n">11</span></button>
             <button class="fchip" data-filter="ops" aria-pressed="false">원 운영 <span class="n">5</span></button>
@@ -4517,18 +4496,12 @@ body.print-a4.a4-preview #a4Print{display:block!important}
     <div>
       <span class="eyebrow navy">2026년 이관 + 2027 새학기 법정 서식</span>
       <h2>📚 서류·기록 통합 메뉴 (2026 이관 · 2027 법정 서식)</h2>
-      <p>한그루 ERP와 키즈노트 전자문서+에 저장된 <b>2026년 현행 서류</b>를 <b>운영관리 · 교직원관리 · 기타종사자관리 · 아동관리 · 건강·안전·위생 · 학부모관리</b> 6개 대분류로 모았습니다. <b>2025년까지의 한그루 과거 문서는 📁 25년 이전 한그루 보관함</b>으로 따로 분리해, 현행 문서와 섞이지 않게 했습니다. 서류마다 <b>한그루</b> / <b>키즈노트 2026</b> 출처를 표시하고, 대분류를 누르고 서류를 고르면 오른쪽(모바일은 아래)에 목록·본문이 바로 열립니다. 검색과 새 작성, 인쇄를 그 자리에서 할 수 있고, 인쇄는 담당·원장 결재란이 있는 A4 공문서 양식으로 출력됩니다. <b>2027 새학기 기준</b>으로 영유아보육법 시행규칙 별표8 · 2026 어린이집 평가제 · 2026 보육사업안내에 맞춘 <b>법정 서식</b>을 실제 양식으로 갖추고, 서류마다 <b>법정 보존기간</b>을 표시했습니다.</p>
+      <p>한그루 ERP와 키즈노트 전자문서+에 저장된 <b>2026년 현행 서류</b>를 <b>운영관리 · 교직원관리 · 기타종사자관리 · 아동관리 · 건강·안전·위생 · 학부모관리</b> 6개 대분류로 모았습니다. <b>2025년까지의 한그루 과거 문서는 '원장쌤' 미니앱의 🗄️ 한그루 백업</b>으로 옮겨, 이 화면에는 현행 2026~2027년 서류만 둡니다. 서류마다 <b>한그루</b> / <b>키즈노트 2026</b> 출처를 표시하고, 대분류를 누르고 서류를 고르면 오른쪽(모바일은 아래)에 목록·본문이 바로 열립니다. 검색과 새 작성, 인쇄를 그 자리에서 할 수 있고, 인쇄는 담당·원장 결재란이 있는 A4 공문서 양식으로 출력됩니다. <b>2027 새학기 기준</b>으로 영유아보육법 시행규칙 별표8 · 2026 어린이집 평가제 · 2026 보육사업안내에 맞춘 <b>법정 서식</b>을 실제 양식으로 갖추고, 서류마다 <b>법정 보존기간</b>을 표시했습니다.</p>
     </div>
     <div class="tsection-actions">
       <span class="ops-src">한그루 ERP · 키즈노트 전자문서+ · 2026-11-26 기준 · 이관 서류 · 추가/삭제 가능</span>
     </div>
   </div>
-
-  <button class="docs-vault-bar" type="button" data-vault-open="all">
-    <span class="dvb-ico" aria-hidden="true">📁</span>
-    <span class="dvb-copy"><b>25년 이전 한그루 보관함</b><span>2023~2025년 문서 · 연도별 열람 · A4 인쇄 — 이 화면(2026년 현행)과 분리해 모았습니다</span></span>
-    <span class="dvb-go">열기 <span aria-hidden="true">→</span></span>
-  </button>
 
   <div class="docs-tabs" id="docsTabs" role="tablist" aria-label="6개 대분류"></div>
 
@@ -4549,7 +4522,6 @@ body.print-a4.a4-preview #a4Print{display:block!important}
       <div class="docs-dhead" id="docsDHead"></div>
       <div class="docs-dbody" id="docsDBody"></div>
       <div class="docs-pane" id="docsPaneOps"></div>
-      <div class="docs-pane" id="docsPaneArch"></div>
       <div class="docs-pane" id="docsPaneLedger"></div>
     </div>
   </div>
@@ -4576,37 +4548,6 @@ body.print-a4.a4-preview #a4Print{display:block!important}
 </section>
 
 
-<section class="card tsection scroll-target" id="sec-archive">
-  <div class="tsection-head">
-    <div>
-      <span class="eyebrow navy">한그루 ERP 전수 조사 · 이관 서류 · 추가/삭제 가능</span>
-      <h2>🗄️ 전체 서류 이관함 (6개 대분류 · 89개 메뉴)</h2>
-      <p>한그루 ERP의 운영관리·교직원관리·기타종사자관리·아동관리·건강·안전·위생·학부모관리 하위 메뉴를 2026년 11월 26일 기준으로 열어 확인했습니다. 서식형 메뉴는 2026년 11월 현재 저장된 값이 있는지 확인해 빈 서식으로 구분했습니다. 실제로 저장된 문서는 본문·목록까지 옮겼고, 비어 있던 서식과 등급 제한 항목은 그 상태를 그대로 표시합니다.</p>
-    </div>
-    <div class="tsection-actions">
-      <span class="ops-src">공개용 샘플 데이터 · 이관 서류 · 추가/삭제 가능</span>
-      <button class="dl-open-btn" type="button" id="archAddBtn">✏️ 문서 추가</button>
-      <button class="dl-open-btn" type="button" id="archBackBtn">← 이전 화면으로</button>
-    </div>
-  </div>
-
-  <div class="arch-stats" id="archStats"></div>
-
-  <div class="arch-bar">
-    <div class="arch-cats" id="archCats" role="tablist" aria-label="대분류"></div>
-    <label class="arch-search">🔎<input id="archSearch" type="search" placeholder="서류·메뉴 검색" aria-label="서류 검색"></label>
-    <button class="dl-open-btn" type="button" id="archHiddenBtn">↺ 삭제한 문서 <span id="archHiddenN">0</span></button>
-  </div>
-  <div id="archAddHost"></div>
-  <div id="archHiddenHost"></div>
-
-  <div class="arch-layout">
-    <div id="archList" aria-live="polite"></div>
-    <div class="arch-detail" id="archDetail"></div>
-  </div>
-
-  <div class="ops-mini">※ 기존에 이관한 운영관리 7종(원관리·운영일지·운영규정·운영위원회·CCTV·교직원 회의록·교직원교육)과 물품대장(샘플)·사진은 위쪽 [운영관리 서류 7종] 탭에 그대로 있습니다. 이 화면은 그 뒤에 남아 있던 나머지 메뉴를 전수 확인해 추가한 것입니다.</div>
-</section>
 
 
 
@@ -4785,51 +4726,6 @@ body.print-a4.a4-preview #a4Print{display:block!important}
       </section>
     </section>
 
-    <!-- ========================================================== VAULT -->
-    <section class="view" id="view-vault" role="tabpanel" aria-labelledby="tab-vault">
-      <div class="vault-head">
-        <div>
-          <span class="eyebrow navy">한그루 ERP · 2025년 이전 이관 · 추가/삭제 가능</span>
-          <h1>📁 25년 이전 한그루 보관함</h1>
-          <p>한그루에서 불러온 <b>2025년까지의 문서</b>를 2026년 현행 서류와 섞이지 않게 따로 모았습니다. 위에서 <b>연도</b>를 고르고 분류·검색으로 찾아 열람하며, <b>✏️ 문서 추가</b>로 새 이관 서류를 더하고 문서마다 <b>🗑️ 삭제</b>할 수 있습니다. 서류는 담당·원장 결재란이 있는 <b>A4 공문서</b>로 인쇄합니다.</p>
-          <div class="vault-head-acts">
-            <button class="btn vault-back" type="button" id="vaultBackTop">← 이전 화면으로</button>
-            <button class="btn ghost" type="button" id="vaultHomeTop">🏠 원 홈</button>
-          </div>
-        </div>
-        <div class="vault-stats" id="vaultStats"></div>
-      </div>
-
-      <div class="vault-panel">
-        <div class="vault-yrow">
-          <span class="vy-label">연도</span>
-          <div class="vault-years" id="vaultYears" role="tablist" aria-label="연도 선택"></div>
-        </div>
-        <div class="vault-crow">
-          <span class="vy-label">분류</span>
-          <div class="vault-cats" id="vaultCats" role="tablist" aria-label="분류 선택"></div>
-        </div>
-        <div class="vault-tools">
-          <label class="vault-search">🔎<input id="vaultQ" type="search" placeholder="문서명 · 회의 내용 · 원아 이름 · 날짜 검색 (예: 김장, 2025-06, 예시 원아)" aria-label="보관함 검색" autocomplete="off"></label>
-          <button class="btn primary" type="button" id="vaultAddBtn">✏️ 문서 추가</button>
-          <button class="btn ghost" type="button" id="vaultPrintList">🖨️ 이 목록 A4 인쇄</button>
-          <button class="btn ghost" type="button" id="vaultHiddenBtn">↺ 삭제한 문서 <span id="vaultHiddenN">0</span></button>
-          <span class="vault-hint" id="vaultHint"></span>
-        </div>
-        <div id="vaultAddHost"></div>
-        <div id="vaultHiddenHost"></div>
-        <div class="vault-layout">
-          <div class="vault-list" id="vaultList" aria-live="polite"></div>
-          <div class="vault-detail" id="vaultDetail"></div>
-        </div>
-        <div class="vault-foot" id="vaultFoot"></div>
-      </div>
-      <div class="vault-mbar" id="vaultMbar" role="navigation" aria-label="보관함 이동">
-        <button class="btn" type="button" id="vaultBackM">← 이전 화면으로</button>
-        <button class="btn ghost" type="button" id="vaultMenuM" aria-label="메뉴 열기">☰ 메뉴</button>
-        <button class="btn ghost" type="button" id="vaultHomeM">🏠 원 홈</button>
-      </div>
-    </section>
 
   </main>
 
@@ -5100,7 +4996,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   var TODAY_D = 26;
 
   /* ---------- modes ---------- */
-  var VIEWS = ['home','teacher','parent','vault'];
+  var VIEWS = ['home','teacher','parent'];
   function setView(name, opts){
     if(VIEWS.indexOf(name) < 0) name = 'home';
     VIEWS.forEach(function(v){
@@ -5112,8 +5008,6 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     });
     if(!(opts && opts.keepScroll)) window.scrollTo({top:0,behavior:'instant' in document.documentElement.style ? 'instant' : 'auto'});
     if(name === 'teacher' && window.V26 && window.V26.home && !(opts && opts.keepV26)){ try{ window.V26.home(); }catch(e){} }
-    var vtab = document.getElementById('tab-vault');
-    if(vtab) vtab.style.display = (name === 'parent') ? 'none' : '';
   }
   function goto(target){
     var parts = String(target).split(':');
@@ -9616,7 +9510,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var list = oplogAll();
     var nJg = U.oplog.filter(function(r){ return r.form==='jg'; }).length;
     var h = '<div class="ops-card"><h3>🗓️ 운영일지 <span class="ops-tag">키즈노트 '+D.kidsOplog.length+'건 · 내가 쓴 '+U.oplog.length+'건</span></h3>'
-      + '<div class="sub">날짜마다 한 장씩 저장되는 운영일지입니다. <b>키즈노트</b> 전자문서+ &gt; 운영관리 &gt; 운영일지에 등록돼 있던 2026년 기록 '+D.kidsOplog.length+'건(3월~10월)을 원문 그대로 옮겼습니다. <b>샘플 일지 1건은 <button class="ops-btn ghost" type="button" data-vault-go="ops" style="padding:3px 8px;font-size:11.5px">📁 25년 이전 한그루 보관함</button>에 있습니다.</b> 새로 쓰는 일지는 키즈노트 운영일지와 같은 형식으로 작성되고, 날짜를 고르면 그날 급간식 식단이 자동으로 들어갑니다.</div>'
+      + '<div class="sub">날짜마다 한 장씩 저장되는 운영일지입니다. <b>키즈노트</b> 전자문서+ &gt; 운영관리 &gt; 운영일지에 등록돼 있던 2026년 기록 '+D.kidsOplog.length+'건(3월~10월)을 원문 그대로 옮겼습니다. <b>2025년까지의 샘플 일지는 “원장쌤” 미니앱의 🗄️ 한그루 백업에 있습니다.</b> 새로 쓰는 일지는 키즈노트 운영일지와 같은 형식으로 작성되고, 날짜를 고르면 그날 급간식 식단이 자동으로 들어갑니다.</div>'
       + '<div class="ops-tools" style="margin-top:12px">'
       + '<input type="text" id="opsQ-oplog" placeholder="날짜·반·식단·특이사항 검색 (예: 2026-09, 수족구)" value="'+esc(S.q)+'">'
       + '<button class="ops-btn primary" type="button" data-form="oplog">＋ 새 운영일지</button>'
@@ -9851,7 +9745,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       + '<div class="doc-body tight" style="margin-top:12px">'+pre(D.committee.committee_notes.body)+'</div></details>'
       + '<div style="margin-top:12px">'+printBtn('comm','회칙 인쇄')+'</div></div>';
 
-    h += '<div class="ops-card"><h3>🤝 운영위원회 회의록 <span class="ops-tag">한그루 회의록은 📁 보관함 · 내가 쓴 '+U.committee.length+'건</span></h3>'
+    h += '<div class="ops-card"><h3>🤝 운영위원회 회의록 <span class="ops-tag">한그루 회의록은 🗄️ 한그루 백업 · 내가 쓴 '+U.committee.length+'건</span></h3>'
       + '<div class="ops-tools"><input type="text" id="opsQ-comm" placeholder="회의명·날짜 검색" value="'+esc(S.q)+'">'
       + '<button class="ops-btn" type="button" data-form="comm">＋ 새 회의록</button>'
       + '<button class="ops-btn ghost" type="button" data-printlist="1">🖨️ 목록 인쇄</button></div>';
@@ -9881,7 +9775,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
             + '<span><span class="t">'+esc(m.title||'운영위원회')+'</span><span class="m">위원장 '+esc(m.chair||'-')+' · '+esc(m.place||'장소 미기재')+' · 참석 '+esc(m.attend||'-')+'/'+esc(m.total||'-')+(m.mine?' · 이 플랫폼에서 작성':'')+'</span></span>'
             + '<span class="go">열람 →</span></button>';
         }).join('')
-      + '</div><div class="doc-note">한그루 운영관리 &gt; 운영위원회 &gt; 회의록에 등록된 지난 회의록은 <b>📁 25년 이전 한그루 보관함</b>으로 옮겨 연도별로 열람·인쇄합니다. 이 화면에는 2026년 현행 기준인 <b>회칙</b>과 <b>회의 시 유의사항</b>만 남겼습니다. <button class="ops-btn ghost" type="button" data-vault-go="ops" style="padding:3px 8px;font-size:11.5px;margin-top:6px">📁 보관함에서 회의록 보기</button></div></div>';
+      + '</div><div class="doc-note">한그루 운영관리 &gt; 운영위원회 &gt; 회의록에 등록된 지난 회의록은 <b>“원장쌤” 미니앱의 🗄️ 한그루 백업</b>으로 옮겨 연도별로 열람·인쇄합니다. 이 화면에는 2026년 현행 기준인 <b>회칙</b>과 <b>회의 시 유의사항</b>만 남겼습니다.</div></div>';
     return h;
   }
   function docComm(m){
@@ -10785,1084 +10679,6 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     reload: function(){ CACHE.added = null; CACHE.hidden = null; }
   };
   try{ if(typeof window.__opsRepaint === 'function') window.__opsRepaint(); }catch(e){}
-})();
-</script>
-<script id="archive-app">
-(function(){
-  var el = document.getElementById('ARCHIVE_DATA');
-  if(!el) return;
-  var D; try{ D = JSON.parse(el.textContent); }catch(e){ return; }
-  if(!D || !D.cats) return;
-  var listEl=document.getElementById('archList'), detEl=document.getElementById('archDetail'),
-      catsEl=document.getElementById('archCats'), statsEl=document.getElementById('archStats'),
-      searchEl=document.getElementById('archSearch');
-  var state={cat:'all', q:'', sel:null};
-
-  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-  var BADGE={done:'이관',zero:'0건',form:'서식',locked:'잠금',link:'외부'};
-  var XD = window.XDOC || null;
-  function archToast(msg){
-    var t = document.getElementById('toast'); if(!t) return;
-    t.textContent = msg; t.classList.add('show');
-    setTimeout(function(){ t.classList.remove('show'); }, 2300);
-  }
-  function archHid(m){ return !!(XD && m && m._aid && XD.isHidden(m._aid)); }
-  function archBodyHTML(t){ return '<div class="arch-obs"><p>' + esc(String(t || '')).replace(/\n/g, '<br>') + '</p></div>'; }
-  var ALL=[]; D.cats.forEach(function(c){ c.menus.forEach(function(m, mi){ m._cat=c.id; m._catName=c.name; m._icon=c.icon; m._aid='arch:'+c.id+':'+mi; ALL.push(m); }); });
-  /* 2026-12-18 — 내가 추가한 문서(chogok.v28.archive.added.v1) · 삭제(숨김)한 문서(chogok.v28.archive.hidden.v1) */
-  function archAddCustom(x){
-    var cat = D.cats.filter(function(cc){ return cc.id === x.cat; })[0] || D.cats[0];
-    var dk = 'xc_' + x.id;
-    D.docs[dk] = { title: x.title, meta: x.meta || ('직접 추가한 문서 · ' + cat.name + (x.date ? ' · ' + x.date : '')), body: archBodyHTML(x.body), note: '직접 추가한 문서입니다. 이 화면에서 삭제할 수 있습니다.' };
-    var m = { name: x.title, code: '추가', state: 'done', count: 1, badge: '추가', note: x.sub || '내가 추가한 문서', doc: dk, src: '직접 추가', _cat: cat.id, _catName: cat.name, _icon: cat.icon, _aid: 'arch:c:' + x.id, _custom: x.id };
-    cat.menus.push(m); ALL.push(m);
-    return m;
-  }
-  (XD ? XD.byScope('archive') : []).forEach(archAddCustom);
-
-  function paintStats(){
-    var vis = ALL.filter(function(m){ return !archHid(m); });
-    var nDone=vis.filter(function(m){return m.state==='done';}).length;
-    var nZero=vis.filter(function(m){return m.state==='zero';}).length;
-    var nForm=vis.filter(function(m){return m.state==='form';}).length;
-    var nLock=vis.filter(function(m){return m.state==='locked';}).length;
-    statsEl.innerHTML =
-      '<div class="arch-stat"><b>'+vis.length+'</b><span>확인한 메뉴</span></div>'+
-      '<div class="arch-stat"><b>'+nDone+'</b><span>실제 문서 있음</span></div>'+
-      '<div class="arch-stat"><b>'+nZero+'</b><span>등록 0건</span></div>'+
-      '<div class="arch-stat"><b>'+nForm+'</b><span>빈 서식</span></div>'+
-      '<div class="arch-stat"><b>'+nLock+'</b><span>등급 잠금</span></div>';
-    var hn = document.getElementById('archHiddenN');
-    if(hn && XD) hn.textContent = String(ALL.filter(function(m){ return m._aid && XD.isHidden(m._aid); }).length);
-  }
-  paintStats();
-
-  catsEl.innerHTML = '<button class="arch-cat" role="tab" data-cat="all" aria-selected="true">전체</button>' +
-    D.cats.map(function(c){ return '<button class="arch-cat" role="tab" data-cat="'+c.id+'" aria-selected="false">'+c.icon+' '+esc(c.name)+'</button>'; }).join('');
-
-  function hay(m){
-    var s = m.name+' '+m.note+' '+(m.badge||'')+' '+m._catName;
-    if(m.doc && D.docs[m.doc]){ s += ' '+D.docs[m.doc].title; }
-    return s.toLowerCase();
-  }
-  function matches(m){
-    if(archHid(m)) return false;
-    if(state.cat!=='all' && m._cat!==state.cat) return false;
-    if(!state.q) return true;
-    var q=state.q.toLowerCase();
-    if(hay(m).indexOf(q)>=0) return true;
-    if(m.doc && D.docs[m.doc]){ var d=D.docs[m.doc]; return (d.title+' '+(d.meta||'')+' '+strip(d.body)).toLowerCase().indexOf(q)>=0; }
-    return false;
-  }
-  function strip(h){ return String(h||'').replace(/<[^>]+>/g,' '); }
-
-  function renderList(){
-    var html='';
-    D.cats.forEach(function(c){
-      if(state.cat!=='all' && state.cat!==c.id) return;
-      var ms=c.menus.filter(matches);
-      if(!ms.length) return;
-      html += '<div class="arch-catblock"><div class="arch-cathead">'+c.icon+' '+esc(c.name)+' <span style="font-weight:700;color:#9A9486">'+ms.length+'개</span></div>';
-      ms.forEach(function(m){
-        var nm=ALL.indexOf(m);
-        var badge='<span class="arch-badge b-'+m.state+'">'+(m.count!=null? m.count+'건 ':'')+(BADGE[m.state]||m.state)+'</span>';
-        html += '<button class="arch-menu" type="button" data-idx="'+nm+'" aria-current="'+(state.sel===nm?'true':'false')+'">'
-             + '<span class="t"><span class="nm">'+esc(m.name)+'</span><span class="nt">'+esc(m.note||'')+'</span></span>'+badge+'</button>';
-      });
-      html += '</div>';
-    });
-    listEl.innerHTML = html || '<div class="arch-empty">검색 결과가 없습니다.</div>';
-  }
-
-  function docShell(m, inner){
-    var d = m.doc? D.docs[m.doc] : null;
-    var head = '<div class="doc-head"><h4>'+esc(d? d.title : m.name)+'</h4><div class="meta">'+esc(d? (d.meta||'') : (m._catName+' · '+m.code))+'</div></div>';
-    var btns = '<div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 12px"><button class="ops-btn primary" type="button" id="archPrint">🖨️ 인쇄</button>'
-      + '<button class="ops-btn" type="button" id="archDel" data-arch-del="'+esc(m._aid||'')+'">🗑️ 삭제</button>'
-      + '<button class="ops-btn" type="button" data-arch-add="1">✏️ 문서 추가</button>'
-      + '<button class="ops-btn" type="button" data-arch-hidden="1">↺ 삭제한 문서</button></div>';
-    var note = (d && d.note)? '<div class="doc-note" style="margin-top:12px">'+esc(d.note)+'</div>' : '';
-    return head + btns + inner + note;
-  }
-
-  function renderDetail(){
-    if(state.sel==null){
-      var hn = 0; try{ hn = ALL.filter(function(m){ return m._aid && XD && XD.isHidden(m._aid) && !m._custom; }).length; }catch(e){}
-      detEl.innerHTML='<div class="arch-empty">왼쪽에서 메뉴를 고르면 이관된 서류와 상태를 볼 수 있습니다.<br><br>· <b>이관</b> : 한그루에 저장된 실제 문서를 옮겼습니다.<br>· <b>0건</b> : 해당 기간에 등록된 문서가 없습니다.<br>· <b>서식</b> : 표준 서식만 있고 저장된 값이 없습니다.<br>· <b>잠금</b> : 한그루 유료 등급에서만 열립니다.</div>'
-        + '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px"><button class="ops-btn" type="button" data-arch-add="1">✏️ 문서 추가</button>'
-        + '<button class="ops-btn" type="button" data-arch-hidden="1">↺ 삭제한 문서 ' + hn + '</button></div>';
-      return;
-    }
-    var m=ALL[state.sel];
-    var d = m.doc? D.docs[m.doc] : null;
-    var inner;
-    if(d){ inner = d.body; }
-    else if(m.state==='done'){ inner='<div class="arch-empty">이 항목은 위쪽 [운영관리 서류 7종] 탭에 있습니다.</div>'; }
-    else if(m.state==='zero'){ inner='<div class="arch-empty"><b>한그루에 등록된 문서가 없습니다.</b><br>'+esc(m.note||'')+'<br><br>같은 내용을 새로 쓰려면 이 플랫폼의 서식으로 작성하거나, 한그루에서 새 문서를 만들면 됩니다.</div>'; }
-    else if(m.state==='form'){ inner='<div class="arch-empty"><b>표준 서식만 있는 메뉴입니다.</b><br>'+esc(m.note||'')+'<br><br>한그루에서 이 서식에 값을 저장한 기록은 없습니다.</div>'; }
-    else if(m.state==='locked'){ inner='<div class="arch-empty"><b>등급 제한(잠금) 항목입니다.</b><br>'+esc(m.note||'')+'</div>'; }
-    else { inner='<div class="arch-empty">'+esc(m.note||'')+'</div>'; }
-    detEl.innerHTML = docShell(m, inner);
-    var lay=document.querySelector('#sec-archive .arch-layout');
-    if(lay) lay.classList.toggle('obs-mode', m.doc==='obs');
-    var pb=document.getElementById('archPrint');
-    if(pb) pb.addEventListener('click', function(){ if(m.doc==='obs' && window.OBS_PRINT) window.OBS_PRINT(); else printDoc(m); });
-    var db=document.getElementById('archDel');
-    if(db) db.addEventListener('click', function(){ archDelete(m); });
-    if(m.doc==='obs') mountObs();
-  }
-
-  /* 2026-12-18 — 이관함 문서 삭제(확인창) · 추가 · 되살리기 */
-  function archDelete(m){
-    if(!m) return;
-    var d = m.doc ? D.docs[m.doc] : null;
-    var nm = (d && d.title) || m.name || '이 문서';
-    if(!window.confirm('「' + nm + '」 문서를 이관함에서 삭제할까요?\n\n· 삭제한 문서는 「↺ 삭제한 문서」에서 다시 되살릴 수 있습니다.')) return;
-    var ok = false;
-    if(m._custom){ ok = !!(XD && XD.removeAdded(m._custom)); }
-    else { ok = !!(XD && XD.hide(m._aid)); }
-    if(!ok){ archToast('삭제하지 못했습니다. 잠시 뒤 다시 시도해 주세요.'); return; }
-    state.sel = null;
-    renderList(); renderDetail(); paintStats(); renderHiddenBox();
-    try{ document.dispatchEvent(new CustomEvent('chogok:archchange')); }catch(e){}
-    archToast('「' + nm + '」 문서를 이관함에서 삭제했습니다');
-  }
-  function archHiddenList(){
-    return ALL.filter(function(m){ return m._aid && XD && XD.isHidden(m._aid) && !m._custom; });
-  }
-  var archHiddenOpen = false;
-  function renderHiddenBox(){
-    var host = document.getElementById('archHiddenHost'); if(!host) return;
-    var list = archHiddenList();
-    var hn = document.getElementById('archHiddenN'); if(hn) hn.textContent = String(list.length);
-    if(!archHiddenOpen){ host.innerHTML = ''; return; }
-    var h = '<div class="arch-hiddenbox"><b>↺ 삭제한 문서 ' + list.length + '건 — 되살리면 이관함 목록에 다시 나옵니다</b>';
-    if(!list.length) h += '<div class="arch-hiddenrow"><span>삭제한 문서가 없습니다.</span></div>';
-    list.forEach(function(m){
-      var d = m.doc ? D.docs[m.doc] : null;
-      h += '<div class="arch-hiddenrow"><span class="t">' + esc((d && d.title) || m.name) + '</span>'
-        + '<button class="ops-btn" type="button" data-arch-unhide="' + esc(m._aid) + '">↩ 되살리기</button></div>';
-    });
-    host.innerHTML = h + '</div>';
-  }
-  var archAddOpen = false;
-  function renderAddForm(){
-    var host = document.getElementById('archAddHost'); if(!host) return;
-    if(!archAddOpen){ host.innerHTML = ''; return; }
-    var catOpts = D.cats.map(function(c){ return '<option value="' + esc(c.id) + '"' + (state.cat === c.id ? ' selected' : '') + '>' + esc(c.icon + ' ' + c.name) + '</option>'; }).join('');
-    host.innerHTML = '<div class="arch-addform"><b>✏️ 이관함에 문서 추가</b>'
-      + '<div class="arch-af-grid">'
-      +   '<div><label for="archAfCat">대분류</label><select id="archAfCat">' + catOpts + '</select></div>'
-      +   '<div><label for="archAfDate">날짜 (선택)</label><input id="archAfDate" type="date"></div>'
-      +   '<div class="full"><label for="archAfTitle">문서명</label><input id="archAfTitle" type="text" maxlength="80" placeholder="예: 2026년 12월 안전점검 기록"></div>'
-      +   '<div class="full"><label for="archAfSub">한 줄 설명 (선택)</label><input id="archAfSub" type="text" maxlength="120"></div>'
-      +   '<div class="full"><label for="archAfBody">내용</label><textarea id="archAfBody" maxlength="4000"></textarea></div>'
-      + '</div>'
-      + '<div class="arch-af-acts"><button class="ops-btn primary" type="button" id="archAfSave">저장</button>'
-      +   '<button class="ops-btn" type="button" id="archAfCancel">취소</button></div></div>';
-    var sv = document.getElementById('archAfSave');
-    if(sv) sv.addEventListener('click', function(){
-      var title = (document.getElementById('archAfTitle').value || '').trim();
-      if(!title){ archToast('문서명을 입력해 주세요'); try{ document.getElementById('archAfTitle').focus(); }catch(e){} return; }
-      if(!XD){ archToast('저장소를 불러오지 못했습니다'); return; }
-      var it = XD.add({ prefix: 'au', scope: 'archive', cat: document.getElementById('archAfCat').value,
-        date: document.getElementById('archAfDate').value, title: title,
-        sub: (document.getElementById('archAfSub').value || '').trim(), body: document.getElementById('archAfBody').value || '' });
-      if(!it){ archToast('저장하지 못했습니다 — 기기 저장 공간을 확인해 주세요'); return; }
-      var nm = archAddCustom(it);
-      archAddOpen = false; state.cat = 'all'; state.q = '';
-      var se = document.getElementById('archSearch'); if(se) se.value = '';
-      [].forEach.call(catsEl.querySelectorAll('.arch-cat'), function(x){ x.setAttribute('aria-selected', x.getAttribute('data-cat') === 'all' ? 'true' : 'false'); });
-      state.sel = ALL.indexOf(nm);
-      renderList(); renderDetail(); paintStats(); renderAddForm();
-      try{ document.dispatchEvent(new CustomEvent('chogok:archchange')); }catch(e){}
-      archToast('「' + it.title + '」 문서를 이관함에 추가했습니다');
-    });
-    var cc = document.getElementById('archAfCancel');
-    if(cc) cc.addEventListener('click', function(){ archAddOpen = false; renderAddForm(); });
-  }
-  function toggleArchAdd(){
-    archAddOpen = !archAddOpen; if(archAddOpen) archHiddenOpen = false;
-    renderHiddenBox(); renderAddForm();
-    var host = document.getElementById('archAddHost');
-    if(archAddOpen && host){ try{ host.scrollIntoView({ behavior:'smooth', block:'center' }); }catch(e){} var f = document.getElementById('archAfTitle'); if(f){ try{ f.focus({ preventScroll:true }); }catch(e2){} } }
-  }
-  function toggleArchHidden(){
-    archHiddenOpen = !archHiddenOpen; if(archHiddenOpen) archAddOpen = false;
-    renderAddForm(); renderHiddenBox();
-    var host = document.getElementById('archHiddenHost');
-    if(archHiddenOpen && host){ try{ host.scrollIntoView({ behavior:'smooth', block:'center' }); }catch(e){} }
-  }
-  function archOpenHiddenBox(){ archHiddenOpen = true; renderHiddenBox(); }
-  detEl.addEventListener('click', function(e){
-    var t = e.target; if(!t || !t.closest) return;
-    if(t.closest('[data-arch-add]')){ toggleArchAdd(); return; }
-    if(t.closest('[data-arch-hidden]')){ toggleArchHidden(); return; }
-  });
-  var archAddBtn = document.getElementById('archAddBtn');
-  if(archAddBtn) archAddBtn.addEventListener('click', toggleArchAdd);
-  var archHiddenBtn = document.getElementById('archHiddenBtn');
-  if(archHiddenBtn) archHiddenBtn.addEventListener('click', toggleArchHidden);
-  var archHiddenHost = document.getElementById('archHiddenHost');
-  if(archHiddenHost) archHiddenHost.addEventListener('click', function(e){
-    var b = e.target.closest && e.target.closest('[data-arch-unhide]'); if(!b) return;
-    var aid = b.getAttribute('data-arch-unhide');
-    if(!XD || !XD.unhide(aid)){ archToast('되살리지 못했습니다'); return; }
-    renderList(); paintStats(); renderHiddenBox();
-    try{ document.dispatchEvent(new CustomEvent('chogok:archchange')); }catch(e){}
-    archToast('문서를 되살렸습니다');
-  });
-  var archBackBtn = document.getElementById('archBackBtn');
-  if(archBackBtn) archBackBtn.addEventListener('click', function(){
-    var sec = document.getElementById('sec-docs');
-    if(sec && sec.classList.contains('doc-focus')){
-      sec.classList.remove('doc-focus');
-      try{ sec.scrollIntoView({ behavior:'smooth', block:'start' }); }catch(e){}
-      archToast('서류 목록으로 돌아왔습니다');
-    } else if(window.V26 && window.V26.home){
-      try{ window.V26.home(); }catch(e){}
-      try{ window.scrollTo(0, 0); }catch(e2){}
-      archToast('교사용 메뉴로 돌아왔습니다');
-    }
-  });
-
-  var obsState={sel:0,q:''};
-  function obsAllText(c){
-    var s=c.name+' '+(c.cls||'')+' '+(c.teacher||'');
-    ['1','2'].forEach(function(k){ (c.obs[k]||[]).forEach(function(e){ s+=' '+e.text; }); });
-    ['1','2'].forEach(function(k){ var d=c.dev[k]; if(d){ (d.rows||[]).forEach(function(r){ s+=' '+r.text; }); s+=' '+(d['종합']||'')+' '+(d['지원']||''); } });
-    return s;
-  }
-  function obsDevCount(c){ var n=0; ['1','2'].forEach(function(k){ var d=c.dev[k]; if(d) n+=(d.rows||[]).length; }); return n; }
-  function ymLabel(e){
-    if(e.date && e.date.length>=7){ var y=e.date.slice(0,4), m=parseInt(e.date.slice(5,7),10); return y+'년 '+m+'월'; }
-    var m=e.month||0; return (m===1||m===2? '다음해 ':'') + m + '월';
-  }
-  function obsBodyHTML(c){
-    var nObs=(c.obs['1']||[]).length+(c.obs['2']||[]).length, nDev=obsDevCount(c);
-    var h='<div class="obs-head"><div class="obs-name">'+esc(c.name)+'</div>'
-      +'<div class="obs-meta">생년월일 '+esc(c.birth||'-')+' · 2025학년 '+esc(c.cls||'-')+' · 담당 '+esc(c.teacher||'-')+'</div>'
-      +'<div class="obs-cnt">관찰일지 <b>'+nObs+'</b>건 · 발달평가 <b>'+nDev+'</b>건</div></div>';
-    ['2','1'].forEach(function(k){
-      var arr=c.obs[k]||[]; if(!arr.length) return;
-      h+='<div class="obs-sem">'+(k==='2'?'2학기 · 9월~다음해 2월':'1학기 · 3~8월')+'</div>';
-      arr.forEach(function(e){
-        h+='<div class="obs-card"><div class="obs-card-h"><b>'+esc(ymLabel(e))+' 관찰일지</b><span>'+esc(e.date||'')
-          +(e.areas&&e.areas.length? ' · '+esc(e.areas.join(' · ')) : '')+'</span></div><p>'+esc(e.text).replace(/\n/g,'<br>')+'</p></div>';
-      });
-    });
-    ['2','1'].forEach(function(k){
-      var d=c.dev[k]; if(!d) return;
-      var rows=(d.rows||[]); if(!rows.length && !(d['종합']||'').trim() && !(d['지원']||'').trim()) return;
-      h+='<div class="obs-sem">'+(k==='2'?'학기별 발달평가 · 2학기':'학기별 발달평가 · 1학기')+'</div>';
-      rows.forEach(function(r){
-        h+='<div class="obs-card dev"><div class="obs-card-h"><b>'+(r.month? r.month+'월':'')+' 관찰 및 평가</b><span>'+esc(r.area||'')+'</span></div><p>'+esc(r.text).replace(/\n/g,'<br>')+'</p></div>';
-      });
-      var js=(d['종합']||'').trim(), jw=(d['지원']||'').trim();
-      if(js) h+='<div class="obs-card dev"><div class="obs-card-h"><b>'+(jw? '아동발달종합평가' : '아동발달종합평가 · 지원계획')+'</b></div><p>'+esc(js).replace(/\n/g,'<br>')+'</p></div>';
-      if(jw) h+='<div class="obs-card dev"><div class="obs-card-h"><b>지원계획</b></div><p>'+esc(jw).replace(/\n/g,'<br>')+'</p></div>';
-    });
-    if(!nObs && !nDev) h+='<div class="arch-empty">이 원아는 2025학년 관찰일지·발달평가 본문이 아직 이관되지 않았습니다.</div>';
-    return h;
-  }
-  function mountObs(){
-    var root=document.getElementById('obsApp'); if(!root) return;
-    var kids=D.obskids||[];
-    if(!kids.length) return;
-    var nObs=0,nDev=0; kids.forEach(function(c){ nObs+=(c.obs['1']||[]).length+(c.obs['2']||[]).length; nDev+=obsDevCount(c); });
-    root.innerHTML='<div class="obs-stats">'
-      +'<div class="obs-stat"><b>'+kids.length+'</b><span>원아</span></div>'
-      +'<div class="obs-stat"><b>'+nObs+'</b><span>관찰일지</span></div>'
-      +'<div class="obs-stat"><b>'+nDev+'</b><span>발달평가 항목</span></div>'
-      +'<div class="obs-stat"><b>'+(D.cobskids&&D.cobskids.total? D.cobskids.total:'34')+'</b><span>2025학년 반별 명단</span></div>'
-      +'</div>'
-      +'<div class="obs-tools"><label class="obs-q">🔎<input id="obsQ" type="search" placeholder="원아 이름·관찰내용 검색"></label>'
-      +'<span class="obs-hint">원아를 고르면 2025학년 1·2학기 관찰일지와 발달평가 본문이 한 번에 열립니다.</span></div>'
-      +'<div class="obs-layout"><div class="obs-list" id="obsList"></div><div class="obs-body" id="obsBody"></div></div>';
-    var listEl=document.getElementById('obsList'), bodyEl=document.getElementById('obsBody'), qEl=document.getElementById('obsQ');
-    function renderList(){
-      var q=obsState.q.toLowerCase(); var h='';
-      kids.forEach(function(c,i){
-        var ok=!q || obsAllText(c).toLowerCase().indexOf(q)>=0;
-        if(!ok) return;
-        var n=(c.obs['1']||[]).length+(c.obs['2']||[]).length, dv=obsDevCount(c);
-        h+='<button type="button" class="obs-item" data-i="'+i+'" aria-current="'+(i===obsState.sel?'true':'false')+'">'
-          +'<span class="nm">'+esc(c.name)+'</span><span class="ct">'+esc(c.cls||'')+' · 관찰 '+n+(dv? ' · 평가 '+dv:'')+'</span></button>';
-      });
-      listEl.innerHTML=h||'<div class="arch-empty">검색 결과가 없습니다.</div>';
-    }
-    function renderBody(){ bodyEl.innerHTML=obsBodyHTML(kids[obsState.sel]); }
-    listEl.addEventListener('click',function(e){
-      var b=e.target.closest('[data-i]'); if(!b) return;
-      obsState.sel=parseInt(b.dataset.i,10); renderList(); renderBody();
-      if(window.matchMedia('(max-width:900px)').matches) bodyEl.scrollIntoView({behavior:'smooth',block:'start'});
-    });
-    var t=null;
-    qEl.addEventListener('input',function(){ clearTimeout(t); t=setTimeout(function(){ obsState.q=qEl.value.trim(); renderList(); },120); });
-    window.OBS_PRINT=function(){
-      var c=kids[obsState.sel]; if(!c) return;
-      var area=document.getElementById('archPrintArea');
-      if(!area){ area=document.createElement('div'); area.id='archPrintArea'; document.body.appendChild(area); }
-      area.innerHTML='<h2 style="font-size:16px;margin:0 0 4px">2025학년 관찰일지 · 발달평가 — '+esc(c.name)+'</h2>'
-        +'<div style="font-size:11px;color:#666;margin-bottom:10px">초곡샬레어린이집 · 생년월일 '+esc(c.birth||'-')+' · '+esc(c.cls||'-')+' · 담당 '+esc(c.teacher||'-')+'</div>'
-        +obsBodyHTML(c);
-      document.body.classList.add('printing-arch');
-      setTimeout(function(){ try{ window.print(); }catch(e){} document.body.classList.remove('printing-arch'); },60);
-    };
-    renderList(); renderBody();
-  }
-
-  function printDoc(m){
-    var d = m.doc? D.docs[m.doc] : null;
-    var title = d? d.title : m.name;
-    var meta = d? (d.meta||'') : (m._catName+' · '+m.code);
-    var body = d? d.body : '<p>'+esc(m.note||'')+'</p>';
-    var area=document.getElementById('archPrintArea');
-    if(!area){ area=document.createElement('div'); area.id='archPrintArea'; document.body.appendChild(area); }
-    area.innerHTML = '<h2 style="font-size:16px;margin:0 0 4px">'+esc(title)+'</h2><div style="font-size:11px;color:#666;margin-bottom:10px">'+esc(meta)+' · 초곡샬레어린이집</div>'+body;
-    document.body.classList.add('printing-arch');
-    setTimeout(function(){ try{ window.print(); }catch(e){} document.body.classList.remove('printing-arch'); }, 60);
-  }
-
-  catsEl.addEventListener('click', function(e){
-    var b=e.target.closest('[data-cat]'); if(!b) return;
-    state.cat=b.dataset.cat; state.sel=null;
-    [].forEach.call(catsEl.querySelectorAll('.arch-cat'), function(x){ x.setAttribute('aria-selected', x===b?'true':'false'); });
-    renderList(); renderDetail();
-  });
-  listEl.addEventListener('click', function(e){
-    var b=e.target.closest('[data-idx]'); if(!b) return;
-    state.sel=parseInt(b.dataset.idx,10);
-    [].forEach.call(listEl.querySelectorAll('.arch-menu'), function(x){ x.setAttribute('aria-current', x===b?'true':'false'); });
-    renderDetail();
-    if(window.matchMedia('(max-width:900px)').matches){ detEl.scrollIntoView({behavior:'smooth', block:'start'}); }
-  });
-  var t=null;
-  searchEl.addEventListener('input', function(){
-    clearTimeout(t);
-    t=setTimeout(function(){ state.q=searchEl.value.trim(); renderList(); }, 120);
-  });
-
-  // 교사용 포털 상단 바로가기
-  var ph=document.querySelector('#view-teacher .portal-head');
-  if(ph && ph.firstElementChild && !ph.querySelector('[data-archjump]')){
-    var q=document.createElement('button');
-    q.type='button'; q.className='btn ghost'; q.setAttribute('data-archjump','1');
-    q.style.marginTop='8px'; q.style.marginLeft='0'; q.textContent='🗄 전체 서류 이관함 바로가기';
-    q.addEventListener('click', function(){ document.getElementById('sec-archive').scrollIntoView({behavior:'smooth',block:'start'}); });
-    ph.firstElementChild.appendChild(q);
-  }
-  window.ARCH_API = {data:D, state:state, obsState:obsState, all:ALL, obsBody:obsBodyHTML, obsDevCount:obsDevCount, openHiddenBox:archOpenHiddenBox}; /*docs-patch*/
-  renderList(); renderDetail();
-  window.ARCHIVE_READY=true;
-})();
-</script>
-<script id="vault-app">
-/* 📁 25년 이전 한그루 보관함 — 한그루·키즈노트에서 옮긴 2025년까지 문서 전용 화면
-   · 연도(2025 / 2024 / 2023 / 2026.1~2 / 연도 미상) × 분류(운영·회의록 / 관찰일지·발달평가 / 아동 / 교직원 / 안전·위생 / 학부모)
-   · 검색 · 상세 열람 · A4 공문서 인쇄(담당·원장 결재란) */
-(function(){
-  'use strict';
-  var root = document.getElementById('view-vault');
-  if(!root) return;
-
-  function el(id){ return document.getElementById(id); }
-  function $$(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
-  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-  function br(s){ return esc(s).replace(/\n/g,'<br>'); }
-  function txt(h){
-    return String(h||'').replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|div|tr|li|h[1-6])>/gi,'\n')
-      .replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>')
-      .replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&').replace(/\n{3,}/g,'\n\n').trim();
-  }
-  function toast(msg){
-    var t = el('toast'); if(!t) return;
-    t.textContent = msg; t.classList.add('show');
-    setTimeout(function(){ t.classList.remove('show'); }, 2400);
-  }
-
-  var A = null, O = null;
-  try{ A = JSON.parse(el('ARCHIVE_DATA').textContent); }catch(e){ A = null; }
-  try{ O = JSON.parse(el('OPS_DATA').textContent); }catch(e){ O = null; }
-  if(!A || !O) return;
-  function DOCS(){ return window.DOCS_A4 || null; }
-
-  /* ------------------------------------------------ 연도 · 분류 */
-  var YEARS = [
-    {id:'all',    t:'전체',            h:'연도 전체'},
-    {id:'2025',   t:'2025년',          h:'2025학년 포함'},
-    {id:'2024',   t:'2024년',          h:''},
-    {id:'2023',   t:'2023년',          h:''},
-    {id:'2026',   t:'2026년 1~2월',    h:'2025학년 마무리'},
-    {id:'common', t:'연도 미상',       h:'작성일 없는 현황'}
-  ];
-  var CATS = [
-    {id:'all',    t:'전체',              i:'🗂'},
-    {id:'ops',    t:'운영·회의록',       i:'🏛'},
-    {id:'obs',    t:'관찰일지·발달평가', i:'🧒'},
-    {id:'child',  t:'아동 서류',         i:'📁'},
-    {id:'staff',  t:'교직원 서류',       i:'🧑‍🏫'},
-    {id:'safety', t:'안전·위생',         i:'🛡'},
-    {id:'parent', t:'학부모 서류',       i:'👨‍👩‍👧'}
-  ];
-  function yLabel(y){ var f=YEARS.filter(function(x){ return x.id===y; })[0]; return f ? f.t : y; }
-  function yIdx(y){ var f=YEARS.filter(function(x){ return x.id===y; })[0]; return f ? YEARS.indexOf(f) : 98; }
-  function cInfo(c){ var f=CATS.filter(function(x){ return x.id===c; })[0]; return f || {id:c, t:c, i:'📄'}; }
-  function cIdx(c){ return CATS.map(function(x){ return x.id; }).indexOf(c); }
-  function yearOf(ds){ var y=String(ds||'').slice(0,4); return (/^(19|20)\d{2}$/.test(y)) ? y : 'common'; }
-
-  /* ------------------------------------------------ 문서 목록 만들기 */
-  var ITEMS = [], BYID = {};
-  function add(o){
-    o.id = 'v' + ITEMS.length;
-    o.sortVal = o.sortVal || o.date || '';
-    ITEMS.push(o); BYID[o.id] = o;
-  }
-  function dlabel(ds){
-    var p = String(ds||'').split('-');
-    if(p.length < 3) return ds || '';
-    return p[0] + '.' + ('0'+p[1]).slice(-2) + '.' + ('0'+p[2]).slice(-2);
-  }
-
-  /* --- 1) 운영일지 (한그루) --- */
-  (O.oplog || []).forEach(function(r){
-    add({cat:'ops', year:yearOf(r.date), date:r.date || '',
-      title:'운영일지 · ' + dlabel(r.date), sub:(r.special || '').split('\n')[0].slice(0, 46),
-      meta:'한그루 ERP · 운영관리 > 운영일지(A-1) · ' + r.date + (r.dow ? ' (' + r.dow + ')' : '') + ' · 작성 ' + (r.writer || '-') + ' · 결재 ' + (r.director || '-'),
-      count:1, kind:'oplog', rec:r,
-      body:function(){ return oplogBody(r); },
-      a4:function(){ var d = DOCS(); return (d && d.oplogM) ? d.oplogM(r) : null; }});
-  });
-
-  /* --- 2) 교직원 회의록 (한그루 2024~2026.2) --- */
-  (O.staff || []).forEach(function(m){
-    add({cat:'ops', year:yearOf(m.date), date:m.date || '',
-      title:'교직원 회의록 · ' + dlabel(m.date), sub:m.name || '',
-      meta:'한그루 ERP · 운영관리 > 교직원 회의록(A-5) · ' + m.date + (m.time ? ' ' + m.time : '') + ' · 장소 ' + (m.place || '-') + ' · 담당 ' + (m.writer || '-') + ' · 참석 ' + ((m.who || []).length) + '명',
-      count:1, kind:'staff', rec:m,
-      body:function(){ return staffBody(m); },
-      a4:function(){ var d = DOCS(); return (d && d.staffM) ? d.staffM(m) : null; }});
-  });
-
-  /* --- 3) 운영위원회 회의록 (한그루) --- */
-  ((O.committee && O.committee.meetings) || []).forEach(function(m){
-    add({cat:'ops', year:yearOf(m.date), date:m.date || '',
-      title:'운영위원회 회의록 · ' + dlabel(m.date), sub:m.title || '',
-      meta:'한그루 ERP · 운영관리 > 운영위원회 > 회의록(A-3) · ' + m.date + (m.time ? ' ' + m.time : '') + ' · 위원장 ' + (m.chair || '-') + ' · 원장 ' + (m.director || '-') + ' · 참석 ' + (m.attend || '-') + '/' + (m.total || '-'),
-      count:1, kind:'comm', rec:m,
-      body:function(){ return commBody(m); },
-      a4:function(){ var d = DOCS(); return (d && d.commM) ? d.commM(m) : null; }});
-  });
-
-  /* --- 4) 운영규정 2025년 7월 판본 --- */
-  if(O.rules && O.rules.text){
-    add({cat:'ops', year:'2025', date:'2025-07-31', sortVal:'2025-07',
-      title:'운영규정 · 2025년 07월 판본', sub:'2026년 11월 판본과 같은 본문',
-      meta:'한그루 ERP · 운영관리 > 운영규정(A-2) · 2025년 07월 판본(2026년 11월 판본과 같은 본문으로 등재)',
-      count:1, kind:'text', text:O.rules.text,
-      body:function(){ return '<div class="vd-text">' + br(O.rules.text) + '</div>'; },
-      a4:function(){ return {title:'운영규정', sub:'2025년 07월 판본 · 초곡샬레어린이집', a1:'', a2:'예시 원장', body:'<div class="a4-text">' + br(O.rules.text) + '</div>'}; }});
-  }
-
-  /* --- 5) CCTV 내부관리계획 (2025-03) --- */
-  if(O.cctv && O.cctv.plan){
-    var cp = O.cctv.plan;
-    add({cat:'safety', year:yearOf(cp.date), date:'2025-03', sortVal:'2025-03-31',
-      title:'CCTV 내부관리계획', sub:cp.writer || '',
-      meta:'한그루 ERP · 운영관리 > CCTV 관리(A-8) · ' + (cp.date || '') + ' · 작성 ' + (cp.writer || '-'),
-      count:1, kind:'text', text:cp.text,
-      body:function(){ return '<div class="vd-text">' + br(cp.text) + '</div>'; },
-      a4:function(){ var d = DOCS(); return (d && d.textM) ? d.textM('CCTV 내부관리계획', (cp.date || '') + ' · ' + (cp.writer || ''), cp.text, cp.writer) : null; }});
-  }
-
-  /* --- 6) 관찰일지 · 발달평가 (샘플) --- */
-  (A.obskids || []).forEach(function(c, i){
-    var nObs = ((c.obs['1'] || []).length + (c.obs['2'] || []).length), nDev = devCount(c);
-    add({cat:'obs', year:'2025', date:'2025-03~2026-02', sortVal:'2025-12-31',
-      title:'관찰일지·발달평가 · ' + c.name,
-      sub:(c.cls || '-') + ' · 관찰 ' + nObs + '건' + (nDev ? ' · 발달평가 ' + nDev + '항목' : ''),
-      meta:'한그루 ERP · 아동관리 > 관찰일지&발달평가(D-5) · 2025학년(2025.3~2026.2) · ' + (c.cls || '-') + ' · 담당 ' + (c.teacher || '-') + ' · 생년월일 ' + (c.birth || '-'),
-      count:nObs, kind:'obs', kid:i, kidData:c,
-      body:function(){ return obsBody(c); },
-      a4:function(){ var d = DOCS(); return (d && d.obsM) ? d.obsM(i) : null; }});
-  });
-
-  /* --- 7) 아동서류 보관 현황 / 신입원아 적응일지 --- */
-  if(A.docs.childdocs){
-    add({cat:'child', year:'common', date:'',
-      title:'아동서류 보관 현황', sub:'원아 5명 서류 보관 표시 · 나머지 11명 미등록',
-      meta:'한그루 ERP · 아동관리 > 아동서류(D-10) · 한그루 화면 기준 현황 · 원본 파일은 한그루에 첨부',
-      count:5, kind:'raw', raw:A.docs.childdocs.body,
-      body:function(){ return A.docs.childdocs.body; },
-      a4:function(){ var d = DOCS(); return (d && d.archM) ? d.archM('childdocs', '아동서류 보관 현황') : null; }});
-  }
-  if(A.docs.adapt){
-    add({cat:'child', year:'2026', date:'2026-02-02',
-      title:'신입원아 적응일지 · 예시 원아 1', sub:'잎새1 · 샘플 기록',
-      meta:'한그루 ERP · 아동관리 > 신입원아적응일지(D-14) · 2026년 1건',
-      count:1, kind:'raw', raw:A.docs.adapt.body,
-      body:function(){ return A.docs.adapt.body; },
-      a4:function(){ var d = DOCS(); return (d && d.archM) ? d.archM('adapt', '신입원아 적응일지') : null; }});
-  }
-
-  /* --- 8) 목록형 서류(동의서·서약서) : 연도별로 묶는다 --- */
-  function rowsOf(key){
-    var d = A.docs[key]; if(!d) return [];
-    var out = [], re = /<tr>\s*<td>([\s\S]*?)<\/td>\s*<td>([\s\S]*?)<\/td>\s*<\/tr>/g, m;
-    while((m = re.exec(d.body))) out.push({date:txt(m[1]).trim(), name:txt(m[2]).trim()});
-    return out;
-  }
-  function rowsBody(list, title){
-    var h = '<table class="vd-t"><thead><tr><th style="width:32%">작성일</th><th>문서명</th></tr></thead><tbody>';
-    list.slice().reverse().forEach(function(r){ h += '<tr><td class="c">' + esc(r.date) + '</td><td>' + esc(r.name) + '</td></tr>'; });
-    return h + '</tbody></table><div class="vd-note">' + esc(title) + ' · ' + list.length + '건. 서명·개인정보(가정별 응답)는 이 화면에 옮기지 않았고, 문서명과 작성일만 남겼습니다. 원본은 한그루에 있습니다.</div>';
-  }
-  function rowsA4(list){
-    var h = '<table class="a4-tbl"><colgroup><col style="width:26%"><col></colgroup><thead><tr><th>작성일</th><th>문서명</th></tr></thead><tbody>';
-    list.forEach(function(r){ h += '<tr><td class="c" style="text-align:center">' + esc(r.date) + '</td><td>' + esc(r.name) + '</td></tr>'; });
-    return h + '</tbody></table>';
-  }
-  function addRowsDoc(key, cat, title, meta){
-    var rows = rowsOf(key); if(!rows.length) return;
-    var by = {};
-    rows.forEach(function(r){ var y = yearOf(r.date); (by[y] = by[y] || []).push(r); });
-    Object.keys(by).forEach(function(y){
-      var list = by[y].slice().sort(function(a, b){ return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
-      var lo = list[0].date, hi = list[list.length-1].date;
-      var span = (lo === hi) ? lo : (lo + ' ~ ' + hi);
-      add({cat:cat, year:y, date:hi, sortVal:hi,
-        title:title + ' · ' + list.length + '건', sub:span,
-        meta:meta + ' · ' + list.length + '건 (' + span + ')',
-        count:list.length, kind:'rows', rows:list,
-        body:function(){ return rowsBody(list, title); },
-        a4:function(){ return {title:title + ' (' + yLabel(y) + ')', sub:'초곡샬레어린이집 · ' + list.length + '건 · ' + span, a1:'', a2:'예시 원장', body:rowsA4(list)}; }});
-    });
-  }
-  addRowsDoc('staffdocs', 'staff', '교직원 동의서·서약서', '한그루 ERP · 교직원관리 > 교직원 동의서&신청서(B-14)');
-  addRowsDoc('parentdocs', 'parent', '학부모 동의서·신청서', '한그루 ERP · 학부모관리 > 학부모 동의서&신청서(E-6)');
-
-  /* --- 9) 내가 추가한 문서(chogok.v28.archive.added.v1) · 삭제(숨김)한 문서(chogok.v28.archive.hidden.v1) ---
-     2026-12-18 — 보관함 문서를 추가·삭제할 수 있다. 추가·삭제는 Store에 저장되고 v28 구글 실시간 연동으로 기기 간 동기화된다. */
-  var XD = window.XDOC || null;
-  var RAW_ITEMS = ITEMS.slice();
-  function isHid(it){
-    if(!it) return false;
-    if(XD && it.kind === 'custom' && it.customId){
-      var added = XD.added(), found = false;
-      for(var ai = 0; ai < added.length; ai++){ if(added[ai].id === it.customId){ found = true; break; } }
-      if(!found) return true;
-    }
-    return !!(XD && XD.isHidden('vault:' + it.id));
-  }
-  function catOk(c){ return CATS.some(function(x){ return x.id === c && x.id !== 'all'; }); }
-  (XD ? XD.byScope('vault') : []).forEach(function(x){
-    var c = catOk(x.cat) ? x.cat : 'ops';
-    var y = x.year || 'common';
-    if(!YEARS.some(function(v){ return v.id === y; })) y = 'common';
-    add({ cat: c, year: y, date: x.date || '',
-      sortVal: x.date || (y === 'common' ? '9999' : (y + '-12-31')),
-      title: x.title, sub: x.sub || '내가 추가한 문서',
-      meta: x.meta || ('직접 추가한 문서 · ' + cInfo(c).t + (x.date ? ' · ' + x.date : '') + (x.createdAt ? ' · ' + x.createdAt.slice(0, 10) + ' 추가' : '')),
-      count: 1, kind: 'custom', customId: x.id, text: x.body || '',
-      body: (function(bx){ return function(){ return '<div class="vd-text">' + br(bx.body || '') + '</div>'; }; })(x),
-      a4: (function(bx){ return function(){ return { title: bx.title, sub: (bx.meta || ('초곡샬레어린이집 · ' + cInfo(c).t + (bx.date ? ' · ' + bx.date : ''))), a1:'', a2:'예시 원장', body:'<div class="a4-text">' + br(bx.body || '') + '</div>' }; }; })(x)
-    });
-  });
-
-  function devCount(c){
-    if(window.ARCH_API && window.ARCH_API.obsDevCount) return window.ARCH_API.obsDevCount(c);
-    var n = 0; ['1','2'].forEach(function(k){ var d = (c.dev || {})[k]; if(d) n += (d.rows || []).length; });
-    return n;
-  }
-  function obsBody(c){
-    if(window.ARCH_API && window.ARCH_API.obsBody) return window.ARCH_API.obsBody(c);
-    return '<div class="arch-empty">관찰일지 본문을 불러오지 못했습니다.</div>';
-  }
-
-  /* ------------------------------------------------ 본문 렌더러 */
-  function kv(rows){
-    var h = '<table class="vd-t vd-kv"><tbody>';
-    rows.forEach(function(r){ h += '<tr><th>' + esc(r[0]) + '</th><td>' + (r[2] ? r[1] : esc(r[1] || '-')) + '</td></tr>'; });
-    return h + '</tbody></table>';
-  }
-  function block(label, text){
-    if(!String(text || '').trim()) return '';
-    return '<div class="vd-block"><b>' + esc(label) + '</b><p>' + br(String(text).trim()) + '</p></div>';
-  }
-  function cnum(v){ return (v === '' || v == null) ? '-' : v; }
-
-  function oplogBody(r){
-    var cls = r.class_now ? Object.keys(r.class_now) : [];
-    var ca = r.class_attend || {};
-    var h = '<div class="vd-sec">영유아 출결</div><table class="vd-t"><thead><tr><th>구분</th><th>계</th>'
-      + cls.map(function(k){ return '<th>' + esc(k) + '</th>'; }).join('') + '</tr></thead><tbody>'
-      + '<tr><th>현원</th><td class="c">' + cnum(r.now) + '</td>' + cls.map(function(k){ return '<td class="c">' + cnum(r.class_now[k]) + '</td>'; }).join('') + '</tr>'
-      + '<tr><th>출석</th><td class="c">' + cnum(r.attend) + '</td>' + cls.map(function(k){ return '<td class="c">' + esc(ca[k] != null ? ca[k] : '-') + '</td>'; }).join('') + '</tr>'
-      + '<tr><th>결석</th><td class="c">' + cnum(r.absent) + '</td>' + cls.map(function(){ return '<td class="c">-</td>'; }).join('') + '</tr>'
-      + '</tbody></table>';
-    if(r.attend_note) h += '<div class="vd-block"><b>출결 비고</b><p>' + br(r.attend_note) + '</p></div>';
-    var meals = String(r.meal_text || '').split(' / ');
-    var m = r.meal || {};
-    h += '<div class="vd-sec">급식 및 간식</div>' + kv([
-      ['오전간식', (m.morning != null ? m.morning + '명' : '-') + (meals[0] ? ' · ' + meals[0] : '')],
-      ['점심', (m.lunch != null ? m.lunch + '명' : '-') + ' · 교직원 ' + cnum(m.staff) + '명' + (meals[1] ? ' · ' + meals[1] : '')],
-      ['오후간식', (m.afternoon != null ? m.afternoon + '명' : '-') + (meals[2] ? ' · ' + meals[2] : '')],
-      ['저녁', (m.dinner != null && m.dinner !== '' ? m.dinner + '명' : '-') + (meals[3] ? ' · ' + meals[3] : '')]
-    ]);
-    h += '<div class="vd-sec">보육교직원 · 당직</div>' + kv([
-      ['당직', r.duty || '-'], ['날씨', r.weather || '-'], ['미세먼지', r.dust || '-']
-    ]);
-    h += block('특이사항', r.special || '');
-    h += '<div class="vd-sec">결재</div>' + kv([['담당', r.writer || '-'], ['원장', r.director || '-']]);
-    return h;
-  }
-
-  function staffBody(m){
-    var h = kv([
-      ['회의명', m.name || '교직원 회의록'],
-      ['일시', (m.date || '') + (m.time ? ' ' + m.time : '')],
-      ['장소', m.place || '-'],
-      ['담당', m.writer || '-'],
-      ['참석자', ((m.who || []).join(', ') || '-') + (m.count ? ' (' + m.count + ')' : '')]
-    ]);
-    h += block('보고 및 전달사항', m.report || '');
-    h += block('논의사항', m.talk || '');
-    h += block('결정내용 및 기타', m.fix || '');
-    return h;
-  }
-
-  function commBody(m){
-    var h = kv([
-      ['회의명', m.title || '운영위원회 회의록'],
-      ['일시', (m.date || '') + (m.time ? ' ' + m.time : '')],
-      ['장소', m.place || '-'],
-      ['위원장 / 원장', (m.chair || '-') + ' / ' + (m.director || '-')],
-      ['총원 / 참석 / 불참', (m.total || '-') + ' / ' + (m.attend || '-') + ' / ' + (m.absent || '-')]
-    ]);
-    if(m.members && m.members.length){
-      h += '<div class="vd-sec">위원 명단</div><table class="vd-t"><thead><tr><th>직위</th><th>성명</th><th>참석</th></tr></thead><tbody>'
-        + m.members.map(function(x){ return '<tr><td>' + esc(x[0]) + '</td><td>' + esc(x[1]) + '</td><td class="c">' + esc(x[2] || '') + '</td></tr>'; }).join('')
-        + '</tbody></table>';
-    }
-    h += block('안건', (m.agenda || []).join('\n'));
-    h += block('의결사항', (m.decision || []).join('\n'));
-    h += block('기타', m.note || '');
-    return h;
-  }
-
-  /* ------------------------------------------------ 상태 · 렌더 */
-  var S = {year:'all', cat:'all', q:'', sel:null, addOpen:false, hiddenOpen:false};
-  function matchQ(it, q){
-    if(!q) return true;
-    if(it._hay == null){
-      var t = it.title + ' ' + (it.sub || '') + ' ' + (it.meta || '') + ' ' + (it.date || '') + ' ' + yLabel(it.year) + ' ' + cInfo(it.cat).t;
-      if(it.rows) t += ' ' + it.rows.map(function(r){ return r.date + ' ' + r.name; }).join(' ');
-      else if(it.body){ try{ t += ' ' + txt(it.body()); }catch(e){} }
-      it._hay = t.toLowerCase();
-    }
-    return it._hay.indexOf(q) >= 0;
-  }
-  function filtered(){
-    var q = S.q.trim().toLowerCase();
-    if(q){ /* 검색은 연도·분류와 상관없이 보관함 전체에서 찾는다 */ return ITEMS.filter(function(it){ return !isHid(it) && matchQ(it, q); }); }
-    return ITEMS.filter(function(it){
-      if(isHid(it)) return false;
-      if(S.year !== 'all' && it.year !== S.year) return false;
-      if(S.cat !== 'all' && it.cat !== S.cat) return false;
-      return true;
-    });
-  }
-  function countYear(y){
-    return ITEMS.filter(function(it){
-      if(isHid(it)) return false;
-      if(y !== 'all' && it.year !== y) return false;
-      if(S.cat !== 'all' && it.cat !== S.cat) return false;
-      return true;
-    }).length;
-  }
-  function countCat(c){
-    return ITEMS.filter(function(it){
-      if(isHid(it)) return false;
-      if(c !== 'all' && it.cat !== c) return false;
-      if(S.year !== 'all' && it.year !== S.year) return false;
-      return true;
-    }).length;
-  }
-
-  function renderYears(){
-    var wrap = el('vaultYears'); if(!wrap) return;
-    wrap.innerHTML = YEARS.map(function(y){
-      var n = countYear(y.id);
-      return '<button class="vy" type="button" role="tab" data-year="' + y.id + '" aria-selected="' + (S.year === y.id ? 'true' : 'false') + '">'
-        + '<span>' + esc(y.t) + (y.h ? '<small>' + esc(y.h) + '</small>' : '') + '</span>'
-        + '<span class="n">' + n + '</span></button>';
-    }).join('');
-  }
-  function renderCats(){
-    var wrap = el('vaultCats'); if(!wrap) return;
-    wrap.innerHTML = CATS.map(function(c){
-      var n = countCat(c.id);
-      return '<button class="vc' + (n ? '' : ' empty') + '" type="button" role="tab" data-cat="' + c.id + '" aria-selected="' + (S.cat === c.id ? 'true' : 'false') + '">'
-        + (c.id === 'all' ? '🗂 전체' : esc(c.i + ' ' + c.t)) + '<span>' + n + '</span></button>';
-    }).join('');
-  }
-
-  function itemHTML(it){
-    /* 묶음 머리글과 겹치지 않게, 두 축을 모두 '전체'로 볼 때만 분류 꼬리표를 붙인다 */
-    var showCat = (S.year === 'all' && S.cat === 'all') || !!S.q;
-    var tag = showCat
-      ? '<span class="tag">' + esc(cInfo(it.cat).i + ' ' + cInfo(it.cat).t) + '</span>'
-      : '';
-    var nt = [];
-    var hasRange = !!(it.sub && it.sub.indexOf('~') >= 0);
-    if(it.date && !hasRange) nt.push(it.date.indexOf('~') >= 0 ? it.date : dlabel(it.date));
-    if(it.sub) nt.push(it.sub);
-    return '<button class="vault-item' + (it.kind === 'custom' ? ' custom' : '') + '" type="button" data-id="' + it.id + '" aria-current="' + (S.sel === it.id ? 'true' : 'false') + '">'
-      + '<span class="t"><span class="nm">' + esc(it.title) + (it.kind === 'custom' ? '<span class="vd-badge-new">추가</span>' : '') + '</span><span class="nt">' + esc(nt.join(' · ')) + '</span></span>' + tag + '</button>';
-  }
-
-  function renderList(){
-    var wrap = el('vaultList'); if(!wrap) return;
-    var list = filtered();
-    var h = '';
-    if(!list.length){
-      h = '<div class="vault-empty">이 조건에 해당하는 문서가 없습니다.<br>연도·분류를 ‘전체’로 두거나 다른 검색어로 찾아보세요.</div>';
-    } else if(S.year === 'all' || S.q){
-      YEARS.forEach(function(y){
-        if(y.id === 'all') return;
-        var sub = list.filter(function(it){ return it.year === y.id; });
-        if(!sub.length) return;
-        h += '<div class="vg-head first">📅 ' + esc(y.t) + (y.h ? ' <small>' + esc(y.h) + '</small>' : '') + ' <span>' + sub.length + '개</span></div>';
-        h += sub.map(itemHTML).join('');
-      });
-    } else {
-      CATS.forEach(function(c){
-        if(c.id === 'all') return;
-        var sub = list.filter(function(it){ return it.cat === c.id; });
-        if(!sub.length) return;
-        h += '<div class="vg-head first">' + c.i + ' ' + esc(c.t) + ' <span>' + sub.length + '개</span></div>';
-        h += sub.map(itemHTML).join('');
-      });
-    }
-    wrap.innerHTML = h;
-
-    var hint = el('vaultHint');
-    if(hint){
-      if(S.q){
-        hint.textContent = '‘' + S.q + '’ 검색 · 보관함 전체에서 ' + list.length + '개';
-      } else {
-        hint.textContent = list.length + '개 목록 · ' + (S.year === 'all' ? '연도 전체' : yLabel(S.year)) + ' · ' + (S.cat === 'all' ? '분류 전체' : cInfo(S.cat).t);
-      }
-    }
-  }
-
-  function renderDetail(){
-    var det = el('vaultDetail'); if(!det) return;
-    var it = S.sel ? BYID[S.sel] : null;
-    if(!it){
-      det.innerHTML = '<div class="arch-empty" style="padding:16px 4px"><b style="font-size:13.5px;color:#3F4A3C">문서를 고르면 이곳에 본문이 열립니다.</b><br><br>'
-        + '· 위에서 <b>연도</b>를 먼저 고르면 그해 문서만 모여 열립니다.<br>'
-        + '· <b>분류</b>(운영·회의록 / 관찰일지·발달평가 / 아동·교직원·학부모 서류 / 안전·위생)로 좁힐 수 있습니다.<br>'
-        + '· 오른쪽 위 <b>🖨️ A4 인쇄</b>를 누르면 담당·원장 결재란이 있는 공문서 양식으로 인쇄됩니다.</div>';
-      return;
-    }
-    var h = '<div class="vd-head"><div><div class="vd-flag">' + esc(cInfo(it.cat).i + ' ' + cInfo(it.cat).t) + ' · ' + esc(yLabel(it.year)) + (it.kind === 'custom' ? ' · 직접 추가' : '') + '</div>'
-      + '<h3>' + esc(it.title) + '</h3><div class="vd-meta">' + esc(it.meta) + '</div></div>'
-      + '<div class="vd-acts"><button class="btn primary" type="button" id="vaultPrintBtn">🖨️ A4 인쇄</button>'
-      + '<button class="btn vd-btn-del" type="button" id="vaultDelBtn">🗑️ 삭제</button></div></div>';
-    var body = '';
-    try{ body = it.body ? it.body() : ''; }catch(e){ body = '<div class="arch-empty">본문을 불러오지 못했습니다.</div>'; }
-    h += '<div class="vd-body">' + body + '</div>';
-    h += '<div class="vd-note">한그루에서 옮긴 이관 원본 문서입니다. 이 화면에서 새 문서를 추가하거나 이 문서를 삭제할 수 있으며(원본의 내용 수정은 한그루에서만), 인쇄는 담당·원장 결재란이 있는 A4 공문서 양식으로 나옵니다.</div>';
-    det.innerHTML = h;
-    var pb = el('vaultPrintBtn');
-    if(pb) pb.addEventListener('click', function(){ printItem(it); });
-    var db = el('vaultDelBtn');
-    if(db) db.addEventListener('click', function(){ deleteItem(it); });
-  }
-
-  /* 2026-12-18 — 문서 삭제(확인창 → 숨김/추가본 제거) · 추가 · 되살리기 */
-  function deleteItem(it){
-    if(!it) return;
-    var nm = it.title || '이 문서';
-    if(!window.confirm('「' + nm + '」 문서를 보관함에서 삭제할까요?\n\n· 삭제한 문서는 「↺ 삭제한 문서」에서 다시 되살릴 수 있습니다.')) return;
-    var ok = false;
-    if(it.kind === 'custom' && it.customId){ ok = !!(XD && XD.removeAdded(it.customId)); }
-    else { ok = !!(XD && XD.hide('vault:' + it.id)); }
-    if(!ok){ toast('삭제하지 못했습니다. 잠시 뒤 다시 시도해 주세요.'); return; }
-    if(S.sel === it.id) S.sel = null;
-    renderAll();
-    toast('「' + nm + '」 문서를 보관함에서 삭제했습니다');
-  }
-  function hiddenVaultItems(){
-    var hids = XD ? XD.hidden() : [];
-    return RAW_ITEMS.filter(function(it){ return hids.indexOf('vault:' + it.id) !== -1; });
-  }
-  function renderHiddenBox(){
-    var host = el('vaultHiddenHost'); if(!host) return;
-    var list = hiddenVaultItems();
-    var n = el('vaultHiddenN'); if(n) n.textContent = list.length;
-    var hb = el('vaultHiddenBtn'); if(hb) hb.setAttribute('aria-expanded', S.hiddenOpen ? 'true' : 'false');
-    if(!S.hiddenOpen){ host.innerHTML = ''; return; }
-    var h = '<div class="vault-hiddenbox"><h4>↺ 삭제한 문서 ' + list.length + '건 — 되살리면 보관함 목록에 다시 나옵니다</h4>';
-    if(!list.length) h += '<div class="vault-hiddenrow"><span class="t">삭제한 문서가 없습니다.</span></div>';
-    list.forEach(function(it){
-      h += '<div class="vault-hiddenrow"><span class="t">' + esc(it.title) + '</span>'
-        + '<button class="btn" type="button" data-vault-unhide="' + esc(it.id) + '">↩ 되살리기</button></div>';
-    });
-    host.innerHTML = h + '</div>';
-  }
-  function renderAddForm(){
-    var host = el('vaultAddHost'); if(!host) return;
-    var ab = el('vaultAddBtn'); if(ab) ab.setAttribute('aria-expanded', S.addOpen ? 'true' : 'false');
-    if(!S.addOpen){ host.innerHTML = ''; return; }
-    var catOpts = CATS.filter(function(c){ return c.id !== 'all'; }).map(function(c){
-      return '<option value="' + c.id + '"' + (S.cat === c.id ? ' selected' : '') + '>' + esc(c.i + ' ' + c.t) + '</option>';
-    }).join('');
-    var yOpts = YEARS.filter(function(y){ return y.id !== 'all'; }).map(function(y){
-      return '<option value="' + y.id + '"' + (S.year === y.id ? ' selected' : '') + '>' + esc(y.t) + '</option>';
-    }).join('');
-    host.innerHTML = '<div class="vault-addform">'
-      + '<h4>✏️ 보관함에 문서 추가 <span>저장하면 이 기기와 구글 실시간 연동으로 선생님 기기에도 함께 저장됩니다</span></h4>'
-      + '<div class="vaf-grid">'
-      +   '<div><label for="vafCat">분류</label><select id="vafCat">' + catOpts + '</select></div>'
-      +   '<div><label for="vafYear">연도</label><select id="vafYear">' + yOpts + '</select></div>'
-      +   '<div><label for="vafDate">날짜 (선택)</label><input id="vafDate" type="date"></div>'
-      +   '<div class="full"><label for="vafTitle">문서명</label><input id="vafTitle" type="text" maxlength="80" placeholder="예: 2024년 교직원 회의록 · 3월"></div>'
-      +   '<div class="full"><label for="vafSub">한 줄 설명 (선택)</label><input id="vafSub" type="text" maxlength="120" placeholder="예: 2024년 3월 정기 회의"></div>'
-      +   '<div class="full"><label for="vafBody">내용</label><textarea id="vafBody" maxlength="4000" placeholder="문서 내용을 적어 주세요"></textarea></div>'
-      + '</div>'
-      + '<div class="vaf-acts"><button class="btn primary" type="button" id="vafSave">저장</button>'
-      +   '<button class="btn ghost" type="button" id="vafCancel">취소</button></div></div>';
-    var sv = el('vafSave');
-    if(sv) sv.addEventListener('click', function(){
-      var title = (el('vafTitle').value || '').trim();
-      if(!title){ toast('문서명을 입력해 주세요'); try{ el('vafTitle').focus(); }catch(e){} return; }
-      if(!XD){ toast('저장소를 불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요'); return; }
-      var it = XD.add({ prefix: 'vu', scope: 'vault', cat: el('vafCat').value, year: el('vafYear').value,
-        date: el('vafDate').value, title: title, sub: (el('vafSub').value || '').trim(), body: el('vafBody').value || '' });
-      if(!it){ toast('저장하지 못했습니다 — 기기 저장 공간을 확인해 주세요'); return; }
-      var c = catOk(it.cat) ? it.cat : 'ops';
-      var y = YEARS.some(function(v){ return v.id === it.year; }) ? it.year : 'common';
-      add({ cat: c, year: y, date: it.date || '', sortVal: it.date || (y === 'common' ? '9999' : (y + '-12-31')),
-        title: it.title, sub: it.sub || '내가 추가한 문서',
-        meta: it.meta || ('직접 추가한 문서 · ' + cInfo(c).t + (it.date ? ' · ' + it.date : '') + ' · ' + (it.createdAt || '').slice(0, 10) + ' 추가'),
-        count: 1, kind: 'custom', customId: it.id, text: it.body || '',
-        body: (function(bx){ return function(){ return '<div class="vd-text">' + br(bx.body || '') + '</div>'; }; })(it),
-        a4: (function(bx){ return function(){ return { title: bx.title, sub: (bx.meta || ('초곡샬레어린이집 · ' + cInfo(c).t + (bx.date ? ' · ' + bx.date : ''))), a1:'', a2:'예시 원장', body:'<div class="a4-text">' + br(bx.body || '') + '</div>' }; }; })(it)
-      });
-      var newId = 'v' + (ITEMS.length - 1);
-      S.addOpen = false; S.q = ''; var qe = el('vaultQ'); if(qe) qe.value = '';
-      S.cat = 'all'; S.year = 'all'; S.sel = newId;
-      renderAll();
-      toast('「' + it.title + '」 문서를 보관함에 추가했습니다');
-    });
-    var cc = el('vafCancel');
-    if(cc) cc.addEventListener('click', function(){ S.addOpen = false; renderAddForm(); });
-  }
-  function renderStats(){
-    var st = el('vaultStats'); if(!st) return;
-    var vis = ITEMS.filter(function(it){ return !isHid(it); });
-    var nObs = 0, nDev = 0, nKids = 0, nOps = 0;
-    vis.forEach(function(it){
-      if(it.cat === 'ops') nOps++;
-      if(it.cat === 'obs' && it.kidData){
-        nKids++;
-        nObs += ((it.kidData.obs['1'] || []).length + (it.kidData.obs['2'] || []).length);
-        nDev += devCount(it.kidData);
-      }
-    });
-    st.innerHTML = ''
-      + '<div class="vs"><b>' + vis.length + '</b><span>보관 문서</span></div>'
-      + '<div class="vs"><b>' + nKids + '명</b><span>2025학년 관찰일지</span></div>'
-      + '<div class="vs"><b>' + nObs + '</b><span>관찰일지 건수</span></div>'
-      + '<div class="vs"><b>' + nDev + '</b><span>발달평가 항목</span></div>'
-      + '<div class="vs"><b>' + nOps + '</b><span>운영·회의록</span></div>';
-    $$('[data-vault-total]').forEach(function(n){ n.textContent = vis.length; });
-  }
-
-  function printModel(m){
-    if(!m){ toast('인쇄할 문서가 없습니다.'); return; }
-    var d = DOCS();
-    if(d && d.a4){ d.a4(m); return; }
-    toast('A4 인쇄기를 불러오지 못했습니다.');
-  }
-  function printItem(it){
-    var m = null;
-    try{ m = it.a4 ? it.a4() : null; }catch(e){ m = null; }
-    if(!m) m = {title:it.title, sub:it.meta, a1:'', a2:'예시 원장', body:'<div class="a4-text">' + br(txt(it.body ? it.body() : '')) + '</div>'};
-    printModel(m);
-  }
-  function printList(){
-    var list = filtered();
-    if(!list.length){ toast('인쇄할 문서가 없습니다.'); return; }
-    var rows = list.map(function(it){
-      return '<tr><td style="text-align:center">' + esc(yLabel(it.year)) + '</td><td style="text-align:center">' + esc(it.date || '-') + '</td>'
-        + '<td>' + esc(cInfo(it.cat).t) + '</td><td>' + esc(it.title) + '</td><td style="text-align:center">' + (it.count || 1) + '</td></tr>';
-    }).join('');
-    var body = '<table class="a4-tbl"><colgroup><col style="width:13%"><col style="width:18%"><col style="width:15%"><col><col style="width:8%"></colgroup>'
-      + '<thead><tr><th>연도</th><th>작성일</th><th>분류</th><th>문서명</th><th>건수</th></tr></thead><tbody>' + rows + '</tbody></table>';
-    printModel({title:'25년 이전 한그루 문서 목록', sub:'초곡샬레어린이집 · ' + (S.year === 'all' ? '연도 전체' : yLabel(S.year)) + ' · ' + (S.cat === 'all' ? '분류 전체' : cInfo(S.cat).t) + ' · ' + list.length + '개 목록',
-      a1:'', a2:'예시 원장', body:body});
-  }
-
-  function renderAll(){ renderYears(); renderCats(); renderList(); renderDetail(); renderAddForm(); renderHiddenBox(); renderStats(); }
-
-  /* ------------------------------------------------ 진입 · 이벤트 */
-  /* 2026-12-18 — 보관함을 열기 직전 보던 화면(교사용 분류·목록 등)을 기억해 「← 이전 화면으로」로 되돌아간다 */
-  var backInfo = null;
-  function captureBack(){
-    try{
-      var cur = document.querySelector('.view.is-active');
-      var vid = cur ? String(cur.id).replace('view-', '') : '';
-      if(!vid || vid === 'vault') return;
-      var vc = '', vs = '';
-      if(window.V26 && window.V26.sel){ try{ vc = window.V26.sel() || ''; vs = window.V26.state() || ''; }catch(e){} }
-      backInfo = { view: vid, cat: vc, state: vs, y: window.pageYOffset || 0 };
-    }catch(e){}
-  }
-  function goBackScreen(){
-    var b = backInfo || { view: 'teacher', cat: '', state: '', y: 0 };
-    var view = b.view || 'teacher';
-    try{
-      if(window.SIDE && window.SIDE.clear){ try{ window.SIDE.clear(); }catch(e0){} }
-      var dr = document.getElementById('sideToggle');
-      var tab = el('tab-' + view);
-      if(tab && tab.getAttribute('aria-selected') !== 'true') tab.click();
-      if(view === 'teacher' && window.V26){
-        if(b.state === 'cat' && b.cat && window.V26.goCat) window.V26.goCat(b.cat);
-        else if(window.V26.home) window.V26.home();
-      }
-      setTimeout(function(){ try{ window.scrollTo(0, b.y || 0); }catch(e){} }, 80);
-      toast(view === 'home' ? '원 홈으로 돌아왔습니다' : '이전 화면으로 돌아왔습니다');
-    }catch(e){}
-  }
-  function goHomeScreen(){
-    try{
-      if(window.SIDE && window.SIDE.clear){ try{ window.SIDE.clear(); }catch(e0){} }
-      var h = el('tab-home'); if(h) h.click();
-    }catch(e){}
-  }
-  function openVault(cat, year){
-    captureBack();
-    if(cat) S.cat = cat;
-    if(year) S.year = year;
-    S.q = ''; var q = el('vaultQ'); if(q) q.value = '';
-    S.addOpen = false; S.hiddenOpen = false;
-    var tab = el('tab-vault');
-    if(tab && tab.getAttribute('aria-selected') !== 'true') tab.click();
-    renderAll();
-    setTimeout(function(){ try{ root.scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){} }, 40);
-  }
-  window.__openVault = openVault;
-
-  el('vaultYears').addEventListener('click', function(e){
-    var b = e.target.closest('[data-year]'); if(!b) return;
-    S.year = b.getAttribute('data-year');
-    if(S.sel){ var it = BYID[S.sel]; if(it && S.year !== 'all' && it.year !== S.year) S.sel = null; }
-    renderYears(); renderList(); renderDetail();
-  });
-  el('vaultCats').addEventListener('click', function(e){
-    var b = e.target.closest('[data-cat]'); if(!b) return;
-    S.cat = b.getAttribute('data-cat');
-    if(S.sel){ var it = BYID[S.sel]; if(it && S.cat !== 'all' && it.cat !== S.cat) S.sel = null; }
-    renderCats(); renderList(); renderDetail();
-  });
-  el('vaultList').addEventListener('click', function(e){
-    var b = e.target.closest('[data-id]'); if(!b) return;
-    S.sel = b.getAttribute('data-id');
-    $$('#vaultList .vault-item').forEach(function(x){ x.setAttribute('aria-current', x === b ? 'true' : 'false'); });
-    renderDetail();
-    if(window.matchMedia('(max-width:1040px)').matches){
-      var d = el('vaultDetail'); if(d) d.scrollIntoView({behavior:'smooth', block:'start'});
-    }
-  });
-  var qt = null;
-  el('vaultQ').addEventListener('input', function(e){
-    clearTimeout(qt);
-    var v = e.target.value;
-    qt = setTimeout(function(){ S.q = v.trim(); S.sel = null; renderYears(); renderCats(); renderList(); renderDetail(); }, 140);
-  });
-  el('vaultPrintList').addEventListener('click', printList);
-  /* 2026-12-18 — 문서 추가 · 삭제한 문서 되살리기 · 이전 화면으로 · ☰ 메뉴 */
-  var vab = el('vaultAddBtn');
-  if(vab) vab.addEventListener('click', function(){
-    S.addOpen = !S.addOpen; if(S.addOpen) S.hiddenOpen = false;
-    renderHiddenBox(); renderAddForm();
-    var host = el('vaultAddHost');
-    if(S.addOpen && host){ try{ host.scrollIntoView({ behavior:'smooth', block:'center' }); }catch(e){} var f = el('vafTitle'); if(f){ try{ f.focus({ preventScroll:true }); }catch(e2){ try{ f.focus(); }catch(e3){} } } }
-  });
-  var vhb = el('vaultHiddenBtn');
-  if(vhb) vhb.addEventListener('click', function(){
-    S.hiddenOpen = !S.hiddenOpen; if(S.hiddenOpen) S.addOpen = false;
-    renderAddForm(); renderHiddenBox();
-    var host = el('vaultHiddenHost');
-    if(S.hiddenOpen && host){ try{ host.scrollIntoView({ behavior:'smooth', block:'center' }); }catch(e){} }
-  });
-  var vhh = el('vaultHiddenHost');
-  if(vhh) vhh.addEventListener('click', function(e){
-    var b = e.target.closest && e.target.closest('[data-vault-unhide]'); if(!b) return;
-    var id = b.getAttribute('data-vault-unhide');
-    var it = null; RAW_ITEMS.forEach(function(x){ if(x.id === id) it = x; });
-    if(!XD || !XD.unhide('vault:' + id)){ toast('되살리지 못했습니다. 잠시 뒤 다시 시도해 주세요.'); return; }
-    renderAll();
-    toast('「' + ((it && it.title) || '문서') + '」 문서를 되살렸습니다');
-  });
-  ['vaultBackTop', 'vaultBackM'].forEach(function(id){ var b = el(id); if(b) b.addEventListener('click', goBackScreen); });
-  ['vaultHomeTop', 'vaultHomeM'].forEach(function(id){ var b = el(id); if(b) b.addEventListener('click', goHomeScreen); });
-  var vmb = el('vaultMenuM');
-  if(vmb) vmb.addEventListener('click', function(){ var t = el('sideToggle'); if(t) t.click(); });
-
-  /* 다른 화면에서 [📁 보관함 열기] */
-  document.addEventListener('click', function(e){
-    var b = e.target.closest && e.target.closest('[data-vault-open],[data-vault-go]');
-    if(!b) return;
-    var cat = b.getAttribute('data-vault-go') || b.getAttribute('data-vault-open');
-    openVault(cat && cat !== 'all' ? cat : null, null);
-  }, true);
-
-  /* ------------------------------------------------ 통계 · 안내문 */
-  var DOCS_BY_CAT = {
-    ops: (O.oplog || []).length + (O.staff || []).length + (((O.committee || {}).meetings) || []).length + ((O.rules && O.rules.text) ? 1 : 0),
-    obs: (A.obskids || []).length,
-    child: (A.docs.childdocs ? 1 : 0) + (A.docs.adapt ? 1 : 0),
-    staff: rowsOf('staffdocs').length,
-    safety: ((O.cctv && O.cctv.plan) ? 1 : 0),
-    parent: rowsOf('parentdocs').length
-  };
-  var nDocs = 0, nObs = 0, nDev = 0;
-  Object.keys(DOCS_BY_CAT).forEach(function(k){ nDocs += DOCS_BY_CAT[k]; });
-  (A.obskids || []).forEach(function(c){ nObs += (c.obs['1'] || []).length + (c.obs['2'] || []).length; nDev += devCount(c); });
-  renderStats();
-  var foot = el('vaultFoot');
-  if(foot){
-    foot.innerHTML = '※ <b>물품대장(샘플) · 사진 1장</b>과 <b>2026년 현행 문서</b>(샘플 운영일지·보육일지·공지·관찰기록 · 원아·교직원 명부(샘플) · 교사출퇴근부 · 근무현황부 · 휴가신청서)는 보관함으로 옮기지 않고 <b>현행 메뉴</b>에 그대로 두었습니다. '
-      + '이 보관함은 한그루에서 불러온 <b>2025년까지의 이관 서류</b>를 모아 두고, <b>✏️ 문서 추가</b>로 새 문서를 더하거나 <b>🗑️ 삭제</b>할 수 있는 공간입니다(삭제한 문서는 「↺ 삭제한 문서」에서 되살릴 수 있습니다).';
-  }
-
-  renderAll();
-  window.VAULT_READY = true;
-  window.VAULT_API = {
-    items: ITEMS,
-    rawItems: RAW_ITEMS,
-    hidden: hiddenVaultItems,
-    docsByCat: DOCS_BY_CAT,
-    docsTotal: nDocs,
-    state: S,
-    open: openVault,
-    back: goBackScreen,
-    render: renderAll,
-    visible: function(){ return ITEMS.filter(function(it){ return !isHid(it); }); },
-    printList: printList,
-    printItem: function(id){ var it = BYID[id]; if(it) printItem(it); },
-    previewItem: function(id){
-      var it = BYID[id]; if(!it) return false;
-      var m = null; try{ m = it.a4 ? it.a4() : null; }catch(e){ m = null; }
-      if(!m) m = {title:it.title, sub:it.meta, a1:'', a2:'예시 원장', body:'<div class="a4-text">' + br(txt(it.body ? it.body() : '')) + '</div>'};
-      var d = DOCS(); if(!d || !d.previewM) return false;
-      d.previewM(m); return true;
-    }
-  };
 })();
 </script>
 <script id="law-specs">
@@ -13544,7 +12360,6 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   try{ O = JSON.parse(el('OPS_DATA').textContent); }catch(e){ return; }
   try{ K = JSON.parse(el('KIDS_OPLOG').textContent); }catch(e){ K = []; }
   var OPS = window.OPS_API || null;
-  var ARCH = window.ARCH_API || null;
 
   /* 2027 법정 서식 — 신설 법정 서류 분류를 메뉴 모형에 추가 */
   if(window.LAW && window.LAW.extraMenus){
@@ -13560,23 +12375,19 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   }
 
   /* ------------------------------------------------------------------ 1. 메뉴 모형 */
-  /* 2025년까지의 한그루 문서 → 📁 25년 이전 한그루 보관함으로 이동(현행 화면에는 2026년만) */
-  var VAULT_CAT = {
-    '교직원 회의록':'ops',
-    '관찰일지 & 발달평가':'obs',
-    'CCTV 관리':'safety',
-    '학부모 동의서·신청서':'parent',
-    '교직원 동의서·신청서':'staff',
-    '신입원아 적응일지':'child',
-    '아동서류(각종 부모동의서)':'child'
+  /* 2025년까지의 한그루 문서(구 보관함)는 '원장쌤' 미니앱 🗄️ 한그루 백업으로 옮겼다
+     — 현행 화면에는 2026~2027년 서류만 두고, 2025년 전용 메뉴 5종은 이 목록에서 뺀다 */
+  var LEGACY_ONLY = {
+    '관찰일지 & 발달평가':1, '학부모 동의서·신청서':1, '교직원 동의서·신청서':1,
+    '신입원아 적응일지':1, '아동서류(각종 부모동의서)':1
   };
   var OPSMAP = {
     '원관리':        {tab:'won',    note:'원 정보 · 반 편성 · 차량 노선'},
-    '운영일지':      {tab:'oplog',  note:'샘플 운영일지 · 2025년분은 📁 보관함'},
+    '운영일지':      {tab:'oplog',  note:'샘플 운영일지 · 2025년분은 🗄️ 한그루 백업'},
     '운영규정':      {tab:'rules',  note:'2026년 11월 판본 · 제1장~제5장'},
-    '운영위원회':    {tab:'comm',   note:'회칙·회의 유의사항(현행) · 회의록은 📁 보관함'},
-    'CCTV 관리':     {tab:'cctv',   note:'내부관리계획 2025.03은 📁 보관함'},
-    '교직원 회의록': {tab:'staff',  note:'지난 회의록은 📁 보관함'},
+    '운영위원회':    {tab:'comm',   note:'회칙·회의 유의사항(현행) · 회의록은 🗄️ 한그루 백업'},
+    'CCTV 관리':     {tab:'cctv',   note:'내부관리계획 2025.03은 🗄️ 한그루 백업'},
+    '교직원 회의록': {tab:'staff',  note:'지난 회의록은 🗄️ 한그루 백업'},
     '교직원교육':    {tab:'edu',    note:'알자 보수교육 연동 · 원내 기록 0건'},
     '물품대장':      {ledger:1,     note:'비품·교재교구 샘플 · 사진 1장'}
   };
@@ -13585,6 +12396,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   A.cats.forEach(function(c){
     var menus = [];
     c.menus.forEach(function(m){
+      if(LEGACY_ONLY[m.name]) return;
       var it = {
         id:'m'+gi, cat:c.id, catName:c.name, catIcon:c.icon,
         name:m.name, code:m.code||'', state:(m.state||'zero'),
@@ -13606,14 +12418,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         it.note = ov.note || it.note;
         it.count = it.tab ? liveCount(it.tab) : it.count;
       }
-      var vcat = VAULT_CAT[it.name];
-      if(vcat && window.VAULT_API && window.VAULT_API.docsByCat){
-        it.kind = 'vault'; it.vcat = vcat; it.state = 'vault';
-        it.count = window.VAULT_API.docsByCat[vcat] || null;
-        it.note = '2025년까지의 한그루 문서 · 📁 보관함에서 연도별 열람';
-      }
       var LF = (window.LAW && window.LAW.byName) ? window.LAW.byName[it.name] : null;
-      if(LF && it.kind !== 'ops' && it.kind !== 'ledger' && it.kind !== 'vault'){
+      if(LF && it.kind !== 'ops' && it.kind !== 'ledger'){
         it.kind = 'law'; it.law = LF.id; it.state = 'law'; it.ret = LF.ret;
         it.note = LF.short || LF.hint || ('법정 서식 · ' + LF.ret);
         it.count = null;
@@ -13634,7 +12440,6 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   }
   function rank(it){
     if(it.kind==='law') return 0;
-    if(it.kind==='vault') return 1;
     if(it.state==='link' || it.state==='locked') return 3;
     if(it.kind==='ops' || it.kind==='ledger') return 0;
     if(it.state==='done') return 0;
@@ -13654,27 +12459,10 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   /* 2026-12-18 — 내가 추가한 서류(chogok.v28.archive.added.v1 · scope 'docs') · 삭제(숨김)한 서류(chogok.v28.archive.hidden.v1) */
   var XD = window.XDOC || null;
   var DOC_LOC_HID = {};
-  var DOC_ARCH_FIX = {'교직원 명부':'교직원관리(명부)', '원아 명부':'아동관리(원아 명부)'};
-  function archAidOf(m){
-    if(!m || m.kind !== 'arch' || m._archAdded) return '';
-    var api = window.ARCH_API; if(!api || !api.all) return '';
-    var nm = DOC_ARCH_FIX[m.name] || m.name;
-    for(var i = 0; i < api.all.length; i++){
-      var a = api.all[i];
-      if(a._cat === m.cat && a.name === nm) return a._aid || '';
-    }
-    return '';
-  }
-  function archAddedRef(x){
-    var api = window.ARCH_API; if(!api || !api.all) return -1;
-    for(var i = 0; i < api.all.length; i++){ if(api.all[i]._aid === 'arch:c:' + x.id) return i; }
-    return -1;
-  }
   function docHid(m){
     if(!m) return false;
     if(m._did && ((XD && XD.isHidden(m._did)) || DOC_LOC_HID[m._did])) return true;
     if(m.kind === 'ops' && m.tab && XD && XD.isHidden('ops:' + m.tab)) return true;
-    if(m.kind === 'arch' && !m._archAdded && XD){ var aid = archAidOf(m); if(aid && XD.isHidden(aid)) return true; }
     return false;
   }
   function docsMakeCustom(x, cat){
@@ -13686,18 +12474,6 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     return it;
   }
   (XD ? XD.byScope('docs') : []).forEach(function(x){ docsMakeCustom(x); });
-  /* 이관함(sec-archive)에 추가한 문서는 이 서류 목록에도 보인다 */
-  function docsAddArchiveDoc(x){
-    if(ALL.some(function(m){ return m.id === 'xa' + x.id; })) return null;
-    var c = CATS.filter(function(cc){ return cc.id === x.cat; })[0] || CATS[0];
-    var ai = archAddedRef(x);
-    var it = { id:'xa' + x.id, cat:c.id, catName:c.name, catIcon:c.icon, name:x.title, code:'추가',
-      state:'done', count:1, note:x.sub || '내가 추가한 문서', doc:'', gi:(ai >= 0 ? ai : -1), kind:'arch', tab:'', src:'직접 추가',
-      _did:'docs:xa:' + x.id, _custom:x.id, _archAdded:true, rank:-1 };
-    c.menus.unshift(it); BYID[it.id] = it; ALL.push(it);
-    return it;
-  }
-  (XD ? XD.byScope('archive') : []).forEach(docsAddArchiveDoc);
   function docsToast(msg){
     var t = document.getElementById('toast'); if(!t) return;
     t.textContent = msg; t.classList.add('show');
@@ -13712,13 +12488,12 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   /* ------------------------------------------------------------------ 2. 뼈대 렌더 */
   var tabsEl = el('docsTabs'), menuEl = el('docsMenu'), headEl = el('docsDHead'), bodyEl = el('docsDBody'),
       qEl = el('docsQ'), statsEl = el('docsStats');
-  var paneOps = el('docsPaneOps'), paneArch = el('docsPaneArch'), paneLedger = el('docsPaneLedger');
+  var paneOps = el('docsPaneOps'), paneLedger = el('docsPaneLedger');
 
   /* 기존 두 섹션을 상세 영역 안으로 옮겨 중복 없이 한 구조로 */
   (function embed(){
-    var opsSec = el('sec-ops'), archSec = el('sec-archive');
+    var opsSec = el('sec-ops');
     if(opsSec){ opsSec.classList.add('docs-embed'); paneOps.appendChild(opsSec); }
-    if(archSec){ archSec.classList.add('docs-embed'); paneArch.appendChild(archSec); }
     /* 교사용 포털 상단의 옛 바로가기 정리 */
     $$('#view-teacher .portal-head [data-opsjump], #view-teacher .portal-head [data-archjump]').forEach(function(b){ b.style.display = 'none'; });
     var oldTile = $('#teacherTiles .tile[data-goto="teacher:sec-ops"]');
@@ -13755,7 +12530,6 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(it.kind==='custom') return '<span class="dm-badge b-done">직접 추가</span>';
     if(ATT_LINK[it.name]) return '<span class="dm-badge b-link">화면 열기</span>';
     if(it.state==='law') return '<span class="dm-badge b-law">📜 '+(it.ret||'법정 서식')+'</span>';
-    if(it.state==='vault') return '<span class="dm-badge b-vault">📁 보관함 '+(typeof it.count==='number'&&it.count>0?it.count+'건':'')+'</span>';
     if(it.state==='done') return '<span class="dm-badge b-done">'+(typeof it.count==='number' && it.count>0 ? it.count+'건 ' : '')+'이관됨</span>';
     if(it.state==='zero') return '<span class="dm-badge b-edit">✍ 작성</span>';
     if(it.state==='form') return '<span class="dm-badge b-edit">✍ 작성</span>';
@@ -13850,19 +12624,16 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var custom = vis.filter(function(m){ return m.kind==='custom' || m._archAdded; });
     var laws = vis.filter(function(m){ return m.kind==='law'; });
     var data = vis.filter(function(m){ return m.rank===0 && m.kind!=='law' && m.kind!=='custom' && !m._archAdded; });
-    var vaults = vis.filter(function(m){ return m.kind==='vault'; });
-    var rest = vis.filter(function(m){ return m.kind!=='vault' && m.kind!=='law' && m.kind!=='custom' && !m._archAdded && m.rank!==0; });
+    var rest = vis.filter(function(m){ return m.kind!=='law' && m.kind!=='custom' && !m._archAdded && m.rank!==0; });
     if(custom.length) h += '<div class="dm-group">✏️ 내가 추가한 서류 <span>'+custom.length+'</span></div>' + custom.map(itemHTML).join('');
     if(laws.length) h += '<div class="dm-group law">📜 법정 서식 — 입력·저장·A4 인쇄 <span>'+laws.length+'</span></div>' + laws.map(itemHTML).join('');
     if(data.length) h += '<div class="dm-group">📂 2026년 현행 서류 <span>'+data.length+'</span></div>' + data.map(itemHTML).join('');
-    if(vaults.length) h += '<div class="dm-group vault">📁 25년 이전 한그루 보관함 <span>'+vaults.length+'</span></div>' + vaults.map(itemHTML).join('');
     if(rest.length)  h += '<div class="dm-group rest">✍ 서식 · 직접 작성 <span>'+rest.length+'</span></div>' + rest.map(itemHTML).join('');
     menuEl.innerHTML = h;
     if(statsEl){
       statsEl.innerHTML = '<span><b>'+vis.length+'</b>개 메뉴</span>'
         + '<span>· 📜 법정 서식 <b>'+laws.length+'</b></span>'
         + '<span>· 2026 현행 <b>'+data.length+'</b></span>'
-        + (vaults.length? '<span>· 📁 보관함 <b>'+vaults.length+'</b></span>' : '')
         + (custom.length? '<span>· ✏️ 내가 추가 <b>'+custom.length+'</b></span>' : '')
         + '<span>· 서식·빈 메뉴 <b>'+rest.length+'</b></span>';
     }
@@ -13876,7 +12647,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
 
   /* ------------------------------------------------------------------ 4. 상세 */
   function showPane(k){
-    [['ops',paneOps],['arch',paneArch],['ledger',paneLedger]].forEach(function(p){
+    [['ops',paneOps],['ledger',paneLedger]].forEach(function(p){
       p[1].classList.toggle('on', p[0]===k);
     });
   }
@@ -13889,27 +12660,6 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(it.kind==='ledger') bits.push('한그루 비품·교재교구대장 이관');
     return bits.join(' · ');
   }
-  /* [mobdoc] 보관함 서류의 실제 목록(연도별 건수 + 최근 문서) */
-  function vaultPreview(cat){
-    var api = window.VAULT_API;
-    if(!api || !api.items || !api.items.length) return '';
-    var vAll = (typeof api.visible === 'function') ? api.visible() : api.items;
-    var list = vAll.filter(function(x){ return x.cat===cat; });
-    if(!list.length) return '';
-    list = list.slice().sort(function(a,b){ return String(b.sortVal||b.date||'') < String(a.sortVal||a.date||'') ? -1 : 1; });
-    var byYear = {};
-    list.forEach(function(x){ var y = x.year || '-'; byYear[y] = (byYear[y]||0)+1; });
-    var years = Object.keys(byYear).sort().reverse().map(function(y){ return (y==='-'?'연도 미상':y+'년')+' '+byYear[y]+'건'; }).join(' · ');
-    var h = '<div class="docs-vprev"><div class="dvp-h"><b>📁 보관함 문서 목록</b><span>'+list.length+'건 · '+years+'</span></div>';
-    list.slice(0,8).forEach(function(x){
-      h += '<button type="button" class="dvp-row" data-vault-item="'+esc(x.id)+'" data-vault-cat="'+esc(cat)+'">'
-        + '<span class="d">'+esc(x.date || x.year || '')+'</span>'
-        + '<span class="t">'+esc(x.title)+'</span></button>';
-    });
-    if(list.length>8) h += '<div class="dvp-more">최근 8건만 표시 · 나머지 '+(list.length-8)+'건은 보관함에서 보세요</div>';
-    return h+'</div>';
-  }
-
   /* [mobdoc] ✏️ 작성하기 — 서류마다 실제 작성 화면을 그 자리에서 연다 */
   function writeFocus(root){
     if(!root) return false;
@@ -13931,13 +12681,6 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(ATT_LINK[it.name]){
       var ab = document.querySelector('#docsDBody [data-att-open]');
       if(ab){ ab.click(); return true; }
-    }
-    if(it.kind==='vault' && OPSMAP[it.name] && OPSMAP[it.name].tab){
-      /* 보관함으로 묶인 서류라도 현행 작성 화면이 있으면 그 화면으로 바꿔 쓴다 */
-      it.kind = 'ops'; it.tab = OPSMAP[it.name].tab; it.state = 'done';
-      renderMenu(); renderDetail();
-      setTimeout(function(){ openWrite(); }, 30);
-      return true;
     }
     if(it.kind==='ops'){
       showPane('ops');
@@ -13988,20 +12731,10 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       if(window.LAW) window.LAW.paint(it);
       return;
     }
-    if(window.LAW && window.LAW.genericPaint && !it.doc && !ATT_LINK[it.name] && it.kind!=='ops' && it.kind!=='ledger' && it.kind!=='vault'
+    if(window.LAW && window.LAW.genericPaint && !it.doc && !ATT_LINK[it.name] && it.kind!=='ops' && it.kind!=='ledger'
        && (it.state==='form' || it.state==='zero')){
       showPane('none');
       window.LAW.genericPaint(it);
-      return;
-    }
-    if(it.kind==='vault'){
-      showPane('none');
-      var vAct = '';
-      if(OPSMAP[it.name]) vAct += '<button type="button" class="btn primary" data-write="1">✏️ 작성하기</button>';
-      vAct += '<button type="button" class="btn'+(OPSMAP[it.name]?'':' primary')+'" data-vault-go="'+it.vcat+'">📁 보관함에서 연도별 보기 →</button>';
-      headEl.innerHTML = '<div><h3>'+it.catIcon+' '+esc(it.name)+'</h3><div class="meta">'+esc(metaOf(it))+'</div></div><div class="acts">'+vAct+'</div>';
-      bodyEl.innerHTML = '<div class="docs-hint">이 서류는 <b>2025년까지의 한그루 문서</b>입니다. 현행 2026년 서류와 섞이지 않도록 <b>📁 25년 이전 한그루 보관함</b>으로 옮겼습니다. 아래 목록에서 바로 열람할 수 있고, A4 공문서(담당·원장 결재란)로 인쇄됩니다.</div>'
-        + vaultPreview(it.vcat);
       return;
     }
     var attTab = ATT_LINK[it.name];
@@ -14014,11 +12747,10 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     }
     /* [mobdoc] 서류 화면마다 눈에 띄는 '✏️ 작성하기' — 누르면 그 서류 양식이 그 자리에서 열린다 */
     var acts = '';
-    if(it.kind!=='vault' && it.kind!=='ledger'){
+    if(it.kind!=='ledger'){
       acts += '<button type="button" class="btn primary" data-write="1">✏️ 작성하기</button>';
     }
-    acts += '<button type="button" class="btn' + ((it.kind==='vault' || it.kind==='ledger') ? ' primary' : '') + '" data-a4="1">🖨️ A4 인쇄</button>';
-    if(it.kind==='ops') acts += '<button type="button" class="btn ghost" data-vault-go="ops">📁 25년 이전 보관함</button>';
+    acts += '<button type="button" class="btn' + (it.kind==='ledger' ? ' primary' : '') + '" data-a4="1">🖨️ A4 인쇄</button>';
     if(it.kind==='ledger') acts = '<button type="button" class="btn" data-ledger-open="1">물품대장 화면 열기</button>' + acts;
     headEl.innerHTML = '<div><h3>'+it.catIcon+' '+esc(it.name)+'</h3><div class="meta">'+esc(metaOf(it))+'</div></div>'
       + '<div class="acts">'+acts+'</div>';
@@ -14036,13 +12768,17 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       showPane('ledger');
       renderLedgerPane();
     } else {
-      if(bodyEl && it.kind==='arch'){
-        bodyEl.innerHTML = '<div class="docs-hint" style="margin:0 0 10px">이관된 원본 서류입니다. <b>✏️ 작성하기</b>를 누르면 같은 이름의 빈 작성 양식(입력·체크·저장·A4 인쇄)이 열려 그 자리에서 새로 쓸 수 있습니다.</div>';
+      showPane('none');
+      var ad = (it.kind==='arch' && it.doc) ? A.docs[it.doc] : null;
+      if(ad){
+        bodyEl.innerHTML = '<div class="docs-hint" style="margin:0 0 10px">이관된 원본 서류입니다. <b>✏️ 작성하기</b>를 누르면 같은 이름의 빈 작성 양식(입력·체크·저장·A4 인쇄)이 열려 그 자리에서 새로 쓸 수 있습니다.</div>'
+          + '<div class="arch-raw">' + (ad.body || '') + '</div>'
+          + (ad.note ? '<div class="doc-note">' + esc(ad.note) + '</div>' : '');
+      } else if(it.kind==='arch' && it.state==='locked'){
+        bodyEl.innerHTML = '<div class="docs-hint"><b>등급 제한(잠금) 항목입니다.</b><br>' + esc(it.note || '') + '</div>';
+      } else {
+        bodyEl.innerHTML = '<div class="docs-hint">' + esc(it.note || '문서를 불러오지 못했습니다.') + '</div>';
       }
-      showPane('arch');
-      var b = document.querySelector('#archList [data-idx="'+it.gi+'"]');
-      if(b) b.click();
-      else bodyEl.innerHTML = '<div class="docs-hint">문서를 불러오지 못했습니다.</div>';
     }
   }
   /* 2026-12-18 — 고른 서류 상세 머리에 🗑️ 삭제 버튼을 붙이고, 삭제·추가·되살리기를 맡는다 */
@@ -14509,8 +13245,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
 
   /* ---- 관찰일지 & 발달평가 ---- */
   function a4Obs(kidIdx){
-    var kids = (ARCH && ARCH.data && ARCH.data.obskids) || A.obskids || [];
-    var sel = (kidIdx != null) ? kidIdx : ((ARCH && ARCH.obsState) ? ARCH.obsState.sel : 0);
+    var kids = A.obskids || [];
+    var sel = (kidIdx != null) ? kidIdx : 0;
     var c = kids[sel];
     if(!c) return null;
     var body = tbl2([
@@ -14660,7 +13396,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   function modelFor(it){
     if(!it) return null;
     if(it.kind==='law' && window.LAW) return window.LAW.model(it.law);
-    if(window.LAW && window.LAW.genericModel && !it.doc && !ATT_LINK[it.name] && it.kind!=='ops' && it.kind!=='ledger' && it.kind!=='vault'
+    if(window.LAW && window.LAW.genericModel && !it.doc && !ATT_LINK[it.name] && it.kind!=='ops' && it.kind!=='ledger'
        && (it.state==='form' || it.state==='zero')) return window.LAW.genericModel(it.name);
     if(it.kind==='ops'){
       var tab = it.tab;
@@ -14788,12 +13524,6 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       if(typeof window.__openModal === 'function') window.__openModal('ledger');
       return;
     }
-    var vit = e.target.closest('[data-vault-item]');
-    if(vit){
-      var vapi = window.VAULT_API;
-      if(vapi && vapi.open){ try{ vapi.state.sel = vit.getAttribute('data-vault-item'); vapi.open(vit.getAttribute('data-vault-cat')); }catch(err){} }
-      return;
-    }
     if(e.target.closest('[data-write]')){ openWrite(); return; }
     var ddel = e.target.closest('[data-docs-del]');
     if(ddel){ docsDelete(BYID[ddel.getAttribute('data-docs-del')]); return; }
@@ -14807,20 +13537,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(p){ e.preventDefault(); e.stopPropagation(); printCurrent(); return; }
   }, true);
 
-  /* 이관함·운영관리 서류에서 추가·삭제하면 이 서류 목록도 맞춘다 */
-  document.addEventListener('chogok:archchange', function(){
-    try{
-      (XD ? XD.byScope('archive') : []).forEach(docsAddArchiveDoc);
-      renderTabs(); renderMenu();
-      var cur = BYID[ST.sel];
-      if(cur && docHid(cur)){
-        try{ if(window.ARCH_API && window.ARCH_API.openHiddenBox) window.ARCH_API.openHiddenBox(); }catch(e){}
-        var cat = CATS.filter(function(c){ return c.id === ST.cat; })[0];
-        var nx = cat ? cat.menus.filter(function(m){ return !docHid(m); })[0] : null;
-        if(nx) select(nx.id);
-      }
-    }catch(e){}
-  });
+  /* 운영관리 서류에서 추가·삭제하면 이 서류 목록도 맞춘다 */
   document.addEventListener('chogok:opxchange', function(){
     try{ renderTabs(); renderMenu(); }catch(e){}
   });
@@ -15763,7 +14480,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       {n:'귀가동의서', doc:'귀가동의서'},
       {n:'귀가동의확인대장', doc:'귀가동의확인대장'},
       {n:'투약확인대장', doc:'투약확인대장'},
-      {n:'관찰일지·발달평가', doc:'관찰일지 & 발달평가'},
+      {n:'관찰일지·발달평가', doc:'관찰기록 (키즈노트 2026)'},
       {n:'생활기록부', doc:'생활기록부'},
       {n:'부모 개별면담', doc:'학부모상담예약(상담일지)'}
     ]},
@@ -15799,7 +14516,6 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       {n:'소방계획·훈련', doc:'소방계획·월별 훈련 기록'},
       {n:'서류 전체 보기', all:true}
     ]},
-    {id:'vault', icon:'📁', label:'25년 이전 한그루 보관함', type:'vault'},
     {id:'parent', icon:'👨‍👩‍👧', label:'학부모용 보기', type:'parent'}
   ];
 
@@ -15935,7 +14651,6 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       markActive(top); closeDrawer();
       if(id==='home'){ clearFocus(); setView('home'); openGroup(''); }
       else if(id==='teacher'){ clearFocus(); setView('teacher'); openGroup(''); }
-      else if(id==='vault'){ clearFocus(); setView('vault'); openGroup(''); }
       else if(id==='parent'){ clearFocus(); setView('parent'); openGroup(''); }
       return;
     }
@@ -20147,7 +18862,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     'ops:won','ops:oplog','ops:rules','ops:comm','ops:cctv','ops:staff','ops:edu'];
   var V26_SEC_LABEL = {
     'sec-check':'일일 안전 · 위생 점검', 'sec-log':'운영일지 · 교직원 회의록', 'sec-att':'교사출퇴근부 · 근무현황부',
-    'sec-docs':'서류 · 기록 통합 메뉴', 'sec-ops':'운영관리 서류', 'sec-archive':'전체 서류 이관함',
+    'sec-docs':'서류 · 기록 통합 메뉴', 'sec-ops':'운영관리 서류',
     'sec-doclinks':'📂 서류 바로 열기'
   };
   var V26_ALL = {};
@@ -20367,19 +19082,13 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     return false;
   }
   function v26Click(e){
-    var t = e.target && e.target.closest ? e.target.closest('[data-v26-fav],[data-v26-item],[data-v26-cat],[data-v26-back],[data-v26-alldocs],[data-v26-vault]') : null;
+    var t = e.target && e.target.closest ? e.target.closest('[data-v26-fav],[data-v26-item],[data-v26-cat],[data-v26-back],[data-v26-alldocs]') : null;
     if(!t) return;
     if(t.hasAttribute('data-v26-fav')){ e.preventDefault(); v26ToggleFav(t.getAttribute('data-v26-fav')); return; }
     if(t.hasAttribute('data-v26-cat')){ e.preventDefault(); v26GoCat(t.getAttribute('data-v26-cat')); return; }
     if(t.hasAttribute('data-v26-item')){ e.preventDefault(); v26Run(t.getAttribute('data-v26-item')); return; }
     if(t.hasAttribute('data-v26-back')){ e.preventDefault(); v26Home2(); return; }
     if(t.hasAttribute('data-v26-alldocs')){ e.preventDefault(); v26Reveal('sec-docs'); return; }
-    if(t.hasAttribute('data-v26-vault')){
-      e.preventDefault();
-      var vb = document.querySelector('#view-teacher [data-vault-open]') || document.querySelector('[data-vault-open]');
-      if(vb) vb.click();
-      return;
-    }
   }
   function v26Init(){
     if(v26Built) return;
