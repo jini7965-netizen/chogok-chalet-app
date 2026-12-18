@@ -1889,6 +1889,33 @@ body.nb-printing #nbPrint{display:block!important;background:#fff;padding:0;marg
 #sec-docs{padding:24px 26px 26px}
 #sec-docs > .tsection-head > div:first-child{flex:1 1 560px;min-width:0}
 #sec-docs > .tsection-head p{max-width:78ch}
+/* v28 보완⑦ — 모든 섹션 설명 접기/펼치기 (기본 접힘 · 클릭하면 펼침/접힘) */
+.sec-desc-toggle{margin-top:9px}
+.sec-desc-toggle > summary{
+  list-style:none;display:inline-flex;align-items:center;gap:6px;
+  min-height:44px;padding:0 15px;box-sizing:border-box;max-width:100%;
+  border:1px solid #DCE3D2;border-radius:999px;background:#F6F9F1;
+  font-size:12.5px;font-weight:800;color:#3F5A42;letter-spacing:-.01em;
+  cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;
+  transition:background .15s ease,border-color .15s ease,color .15s ease;
+}
+.sec-desc-toggle > summary::-webkit-details-marker{display:none}
+.sec-desc-toggle > summary::marker{content:""}
+.sec-desc-toggle > summary:hover{background:#EEF4E7;border-color:#C9D6BC}
+.sec-desc-toggle > summary:focus-visible{outline:3px solid rgba(95,122,97,.35);outline-offset:2px}
+.sec-desc-toggle[open] > summary{background:#445C46;border-color:#445C46;color:#fff}
+.sec-desc-toggle > summary .sdt-open{display:none}
+.sec-desc-toggle[open] > summary .sdt-closed{display:none}
+.sec-desc-toggle[open] > summary .sdt-open{display:inline}
+.sec-desc-toggle > p,.sec-desc-toggle > div{margin-top:10px}
+.sec-desc-toggle.sdt-note{margin:4px 0 13px}
+.sec-desc-toggle.sdt-note > div{margin-top:10px}
+.sec-desc-toggle.sdt-flat{margin-top:0}
+#sec-docs .sec-desc-toggle{margin-top:9px}
+#sec-docs > .sec-desc-toggle{margin-top:0}
+#sec-docs > .tsection-head .sec-desc-toggle > p{max-width:78ch}
+body.print-cue .tsection-head .sec-desc-toggle{display:none!important}
+@media(max-width:759px){#view-teacher .portal-head .sec-desc-toggle{display:none!important}}
 #sec-docs .docs-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 14px}
 #sec-docs .docs-tab{
   appearance:none;border:1px solid #E1D7C4;background:#fff;border-radius:12px;
@@ -2216,6 +2243,8 @@ body.focus-mode .view #sec-docs .docs-pane.on{display:block!important}
 #sec-docs.doc-focus .docs-menu,
 #sec-docs.doc-focus .docs-vault-bar,
 #sec-docs.doc-focus .tsection-head p,
+#sec-docs.doc-focus .tsection-head .sec-desc-toggle,
+#sec-docs.doc-focus > .sec-desc-toggle,
 #sec-docs.doc-focus .docs-mini,
 #sec-docs.doc-focus .ops-mini{display:none!important}
 #sec-docs.doc-focus .docs-layout{grid-template-columns:minmax(0,1fr)}
@@ -4530,7 +4559,10 @@ body.print-a4.a4-preview #a4Print{display:block!important}
     <div>
       <span class="eyebrow navy">2026년 이관 + 2027 새학기 법정 서식</span>
       <h2>📚 서류·기록 통합 메뉴 (2026 이관 · 2027 법정 서식)</h2>
-      <p>한그루 ERP와 키즈노트 전자문서+에 저장된 <b>2026년 현행 서류</b>를 <b>운영관리 · 교직원관리 · 기타종사자관리 · 아동관리 · 건강·안전·위생 · 학부모관리</b> 6개 대분류로 모았습니다. <b>2025년까지의 한그루 과거 문서는 '원장쌤' 미니앱의 🗄️ 한그루 백업</b>으로 옮겨, 이 화면에는 현행 2026~2027년 서류만 둡니다. 서류마다 <b>한그루</b> / <b>키즈노트 2026</b> 출처를 표시하고, 대분류를 누르고 서류를 고르면 오른쪽(모바일은 아래)에 목록·본문이 바로 열립니다. 검색과 새 작성, 인쇄를 그 자리에서 할 수 있고, 인쇄는 담당·원장 결재란이 있는 A4 공문서 양식으로 출력됩니다. <b>2027 새학기 기준</b>으로 영유아보육법 시행규칙 별표8 · 2026 어린이집 평가제 · 2026 보육사업안내에 맞춘 <b>법정 서식</b>을 실제 양식으로 갖추고, 서류마다 <b>법정 보존기간</b>을 표시했습니다.</p>
+      <details class="sec-desc-toggle" id="secDocsDesc">
+        <summary><span class="sdt-label sdt-closed">📖 메뉴 안내 보기 ▾</span><span class="sdt-label sdt-open">📖 메뉴 안내 접기 ▴</span></summary>
+        <p>한그루 ERP와 키즈노트 전자문서+에 저장된 <b>2026년 현행 서류</b>를 <b>운영관리 · 교직원관리 · 기타종사자관리 · 아동관리 · 건강·안전·위생 · 학부모관리</b> 6개 대분류로 모았습니다. <b>2025년까지의 한그루 과거 문서는 '원장쌤' 미니앱의 🗄️ 한그루 백업</b>으로 옮겨, 이 화면에는 현행 2026~2027년 서류만 둡니다. 서류마다 <b>한그루</b> / <b>키즈노트 2026</b> 출처를 표시하고, 대분류를 누르고 서류를 고르면 오른쪽(모바일은 아래)에 목록·본문이 바로 열립니다. 검색과 새 작성, 인쇄를 그 자리에서 할 수 있고, 인쇄는 담당·원장 결재란이 있는 A4 공문서 양식으로 출력됩니다. <b>2027 새학기 기준</b>으로 영유아보육법 시행규칙 별표8 · 2026 어린이집 평가제 · 2026 보육사업안내에 맞춘 <b>법정 서식</b>을 실제 양식으로 갖추고, 서류마다 <b>법정 보존기간</b>을 표시했습니다.</p>
+      </details>
     </div>
     <div class="tsection-actions">
       <span class="ops-src">한그루 ERP · 키즈노트 전자문서+ · 2026-11-26 기준 · 이관 서류 · 추가/삭제 가능</span>
@@ -4765,6 +4797,43 @@ body.print-a4.a4-preview #a4Print{display:block!important}
 
 
   </main>
+
+<script id="sec-desc-toggle-init">
+/* v28 보완⑦ — 모든 섹션 설명 접기/펼치기 공통 초기화 (기본 접힘 · 누르면 펼침/접힘)
+   - .tsection-head 안의 설명 <p> (일일 안전 점검표 · 운영일지 · 교사출퇴근부 · 서류 바로 열기 · 서류·기록 통합 메뉴 · 운영관리 서류)
+   - 긴 섹션 안내문: 링크 넣는 방법(#dlNote) · 서식 메뉴 안내(#sec-docs > .ops-mini) · 학부모용 투약의뢰서 안내(#sec-med .parent-pickup > p)
+   - #sec-docs 설명(#secDocsDesc)은 같은 클래스(sec-desc-toggle)로 미리 감싸 두어 여기서는 건너뛴다. */
+(function(){
+  'use strict';
+  var RULES = [
+    {sel: '.tsection-head p', label: '📖 안내 보기', open: '📖 안내 접기'},
+    {sel: '#dlNote', label: '🔗 링크 넣는 방법 보기', open: '🔗 링크 넣는 방법 접기', cls: 'sdt-note', id: 'dlNoteToggle'},
+    {sel: '#sec-docs > .ops-mini', label: '📌 서식 메뉴 안내 보기', open: '📌 서식 메뉴 안내 접기', cls: 'sdt-note', id: 'secDocsMiniToggle'},
+    {sel: '#sec-med .parent-pickup > p', label: '📖 안내 보기', open: '📖 안내 접기', cls: 'sdt-flat', id: 'secMedDescToggle'}
+  ];
+  function wrap(el, rule){
+    if(!el || (el.closest && el.closest('.sec-desc-toggle'))) return;
+    var d = document.createElement('details');
+    d.className = 'sec-desc-toggle' + (rule.cls ? ' ' + rule.cls : '');
+    if(rule.id) d.id = rule.id;
+    var s = document.createElement('summary');
+    var a = document.createElement('span'); a.className = 'sdt-label sdt-closed'; a.textContent = rule.label + ' ▾';
+    var b = document.createElement('span'); b.className = 'sdt-label sdt-open'; b.textContent = rule.open + ' ▴';
+    s.appendChild(a); s.appendChild(b);
+    d.appendChild(s);
+    el.parentNode.insertBefore(d, el);
+    d.appendChild(el);
+  }
+  function initSecDesc(){
+    RULES.forEach(function(r){
+      Array.prototype.forEach.call(document.querySelectorAll(r.sel), function(el){ wrap(el, r); });
+    });
+  }
+  window.SEC_DESC = {init: initSecDesc, rules: RULES};
+  initSecDesc();
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initSecDesc);
+})();
+</script>
 
   <footer class="site-footer">
     <div class="footer-inner">
