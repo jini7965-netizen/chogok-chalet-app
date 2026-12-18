@@ -872,6 +872,31 @@ a{color:inherit}
 .lg-card-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;padding-top:9px;border-top:1px dashed #EFE7D8}
 .lg-card-acts .ep-btn{flex:1 1 auto;min-height:40px}
 .lg-card-acts .link-btn{min-height:40px;padding:8px 11px;border:1px solid #E4DBC9;border-radius:10px;background:#fff;font-size:11.8px;font-weight:800}
+/* 2026-12-18 — 교구대장 📷 사진으로 찾기 (사진 있는 교구만 격자로) */
+.lg-viewseg{align-items:center;gap:6px;margin:2px 0 10px}
+.lg-viewseg .lg-vbtn{display:inline-flex;align-items:center;gap:5px;min-height:42px;padding:8px 14px;border:1px solid #E4DBC9;border-radius:999px;background:#fff;font:inherit;font-size:12px;font-weight:800;color:#6C6859;cursor:pointer}
+.lg-viewseg .lg-vbtn[aria-pressed="true"]{background:var(--sage);border-color:var(--sage);color:#fff;box-shadow:0 6px 14px -12px rgba(68,92,70,.9)}
+.lg-viewseg .lg-vbtn .n{font-size:10.5px;font-weight:800;opacity:.82}
+.lg-photogrid{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.lg-photo-on .lg-photogrid{display:grid}
+.lg-photo-on #lgTableWrap{display:none!important}
+.lg-photo-on .lg-cards{display:none!important}
+.lg-pcard{border:1px solid #EDE4D4;border-radius:14px;background:#fff;overflow:hidden;box-shadow:0 6px 16px -16px rgba(36,48,60,.5)}
+.lg-pcard.is-check{border-color:#EBCDBF;background:#FEFAF7}
+.lg-pcard-btn{display:flex;flex-direction:column;width:100%;height:100%;padding:0;border:0;background:transparent;font:inherit;text-align:left;color:inherit;cursor:pointer}
+.lg-pcard-btn:active{transform:translateY(1px)}
+.lg-pcard-pic{position:relative;display:block;width:100%;aspect-ratio:4/3;background:#FBF6EC;overflow:hidden}
+.lg-pcard-pic img{display:block;width:100%;height:100%;object-fit:cover}
+.lg-pcard-tag{position:absolute;top:6px;left:6px;font-size:10px;font-weight:800;background:rgba(201,109,81,.92);color:#fff;border-radius:999px;padding:2px 7px}
+.lg-pcard-body{display:flex;flex-direction:column;gap:3px;padding:8px 9px 10px;min-width:0;width:100%;box-sizing:border-box}
+.lg-pcard-nm{font-size:12.5px;font-weight:800;color:var(--navy);letter-spacing:-.02em;line-height:1.35;word-break:keep-all;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;min-height:2.7em}
+.lg-pcard-area{align-self:flex-start;font-size:10px;font-weight:800;color:#3F6240;background:#F1F6EC;border:1px solid #DCE7D4;border-radius:8px;padding:1px 6px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-sizing:border-box}
+.lg-pcard-area.off{color:#A49C8B;background:#F7F4EC;border-color:#E7E0D0}
+.lg-pcard-loc{font-size:10.5px;font-weight:700;color:#6E6A5D;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lg-pcard-meta{font-size:10.5px;font-weight:700;color:#6E6A5D}
+.lg-pcard-meta b{color:var(--navy);font-weight:800}
+@media (min-width:600px){ .lg-photogrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:11px} }
+@media (min-width:980px){ .lg-photogrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px} }
 
 /* ==========================================================================
    v27b — 월별 행사 사진 모음집 (3월~2월): 달 탭 · 행사 카드 · 바로 사진 · A4
@@ -8025,6 +8050,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         return out;
       }
       var filter = '전체', areaFilter = '전체', q = '', page = 1, PER = 25;
+      /* 2026-12-18 — 📷 사진으로 찾기 보기 (사진 있는 교구만 크게 격자) */
+      var photoView = false;
       /* 메모 33 — 수정·폐기·폐기 항목 보기 상태 */
       var editingId = null, newPhoto = '', keepPhoto = '', photoCleared = false, showDisposed = false;
       /* v27b — 줄에서 바로 붙이는 대여 정보 · 사진 */
@@ -8280,6 +8307,10 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         size:'wide',
         html:'<div class="sum" id="lgSum"></div>'
           + '<div class="seg" id="lgTabs" role="group" aria-label="대장별 보기"></div>'
+          + '<div class="seg lg-viewseg" id="lgViewSeg" role="group" aria-label="보기 방식 — 목록 · 사진으로 찾기">'
+          +   '<button type="button" class="lg-vbtn" data-lgview="list" aria-pressed="true">📋 목록으로 보기</button>'
+          +   '<button type="button" class="lg-vbtn" data-lgview="photo" aria-pressed="false">📷 사진으로 찾기 <span class="n" id="lgPhotoN">0</span></button>'
+          + '</div>'
           + '<div class="lg-tools">'
           +   '<div class="kw-search"><span class="kw-field"><span class="kw-ico" aria-hidden="true">🔍</span>'
           +     '<input id="lgSearch" type="search" placeholder="품명 · 영역 · 보관 위치 · 대여자 검색" autocomplete="off" enterkeyhint="search" aria-label="물품 검색">'
@@ -8313,6 +8344,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
           + '<div class="subtitle"><span>교구 목록</span><span id="lgCount">0종</span></div>'
           + '<div class="scroll-x" id="lgTableWrap"><table class="lg-table"><thead><tr><th class="col-photo">사진</th><th>품명 · 모델</th><th>분류</th><th>보육 영역</th><th class="qty" style="text-align:right">남은 수량</th><th>대여</th><th>취득일 · 점검</th><th>보관 위치</th><th>상태</th><th></th></tr></thead><tbody id="lgRows"></tbody></table></div>'
           + '<div class="lg-cards" id="lgCards"></div>'
+          + '<div class="lg-photogrid" id="lgPhotoGrid" aria-label="사진으로 찾기"></div>'
           + '<div id="lgEmpty" class="kw-empty" hidden></div>'
           + '<div class="lg-pager">'
           +   '<button class="btn ghost" type="button" id="lgFirst" aria-label="첫 쪽">« 처음</button>'
@@ -8405,7 +8437,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
             return Math.round(n);
           }
 
-          /* 화면 다시 그리기 — 목록(표·모바일 카드) 두 가지를 같은 자료로 함께 그린다 */
+          /* 화면 다시 그리기 — 목록(표·모바일 카드)·📷 사진으로 찾기 세 가지를 같은 자료로 함께 그린다 */
+          var curPages = 1;
           function paint(){
             var all = load();
             var active = all.filter(function(x){ return !x.disposed; });
@@ -8465,12 +8498,23 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
               if(!areaHit(x)) return false;
               return searchHit(x, toks);
             });
-            var pages = Math.max(1, Math.ceil(list.length / PER));
+            /* 📷 사진으로 찾기 — 고른 분류·영역·검색 조건 안에서 사진이 있는 교구만 */
+            var photoList = list.filter(function(x){ return !!safeUrl(photoOf(x)); });
+            var shownList = photoView ? photoList : list;
+            var pages = Math.max(1, Math.ceil(shownList.length / PER));
             if(page > pages) page = pages;
             if(page < 1) page = 1;
-            var from = (page - 1) * PER, slice = list.slice(from, from + PER);
+            var from = (page - 1) * PER, slice = shownList.slice(from, from + PER);
+            curPages = pages;
+            root.classList.toggle('lg-photo-on', photoView);
+            var pnEl = $('#lgPhotoN', root); if(pnEl) pnEl.textContent = String(photoList.length);
+            $$('#lgViewSeg [data-lgview]', root).forEach(function(b){
+              b.setAttribute('aria-pressed', ((b.getAttribute('data-lgview') === 'photo') === photoView) ? 'true' : 'false');
+            });
 
-            $('#lgCount', root).textContent = list.length ? (list.length + '종 · ' + (from+1) + '–' + (from+slice.length)) : '0종';
+            $('#lgCount', root).textContent = photoView
+              ? (photoList.length ? ('사진 ' + photoList.length + '종 · ' + (from+1) + '–' + (from+slice.length)) : '사진 0종')
+              : (list.length ? (list.length + '종 · ' + (from+1) + '–' + (from+slice.length)) : '0종');
             $('#lgPage', root).textContent = page + ' / ' + pages;
             $('#lgPrev', root).disabled = (page <= 1);
             $('#lgFirst', root).disabled = (page <= 1);
@@ -8532,13 +8576,37 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
 
             $('#lgRows', root).innerHTML = rowsHtml;
             $('#lgCards', root).innerHTML = cardsHtml;
+            /* 📷 사진으로 찾기 — 큰 썸네일 + 교구명 + 보관위치·영역, 누르면 그 교구의 상세·편집 */
+            $('#lgPhotoGrid', root).innerHTML = (photoView && slice.length) ? slice.map(function(x){
+              var ph = safeUrl(photoOf(x));
+              var rc = rentOf(x);
+              var left = leftOf(x);
+              return '<article class="lg-pcard'+(x.s === '점검필요' ? ' is-check' : '')+'" data-pcard="'+esc(x.id)+'">'
+                + '<button type="button" class="lg-pcard-btn" data-pedit="'+esc(x.id)+'" aria-label="'+esc(x.n)+' 상세·편집 — 수량·대여·사진 바꾸기">'
+                +   '<span class="lg-pcard-pic"><img src="'+esc(ph)+'" alt="'+esc(x.n)+' 사진" loading="lazy">'
+                +     (rc.status === RENT_IN ? '<span class="lg-pcard-tag">대여중</span>' : '')
+                +     (x.disposed ? '<span class="lg-pcard-tag">폐기</span>' : '')
+                +   '</span>'
+                +   '<span class="lg-pcard-body">'
+                +     '<b class="lg-pcard-nm">'+esc(x.n)+'</b>'
+                +     '<span class="lg-pcard-area'+(areaOf(x) ? '' : ' off')+'">'+esc(areaOf(x) || '영역 미지정')+'</span>'
+                +     '<span class="lg-pcard-loc">📍 '+esc(x.loc || '보관 위치 미기재')+'</span>'
+                +     '<span class="lg-pcard-meta">남은 <b>'+left+'</b>개'+(x.q !== left ? ' · 구입 '+x.q : '')+' · '+esc(x.l)+'</span>'
+                +   '</span>'
+                + '</button>'
+                + '</article>';
+            }).join('') : '';
             var emptyEl = $('#lgEmpty', root);
             if(emptyEl){
               emptyEl.hidden = !!slice.length;
               emptyEl.innerHTML = slice.length ? '' : (loadBad
                   ? '<span class="kw-empty-msg"><b>복원한 대장을 읽지 못했습니다.</b></span>'
                     + '<span class="kw-empty-sub">저장된 값이 배열 형식인지 확인해 주세요. 기존 기록은 지우지 않았습니다.</span>'
-                  : (showDisposed
+                  : (photoView && list.length
+                    ? '<span class="kw-empty-msg">고른 조건에 <b>사진이 등록된 교구</b>가 없어요.</span>'
+                      + '<span class="kw-empty-sub">다른 영역·검색어로 찾아보거나, 「📋 목록으로 보기」에서 그 교구에 사진을 붙여 보세요.</span>'
+                      + '<button type="button" class="btn ghost kw-empty-reset" id="lgResetPhoto">📋 목록으로 보기</button>'
+                    : (showDisposed
                   ? '폐기 처리한 물품이 없습니다.'
                   : (searching
                   ? '<span class="kw-empty-msg">‘<b>'+esc(searchNorm(q))+'</b>’ 검색 결과가 없어요.</span>'
@@ -8547,12 +8615,22 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
                   : ((filter !== '전체' || areaFilter !== '전체')
                       ? '이 분류·영역에 등록된 물품이 없습니다.'
                         + '<button type="button" class="btn ghost kw-empty-reset" id="lgReset">전체 보기</button>'
-                      : '등록된 물품이 없습니다.<br>‘새 물품 등록’으로 추가해 보세요.'))));
+                      : '등록된 물품이 없습니다.<br>‘새 물품 등록’으로 추가해 보세요.')))));
             }
 
             var resetBtn = $('#lgReset', root);
             if(resetBtn) resetBtn.addEventListener('click', function(){ clearSearch(true); });
+            var resetPhotoBtn = $('#lgResetPhoto', root);
+            if(resetPhotoBtn) resetPhotoBtn.addEventListener('click', function(){ setPhotoView(false); });
             syncClear();
+
+            /* ---- 📷 사진 카드 → 그 교구의 상세·편집 ---- */
+            $$('#lgPhotoGrid [data-pedit]', root).forEach(function(b){
+              b.addEventListener('click', function(){
+                var it = load().filter(function(x){ return x.id === b.getAttribute('data-pedit'); })[0];
+                if(it) openEdit(it);
+              });
+            });
 
             /* ---- 상태 바꾸기 ---- */
             $$('#lgRows select[data-id], #lgCards select[data-id]', root).forEach(function(sel){
@@ -8709,8 +8787,23 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
           $('#lgNext', root).addEventListener('click', function(){ page++; paint(); });
           $('#lgFirst', root).addEventListener('click', function(){ page = 1; paint(); });
           $('#lgLast', root).addEventListener('click', function(){
-            var n = Math.max(1, Math.ceil(load().filter(function(x){ return !x.disposed; }).length / PER));
+            var n = curPages || 1;
             page = n; paint();
+          });
+          /* 📷 사진으로 찾기 ↔ 📋 목록 보기 */
+          function setPhotoView(on){
+            photoView = !!on; page = 1;
+            paint();
+            try{ var t = $('#lgPhotoGrid', root) || $('#lgViewSeg', root); if(t && t.scrollIntoView) t.scrollIntoView({ block:'nearest' }); }catch(e){}
+          }
+          var viewSeg = $('#lgViewSeg', root);
+          if(viewSeg) viewSeg.addEventListener('click', function(e){
+            var b = e.target && e.target.closest ? e.target.closest('[data-lgview]') : null;
+            if(!b) return;
+            var on = b.getAttribute('data-lgview') === 'photo';
+            if(on === photoView) return;
+            setPhotoView(on);
+            toast(on ? '📷 사진이 등록된 교구만 크게 모아 보여 줍니다' : '📋 교구 목록으로 돌아왔습니다');
           });
           var perEl = $('#lgPer', root);
           if(perEl) perEl.addEventListener('change', function(){
