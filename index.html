@@ -1184,6 +1184,9 @@ a{color:inherit}
 .v26-foot button:hover{border-color:#D6C9B2;color:var(--navy)}
 
 /* 분류별 색 하나씩 */
+.v26-card[data-tone="sage"] .v26-card-ico,
+.v26-cat[data-tone="sage"] .v26-c-ico,
+.v26-item[data-tone="sage"] .v26-ico{background:var(--sage-soft);color:var(--sage-deep)}
 .v26-card[data-tone="terra"] .v26-card-ico,
 .v26-cat[data-tone="terra"] .v26-c-ico,
 .v26-item[data-tone="terra"] .v26-ico{background:var(--terra-soft);color:var(--terra-deep)}
@@ -1196,6 +1199,9 @@ a{color:inherit}
 .v26-card[data-tone="mauve"] .v26-card-ico,
 .v26-cat[data-tone="mauve"] .v26-c-ico,
 .v26-item[data-tone="mauve"] .v26-ico{background:#EFEAF3;color:#6E5F86}
+.v26-card[data-tone="rose"] .v26-card-ico,
+.v26-cat[data-tone="rose"] .v26-c-ico,
+.v26-item[data-tone="rose"] .v26-ico{background:#FCEAEF;color:#A24E68}
 
 .v26-body{display:block}
 .v26-catlist{display:none}
@@ -3999,7 +4005,7 @@ body.print-a4.a4-preview #a4Print{display:block!important}
       <div class="panel-wrap">
         <div class="teacher-body" id="teacherBody">
 
-      <!-- v26 — 새 첫 화면: 검색 · 즐겨찾기 · 5개 분류 → 칸 모음 (메뉴 길 안내만) -->
+      <!-- v26 — 새 첫 화면: 검색 · 즐겨찾기 · 6개 분류 → 칸 모음 (메뉴 길 안내만 · 2026-12-18 1안 6개 분류 개편) -->
       <div class="v26-portal" id="v26Portal" data-state="home">
         <div class="v26-top">
           <div id="v26SearchHost"></div>
@@ -18995,7 +19001,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
 
   /* ============================================================
      v26 — 교사용 포털 새 첫 화면 (클로드 메모 34 · 2026-12-05)
-       · 검색(기존 v20 통합 검색 그대로) + 즐겨찾기 줄 + 5개 분류 → 칸 모음
+       · 검색(기존 v20 통합 검색 그대로) + 즐겨찾기 줄 + 6개 분류 → 칸 모음
        · 메뉴 길 안내만 바꾼다 — 각 기능 화면·동작·저장 데이터는 건드리지 않는다
        · 새로 저장하는 것은 즐겨찾기 하나뿐: chogok.v26.menu.fav.v1
        · 외부 통신 0건 · fetch 0건 · 모든 문구는 esc()를 거친다
@@ -19003,36 +19009,19 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   var V26_KEY = 'chogok.v26.menu.fav.v1';
   var V26_MAX_FAV = 8;
   var V26_CATS = [
-    { id:'care', name:'아동·보육', tone:'sage', ico:'attend', desc:'출석 · 일지 · 계획안 · 반 현황 · 입소서류',
+    /* 2026-12-18 — 원장님 선택 「1안 · 6개 분류」로 재정리(순서 그대로: 운영관리 → 교직원 · 근태 → 보육일지 · 계획안 → 원아관리 → 건강 · 안전관리 → 학부모 소통) */
+    { id:'ops', name:'운영관리', tone:'mauve', ico:'docs', desc:'원관리 · 일지 · 규정 · 회의 · 물품 · 문서보관',
       items:[
-        { id:'attend',   name:'아동 출석체크',   ico:'attend',   act:{k:'modal', key:'attend'},   covers:['attend'] },
-        { id:'daylog',   name:'보육일지',        ico:'daylog',   act:{k:'modal', key:'daylog'},   covers:['daylog'] },
-        /* 메모 39 — 원장님 결정으로 「일지기록」 칸만 뺐다(기능·저장 데이터는 그대로, 되돌리려면 이 줄만 복원) */
-        { id:'eduplan',  name:'교육계획안',      ico:'eduplan',  act:{k:'eduplan'},               covers:['eduplan'] },
-        { id:'status',   name:'반·원아 현황',    ico:'🏫',       act:{k:'modal', key:'status'},   covers:[] },
-        { id:'daily',    name:'하루 일과표',     ico:'🕖',       act:{k:'modal', key:'daily'},    covers:[] },
-        { id:'adm',      name:'입소서류',        ico:'📁',       act:{k:'v25', key:'adm'},        covers:['v25:adm'] }
+        { id:'won',      name:'원관리',        ico:'🏫',  act:{k:'docs', name:'원관리'},        covers:['ops:won'] },
+        { id:'oplog',    name:'운영일지',      ico:'🗓️', act:{k:'docs', name:'운영일지'},      covers:['ops:oplog'] },
+        { id:'rules',    name:'운영규정',      ico:'📜',  act:{k:'docs', name:'운영규정'},      covers:['ops:rules'] },
+        { id:'comm',     name:'운영위원회',    ico:'🤝',  act:{k:'docs', name:'운영위원회'},    covers:['ops:comm'] },
+        { id:'stafflog', name:'교직원 회의록', ico:'📝',  act:{k:'docs', name:'교직원 회의록'},  covers:['ops:staff'] },
+        { id:'ledger',   name:'물품대장',      ico:'ledger', act:{k:'modal', key:'ledger'},     covers:['ledger'] },
+        { id:'events',   name:'행사 운영표',   ico:'📊',  act:{k:'modal', key:'events'},       covers:[] },
+        { id:'archive',  name:'문서보관함',    ico:'🗄️', act:{k:'docs', name:'문서보관함'},    covers:[] }
       ]},
-    { id:'family', name:'학부모 소통', tone:'terra', ico:'notebook', desc:'알림장 · 앨범 · 공지 · 신청·동의서',
-      items:[
-        { id:'notebook', name:'알림장',          ico:'notebook', act:{k:'modal', key:'notebook'}, covers:['notebook'] },
-        { id:'album',    name:'사진앨범',        ico:'album',    act:{k:'modal', key:'album'},    covers:['album'] },
-        { id:'notice',   name:'공지사항',        ico:'notice',   act:{k:'modal', key:'notice'},   covers:['notice'] },
-        { id:'consent',  name:'신청·동의서',     ico:'📝',       act:{k:'v25', key:'consent'},    covers:['v25:consent'] },
-        { id:'pickup',   name:'귀가동의서',      ico:'pickup',   act:{k:'modal', key:'pickup'},   covers:['pickup'] },
-        { id:'med',      name:'투약의뢰서',      ico:'med',      act:{k:'modal', key:'med'},      covers:['med'] },
-        { id:'consult',  name:'학부모 상담예약', ico:'consult',  act:{k:'modal', key:'consult'},  covers:['consult'] }
-      ]},
-    { id:'health', name:'건강·안전·위생', tone:'ochre', ico:'safety', desc:'점검 · 식단 · 검수 · 차량 · 인계',
-      items:[
-        { id:'safety',   name:'일일 안전점검',   ico:'safety', act:{k:'goto', sec:'sec-check'},   covers:['safety'] },
-        { id:'menu',     name:'식단표',          ico:'menu',   act:{k:'modal', key:'menu'},      covers:['menu'] },
-        { id:'food',     name:'식자재 검수일지', ico:'food',   act:{k:'modal', key:'food'},      covers:['food'] },
-        { id:'bus',      name:'차량 탑승체크',   ico:'bus',    act:{k:'v25', key:'bus'},         covers:['bus'] },
-        { id:'dust',     name:'미세먼지·환기 기준', ico:'🌿',  act:{k:'goto', sec:'sec-check'},   covers:[] },
-        { id:'handover', name:'등·하원 인계 지침', ico:'🛡️',  act:{k:'modal', key:'handover'},  covers:[] }
-      ]},
-    { id:'staffroom', name:'교직원', tone:'navy', ico:'attstaff', desc:'출퇴근 · 서식 · 교육자료 · 평가제',
+    { id:'staffroom', name:'교직원 · 근태', tone:'navy', ico:'attstaff', desc:'출퇴근 · 표준 서식 · 교육자료 · 평가제',
       items:[
         { id:'attstaff', name:'교사출퇴근부(근무현황부)', ico:'attstaff', act:{k:'goto', sec:'sec-att'}, covers:['attstaff'] },
         { id:'docs',     name:'교직원 문서(표준 서식)',   ico:'docs',     act:{k:'docs', cat:'B'},       covers:['docs'] },
@@ -19040,18 +19029,39 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         { id:'edu',      name:'교직원교육',      ico:'🎓', act:{k:'docs', name:'교직원교육'}, covers:['ops:edu'] },
         { id:'evalref',  name:'평가제 참고자료', ico:'evalref', act:{k:'evalref'},            covers:['evalref'] }
       ]},
-    { id:'ops', name:'운영관리', tone:'mauve', ico:'docs', desc:'원관리 · 일지 · 규정 · 회의 · 비품',
+    { id:'carelog', name:'보육일지 · 계획안', tone:'sage', ico:'daylog', desc:'보육일지 · 교육계획안 · 하루 일과표',
       items:[
-        { id:'won',     name:'원관리',      ico:'🏫', act:{k:'docs', name:'원관리'},     covers:['ops:won'] },
-        { id:'oplog',   name:'운영일지',    ico:'🗓️', act:{k:'docs', name:'운영일지'},   covers:['ops:oplog'] },
-        { id:'rules',   name:'운영규정',    ico:'📜', act:{k:'docs', name:'운영규정'},   covers:['ops:rules'] },
-        { id:'comm',    name:'운영위원회',  ico:'🤝', act:{k:'docs', name:'운영위원회'}, covers:['ops:comm'] },
-        { id:'stafflog',name:'교직원 회의록', ico:'📝', act:{k:'docs', name:'교직원 회의록'}, covers:['ops:staff'] },
-        { id:'cctv',    name:'CCTV 관리',   ico:'🎥', act:{k:'docs', name:'CCTV 관리'},  covers:['ops:cctv'] },
-        { id:'ledger',  name:'물품대장',    ico:'ledger', act:{k:'modal', key:'ledger'}, covers:['ledger'] },
-        { id:'archive', name:'문서보관함',  ico:'🗄️', act:{k:'docs', name:'문서보관함'}, covers:[] },
-        { id:'events',  name:'행사 운영표', ico:'📊', act:{k:'modal', key:'events'}, covers:[] },
-        { id:'fire',    name:'소방계획·훈련', ico:'🧯', act:{k:'docs', name:'소방계획·월별 훈련 기록'}, covers:[] }
+        { id:'daylog',   name:'보육일지',        ico:'daylog',   act:{k:'modal', key:'daylog'},   covers:['daylog'] },
+        /* 메모 39 — 원장님 결정으로 「일지기록」 칸만 뺐다(기능·저장 데이터는 그대로, 되돌리려면 이 줄만 복원) */
+        { id:'eduplan',  name:'교육계획안',      ico:'eduplan',  act:{k:'eduplan'},               covers:['eduplan'] },
+        { id:'daily',    name:'하루 일과표',     ico:'🕖',       act:{k:'modal', key:'daily'},    covers:[] }
+      ]},
+    { id:'children', name:'원아관리', tone:'rose', ico:'attend', desc:'출석 · 반 현황 · 입소서류 · 귀가동의 · 투약',
+      items:[
+        { id:'attend',   name:'아동 출석체크',   ico:'attend',   act:{k:'modal', key:'attend'},   covers:['attend'] },
+        { id:'status',   name:'반·원아 현황',    ico:'🏫',       act:{k:'modal', key:'status'},   covers:[] },
+        { id:'adm',      name:'입소서류',        ico:'📁',       act:{k:'v25', key:'adm'},        covers:['v25:adm'] },
+        { id:'pickup',   name:'귀가동의서',      ico:'pickup',   act:{k:'modal', key:'pickup'},   covers:['pickup'] },
+        { id:'med',      name:'투약의뢰서',      ico:'med',      act:{k:'modal', key:'med'},      covers:['med'] }
+      ]},
+    { id:'health', name:'건강 · 안전관리', tone:'ochre', ico:'safety', desc:'점검 · 식단 · 검수 · 차량 · CCTV · 소방 · 환기 · 인계',
+      items:[
+        { id:'safety',   name:'일일 안전점검',   ico:'safety', act:{k:'goto', sec:'sec-check'},   covers:['safety'] },
+        { id:'menu',     name:'식단표',          ico:'menu',   act:{k:'modal', key:'menu'},      covers:['menu'] },
+        { id:'food',     name:'식자재 검수일지', ico:'food',   act:{k:'modal', key:'food'},      covers:['food'] },
+        { id:'bus',      name:'차량 탑승체크',   ico:'bus',    act:{k:'v25', key:'bus'},         covers:['bus'] },
+        { id:'cctv',     name:'CCTV 관리',       ico:'🎥',    act:{k:'docs', name:'CCTV 관리'},  covers:['ops:cctv'] },
+        { id:'fire',     name:'소방계획·훈련',   ico:'🧯',    act:{k:'docs', name:'소방계획·월별 훈련 기록'}, covers:[] },
+        { id:'dust',     name:'미세먼지·환기 기준', ico:'🌿',  act:{k:'goto', sec:'sec-check'},   covers:[] },
+        { id:'handover', name:'등·하원 인계 지침', ico:'🛡️',  act:{k:'modal', key:'handover'},  covers:[] }
+      ]},
+    { id:'family', name:'학부모 소통', tone:'terra', ico:'notebook', desc:'알림장 · 앨범 · 공지 · 신청·동의서 · 상담',
+      items:[
+        { id:'notebook', name:'알림장',          ico:'notebook', act:{k:'modal', key:'notebook'}, covers:['notebook'] },
+        { id:'album',    name:'사진앨범',        ico:'album',    act:{k:'modal', key:'album'},    covers:['album'] },
+        { id:'notice',   name:'공지사항',        ico:'notice',   act:{k:'modal', key:'notice'},   covers:['notice'] },
+        { id:'consent',  name:'신청·동의서',     ico:'📝',       act:{k:'v25', key:'consent'},    covers:['v25:consent'] },
+        { id:'consult',  name:'학부모 상담예약', ico:'consult',  act:{k:'modal', key:'consult'},  covers:['consult'] }
       ]}
   ];
   /* 메모 39 — 일지기록은 원장님 결정으로 진입 경로 확인 목록에서도 뺐다(누락 아님) */
@@ -19820,7 +19830,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     try{ Store.pinMigrate(); }catch(e){}
     buildHome();
     wireDocs();
-    /* v26 — 교사용 포털 새 첫 화면(검색·즐겨찾기·5개 분류) */
+    /* v26 — 교사용 포털 새 첫 화면(검색·즐겨찾기·6개 분류) */
     try{ v26Init(); }catch(e){ if(window.__v9errs) window.__v9errs.push('v26 init: ' + e.message); }
     /* v27 — 「서류 바로 열기」 목록·링크 편집 (Store 키 1개, 이 기기에만) */
     try{ DL.init(); }catch(e){ if(window.__v9errs) window.__v9errs.push('v27 init: ' + e.message); }
