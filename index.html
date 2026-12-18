@@ -8999,8 +8999,9 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   }
 
   var TABS = [
-    {id:'won',   label:'원관리',        icon:'🏫', n:function(){ return 1 + (D.won.classes?D.won.classes.base.length+D.won.classes.extended.length:0) + (D.won.classes?D.won.classes.special.length:0) + (D.won.bus?1:0); }},
+    /* 2026-12-18 — 원장님 요청으로 운영일지를 맨 위(기본 탭)로 */
     {id:'oplog', label:'운영일지',      icon:'🗓️', n:function(){ return D.oplog.length + D.kidsOplog.length + U.oplog.length; }},
+    {id:'won',   label:'원관리',        icon:'🏫', n:function(){ return 1 + (D.won.classes?D.won.classes.base.length+D.won.classes.extended.length:0) + (D.won.classes?D.won.classes.special.length:0) + (D.won.bus?1:0); }},
     {id:'rules', label:'운영규정',      icon:'📜', n:function(){ return 1; }},
     {id:'comm',  label:'운영위원회',    icon:'🤝', n:function(){ return D.committee.meetings.length + 2 + U.committee.length; }},
     {id:'cctv',  label:'CCTV 관리',     icon:'🎥', n:function(){ return 1 + U.cctv.length; }},
@@ -9008,7 +9009,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     {id:'edu',   label:'교직원교육',    icon:'🎓', n:function(){ return 0; }}
   ];
 
-  var S = {tab:'won', q:'', open:{}, form:{}, editId:null};
+  var S = {tab:'oplog', q:'', open:{}, form:{}, editId:null};
   window.OPS_API = {S:S, data:D, oplogAll:oplogAll, staffAll:staffAll, commAll:commAll,
     jg:{norm:jgNorm, totals:jgRowTotals, menu:jgMenuOf, defClasses:jgDefaultClasses},
   }; /*docs-patch*/
@@ -9031,7 +9032,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     }).join('');
     if(S && opsTabHidden(S.tab)){
       var nv = TABS.filter(function(t){ return !opsTabHidden(t.id); })[0];
-      S.tab = nv ? nv.id : 'won';
+      S.tab = nv ? nv.id : 'oplog';
     }
     setTabSel();
   }
@@ -18801,10 +18802,10 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   var V26_MAX_FAV = 8;
   var V26_CATS = [
     /* 2026-12-18 — 원장님 선택 「1안 · 6개 분류」로 재정리(순서 그대로: 운영관리 → 교직원 · 근태 → 보육일지 · 계획안 → 원아관리 → 건강 · 안전관리 → 학부모 소통) */
-    { id:'ops', name:'운영관리', tone:'mauve', ico:'docs', desc:'원관리 · 일지 · 규정 · 회의 · 물품 · 문서보관',
+    { id:'ops', name:'운영관리', tone:'mauve', ico:'docs', desc:'운영일지 · 원관리 · 규정 · 회의 · 물품 · 문서보관',
       items:[
-        { id:'won',      name:'원관리',        ico:'🏫',  act:{k:'docs', name:'원관리'},        covers:['ops:won'] },
         { id:'oplog',    name:'운영일지',      ico:'🗓️', act:{k:'docs', name:'운영일지'},      covers:['ops:oplog'] },
+        { id:'won',      name:'원관리',        ico:'🏫',  act:{k:'docs', name:'원관리'},        covers:['ops:won'] },
         { id:'rules',    name:'운영규정',      ico:'📜',  act:{k:'docs', name:'운영규정'},      covers:['ops:rules'] },
         { id:'comm',     name:'운영위원회',    ico:'🤝',  act:{k:'docs', name:'운영위원회'},    covers:['ops:comm'] },
         { id:'stafflog', name:'교직원 회의록', ico:'📝',  act:{k:'docs', name:'교직원 회의록'},  covers:['ops:staff'] },
