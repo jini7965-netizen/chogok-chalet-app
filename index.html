@@ -1271,6 +1271,15 @@ a{color:inherit}
   color:#CFC5B0;font-size:17px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
 .v26-star:hover{background:#F7F2E6;color:#C08A2C}
 .v26-star[aria-pressed="true"]{color:#D9A13B}
+/* 2026-12-19 — 서식이 둘인 메뉴 고르기 창 */
+.v26-pick{display:none;position:fixed;inset:0;z-index:120;background:rgba(30,40,34,.42);align-items:flex-end;justify-content:center;padding:16px}
+.v26-pick.show{display:flex}
+.v26-pick-card{width:100%;max-width:420px;background:#fff;border-radius:18px;padding:16px 16px 12px;box-shadow:0 18px 44px rgba(0,0,0,.24)}
+.v26-pick-card b{display:block;font-size:15px;font-weight:800;color:var(--navy);margin-bottom:10px}
+.v26-pick-list{display:flex;flex-direction:column;gap:8px}
+.v26-pick-btn{min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:#F8F6F0;font:inherit;font-size:14px;font-weight:800;text-align:left;color:var(--navy);cursor:pointer}
+.v26-pick-btn:hover{border-color:#D6C9B2;background:#FBF8F0}
+.v26-pick-x{margin-top:10px;width:100%;min-height:44px;border:0;border-radius:12px;background:#EFEEE8;font:inherit;font-size:14px;font-weight:800;color:#55524A;cursor:pointer}
 
 /* 좁은 화면 — 분류 카드 → 칸 모음 한 줄 이동 */
 @media(max-width:759px){
@@ -2427,6 +2436,23 @@ body.print-a4.a4-preview #a4Print{display:block!important}
 .a4-sheet .att-a4-grid th{font-size:6.4pt;padding:.5mm .2mm}
 .a4-sheet .att-a4-grid td.wk{background:#F2F4F8;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .a4-sheet .att-a4-grid td:first-child,.a4-sheet .att-a4-grid th:first-child{text-align:left;padding-left:1mm;font-size:7.2pt}
+
+/* ================= v28 보완⑤ — 연도별 보기(2026~2035) · A4 미리보기 도구줄 · 한글문서 내보내기 ================= */
+.docs-years,.ops-years{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+.docs-years .yr-lbl,.ops-years .yr-lbl{font-size:11px;font-weight:900;color:#8A8577;letter-spacing:.02em;margin-right:2px}
+.docs-years .yr,.ops-years .yr{appearance:none;border:1px solid #E1D7C4;background:#fff;border-radius:999px;padding:7px 12px;min-height:36px;font:inherit;font-size:12px;font-weight:800;color:#5C5B52;cursor:pointer;white-space:nowrap}
+.docs-years .yr[aria-pressed="true"],.ops-years .yr[aria-pressed="true"]{background:#445C46;border-color:#445C46;color:#fff}
+.ops-years .ops-year-note{flex:1 1 100%;font-size:11.5px;color:#8A8577;line-height:1.55}
+.docs-years .docs-year-note{flex:1 1 100%;font-size:11.5px;color:#8A8577;line-height:1.55}
+.a4-prevbar{position:fixed;left:0;right:0;bottom:0;z-index:90;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.97);border-top:1px solid #E1D7C4;
+  box-shadow:0 -10px 30px -24px rgba(36,48,60,.7)}
+.a4-prevbar b{font-size:12px;font-weight:900;color:#3F4A3C;margin-right:2px}
+.a4-prevbar button{appearance:none;border:1px solid #D9CFBB;background:#fff;border-radius:11px;padding:10px 13px;min-height:44px;font:inherit;font-size:12.5px;font-weight:800;color:#3F4A3C;cursor:pointer;white-space:nowrap}
+.a4-prevbar button.primary{background:#445C46;border-color:#445C46;color:#fff}
+.a4-prevbar button.ghost{background:#F6F2E8}
+@media screen{body.print-a4.a4-preview{padding-bottom:110px}}
+@media print{.a4-prevbar{display:none!important}}
 
 </style>
 <style id="meal26-style">
@@ -4159,6 +4185,14 @@ body.print-a4.a4-preview #a4Print{display:block!important}
             </div>
           </div>
         </div>
+        <!-- 2026-12-19 — 서식이 둘인 메뉴(급식·보존식 일지 등) 고르기 창 -->
+        <div class="v26-pick" id="v26Pick" role="dialog" aria-modal="true" aria-labelledby="v26PickTitle" hidden>
+          <div class="v26-pick-card">
+            <b id="v26PickTitle">서식 고르기</b>
+            <div class="v26-pick-list" id="v26PickList"></div>
+            <button type="button" class="v26-pick-x" data-v26-pick-close="1">닫기</button>
+          </div>
+        </div>
       </div>
 
           <div class="filter-row" role="group" aria-label="업무 카테고리">
@@ -4505,6 +4539,8 @@ body.print-a4.a4-preview #a4Print{display:block!important}
 
   <div class="docs-tabs" id="docsTabs" role="tablist" aria-label="6개 대분류"></div>
 
+  <div class="docs-years" id="docsYears" role="group" aria-label="연도별 보기 (2026~2035)"></div>
+
   <div class="v9-docchips" id="v9DocChips" aria-label="즐겨찾기 · 최근 연 서식"></div>
 
   <div class="docs-bar">
@@ -4543,6 +4579,7 @@ body.print-a4.a4-preview #a4Print{display:block!important}
   </div>
 
   <div class="ops-tabs" id="opsTabs" role="tablist" aria-label="운영관리 항목"></div>
+  <div class="ops-years" id="opsYears" role="group" aria-label="연도별 보기 (2026~2035) — 운영관리 서류"></div>
   <div id="opsPanels"></div>
   <div class="ops-mini" id="opsFoot"></div>
 </section>
@@ -4751,6 +4788,7 @@ body.print-a4.a4-preview #a4Print{display:block!important}
       <div class="modal-head">
         <h3 id="modalTitle">안내</h3>
         <div class="modal-head-nav">
+          <button class="modal-nav mn-print" id="modalPrintBtn" type="button" data-modal-print="1" aria-label="이 화면을 A4 공문서로 인쇄">🖨️ A4 인쇄</button>
           <button class="modal-nav mn-back" type="button" data-modal-back="1" aria-label="직전 화면으로 돌아가기">← 돌아가기</button>
           <button class="modal-nav mn-close" type="button" data-modal-close="1" aria-label="창 닫기">닫기</button>
           <button class="modal-close" data-close="1" aria-label="닫기">✕</button>
@@ -8902,7 +8940,30 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     document.body.style.overflow = 'hidden';
     var body = $('#modalBody');
     if(body) body.scrollTop = 0;
+    /* 2026-12-19 — 모달마다 A4 인쇄: 안에 인쇄 버튼이 이미 있으면 그걸 쓰고, 없으면 머리의 🖨️ A4 인쇄 버튼을 보인다 */
+    try{
+      var mpb = document.getElementById('modalPrintBtn');
+      if(mpb && body){
+        var ownPrint = [].some.call(body.querySelectorAll('button, [data-print], [data-a4], [data-law-print]'), function(b){ return /인쇄|A4/.test(b.textContent || ''); });
+        mpb.style.display = ownPrint ? 'none' : '';
+      }
+    }catch(e){}
     var c = $('#modal .modal-close'); if(c) c.focus();
+  }
+  /* 모달 내용을 결재란이 있는 A4 공문서로 인쇄 */
+  function modalPrintA4(){
+    var body = document.getElementById('modalBody');
+    if(!body) return;
+    var title = (document.getElementById('modalTitle') || {}).textContent || '문서';
+    var clone = body.cloneNode(true);
+    [].forEach.call(clone.querySelectorAll('button, input, select, textarea, .f-actions, .ops-tools, .modal-note, .subtitle, .seg, .rows, .save-state, script, style'), function(el){ if(el.parentNode) el.parentNode.removeChild(el); });
+    var txt = (clone.textContent || '').replace(/\s+/g, ' ').trim();
+    if(!txt){ var t0=document.getElementById('toast'); if(t0){ t0.textContent='인쇄할 내용이 없습니다'; t0.classList.add('show'); setTimeout(function(){ t0.classList.remove('show'); }, 1800); } return; }
+    var d = new Date();
+    var stamp = d.getFullYear() + '년 ' + (d.getMonth()+1) + '월 ' + d.getDate() + '일';
+    if(window.DOCS_A4 && window.DOCS_A4.a4){
+      window.DOCS_A4.a4({ title: title, sub: '초곡샬레어린이집 · ' + stamp + ' 화면 내용', a1: '', a2: '', body: '<div class="a4-raw">' + clone.innerHTML + '</div>' });
+    } else { try{ window.print(); }catch(e){} }
   }
   function closeModal(){
     mbStack = []; mbCur = null; mbRestoring = false;
@@ -8917,6 +8978,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   $('#modal').addEventListener('click', function(e){
     var t = e.target;
     if(!t || !t.closest) return;
+    if(t.closest('[data-modal-print]')){ modalPrintA4(); return; }
     var b = t.closest('[data-modal-back],[data-modal-close]');
     if(!b || !$('#modal').contains(b)) return;
     e.preventDefault();
@@ -9009,7 +9071,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     {id:'edu',   label:'교직원교육',    icon:'🎓', n:function(){ return 0; }}
   ];
 
-  var S = {tab:'oplog', q:'', open:{}, form:{}, editId:null};
+  var S = {tab:'oplog', q:'', open:{}, form:{}, editId:null, year:'all'};
   window.OPS_API = {S:S, data:D, oplogAll:oplogAll, staffAll:staffAll, commAll:commAll,
     jg:{norm:jgNorm, totals:jgRowTotals, menu:jgMenuOf, defClasses:jgDefaultClasses},
   }; /*docs-patch*/
@@ -9017,6 +9079,37 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   var tabsEl = document.getElementById('opsTabs');
   var panelsEl = document.getElementById('opsPanels');
   var footEl = document.getElementById('opsFoot');
+
+  /* 2026-12-19 — 연도별 보기(2026~2035) : 운영관리 서류·기록을 날짜의 연도로 거른다 */
+  var OPS_YEARS = (function(){ var a=[]; for(var y=2026; y<=2035; y++) a.push(String(y)); return a; })();
+  function opsYearOf(d){ var m = String(d||'').match(/20[2-3][0-9](?![0-9])/); return m ? m[0] : ''; }
+  function opsYearOK(d){
+    if(!S.year || S.year === 'all') return true;
+    if(!d) return true;
+    return opsYearOf(d) === S.year;
+  }
+  function opsDefaultDate(){
+    if(S.year && S.year !== 'all'){
+      var d = new Date(), m = d.getMonth()+1, dd = d.getDate();
+      return S.year + '-' + (m<10?'0':'') + m + '-' + (dd<10?'0':'') + dd;
+    }
+    return today();
+  }
+  function paintOpsYears(){
+    var host = document.getElementById('opsYears'); if(!host) return;
+    var cur = S.year || 'all';
+    host.innerHTML = '<span class="yr-lbl">연도별 보기</span>'
+      + '<button type="button" class="yr" data-ops-yr="all" aria-pressed="'+(cur==='all')+'">전체</button>'
+      + OPS_YEARS.map(function(y){ return '<button type="button" class="yr" data-ops-yr="'+y+'" aria-pressed="'+(cur===y)+'" aria-label="'+y+'년">'+y+'</button>'; }).join('')
+      + '<div class="ops-year-note">' + (cur==='all' ? '2026~2035년 중 한 해를 고르면 그 해 기록만 보입니다.' : '🗓️ <b>'+esc(cur)+'년</b> 기록만 보는 중 — 새 기록의 날짜는 '+esc(cur)+'년으로 기본 채워집니다.') + '</div>';
+  }
+  var opsYearsHost = document.getElementById('opsYears');
+  if(opsYearsHost) opsYearsHost.addEventListener('click', function(e){
+    var b = e.target.closest('[data-ops-yr]'); if(!b) return;
+    S.year = b.getAttribute('data-ops-yr');
+    S.q = ''; S.open = {}; S.form = {};
+    if(typeof render === 'function') render();
+  });
 
   /* 2026-12-18 — 운영관리 서류 7종: 문서 추가·삭제 (chogok.v28.archive.added.v1 / hidden.v1 · scope 'ops') */
   /* xdoc-store 스크립트는 ops-app 뒤에 읽히므로 쓸 때마다 window.XDOC 를 찾는다 */
@@ -9039,7 +9132,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   function opsExtraHTML(tab){
     var tinfo = TABS.filter(function(t){ return t.id === tab; })[0];
     var lbl = tinfo ? tinfo.label : tab;
-    var mine = opsCustom(tab);
+    var mine = opsCustom(tab).filter(function(x){ return opsYearOK(x.date); });
     var h = '<div class="ops-card opx-card"><h3>✏️ 내가 추가한 문서 · 운영관리 서류 관리</h3>'
       + '<div class="ops-tools opx-tools">'
       +   '<button class="ops-btn primary" type="button" data-opx-add="1">✏️ 이 서류에 문서 추가</button>'
@@ -9049,7 +9142,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(opsAddOpen === tab){
       h += '<div class="opx-form">'
         + '<div class="opx-grid">'
-        +   '<div><label for="opxDate">날짜 (선택)</label><input id="opxDate" type="date"></div>'
+        +   '<div><label for="opxDate">날짜 (선택)</label><input id="opxDate" type="date" value="'+((S.year && S.year !== 'all') ? esc(opsDefaultDate()) : '')+'"></div>'
         +   '<div class="full"><label for="opxTitle">문서명</label><input id="opxTitle" type="text" maxlength="80" placeholder="예: 2026년 12월 운영위원회 회의 메모"></div>'
         +   '<div class="full"><label for="opxBody">내용</label><textarea id="opxBody" maxlength="4000"></textarea></div>'
         + '</div>'
@@ -9281,7 +9374,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var dust = ['', '좋음', '보통', '나쁨', '매우나쁨'];
     var h = '<div class="jg-wrap">';
     h += '<div class="jg-sec"><h4>기본 정보</h4><div class="jg-grid">'
-      + '<div><label for="jg-date">날짜</label><input type="date" id="jg-date" value="'+esc(r.date||today())+'"></div>'
+      + '<div><label for="jg-date">날짜</label><input type="date" id="jg-date" value="'+esc(r.date||opsDefaultDate())+'"></div>'
       + '<div><label for="jg-weather">날씨</label>'+jgSel('jg-weather',['맑음','구름조금','흐림','비','눈','바람'],r.weather||'맑음')+'</div>'
       + '<div><label for="jg-pm10">미세먼지</label>'+jgSel('jg-pm10',dust,r.pm10||'')+'</div>'
       + '<div><label for="jg-pm25">초미세먼지</label>'+jgSel('jg-pm25',dust,r.pm25||'')+'</div>'
@@ -9535,6 +9628,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var q = S.q.trim().toLowerCase();
     var isDateQ = /^\d{4}(-\d{1,2}){0,2}$/.test(q);
     var shown = list.filter(function(r){
+      if(!opsYearOK(r.form === 'jg' ? r.date : (r.date || r.d))) return false;
       if(!q) return true;
       if(isDateQ) return String(r.date||r.d||'').indexOf(q)===0;
       return oplogSearchText(r).toLowerCase().indexOf(q)>=0;
@@ -9566,7 +9660,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
             + '<span><span class="t">'+esc((r.special||'').slice(0,60)||'특이사항 없음')+'</span>'
             + '<span class="m"><b>한그루</b> · 작성 ' + esc(r.writer||'-') + ' · 현원 '+(r.now!=null?r.now:'-')+' · 출석 '+(r.attend!=null?r.attend:'-')+(r.mine?' · 이 플랫폼에서 작성':'')+'</span></span>'
             + '<span class="go">열람 →</span></button>';
-        }).join('') : '<div class="ops-empty">해당하는 일지가 없습니다.</div>')
+        }).join('') : '<div class="ops-empty">' + ((S.year && S.year !== 'all') ? esc(S.year) + '년에 해당하는 일지가 없습니다. — 위에서 연도를 「전체」로 바꾸면 다른 해 일지를 볼 수 있습니다.' : '해당하는 일지가 없습니다.') + '</div>')
       + '</div><div class="doc-note">키즈노트 운영일지는 2026년 3월 2일부터 10월 16일까지 <b>'+D.kidsOplog.length+'건</b>이 저장돼 있습니다(1·2월·11월은 저장본 없음 · 마지막 등록 2026-10-16). 항목 이름·선택값·식단·출결 메모는 키즈노트 화면의 원문을 그대로 옮겼고, 당직·회의 시각은 키즈노트에 UTC로 저장된 값을 한국시간으로 환산해 표시했습니다. 새로 작성한 일지는 이 브라우저에 저장되며 A4 공문서(담당·원장 결재란)로 바로 인쇄됩니다.</div></div>';
     return h;
   }
@@ -9752,7 +9846,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       + '<button class="ops-btn ghost" type="button" data-printlist="1">🖨️ 목록 인쇄</button></div>';
     if(S.form.comm){
       h += '<div class="ops-form" style="border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0">'
-        + '<div class="row2"><div><label>회의일</label><input type="date" id="cm-date" value="'+today()+'"></div>'
+        + '<div class="row2"><div><label>회의일</label><input type="date" id="cm-date" value="'+opsDefaultDate()+'"></div>'
         + '<div><label>시간</label><input type="text" id="cm-time" placeholder="예: 19:00"></div></div>'
         + '<div class="row2"><div><label>위원장</label><input type="text" id="cm-chair"></div>'
         + '<div><label>장소</label><input type="text" id="cm-place"></div></div>'
@@ -9767,7 +9861,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(open != null && list[open]) h += docComm(list[open]);
 
     var q = S.q.trim().toLowerCase();
-    var shown = list.filter(function(m){ return !q || (m.date+' '+m.title+' '+(m.chair||'')+' '+(m.place||'')).toLowerCase().indexOf(q)>=0; });
+    var shown = list.filter(function(m){ if(!opsYearOK(m.date)) return false; return !q || (m.date+' '+m.title+' '+(m.chair||'')+' '+(m.place||'')).toLowerCase().indexOf(q)>=0; });
     h += '<div class="ops-card"><h3>📚 회의록 목록 <span class="ops-tag">'+shown.length+'건</span></h3><div class="ops-list">'
       + shown.map(function(m){
           var i = list.indexOf(m);
@@ -9775,7 +9869,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
             + '<span class="d">'+esc(m.date)+'</span>'
             + '<span><span class="t">'+esc(m.title||'운영위원회')+'</span><span class="m">위원장 '+esc(m.chair||'-')+' · '+esc(m.place||'장소 미기재')+' · 참석 '+esc(m.attend||'-')+'/'+esc(m.total||'-')+(m.mine?' · 이 플랫폼에서 작성':'')+'</span></span>'
             + '<span class="go">열람 →</span></button>';
-        }).join('')
+        }).join('') || '<div class="ops-empty">'+((S.year && S.year !== 'all') ? esc(S.year)+'년에 해당하는 회의록이 없습니다.' : '회의록이 없습니다.')+'</div>'
       + '</div><div class="doc-note">한그루 운영관리 &gt; 운영위원회 &gt; 회의록에 등록된 지난 회의록은 <b>“원장쌤” 미니앱의 🗄️ 한그루 백업</b>으로 옮겨 연도별로 열람·인쇄합니다. 이 화면에는 2026년 현행 기준인 <b>회칙</b>과 <b>회의 시 유의사항</b>만 남겼습니다.</div></div>';
     return h;
   }
@@ -9799,6 +9893,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   /* ---------- CCTV ---------- */
   function panelCctv(){
     var p = D.cctv.plan;
+    var cctvRows = U.cctv.map(function(r,i){ return {r:r, i:i}; }).filter(function(x){ return opsYearOK(x.r.date); });
     var h = '<div class="doc"><div class="doc-head"><h4>'+esc(p.title)+'</h4><div class="meta">'+esc(p.date)+'<br>'+esc(p.writer||'')+'</div></div>'
       + '<div class="doc-body tight">'+pre(p.text)+'</div>'
       + '<div style="margin-top:16px;display:flex;gap:8px">'+printBtn('cctv','내부관리계획 인쇄')+'</div>'
@@ -9810,12 +9905,12 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       + '</tbody></table>'
       + '<div class="doc-note">점검 체크리스트·설치동의서·영상물요청서·영상정보관리대장·설치운영 점검표는 한그루에 저장된 문서가 없어, 이 플랫폼에서 바로 작성할 수 있도록 입력 서식을 열어 둡니다.</div></div>';
 
-    h += '<div class="ops-card"><h3>📋 CCTV 점검일지 쓰기 <span class="ops-tag">내가 쓴 '+U.cctv.length+'건</span></h3>'
+    h += '<div class="ops-card"><h3>📋 CCTV 점검일지 쓰기 <span class="ops-tag">내가 쓴 '+cctvRows.length+'건'+((S.year && S.year !== 'all') ? ' ('+esc(S.year)+'년)' : '')+'</span></h3>'
       + '<div class="ops-tools"><button class="ops-btn" type="button" data-form="cctv">＋ 새 점검일지</button>'
       + '<button class="ops-btn ghost" type="button" data-printlist="1">🖨️ 목록 인쇄</button></div>';
     if(S.form.cctv){
       h += '<div class="ops-form" style="border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0">'
-        + '<div class="row2"><div><label>점검일</label><input type="date" id="cv-date" value="'+today()+'"></div>'
+        + '<div class="row2"><div><label>점검일</label><input type="date" id="cv-date" value="'+opsDefaultDate()+'"></div>'
         + '<div><label>점검자</label><input type="text" id="cv-who" value="예시 원장"></div></div>'
         + '<div class="row2"><div><label>설치 대수</label><input type="text" id="cv-count" placeholder="예: 6대"></div>'
         + '<div><label>녹화 상태</label><input type="text" id="cv-rec" placeholder="예: 정상"></div></div>'
@@ -9824,11 +9919,11 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         + '<button class="ops-btn ghost" type="button" data-cancel="cctv">취소</button></div></div>';
     }
     h += '<div class="ops-list" style="margin-top:10px">'
-      + (U.cctv.length? U.cctv.map(function(r,i){
+      + (cctvRows.length? cctvRows.map(function(x){ var r = x.r, i = x.i;
           return '<button class="ops-row" type="button" data-open="cctv" data-i="'+i+'">'
             + '<span class="d">'+esc(r.date)+'</span><span><span class="t">'+esc((r.memo||'CCTV 점검').slice(0,50))+'</span>'
             + '<span class="m">점검자 '+esc(r.who||'-')+' · 설치 '+esc(r.count||'-')+' · 녹화 '+esc(r.rec||'-')+'</span></span><span class="go">열람 →</span></button>';
-        }).join('') : '<div class="ops-empty">이 플랫폼에서 작성한 CCTV 기록이 아직 없습니다.</div>')
+        }).join('') : '<div class="ops-empty">'+((S.year && S.year !== 'all') ? esc(S.year)+'년에 쓴 CCTV 점검 기록이 없습니다.' : '이 플랫폼에서 작성한 CCTV 기록이 아직 없습니다.')+'</div>')
       + '</div></div>';
     var open = S.open.cctv;
     if(open != null && U.cctv[open]){
@@ -9855,7 +9950,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       + '<button class="ops-btn ghost" type="button" data-printlist="1">🖨️ 목록 인쇄</button></div>';
     if(S.form.staff){
       h += '<div class="ops-form" style="border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0">'
-        + '<div class="row2"><div><label>회의일</label><input type="date" id="st-date" value="'+today()+'"></div>'
+        + '<div class="row2"><div><label>회의일</label><input type="date" id="st-date" value="'+opsDefaultDate()+'"></div>'
         + '<div><label>회의명</label><input type="text" id="st-name" placeholder="예: 12월 행사 및 전달사항"></div></div>'
         + '<div class="row2"><div><label>시간</label><input type="text" id="st-time" placeholder="예: 17:00~17:30"></div>'
         + '<div><label>장소</label><input type="text" id="st-place" placeholder="예: 유희실"></div></div>'
@@ -9874,6 +9969,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
 
     var q = S.q.trim().toLowerCase();
     var shown = list.filter(function(m){
+      if(!opsYearOK(m.date)) return false;
       if(!q) return true;
       return (m.date+' '+(m.name||'')+' '+(m.report||'')+' '+(m.talk||'')+' '+(m.fix||'')+' '+(m.place||'')).toLowerCase().indexOf(q)>=0;
     });
@@ -9884,7 +9980,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
             + '<span class="d">'+esc(m.date)+'</span>'
             + '<span><span class="t">'+esc(m.name||'교직원 회의록')+'</span><span class="m">'+esc(m.time||'')+' · '+esc(m.place||'장소 미기재')+' · 참석 '+esc(m.count||'-')+' · 담당 '+esc(m.writer||'-')+(m.mine?' · 이 플랫폼에서 작성':'')+'</span></span>'
             + '<span class="go">열람 →</span></button>';
-        }).join('') : '<div class="ops-empty">검색 결과가 없습니다.</div>')
+        }).join('') : '<div class="ops-empty">'+((S.year && S.year !== 'all' && !q) ? esc(S.year)+'년에 해당하는 회의록이 없습니다.' : '검색 결과가 없습니다.')+'</div>')
       + '</div></div>';
     return h;
   }
@@ -9906,11 +10002,15 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       + '<div class="sub">'+esc(D.edu.note)+'</div>'
       + '<div class="ops-list" style="margin-top:12px">'
       + D.edu.links.map(function(l){ var lu = safeUrl(l.url); return '<a class="ops-row" href="'+esc(lu || '#')+'"'+(lu ? ' target="_blank" rel="noopener"' : ' aria-disabled="true" onclick="return false;"') + '><span class="d">한그루</span><span><span class="t">'+esc(l.label)+'</span><span class="m">'+esc(l.url)+'</span></span><span class="go">열기 ↗</span></a>'; }).join('')
-      + '</div><div class="doc-note">교육 이수 기록·수강증·교육일지 같은 실제 서류는 한그루 ‘운영관리’에 없습니다. 이 플랫폼에서는 아래에 교육 이수 기록을 직접 남길 수 있습니다.</div></div>'
-      + '<div class="ops-card"><h3>📘 교육 이수 기록 <span class="ops-tag">내가 쓴 '+U.edu.length+'건</span></h3>'
+      + '</div><div class="doc-note">교육 이수 기록·수강증·교육일지 같은 실제 서류는 한그루 ‘운영관리’에 없습니다. 이 플랫폼에서는 아래 「직무교육 이수증 대장」이나 교육 이수 기록으로 남길 수 있습니다.</div></div>'
+      /* 2026-12-19 — 빈 안내로 끝나지 않게 실제 법정 서식(직무교육 이수증 대장)으로 연결 */
+      + '<div class="ops-card"><h3>📜 직무교육 이수증 대장 <span class="ops-tag">법정 서식 · 입력·저장·A4 인쇄</span></h3>'
+      + '<div class="sub">교직원이 받은 직무교육·역량계발 교육을 이수증과 함께 대장에 적습니다. 이수증 원본은 함께 보관합니다.</div>'
+      + '<div class="ops-tools" style="margin-top:10px"><button class="ops-btn primary" type="button" data-edu-law="1">📜 직무교육 이수증 대장 열기</button></div></div>'
+      + '<div class="ops-card"><h3>📘 교육 이수 기록 <span class="ops-tag">내가 쓴 '+((U.edu||[]).filter(function(r){ return opsYearOK(r.date); }).length)+'건'+((S.year && S.year !== 'all') ? ' ('+esc(S.year)+'년)' : '')+'</span></h3>'
       + '<div class="ops-tools"><button class="ops-btn" type="button" data-form="edu">＋ 교육 기록 추가</button></div>'
       + (S.form.edu? '<div class="ops-form" style="border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0">'
-          + '<div class="row2"><div><label>교육일</label><input type="date" id="ed-date" value="'+today()+'"></div>'
+          + '<div class="row2"><div><label>교육일</label><input type="date" id="ed-date" value="'+opsDefaultDate()+'"></div>'
           + '<div><label>교육명</label><input type="text" id="ed-name" placeholder="예: 아동학대 예방 교육"></div></div>'
           + '<div class="row2"><div><label>주최</label><input type="text" id="ed-host"></div>'
           + '<div><label>이수자</label><input type="text" id="ed-who"></div></div>'
@@ -9918,13 +10018,15 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
           + '<div style="display:flex;gap:8px"><button class="ops-btn primary" type="button" data-save="edu">저장</button>'
           + '<button class="ops-btn ghost" type="button" data-cancel="edu">취소</button></div></div>':'')
       + '<div class="ops-list" style="margin-top:10px">'
-      + (U.edu&&U.edu.length? U.edu.map(function(r){ return '<div class="ops-row" style="cursor:default"><span class="d">'+esc(r.date)+'</span><span><span class="t">'+esc(r.name||'교육')+'</span><span class="m">'+esc(r.host||'')+' · '+esc(r.who||'')+' '+esc(r.memo||'')+'</span></span><span class="go"></span></div>'; }).join('')
-         : '<div class="ops-empty">이 플랫폼에서 작성한 교육 기록이 아직 없습니다.</div>')
+      + (function(){ var er = (U.edu||[]).filter(function(r){ return opsYearOK(r.date); });
+          return er.length ? er.map(function(r){ return '<div class="ops-row" style="cursor:default"><span class="d">'+esc(r.date)+'</span><span><span class="t">'+esc(r.name||'교육')+'</span><span class="m">'+esc(r.host||'')+' · '+esc(r.who||'')+' '+esc(r.memo||'')+'</span></span><span class="go"></span></div>'; }).join('')
+            : '<div class="ops-empty">'+((S.year && S.year !== 'all' && U.edu && U.edu.length) ? esc(S.year)+'년에 쓴 교육 기록이 없습니다.' : '이 플랫폼에서 작성한 교육 기록이 아직 없습니다.')+'</div>'; })()
       + '</div></div>';
   }
 
   /* ---------- render ---------- */
   function render(){
+    try{ paintOpsYears(); }catch(e){}
     setTabSel();
     var p = document.getElementById('ops-'+S.tab);
     if(!p) return;
@@ -9954,6 +10056,10 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   /* ---------- events ---------- */
   panelsEl.addEventListener('click', function(e){
     var t = e.target;
+    if(t.closest && t.closest('[data-edu-law]')){
+      try{ if(window.DOCS_A4 && DOCS_A4.openName) DOCS_A4.openName('직무교육 이수증 대장'); }catch(e0){}
+      return;
+    }
     var oxAdd = t.closest('[data-opx-add]');
     if(oxAdd){ opsAddOpen = (opsAddOpen === S.tab) ? '' : S.tab; opsHiddenOpen = false; render(); var f = document.getElementById('opxTitle'); if(f){ try{ f.focus(); }catch(e0){} } return; }
     var oxCancel = t.closest('[data-opx-cancel]');
@@ -11438,6 +11544,204 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     ]
   });
 
+  /* ============================================================ 2026-12-19 — 키즈노트 전자문서+ 대조로 더한 초곡샬레 표준 서식 9종 */
+  f({
+    id:'docreg', name:'문서접수·발송대장', cat:'A', newMenu:true,
+    ret:'보존 3년', basis:'시행규칙 별표8 아목 1) · 2026 보육사업안내 문서 관리',
+    short:'받은 문서·보낸 문서의 번호·일자·담당·처리결과',
+    hint:'받은 공문과 보낸 공문을 번호를 붙여 차례로 적고, 원본은 문서함에 함께 보관합니다',
+    sections:[
+      {t:'kv', fields:[{k:'year', l:'연도'},{k:'who', l:'관리 담당'}]},
+      {t:'grid', id:'din', title:'① 접수 문서', rowHead:'접수번호', rhw:'9%', n:8, add:true,
+       cols:[{k:'date',l:'접수일',w:'11%',type:'date'},{k:'from',l:'보낸 기관',w:'18%'},{k:'title',l:'문서명',type:'long'},
+             {k:'no',l:'문서번호',w:'13%'},{k:'due',l:'처리기한',w:'11%',type:'date'},{k:'who',l:'담당',w:'9%'},
+             {k:'ck',l:'결재',w:'7%',type:'check'},{k:'note',l:'처리결과',w:'15%'}]},
+      {t:'grid', id:'dout', title:'② 발송 문서', rowHead:'발송번호', rhw:'9%', n:8, add:true,
+       cols:[{k:'date',l:'발송일',w:'11%',type:'date'},{k:'to',l:'받는 기관',w:'18%'},{k:'title',l:'문서명',type:'long'},
+             {k:'no',l:'문서번호',w:'13%'},{k:'how',l:'발송방법',w:'11%',type:'sel',options:['전자문서','우편','방문','이메일','팩스']},
+             {k:'who',l:'담당',w:'9%'},{k:'ck',l:'결재',w:'7%',type:'check'},{k:'note',l:'비고',w:'15%'}]},
+      {t:'blocks', id:'detc', title:'기타', items:[{k:'memo', l:'특이사항', rows:2}]}
+    ]
+  });
+
+  f({
+    id:'orient', name:'교직원 오리엔테이션', cat:'B', newMenu:true,
+    ret:'보존 3년', basis:'2026 평가제 1-2·3-1 검토문서 · 2026 보육사업안내 교직원 교육',
+    short:'신규·전체 교직원 대상 기관 안내·복무·안전 교육 기록',
+    hint:'실시한 날짜·대상·내용·자료를 적고, 참석 교직원의 확인을 받아 둡니다',
+    sections:[
+      {t:'kv', fields:[
+        {k:'date', l:'실시일', type:'date'},
+        {k:'place', l:'장소'},
+        {k:'who', l:'진행자'},
+        {k:'target', l:'대상'}
+      ]},
+      {t:'grid', id:'or', title:'오리엔테이션 내용', rowHead:'구분', rhw:'18%',
+       cols:[{k:'body',l:'내용',type:'long'},{k:'data',l:'자료',w:'18%'},{k:'ck',l:'확인',w:'8%',type:'check'}],
+       rows:[
+        {id:'o1',l:'기관 소개·보육철학'},
+        {id:'o2',l:'운영규정·복무·취업규칙'},
+        {id:'o3',l:'담당 학급·업무분장'},
+        {id:'o4',l:'아동학대·성폭력 예방·아동권리'},
+        {id:'o5',l:'급식·위생·감염병 관리'},
+        {id:'o6',l:'안전·재난 대응·비상연락'},
+        {id:'o7',l:'급여·복리후생·휴가'},
+        {id:'o8',l:'기타'}
+       ]},
+      {t:'blocks', id:'oetc', title:'전달사항', items:[{k:'memo', l:'전달사항·비고', rows:3}]},
+      {t:'kv', fields:[{k:'sign', l:'확인(참석 교직원·원장)', wide:true}]}
+    ]
+  });
+
+  f({
+    id:'adaptlog', name:'신입원아 적응일지', cat:'D', newMenu:true,
+    ret:'보존 3년', basis:'2026 평가제 4-1·4-2 검토문서 · 2026 보육사업안내 입소 적응 지원',
+    short:'적응 기간 일별 등·하원·식사·낮잠·놀이·정서 기록',
+    hint:'첫날부터 7일 동안 하루 한 줄씩 적고, 보호자와 어떤 이야기를 나눴는지 남깁니다',
+    sections:[
+      {t:'kv', fields:[
+        {k:'nm', l:'원아명', type:'sel', options:'children'},
+        {k:'birth', l:'생년월일', type:'date'},
+        {k:'cls', l:'반'},
+        {k:'teacher', l:'담임'},
+        {k:'from', l:'적응 시작일', type:'date'},
+        {k:'to', l:'적응 종료일', type:'date'}
+      ]},
+      {t:'grid', id:'ad', title:'일별 적응 기록', rowHead:'일차', rhw:'7%',
+       cols:[{k:'date',l:'일자',w:'11%',type:'date'},{k:'time',l:'등·하원',w:'12%'},{k:'meal',l:'식사',w:'10%'},
+             {k:'nap',l:'낮잠',w:'10%'},{k:'play',l:'놀이·활동',type:'long'},{k:'mood',l:'정서 상태',w:'15%'},{k:'note',l:'특이사항',type:'long'}],
+       rows:[{id:'a1',l:'1일차'},{id:'a2',l:'2일차'},{id:'a3',l:'3일차'},{id:'a4',l:'4일차'},{id:'a5',l:'5일차'},{id:'a6',l:'6일차'},{id:'a7',l:'7일차'}]},
+      {t:'blocks', id:'asum', title:'적응 종합', items:[
+        {k:'eval', l:'적응 종합 평가', rows:3},
+        {k:'plan', l:'지원·가정 연계', rows:3}
+      ]}
+    ]
+  });
+
+  f({
+    id:'community', name:'지역사회 연계·특별활동 대체', cat:'D', newMenu:true,
+    ret:'보존 3년', basis:'2026 평가제 4-2 · 2026 보육사업안내 지역사회 연계·대체활동',
+    short:'지역사회 연계활동과 특별활동 대체 프로그램 계획·실시 기록',
+    hint:'연계한 기관·자원과 활동 내용을 적고, 특별활동을 대신한 프로그램도 함께 남깁니다',
+    sections:[
+      {t:'kv', fields:[{k:'year', l:'연도'},{k:'who', l:'담당'}]},
+      {t:'grid', id:'com', title:'① 지역사회 연계활동', rowHead:'연번', rhw:'5%', n:6, add:true,
+       cols:[{k:'date',l:'일자',w:'11%',type:'date'},{k:'org',l:'연계 기관·자원',w:'16%'},{k:'place',l:'장소',w:'11%'},
+             {k:'title',l:'활동명',w:'16%'},{k:'body',l:'내용',type:'long'},{k:'n',l:'인원',w:'6%',type:'num'},
+             {k:'who',l:'담당',w:'8%'},{k:'note',l:'비고',w:'10%'}]},
+      {t:'grid', id:'alt', title:'② 특별활동 대체 프로그램', rowHead:'연번', rhw:'5%', n:6, add:true,
+       cols:[{k:'date',l:'일자',w:'11%',type:'date'},{k:'cls',l:'대상 반',w:'10%'},
+             {k:'why',l:'사유',w:'12%',type:'sel',options:['강사 부재','계절·행사','재원 일정','기타']},
+             {k:'title',l:'프로그램명',w:'16%'},{k:'body',l:'내용',type:'long'},{k:'who',l:'담당',w:'8%'},{k:'note',l:'비고',w:'10%'}]},
+      {t:'blocks', id:'csum', title:'총평', items:[{k:'eval', l:'활동 평가·개선점', rows:3}]}
+    ]
+  });
+
+  f({
+    id:'safeedu', name:'연간 안전교육계획안·일지', cat:'C', newMenu:true,
+    ret:'보존 3년', basis:'시행규칙 별표8 3.가.3) · 2026 보육사업안내 아동 안전교육 연간계획',
+    short:'연간 안전교육 계획(12개월)과 월별 실시일지',
+    hint:'월별 주제로 계획을 세우고, 실시한 날짜·내용·참여 인원을 그 달 줄에 적습니다',
+    sections:[
+      {t:'kv', fields:[{k:'year', l:'연도'},{k:'who', l:'작성자'},{k:'conf', l:'확인(원장)'}]},
+      {t:'grid', id:'spl', title:'연간 안전교육 계획', rowHead:'월', rhw:'6%',
+       cols:[{k:'topic',l:'교육 주제',w:'22%'},{k:'target',l:'대상',w:'12%'},{k:'method',l:'방법',w:'14%'},{k:'data',l:'자료'}],
+       rows:[{id:'m1',l:'1월'},{id:'m2',l:'2월'},{id:'m3',l:'3월'},{id:'m4',l:'4월'},{id:'m5',l:'5월'},{id:'m6',l:'6월'},
+             {id:'m7',l:'7월'},{id:'m8',l:'8월'},{id:'m9',l:'9월'},{id:'m10',l:'10월'},{id:'m11',l:'11월'},{id:'m12',l:'12월'}]},
+      {t:'grid', id:'slg', title:'안전교육 실시일지', rowHead:'월', rhw:'6%',
+       cols:[{k:'date',l:'실시일',w:'11%',type:'date'},{k:'what',l:'교육 내용',type:'long'},{k:'n',l:'참여 인원',w:'9%',type:'num'},
+             {k:'method',l:'방법',w:'12%'},{k:'who',l:'실시자',w:'9%'},{k:'note',l:'비고',w:'12%'}],
+       rows:[{id:'l1',l:'1월'},{id:'l2',l:'2월'},{id:'l3',l:'3월'},{id:'l4',l:'4월'},{id:'l5',l:'5월'},{id:'l6',l:'6월'},
+             {id:'l7',l:'7월'},{id:'l8',l:'8월'},{id:'l9',l:'9월'},{id:'l10',l:'10월'},{id:'l11',l:'11월'},{id:'l12',l:'12월'}]}
+    ]
+  });
+
+  f({
+    id:'emgnet', name:'비상연락체계·비상연락망', cat:'C', newMenu:true,
+    ret:'보존 3년', basis:'시행규칙 별표8 3.가.4) · 2026 보육사업안내 재난·응급 대응',
+    short:'응급기관 연락처 · 원내 비상연락망 · 보고 체계',
+    hint:'해마다 연락처를 확인해 현행화하고, 새로 바뀐 번호가 있으면 그 자리에서 고쳐 둡니다',
+    sections:[
+      {t:'kv', fields:[{k:'year', l:'연도'},{k:'who', l:'관리자'},{k:'date', l:'현행 확인일', type:'date'}]},
+      {t:'grid', id:'emg', title:'비상연락처 (기관)', rowHead:'기관·구분', rhw:'26%',
+       cols:[{k:'tel',l:'전화번호',w:'26%'},{k:'note',l:'비고'}],
+       rows:[
+        {id:'e1',l:'119 (소방·구급)'},{id:'e2',l:'112 (경찰·아동학대 신고)'},{id:'e3',l:'129 (보건복지상담센터)'},
+        {id:'e4',l:'보건소'},{id:'e5',l:'관할 지자체 (시·군·구)'},{id:'e6',l:'어린이집안전공제회'},
+        {id:'e7',l:'한국전력'},{id:'e8',l:'도시가스'},{id:'e9',l:'상수도사업소'},{id:'e10',l:'1339 (응급의료)'}
+       ]},
+      {t:'grid', id:'net', title:'원내 비상연락망', rowHead:'성명', rhw:'13%', prefill:'staff',
+       cols:[{k:'tel',l:'휴대전화',w:'20%'},{k:'home',l:'자택',w:'16%'},{k:'order',l:'연락순서',w:'10%',type:'num'},{k:'note',l:'비고'}]},
+      {t:'blocks', id:'eflow', title:'비상연락체계', items:[
+        {k:'first', l:'최초 발견자 조치', rows:2},
+        {k:'report', l:'보고 체계 (발견자 → 담임 → 원장 → 기관·보호자)', rows:3},
+        {k:'role', l:'원장·담당별 임무', rows:3}
+      ]}
+    ]
+  });
+
+  f({
+    id:'allergy', name:'식품알레르기 질환 지침', cat:'C', newMenu:true,
+    ret:'보존 3년', basis:'2026 보육사업안내 급식 위생 · 식품알레르기 관리 지침',
+    short:'예방·급식 관리·응급 대응 지침과 알레르기 유발식품 관리대장',
+    hint:'알레르기 유발식품과 증상을 적어 두고, 식단 안내와 대체식 제공 때마다 확인합니다',
+    sections:[
+      {t:'kv', fields:[{k:'year', l:'연도'},{k:'who', l:'관리 담당'},{k:'date', l:'현행 확인일', type:'date'}]},
+      {t:'blocks', id:'ag', title:'지침 요약', items:[
+        {k:'define', l:'정의·원인', rows:2},
+        {k:'manage', l:'예방·급식 관리', rows:3},
+        {k:'emg', l:'응급 대응 (아나필락시스)', rows:3},
+        {k:'edu', l:'교직원·보호자 안내', rows:2}
+      ]},
+      {t:'grid', id:'alg', title:'식품알레르기 관리대장', rowHead:'원아명', rhw:'12%', prefill:'children',
+       cols:[{k:'food',l:'알레르기 유발식품',w:'18%'},{k:'sym',l:'증상',w:'14%'},{k:'act',l:'대체식·대처',type:'long'},
+             {k:'guard',l:'보호자 통보',w:'12%'},{k:'ck',l:'확인',w:'7%',type:'check'},{k:'note',l:'비고',w:'12%'}]},
+      {t:'blocks', id:'aetc', title:'기타', items:[{k:'memo', l:'특이사항', rows:2}]}
+    ]
+  });
+
+  f({
+    id:'parentedu', name:'부모교육·참여활동', cat:'E', newMenu:true,
+    ret:'보존 3년', basis:'2026 평가제 4-2 · 2026 보육사업안내 부모교육·부모참여',
+    short:'부모교육·부모참여활동의 일시·주제·참여 인원·평가',
+    hint:'한 해 동안 연 부모교육과 참여활동을 한 줄씩 적고, 참여 인원과 평가를 남깁니다',
+    sections:[
+      {t:'kv', fields:[{k:'year', l:'연도'},{k:'who', l:'담당'}]},
+      {t:'grid', id:'pe', title:'부모교육·참여활동 운영', rowHead:'연번', rhw:'5%', n:8, add:true,
+       cols:[{k:'date',l:'일자',w:'11%',type:'date'},{k:'kind',l:'구분',w:'11%',type:'sel',options:['부모교육','부모참여활동','소통']},
+             {k:'title',l:'주제·활동명',w:'18%'},{k:'target',l:'대상',w:'10%'},{k:'method',l:'방법',w:'10%',type:'sel',options:['대면','온라인','서면','기타']},
+             {k:'n',l:'참여 인원',w:'8%',type:'num'},{k:'who',l:'담당',w:'8%'},{k:'result',l:'만족도·평가',type:'long'}]},
+      {t:'blocks', id:'psum', title:'총평', items:[{k:'eval', l:'운영 평가·개선점', rows:3}]}
+    ]
+  });
+
+  f({
+    id:'parentorient', name:'신입원아 부모 오리엔테이션', cat:'E', newMenu:true,
+    ret:'보존 3년', basis:'2026 보육사업안내 입소 안내 · 2026 평가제 4-1',
+    short:'신입원아 부모 오리엔테이션 일시·안내 내용·참석 확인',
+    hint:'입소 전 보호자에게 안내한 내용을 적고, 참석한 보호자의 확인을 받아 둡니다',
+    sections:[
+      {t:'kv', fields:[
+        {k:'date', l:'일시', type:'date'},
+        {k:'time', l:'시각', type:'time'},
+        {k:'place', l:'장소'},
+        {k:'target', l:'대상'},
+        {k:'who', l:'진행자'},
+        {k:'n', l:'참석 인원', type:'num'}
+      ]},
+      {t:'blocks', id:'pc', title:'안내 내용', items:[
+        {k:'org', l:'기관 소개·보육철학', rows:2},
+        {k:'daily', l:'하루 일과·보육 프로그램', rows:3},
+        {k:'care', l:'건강·급식·안전·투약', rows:3},
+        {k:'comm', l:'소통 방법 (알림장·상담)', rows:2},
+        {k:'prep', l:'입소 준비물·적응 일정', rows:2}
+      ]},
+      {t:'grid', id:'join', title:'참석 확인', rowHead:'연번', rhw:'5%', n:6, add:true,
+       cols:[{k:'guard',l:'보호자명',w:'22%'},{k:'child',l:'원아명',w:'22%'},{k:'rel',l:'관계',w:'14%'},{k:'ck',l:'참석 확인',w:'12%',type:'check'},{k:'note',l:'비고'}]},
+      {t:'blocks', id:'petc', title:'기타', items:[{k:'memo', l:'질문·요청 사항', rows:2}]}
+    ]
+  });
+
   window.LAW_SPECS = S;
 })();
 
@@ -11916,6 +12220,18 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     bodyEl.innerHTML = h;
     bind(bodyEl);
     status('');
+    /* 2026-12-19 — 연도별 보기 중이면 '연도' 칸을 그 해로 채운다(빈 칸일 때만) */
+    try{
+      var yn = window.__DOCS_YEAR;
+      if(yn && yn !== 'all'){
+        var yi = bodyEl.querySelector('.law-form input[data-k="f.year"]');
+        if(yi && !String(yi.value || '').trim()){
+          yi.value = yn;
+          sv(cur, 'f.year', yn);
+          persist();
+        }
+      }
+    }catch(e){}
   }
 
   function bind(bodyEl){
@@ -12369,8 +12685,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       (LAWCAT||[]).forEach(function(nc){
         if(nc.merge){
           var ex = A.cats.filter(function(c){ return c.id===nc.id; })[0];
-          if(ex && ex.menus) nc.menus.forEach(function(m){ ex.menus.push(m); });
-        } else { A.cats.push(nc); }
+          if(ex && ex.menus) nc.menus.forEach(function(m){ m._law = 1; ex.menus.push(m); });
+        } else { nc.menus.forEach(function(m){ m._law = 1; }); A.cats.push(nc); }
       });
     }catch(e){}
   }
@@ -12389,7 +12705,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     '운영위원회':    {tab:'comm',   note:'회칙·회의 유의사항(현행) · 회의록은 🗄️ 한그루 백업'},
     'CCTV 관리':     {tab:'cctv',   note:'내부관리계획 2025.03은 🗄️ 한그루 백업'},
     '교직원 회의록': {tab:'staff',  note:'지난 회의록은 🗄️ 한그루 백업'},
-    '교직원교육':    {tab:'edu',    note:'알자 보수교육 연동 · 원내 기록 0건'},
+    '교직원교육':    {tab:'edu',    note:'알자 보수교육 안내 · 직무교육 이수증 대장' },
     '물품대장':      {ledger:1,     note:'비품·교재교구 샘플 · 사진 1장'}
   };
   var CATS = [], BYID = {}, ALL = [];
@@ -12397,7 +12713,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   A.cats.forEach(function(c){
     var menus = [];
     c.menus.forEach(function(m){
-      if(LEGACY_ONLY[m.name]) return;
+      /* 2026-12-19 — 같은 이름의 법정 서식(2027 표준, extraMenus의 _law)이 새로 들어온 경우에는 2025년 전용 메뉴 이름과 같아도 남긴다 */
+      if(LEGACY_ONLY[m.name] && !m._law) return;
       var it = {
         id:'m'+gi, cat:c.id, catName:c.name, catIcon:c.icon,
         name:m.name, code:m.code||'', state:(m.state||'zero'),
@@ -12466,11 +12783,57 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(m.kind === 'ops' && m.tab && XD && XD.isHidden('ops:' + m.tab)) return true;
     return false;
   }
+
+  /* 2026-12-19 — 연도별 보기(2026~2035) : 작성 날짜·적용 연도 기준으로 목록을 거른다 */
+  var DOCS_YEARS = (function(){ var a=[]; for(var y=2026; y<=2035; y++) a.push(String(y)); return a; })();
+  var DOC_YEAR_CACHE = {};
+  function docYearList(s){
+    var m = String(s||'').match(/20[2-3][0-9](?![0-9])/g), out = [];
+    if(!m) return out;
+    m.forEach(function(y){ if(out.indexOf(y)<0) out.push(y); });
+    return out;
+  }
+  function docsMenuYears(m){
+    if(!m) return [];
+    var ys = [], add = function(a){ (a||[]).forEach(function(y){ if(ys.indexOf(y)<0) ys.push(y); }); };
+    if(m.kind==='custom') return docYearList(m._year || m.docDate || '');
+    if(m.kind==='ops' || m.kind==='ledger' || m.state==='link' || m.state==='locked' || ATT_LINK[m.name]) return [];
+    var isForm = (m.kind==='law') || (!m.doc && (m.state==='form' || m.state==='zero') && window.LAW && window.LAW.genericPaint);
+    if(isForm){
+      var db = (window.LAW && window.LAW.DB) || {};
+      var rec = (m.kind==='law') ? db[m.law] : db['gen:' + m.name];
+      var ck = m.id + '|' + (rec ? String(rec.ts||0) : '');
+      if(DOC_YEAR_CACHE[ck]) return DOC_YEAR_CACHE[ck];
+      if(rec && rec.v) add(docYearList(JSON.stringify(rec.v)));
+      if(!ys.length) add([m.kind==='law' ? '2027' : '2026']);
+      DOC_YEAR_CACHE[ck] = ys;
+      return ys;
+    }
+    if(m.kind==='arch' && m.doc && A.docs[m.doc]){
+      if(DOC_YEAR_CACHE[m.id]) return DOC_YEAR_CACHE[m.id];
+      var d = A.docs[m.doc];
+      add(docYearList(m.name));
+      add(docYearList((d.title||'') + ' ' + (d.meta||'')));
+      add(docYearList(htmlToText(d.body||'').slice(0, 4000)));
+      if(!ys.length) add(['2026']);
+      DOC_YEAR_CACHE[m.id] = ys;
+      return ys;
+    }
+    return ys;
+  }
+  function docsYearOK(m){
+    var y = ST.year;
+    if(!y || y === 'all') return true;
+    if(m && m.kind === 'law') return true;  /* 법정 서식은 어느 해든 새로 쓸 수 있다(연도 칸에 고른 해 자동 입력) */
+    var ys = docsMenuYears(m);
+    if(!ys.length) return true;             /* 연도 없는 공통 메뉴(운영일지 화면·링크·잠금) */
+    return ys.indexOf(y) >= 0;
+  }
   function docsMakeCustom(x, cat){
     var c = cat || CATS.filter(function(cc){ return cc.id === x.cat; })[0] || CATS[0];
     var it = { id:'dc' + x.id, cat:c.id, catName:c.name, catIcon:c.icon, name:x.title, code:'추가',
       state:'done', count:1, note:x.sub || '내가 추가한 문서', doc:'', gi:-1, kind:'custom', tab:'', src:'직접 추가',
-      docBody:x.body || '', docDate:x.date || '', _did:'docs:c:' + x.id, _custom:x.id, rank:-1 };
+      docBody:x.body || '', docDate:x.date || '', _year:x.year || '', _did:'docs:c:' + x.id, _custom:x.id, rank:-1 };
     c.menus.unshift(it); BYID[it.id] = it; ALL.push(it);
     return it;
   }
@@ -12482,7 +12845,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   }
 
   var ATT_LINK = {'출퇴근부':'time', '근무상황부':'work', '근무현황부':'work', '휴가/조퇴/외출/출장 신청서':'leave'};
-  var ST = {cat:'A', sel:'', q:''};
+  var ST = {cat:'A', sel:'', q:'', year:'all'};
   var first = CATS[0].menus.filter(function(m){ return m.kind==='ops' && m.tab==='oplog'; })[0] || CATS[0].menus[0];
   ST.sel = first ? first.id : '';
 
@@ -12621,11 +12984,12 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       menuEl.innerHTML = h;
       return;
     }
-    var vis = cat.menus.filter(function(m){ return !docHid(m); });
+    var vis = cat.menus.filter(function(m){ return !docHid(m) && docsYearOK(m); });
     var custom = vis.filter(function(m){ return m.kind==='custom' || m._archAdded; });
     var laws = vis.filter(function(m){ return m.kind==='law'; });
     var data = vis.filter(function(m){ return m.rank===0 && m.kind!=='law' && m.kind!=='custom' && !m._archAdded; });
     var rest = vis.filter(function(m){ return m.kind!=='law' && m.kind!=='custom' && !m._archAdded && m.rank!==0; });
+    if(ST.year && ST.year !== 'all') h += '<div class="docs-hint" data-year-hint="1" style="margin:0 0 8px">🗓️ <b>'+esc(ST.year)+'년</b> 보기 — 이 해 문서·서식만 보입니다. 법정 서식은 어느 해든 새로 쓸 수 있고, 「연도」 칸에 '+esc(ST.year)+'이 자동으로 들어갑니다.</div>';
     if(custom.length) h += '<div class="dm-group">✏️ 내가 추가한 서류 <span>'+custom.length+'</span></div>' + custom.map(itemHTML).join('');
     if(laws.length) h += '<div class="dm-group law">📜 법정 서식 — 입력·저장·A4 인쇄 <span>'+laws.length+'</span></div>' + laws.map(itemHTML).join('');
     if(data.length) h += '<div class="dm-group">📂 2026년 현행 서류 <span>'+data.length+'</span></div>' + data.map(itemHTML).join('');
@@ -12633,6 +12997,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     menuEl.innerHTML = h;
     if(statsEl){
       statsEl.innerHTML = '<span><b>'+vis.length+'</b>개 메뉴</span>'
+        + (ST.year && ST.year !== 'all' ? '<span>· 🗓️ <b>'+esc(ST.year)+'년</b> 보기</span>' : '')
         + '<span>· 📜 법정 서식 <b>'+laws.length+'</b></span>'
         + '<span>· 2026 현행 <b>'+data.length+'</b></span>'
         + (custom.length? '<span>· ✏️ 내가 추가 <b>'+custom.length+'</b></span>' : '')
@@ -12641,10 +13006,29 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   }
   function renderTabs(){
     tabsEl.innerHTML = CATS.map(function(c){
+      var n = (ST.year && ST.year !== 'all') ? c.menus.filter(function(m){ return !docHid(m) && docsYearOK(m); }).length : c.menus.length;
       return '<button type="button" class="docs-tab" role="tab" data-cat="'+c.id+'" aria-selected="'+(ST.cat===c.id?'true':'false')+'">'
-        + '<span aria-hidden="true">'+c.icon+'</span>'+esc(c.name)+'<span class="tn">'+c.menus.length+'</span></button>';
+        + '<span aria-hidden="true">'+c.icon+'</span>'+esc(c.name)+'<span class="tn">'+n+'</span></button>';
     }).join('');
   }
+  var yearsEl = el('docsYears');
+  function renderYears(){
+    if(!yearsEl) return;
+    var cur = ST.year || 'all';
+    yearsEl.innerHTML = '<span class="yr-lbl">연도별 보기</span>'
+      + '<button type="button" class="yr" data-yr="all" aria-pressed="'+(cur==='all')+'">전체</button>'
+      + DOCS_YEARS.map(function(y){ return '<button type="button" class="yr" data-yr="'+y+'" aria-pressed="'+(cur===y)+'" aria-label="'+y+'년">'+y+'</button>'; }).join('')
+      + '<div class="docs-year-note" id="docsYearNote">' + (cur==='all' ? '2026~2035년 중 한 해를 고르면 그 해 문서만 봅니다.' : '🗓️ <b>'+esc(cur)+'년</b> 문서만 보는 중 — 법정 서식은 어느 해든 새로 쓸 수 있습니다.') + '</div>';
+  }
+  if(yearsEl) yearsEl.addEventListener('click', function(e){
+    var b = e.target.closest('[data-yr]'); if(!b) return;
+    ST.year = b.getAttribute('data-yr');
+    window.__DOCS_YEAR = ST.year;
+    renderYears(); renderTabs(); renderMenu();
+    var cat = CATS.filter(function(c){ return c.id===ST.cat; })[0];
+    var vis = cat ? cat.menus.filter(function(m){ return !docHid(m) && docsYearOK(m); }) : [];
+    if(vis.length && !vis.some(function(m){ return m.id===ST.sel; })) select(vis[0].id);
+  });
 
   /* ------------------------------------------------------------------ 4. 상세 */
   function showPane(k){
@@ -12741,7 +13125,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var attTab = ATT_LINK[it.name];
     if(attTab){
       showPane('none');
-      headEl.innerHTML = '<div><h3>'+it.catIcon+' '+esc(it.name)+'</h3><div class="meta">'+esc(metaOf(it))+' · 자체 플랫폼에서 작성·기록·인쇄</div></div><div class="acts"><button type="button" class="btn primary" data-write="1">✏️ 작성하기</button></div>';
+      headEl.innerHTML = '<div><h3>'+it.catIcon+' '+esc(it.name)+'</h3><div class="meta">'+esc(metaOf(it))+' · 자체 플랫폼에서 작성·기록·인쇄</div></div><div class="acts"><button type="button" class="btn primary" data-write="1">✏️ 작성하기</button><button type="button" class="btn" data-att-a4="'+attTab+'">🖨️ A4 인쇄</button></div>';
       bodyEl.innerHTML = '<div class="docs-hint">이 서류는 자체 플랫폼의 <b>교사출퇴근부 · 근무현황부 · 휴가신청서</b> 화면에서 바로 기록하고 A4 공문서(담당·원장 결재란)로 인쇄합니다. 원장 수정 권한을 해제하면 기록 수정과 휴가 승인까지 이 화면에서 이어집니다.'
         + '<div style="margin-top:12px"><button type="button" class="btn primary" data-att-open="'+attTab+'">화면 열기 →</button></div></div>';
       return;
@@ -12783,11 +13167,19 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     }
   }
   /* 2026-12-18 — 고른 서류 상세 머리에 🗑️ 삭제 버튼을 붙이고, 삭제·추가·되살리기를 맡는다 */
+  /* 2026-12-19 — 머리에도 📝 한글문서로 보기 버튼을 붙인다(모든 작성·이관·법정 서식) */
   function renderDetail(){
     renderDetailCore();
     var it = BYID[ST.sel];
-    if(!it || it.kind==='ledger' || it.kind==='arch' || it.kind==='ops') return;
+    if(!it) return;
     var acts = headEl.querySelector('.acts');
+    if(acts && !acts.querySelector('[data-hwp-export]')){
+      var hb = document.createElement('button');
+      hb.type = 'button'; hb.className = 'btn ghost'; hb.setAttribute('data-hwp-export', '1');
+      hb.textContent = '📝 한글문서로 보기';
+      acts.appendChild(hb);
+    }
+    if(it.kind==='ledger' || it.kind==='arch' || it.kind==='ops') return;
     if(!acts || acts.querySelector('[data-docs-del]')) return;
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'btn ghost'; b.setAttribute('data-docs-del', it.id);
@@ -12854,8 +13246,9 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       var title = (document.getElementById('dcAfTitle').value || '').trim();
       if(!title){ docsToast('서류명을 입력해 주세요'); return; }
       if(!XD){ docsToast('저장소를 불러오지 못했습니다'); return; }
+      var ddate = document.getElementById('dcAfDate').value;
       var cit = XD.add({ prefix: 'du', scope: 'docs', cat: document.getElementById('dcAfCat').value,
-        date: document.getElementById('dcAfDate').value, title: title,
+        date: ddate, year: ddate ? ddate.slice(0, 4) : ((ST.year && ST.year !== 'all') ? ST.year : ''), title: title,
         sub: (document.getElementById('dcAfSub').value || '').trim(), body: document.getElementById('dcAfBody').value || '' });
       if(!cit){ docsToast('저장하지 못했습니다 — 기기 저장 공간을 확인해 주세요'); return; }
       var it = docsMakeCustom(cit);
@@ -12979,20 +13372,152 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       .replace(/&nbsp;/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&')
       .replace(/\n{3,}/g,'\n\n').trim();
   }
+  function a4PreviewBar(){
+    return '<div class="a4-prevbar" role="toolbar" aria-label="A4 미리보기 도구줄">'
+      + '<b>A4 미리보기</b>'
+      + '<button type="button" class="primary" data-a4-prev-print="1">🖨️ 인쇄</button>'
+      + '<button type="button" data-a4-prev-hwp="1">📝 한글문서로 보기</button>'
+      + '<button type="button" class="ghost" data-a4-prev-close="1">✕ 닫기</button>'
+      + '</div>';
+  }
+  function closeA4Preview(){
+    document.body.classList.remove('print-a4'); document.body.classList.remove('a4-preview');
+    var a = document.getElementById('a4Print'); if(a) a.innerHTML = '';
+    document.body.style.overflow = '';
+  }
+  var __a4Seq = 0;
   function openA4(html, opts){
     var a = ensureA4();
-    a.innerHTML = html;
+    var seq = ++__a4Seq;
+    var preview = !!(opts && opts.preview);
+    a.innerHTML = html + (preview ? a4PreviewBar() : '');
     document.body.classList.add('print-a4');
-    document.body.classList.toggle('a4-preview', !!(opts && opts.preview));
-    if(opts && opts.preview) return;
+    document.body.classList.toggle('a4-preview', preview);
+    if(preview) return;
     var cleaned = false;
-    function cleanup(){ if(cleaned) return; cleaned = true; document.body.classList.remove('print-a4'); }
+    function cleanup(){
+      if(cleaned) return; cleaned = true;
+      if(seq !== __a4Seq) return;  /* 그사이 미리보기·다른 인쇄가 열렸으면 그대로 둔다 */
+      document.body.classList.remove('print-a4'); document.body.classList.remove('a4-preview');
+      var el0 = document.getElementById('a4Print'); if(el0) el0.innerHTML = '';
+    }
     window.addEventListener('afterprint', cleanup, {once:true});
     setTimeout(function(){
       try{ window.print(); }catch(e){}
       setTimeout(cleanup, 400);
     }, 80);
   }
+
+  /* ---- 한글문서로 보기 — 지금 A4 공문서(결재란 포함)를 한글에서 열 수 있는 .html 파일로 내려받는다 ---- */
+  function a4StandaloneCss(){
+    return [
+      '@page{size:A4 portrait;margin:12mm}',
+      'html,body{margin:0;padding:0;background:#fff;color:#111}',
+      'body{font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR","NanumGothic",sans-serif;font-size:9pt;line-height:1.42;letter-spacing:-.01em}',
+      '.a4-sheet{width:186mm;margin:0 auto;box-sizing:border-box}',
+      '.a4-sheet *{box-sizing:border-box}',
+      '.a4-head{display:flex;align-items:flex-start;justify-content:space-between;gap:6mm;margin:0 0 3mm}',
+      '.a4-titles{flex:1;min-width:0;text-align:center;padding:1.5mm 0 0}',
+      '.a4-titles h1{margin:0;font-size:17pt;font-weight:800;letter-spacing:.16em;line-height:1.2;color:#111}',
+      '.a4-titles .sub{margin-top:1.8mm;font-size:8.2pt;color:#333;line-height:1.45}',
+      '.a4-sign{border-collapse:collapse;flex:none}',
+      '.a4-sign th,.a4-sign td{border:.5pt solid #222;padding:0;text-align:center;vertical-align:middle;background:#fff}',
+      '.a4-sign th{background:#F4F5F7;font-size:7pt;font-weight:700;height:5.2mm;width:11mm;white-space:nowrap}',
+      '.a4-sign th.v{width:6.5mm;font-size:7pt;line-height:1.15}',
+      '.a4-sign td{height:13mm;width:13mm;font-size:8pt}',
+      '.a4-body{font-size:9pt}',
+      '.a4-foot{margin-top:3.5mm;text-align:right;font-size:8.2pt;letter-spacing:.1em}',
+      '.a4-tbl{width:100%;border-collapse:collapse;table-layout:fixed;margin:0}',
+      '.a4-tbl + .a4-tbl{margin-top:-.5pt}',
+      '.a4-tbl th,.a4-tbl td{border:.5pt solid #222;padding:1.1mm 1.2mm;font-size:8.2pt;line-height:1.35;vertical-align:middle;word-break:keep-all;overflow-wrap:anywhere}',
+      '.a4-tbl th{background:#F4F5F7;font-weight:700;text-align:center}',
+      '.a4-tbl td.c{text-align:center}',
+      '.a4-tbl td.num{text-align:right}',
+      '.a4-tbl td.box{vertical-align:top;height:14mm}',
+      '.a4-tbl td.tall{vertical-align:top;height:22mm}',
+      '.a4-text{border:.5pt solid #222;padding:3mm 3.4mm;font-size:8.6pt;line-height:1.62;white-space:pre-wrap}',
+      '.a4-note{font-size:7.6pt;color:#333;margin-top:2mm}',
+      '.a4-section-title{font-size:9pt;font-weight:800;margin:3mm 0 1.4mm}',
+      '.a4-raw .ops-table{width:100%;border-collapse:collapse}',
+      '.a4-raw .ops-table th,.a4-raw .ops-table td{border:.5pt solid #222;padding:1.1mm 1.2mm;font-size:8pt;vertical-align:top}',
+      '.a4-raw .ops-table th{background:#F4F5F7;font-weight:700;text-align:center}',
+      '.a4-raw .doc-note,.a4-raw .arch-empty{display:none!important}',
+      '.a4-raw .obs-stats,.a4-raw .obs-tools,.a4-raw .obs-list{display:none!important}'
+    ].join('\n');
+  }
+  function hwpInlineHtml(html){
+    var box = document.createElement('div');
+    box.innerHTML = html;
+    function addCss(e, css){ e.setAttribute('style', (e.getAttribute('style') ? e.getAttribute('style') + ';' : '') + css); }
+    Array.prototype.forEach.call(box.querySelectorAll('table'), function(t){
+      var isSign = /(^|\s)a4-sign(\s|$)/.test(t.className || '');
+      t.setAttribute('border', '1'); t.setAttribute('cellspacing', '0'); t.setAttribute('cellpadding', '4');
+      addCss(t, 'border-collapse:collapse;width:' + (isSign ? 'auto' : '100%') + ';table-layout:' + (isSign ? 'auto' : 'fixed') + ';font-size:8.2pt' + (isSign ? ';margin-left:auto' : ''));
+    });
+    Array.prototype.forEach.call(box.querySelectorAll('th'), function(e){ addCss(e, 'border:0.5pt solid #222;background:#F4F5F7;font-weight:bold;text-align:center;padding:2px 4px;vertical-align:middle'); });
+    Array.prototype.forEach.call(box.querySelectorAll('td'), function(e){ addCss(e, 'border:0.5pt solid #222;padding:2px 4px;vertical-align:middle;word-break:keep-all;overflow-wrap:anywhere'); });
+    Array.prototype.forEach.call(box.querySelectorAll('.a4-titles h1'), function(e){ addCss(e, 'font-size:17pt;font-weight:bold;text-align:center;margin:0'); });
+    Array.prototype.forEach.call(box.querySelectorAll('.a4-foot'), function(e){ addCss(e, 'text-align:right;font-size:8.2pt;margin-top:3.5mm'); });
+    Array.prototype.forEach.call(box.querySelectorAll('.a4-section-title'), function(e){ addCss(e, 'font-size:9pt;font-weight:bold;margin:3mm 0 1.4mm'); });
+    return box.innerHTML;
+  }
+  function hwpFileName(title){
+    var d = new Date(), m = d.getMonth() + 1, dd = d.getDate();
+    function p(n){ return (n < 10 ? '0' : '') + n; }
+    var safe = String(title || '문서').replace(/[\\/:*?"<>|\r\n\t]+/g, ' ').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '').slice(0, 60) || '문서';
+    return '초곡샬레_' + safe + '_' + d.getFullYear() + '-' + p(m) + '-' + p(dd) + '.html';
+  }
+  function docsHwpDoc(){
+    var sheet = document.body.classList.contains('a4-preview') ? document.querySelector('#a4Print .a4-sheet') : null;
+    var sheetHtml, title;
+    if(sheet){
+      sheetHtml = sheet.outerHTML;
+      title = (sheet.querySelector('h1') || {}).innerText || '';
+    } else {
+      var it = BYID[ST.sel];
+      var at = it && ATT_LINK[it.name];
+      if(at && window.ATT && window.ATT.sheet){
+        sheetHtml = at==='time' ? window.ATT.sheet.time() : at==='work' ? window.ATT.sheet.work() : window.ATT.sheet.leave();
+        title = (it && it.name) || '문서';
+      } else {
+        var model = modelFor(it);
+        if(!model) return null;
+        sheetHtml = sheetHTML(model); title = model.title || (it && it.name) || '문서';
+      }
+    }
+    title = String(title || '').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '') || '문서';
+    var doc = '<!DOCTYPE html>\n<html lang="ko">\n<head>\n<meta http-equiv="Content-Type" content="text/html; charset=utf-8">\n'
+      + '<meta charset="utf-8">\n<title>' + esc(title) + '</title>\n<style>\n' + a4StandaloneCss() + '\n</style>\n</head>\n<body>\n'
+      + hwpInlineHtml(sheetHtml) + '\n</body>\n</html>';
+    return { name: hwpFileName(title), title: title, html: doc };
+  }
+  function docsDownloadHtml(){
+    var pack = docsHwpDoc();
+    if(!pack){ docsToast('내보낼 문서가 없습니다'); return null; }
+    try{
+      var blob = new Blob([pack.html], { type: 'text/html;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = pack.name; a.rel = 'noopener'; a.style.display = 'none';
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ try{ URL.revokeObjectURL(url); }catch(e){} if(a.parentNode) a.parentNode.removeChild(a); }, 2500);
+      docsToast('한글문서로 내려받았습니다 — 한글에서 [파일 → 열기]로 열어 편집·인쇄하세요 (' + pack.name + ')');
+    }catch(e){ docsToast('한글문서를 만들지 못했습니다'); return null; }
+    return pack;
+  }
+  document.addEventListener('click', function(e){
+    var t = e.target && e.target.closest ? e.target.closest('[data-a4-prev-print],[data-a4-prev-hwp],[data-a4-prev-close]') : null;
+    if(!t) return;
+    if(t.hasAttribute('data-a4-prev-print')){ try{ window.print(); }catch(err){} return; }
+    if(t.hasAttribute('data-a4-prev-hwp')){ docsDownloadHtml(); return; }
+    closeA4Preview();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key !== 'Escape') return;
+    if(!document.body.classList.contains('a4-preview')) return;
+    if(document.querySelector('#modal.show, [id$="Overlay"].show')) return;
+    closeA4Preview();
+  });
 
   /* ------------------------------------------------------------------ 6. 문서별 A4 모형 */
   var PTITLE = {
@@ -13516,6 +14041,18 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     });
   }
   sec.addEventListener('click', function(e){
+    if(e.target.closest('[data-hwp-export]')){ docsDownloadHtml(); return; }
+    var atta = e.target.closest('[data-att-a4]');
+    if(atta){
+      var atab = atta.getAttribute('data-att-a4');
+      try{
+        if(window.ATT && window.ATT.sheet){
+          var ah = atab==='time' ? window.ATT.sheet.time() : atab==='work' ? window.ATT.sheet.work() : window.ATT.sheet.leave();
+          if(ah) openA4(ah);
+        }
+      }catch(e0){}
+      return;
+    }
     if(e.target.closest('[data-att-open]')){
       var at = e.target.closest('[data-att-open]').getAttribute('data-att-open');
       if(window.ATT) window.ATT.open(at);
@@ -13545,6 +14082,11 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
 
   /* 미리보기/검증용 공개 API */
   window.DOCS_A4 = {
+    hwpBuild:function(){ return docsHwpDoc(); },
+    hwp:function(){ return docsDownloadHtml(); },
+    years:function(){ return DOCS_YEARS.slice(); },
+    setYear:function(y){ ST.year = (y==null?'all':String(y)); window.__DOCS_YEAR = ST.year; renderYears(); renderTabs(); renderMenu(); },
+    closePreview:function(){ closeA4Preview(); },
     print:function(id){ if(id) ST.sel = id; printCurrent(false); },
     preview:function(id){ if(id && BYID[id]){ ST.sel = id; renderMenu(); renderDetail(); } printCurrent(true); },
     model:function(id){ return modelFor(BYID[id||ST.sel]); },
@@ -13564,7 +14106,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   };
 
   /* ------------------------------------------------------------------ 8. 시작 */
-  renderTabs(); renderMenu(); renderDetail();
+  window.__DOCS_YEAR = ST.year;
+  renderYears(); renderTabs(); renderMenu(); renderDetail();
   window.DOCS_READY = true;
 })();
 
@@ -18802,7 +19345,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   var V26_MAX_FAV = 8;
   var V26_CATS = [
     /* 2026-12-18 — 원장님 선택 「1안 · 6개 분류」로 재정리(순서 그대로: 운영관리 → 교직원 · 근태 → 보육일지 · 계획안 → 원아관리 → 건강 · 안전관리 → 학부모 소통) */
-    { id:'ops', name:'운영관리', tone:'mauve', ico:'docs', desc:'운영일지 · 원관리 · 규정 · 회의 · 물품 · 문서보관',
+    /* 2026-12-19 — 키즈노트 전자문서+ 와 대조해 빈 껍데기 메뉴를 고치고 빠진 문서를 채움(53개 메뉴) */
+    { id:'ops', name:'운영관리', tone:'mauve', ico:'docs', desc:'운영일지 · 원관리 · 규정 · 회의 · 물품 · 문서접수',
       items:[
         { id:'oplog',    name:'운영일지',      ico:'🗓️', act:{k:'docs', name:'운영일지'},      covers:['ops:oplog'] },
         { id:'won',      name:'원관리',        ico:'🏫',  act:{k:'docs', name:'원관리'},        covers:['ops:won'] },
@@ -18811,14 +19355,21 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         { id:'stafflog', name:'교직원 회의록', ico:'📝',  act:{k:'docs', name:'교직원 회의록'},  covers:['ops:staff'] },
         { id:'ledger',   name:'물품대장',      ico:'ledger', act:{k:'modal', key:'ledger'},     covers:['ledger'] },
         { id:'events',   name:'행사 운영표',   ico:'📊',  act:{k:'modal', key:'events'},       covers:[] },
-        { id:'archive',  name:'문서보관함',    ico:'🗄️', act:{k:'docs', name:'문서보관함'},    covers:[] }
+        /* 2026-12-19 — 0건 빈 껍데기이던 「문서보관함」을 실제 문서접수·발송대장과 서류 바로 열기로 교체 */
+        { id:'docreg',   name:'문서접수·발송대장', ico:'📥', act:{k:'docs', name:'문서접수·발송대장'}, covers:[] },
+        { id:'doclinks', name:'서류 바로 열기', ico:'📂', act:{k:'goto', sec:'sec-doclinks'}, covers:[] }
       ]},
-    { id:'staffroom', name:'교직원 · 근태', tone:'navy', ico:'attstaff', desc:'출퇴근 · 표준 서식 · 교육자료 · 평가제',
+    { id:'staffroom', name:'교직원 · 근태', tone:'navy', ico:'attstaff', desc:'출퇴근 · 인사·명부 · 교육자료 · 평가 · 연차',
       items:[
         { id:'attstaff', name:'교사출퇴근부(근무현황부)', ico:'attstaff', act:{k:'goto', sec:'sec-att'}, covers:['attstaff'] },
         { id:'docs',     name:'교직원 문서(표준 서식)',   ico:'docs',     act:{k:'docs', cat:'B'},       covers:['docs'] },
+        { id:'hr',       name:'교직원 인사·명부', ico:'🪪', act:{k:'docs', names:['보육교직원 인사기록카드','근로자 명부']}, covers:[] },
         { id:'library',  name:'교사교육 자료실', ico:'🏷️', act:{k:'modal', key:'library'},  covers:[] },
-        { id:'edu',      name:'교직원교육',      ico:'🎓', act:{k:'docs', name:'교직원교육'}, covers:['ops:edu'] },
+        /* 2026-12-19 — 「교직원교육」이 빈 안내만 열리지 않게 실제 서식(직무교육 이수증 대장)으로 연결 */
+        { id:'edu',      name:'교직원교육',      ico:'🎓', act:{k:'docs', name:'직무교육 이수증 대장'}, covers:['ops:edu'] },
+        { id:'orient',   name:'교직원 오리엔테이션', ico:'📋', act:{k:'docs', name:'교직원 오리엔테이션'}, covers:[] },
+        { id:'teacheval',name:'교사 평가·관찰지원', ico:'🔍', act:{k:'docs', name:'교사업무평가표 및 관찰지원'}, covers:[] },
+        { id:'leavebook',name:'휴가·연차 대장', ico:'📅', act:{k:'docs', name:'연차대장(자동 집계)'}, covers:[] },
         { id:'evalref',  name:'평가제 참고자료', ico:'evalref', act:{k:'evalref'},            covers:['evalref'] }
       ]},
     { id:'carelog', name:'보육일지 · 계획안', tone:'sage', ico:'daylog', desc:'보육일지 · 교육계획안 · 하루 일과표',
@@ -18828,32 +19379,46 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         { id:'eduplan',  name:'교육계획안',      ico:'eduplan',  act:{k:'eduplan'},               covers:['eduplan'] },
         { id:'daily',    name:'하루 일과표',     ico:'🕖',       act:{k:'modal', key:'daily'},    covers:[] }
       ]},
-    { id:'children', name:'원아관리', tone:'rose', ico:'attend', desc:'출석 · 반 현황 · 입소서류 · 귀가동의 · 투약',
+    { id:'children', name:'원아관리', tone:'rose', ico:'attend', desc:'출석 · 반 현황 · 입소 · 관찰·발달 · 적응 · 귀가 · 투약',
       items:[
         { id:'attend',   name:'아동 출석체크',   ico:'attend',   act:{k:'modal', key:'attend'},   covers:['attend'] },
         { id:'status',   name:'반·원아 현황',    ico:'🏫',       act:{k:'modal', key:'status'},   covers:[] },
         { id:'adm',      name:'입소서류',        ico:'📁',       act:{k:'v25', key:'adm'},        covers:['v25:adm'] },
         { id:'pickup',   name:'귀가동의서',      ico:'pickup',   act:{k:'modal', key:'pickup'},   covers:['pickup'] },
-        { id:'med',      name:'투약의뢰서',      ico:'med',      act:{k:'modal', key:'med'},      covers:['med'] }
+        { id:'med',      name:'투약의뢰서',      ico:'med',      act:{k:'modal', key:'med'},      covers:['med'] },
+        { id:'obs',      name:'관찰기록',        ico:'🔎',       act:{k:'docs', name:'관찰기록 (키즈노트 2026)'}, covers:[] },
+        { id:'grow',     name:'발달평가',        ico:'🌱',       act:{k:'docs', name:'발달평가 (키즈노트 2026)'}, covers:[] },
+        { id:'record',   name:'생활기록부',      ico:'📘',       act:{k:'docs', name:'생활기록부'}, covers:[] },
+        { id:'adapt',    name:'신입원아 적응일지', ico:'🧸',     act:{k:'docs', name:'신입원아 적응일지'}, covers:[] },
+        { id:'community',name:'지역사회 연계·특별활동 대체', ico:'🤝', act:{k:'docs', name:'지역사회 연계·특별활동 대체'}, covers:[] }
       ]},
-    { id:'health', name:'건강 · 안전관리', tone:'ochre', ico:'safety', desc:'점검 · 식단 · 검수 · 차량 · CCTV · 소방 · 환기 · 인계',
+    { id:'health', name:'건강 · 안전관리', tone:'ochre', ico:'safety', desc:'점검 · 급식 · 검수 · 차량 · CCTV · 소방 · 안전교육 · 연락망',
       items:[
         { id:'safety',   name:'일일 안전점검',   ico:'safety', act:{k:'goto', sec:'sec-check'},   covers:['safety'] },
         { id:'menu',     name:'식단표',          ico:'menu',   act:{k:'modal', key:'menu'},      covers:['menu'] },
         { id:'food',     name:'식자재 검수일지', ico:'food',   act:{k:'modal', key:'food'},      covers:['food'] },
+        { id:'meal',     name:'급식·보존식 일지', ico:'🍱',   act:{k:'docs', names:['급식일지 및 식자재 검수일지','보존식일지']}, covers:[] },
         { id:'bus',      name:'차량 탑승체크',   ico:'bus',    act:{k:'v25', key:'bus'},         covers:['bus'] },
         { id:'cctv',     name:'CCTV 관리',       ico:'🎥',    act:{k:'docs', name:'CCTV 관리'},  covers:['ops:cctv'] },
         { id:'fire',     name:'소방계획·훈련',   ico:'🧯',    act:{k:'docs', name:'소방계획·월별 훈련 기록'}, covers:[] },
+        { id:'safemonth',name:'월별 안전·놀이시설 체크리스트', ico:'🛝', act:{k:'docs', name:'통합안전점검표(월별)·놀이시설점검'}, covers:[] },
+        { id:'safeedu',  name:'연간 안전교육계획안·일지', ico:'🚨', act:{k:'docs', name:'연간 안전교육계획안·일지'}, covers:[] },
+        { id:'infect',   name:'감염병·사고 보고', ico:'🦠',  act:{k:'docs', names:['감염병 발생현황 보고서','영유아 사고보고서']}, covers:[] },
+        { id:'emg',      name:'비상연락체계·비상연락망', ico:'📞', act:{k:'docs', name:'비상연락체계·비상연락망'}, covers:[] },
+        { id:'allergy',  name:'식품알레르기 질환 지침', ico:'🥜', act:{k:'docs', name:'식품알레르기 질환 지침'}, covers:[] },
         { id:'dust',     name:'미세먼지·환기 기준', ico:'🌿',  act:{k:'goto', sec:'sec-check'},   covers:[] },
         { id:'handover', name:'등·하원 인계 지침', ico:'🛡️',  act:{k:'modal', key:'handover'},  covers:[] }
       ]},
-    { id:'family', name:'학부모 소통', tone:'terra', ico:'notebook', desc:'알림장 · 앨범 · 공지 · 신청·동의서 · 상담',
+    { id:'family', name:'학부모 소통', tone:'terra', ico:'notebook', desc:'알림장 · 앨범 · 공지 · 신청·동의서 · 상담 · 부모교육',
       items:[
         { id:'notebook', name:'알림장',          ico:'notebook', act:{k:'modal', key:'notebook'}, covers:['notebook'] },
         { id:'album',    name:'사진앨범',        ico:'album',    act:{k:'modal', key:'album'},    covers:['album'] },
         { id:'notice',   name:'공지사항',        ico:'notice',   act:{k:'modal', key:'notice'},   covers:['notice'] },
         { id:'consent',  name:'신청·동의서',     ico:'📝',       act:{k:'v25', key:'consent'},    covers:['v25:consent'] },
-        { id:'consult',  name:'학부모 상담예약', ico:'consult',  act:{k:'modal', key:'consult'},  covers:['consult'] }
+        { id:'consult',  name:'학부모 상담예약', ico:'consult',  act:{k:'modal', key:'consult'},  covers:['consult'] },
+        { id:'counsel',  name:'부모면담 일지',   ico:'💬',       act:{k:'docs', name:'학부모상담예약(상담일지)'}, covers:[] },
+        { id:'parentedu',name:'부모교육·참여활동', ico:'👨‍👩‍👧', act:{k:'docs', name:'부모교육·참여활동'}, covers:[] },
+        { id:'parentorient', name:'신입원아 부모 오리엔테이션', ico:'🎈', act:{k:'docs', name:'신입원아 부모 오리엔테이션'}, covers:[] }
       ]}
   ];
   /* 메모 39 — 일지기록은 원장님 결정으로 진입 경로 확인 목록에서도 뺐다(누락 아님) */
@@ -19043,6 +19608,41 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     }
     return true;
   }
+  /* 2026-12-19 — 한 메뉴에 서식이 둘인 경우(예: 급식·보존식 일지 · 교직원 인사·명부) 작은 고르기 창 */
+  function v26PickClose(){
+    var p = document.getElementById('v26Pick');
+    if(p){ p.hidden = true; p.classList.remove('show'); }
+  }
+  function v26PickOpen(it, names){
+    var p = document.getElementById('v26Pick'), list = document.getElementById('v26PickList'), title = document.getElementById('v26PickTitle');
+    if(!p || !list) return false;
+    if(title) title.textContent = (it && it.name) || '서식 고르기';
+    list.innerHTML = (names || []).map(function(nm){
+      return '<button type="button" class="v26-pick-btn" data-v26-pick-name="' + esc(nm) + '">' + esc(nm) + '</button>';
+    }).join('');
+    p.hidden = false;
+    p.classList.add('show');
+    var f = list.querySelector('button');
+    if(f){ try{ f.focus(); }catch(e){} }
+    return true;
+  }
+  function v26DocsGo(name, cat){
+    v26Reveal('sec-docs', {noScroll:true});
+    setTimeout(function(){
+      if(cat){
+        var tb = document.querySelector('#docsTabs [data-cat="' + cat + '"]');
+        if(tb) tb.click();
+      }
+      var ok = false;
+      if(name){ try{ ok = !!(window.DOCS_A4 && window.DOCS_A4.openName && window.DOCS_A4.openName(name)); }catch(e){ ok = false; } }
+      if(name && !ok){
+        var q = document.getElementById('docsQ');
+        if(q){ q.value = name; try{ q.dispatchEvent(new Event('input', { bubbles:true })); }catch(e){} }
+      }
+      var el = document.getElementById('sec-docs');
+      if(el){ try{ el.scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){} }
+    }, 80);
+  }
   function v26Run(id){
     var it = V26_ALL[id];
     if(!it) return false;
@@ -19063,28 +19663,17 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       return true;
     }
     if(a.k === 'docs'){
-      v26Reveal('sec-docs', {noScroll:true});
-      setTimeout(function(){
-        if(a.cat){
-          var tb = document.querySelector('#docsTabs [data-cat="' + a.cat + '"]');
-          if(tb) tb.click();
-        }
-        var ok = false;
-        if(a.name){ try{ ok = !!(window.DOCS_A4 && window.DOCS_A4.openName && window.DOCS_A4.openName(a.name)); }catch(e){ ok = false; } }
-        if(a.name && !ok){
-          var q = document.getElementById('docsQ');
-          if(q){ q.value = a.name; try{ q.dispatchEvent(new Event('input', { bubbles:true })); }catch(e){} }
-        }
-        var el = document.getElementById('sec-docs');
-        if(el){ try{ el.scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){} }
-      }, 80);
+      if(a.names && a.names.length > 1){ return v26PickOpen(it, a.names); }
+      v26DocsGo(a.name, a.cat);
       return true;
     }
     return false;
   }
   function v26Click(e){
-    var t = e.target && e.target.closest ? e.target.closest('[data-v26-fav],[data-v26-item],[data-v26-cat],[data-v26-back],[data-v26-alldocs]') : null;
+    var t = e.target && e.target.closest ? e.target.closest('[data-v26-fav],[data-v26-item],[data-v26-cat],[data-v26-back],[data-v26-alldocs],[data-v26-pick-name],[data-v26-pick-close]') : null;
     if(!t) return;
+    if(t.hasAttribute('data-v26-pick-name')){ e.preventDefault(); var pnm = t.getAttribute('data-v26-pick-name'); v26PickClose(); v26DocsGo(pnm); return; }
+    if(t.hasAttribute('data-v26-pick-close')){ e.preventDefault(); v26PickClose(); return; }
     if(t.hasAttribute('data-v26-fav')){ e.preventDefault(); v26ToggleFav(t.getAttribute('data-v26-fav')); return; }
     if(t.hasAttribute('data-v26-cat')){ e.preventDefault(); v26GoCat(t.getAttribute('data-v26-cat')); return; }
     if(t.hasAttribute('data-v26-item')){ e.preventDefault(); v26Run(t.getAttribute('data-v26-item')); return; }
