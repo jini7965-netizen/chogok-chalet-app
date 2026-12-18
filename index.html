@@ -2240,6 +2240,7 @@ body.focus-mode .view #sec-docs .docs-pane.on{display:block!important}
 /* 서류 한 건만 열었을 때: 목록·탭을 접고 본문만 */
 #sec-docs.doc-focus .docs-tabs,
 #sec-docs.doc-focus .docs-bar,
+#sec-docs.doc-focus .v9-docchips,
 #sec-docs.doc-focus .docs-menu,
 #sec-docs.doc-focus .docs-vault-bar,
 #sec-docs.doc-focus .tsection-head p,
@@ -2247,6 +2248,7 @@ body.focus-mode .view #sec-docs .docs-pane.on{display:block!important}
 #sec-docs.doc-focus > .sec-desc-toggle,
 #sec-docs.doc-focus .docs-mini,
 #sec-docs.doc-focus .ops-mini{display:none!important}
+#sec-docs.doc-focus.docs-ops-pane .docs-years{display:none!important}
 #sec-docs.doc-focus .docs-layout{grid-template-columns:minmax(0,1fr)}
 #sec-docs.doc-focus{padding-top:18px}
 #docBackBtn{display:none}
@@ -2467,12 +2469,51 @@ body.print-a4.a4-preview #a4Print{display:block!important}
 .a4-sheet .att-a4-grid td:first-child,.a4-sheet .att-a4-grid th:first-child{text-align:left;padding-left:1mm;font-size:7.2pt}
 
 /* ================= v28 보완⑤ — 연도별 보기(2026~2035) · A4 미리보기 도구줄 · 한글문서 내보내기 ================= */
-.docs-years,.ops-years{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
-.docs-years .yr-lbl,.ops-years .yr-lbl{font-size:11px;font-weight:900;color:#8A8577;letter-spacing:.02em;margin-right:2px}
-.docs-years .yr,.ops-years .yr{appearance:none;border:1px solid #E1D7C4;background:#fff;border-radius:999px;padding:7px 12px;min-height:36px;font:inherit;font-size:12px;font-weight:800;color:#5C5B52;cursor:pointer;white-space:nowrap}
-.docs-years .yr[aria-pressed="true"],.ops-years .yr[aria-pressed="true"]{background:#445C46;border-color:#445C46;color:#fff}
-.ops-years .ops-year-note{flex:1 1 100%;font-size:11.5px;color:#8A8577;line-height:1.55}
-.docs-years .docs-year-note{flex:1 1 100%;font-size:11.5px;color:#8A8577;line-height:1.55}
+/* 2026-12-19 — 연도별 보기: 알약 칩 11개 → 연·월·일 드롭다운 선택창(네이티브 select) */
+.docs-years,.ops-years{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+.docs-years .yr-lbl,.ops-years .yr-lbl{font-size:11px;font-weight:900;color:#8A8577;letter-spacing:.02em;margin-right:2px;white-space:nowrap}
+.ymd-wrap{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0;max-width:100%}
+.ymd-wrap .yr-lbl{flex:1 1 100%;font-size:11px;font-weight:900;color:#8A8577;letter-spacing:.02em;white-space:nowrap;margin:0}
+@media(min-width:641px){.ymd-wrap .yr-lbl{flex:0 0 auto}}
+.ymd-bar .ymd-wrap{flex:1 1 auto}
+.yr-selbox{position:relative;display:inline-flex;align-items:center;min-width:0}
+.yr-selbox::after{content:"";position:absolute;right:13px;top:50%;width:7px;height:7px;margin-top:-5px;border-right:2px solid #5F7A61;border-bottom:2px solid #5F7A61;transform:rotate(45deg);pointer-events:none}
+.yr-select{appearance:none;-webkit-appearance:none;-moz-appearance:none;border:1px solid #D9CFBB;background:#fff;border-radius:12px;padding:0 30px 0 11px;min-height:44px;font:inherit;font-size:15px;font-weight:800;color:#3F4A3C;letter-spacing:-.01em;line-height:1.2;cursor:pointer;text-overflow:ellipsis;max-width:100%;min-width:0;box-shadow:0 1px 2px rgba(36,48,60,.05)}
+.yr-select:hover{border-color:#B9AC90}
+.yr-select:focus-visible{outline:2px solid #445C46;outline-offset:2px}
+.yr-select.on{background:#EEF2EA;border-color:#445C46;color:#2F4231}
+.yr-select.ymd-y{min-width:104px}
+.yr-select.ymd-m,.yr-select.ymd-d{min-width:84px}
+.ymd-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px;padding:10px 12px;background:#F8FBF5;border:1px solid #DCE7D4;border-radius:14px}
+.ops-years .ops-year-note,.docs-years .docs-year-note{flex:1 1 100%;font-size:11.5px;color:#8A8577;line-height:1.55;margin:0}
+/* 동적 설명 문단 접기 토글 — 정적 섹션 토글(.sec-desc-toggle)과 같은 모양, 별도 클래스로 구분 */
+.desc-toggle{margin:6px 0 10px}
+.desc-toggle > summary{list-style:none;appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid #DCE7D4;background:#F8FBF5;color:#2F4A32;font:inherit;font-size:12px;font-weight:800;cursor:pointer;letter-spacing:-.01em}
+.desc-toggle > summary::-webkit-details-marker{display:none}
+.desc-toggle > summary::marker{content:""}
+.desc-toggle > summary:hover{background:#EEF4E7;border-color:#C9D6BC}
+.desc-toggle > summary .sdt-open,.ops-details > summary .sdt-open,.ops-admin > summary .sdt-open{display:none}
+.desc-toggle[open] > summary .sdt-closed,.ops-details[open] > summary .sdt-closed,.ops-admin[open] > summary .sdt-closed{display:none}
+.desc-toggle[open] > summary .sdt-open,.ops-details[open] > summary .sdt-open,.ops-admin[open] > summary .sdt-open{display:inline}
+.desc-toggle[open] > summary{background:#445C46;border-color:#445C46;color:#fff}
+.desc-toggle > *:not(summary){margin-top:8px}
+/* 서류 상세 머리: 첫 줄은 작성·인쇄만, 나머지 보조 버튼은 「⋯ 더보기」 접힘 안으로 */
+.docs-dhead .acts details.head-more{display:inline-flex;position:relative}
+.docs-dhead .acts details.head-more > summary{list-style:none;appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;min-height:40px;padding:0 13px;border:1px solid #D9CFBB;border-radius:11px;background:#fff;color:#3F4A3C;font:inherit;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+.docs-dhead .acts details.head-more > summary::-webkit-details-marker{display:none}
+.docs-dhead .acts details.head-more > summary::marker{content:""}
+.docs-dhead .acts details.head-more[open] > summary{background:#445C46;border-color:#445C46;color:#fff}
+.docs-dhead .acts details.head-more > .head-more-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+/* 운영관리 탭: 안내 · 관리 상자는 접힘 토글 · 운영일지 작성 폼이 첫 화면 주인공 */
+.ops-card details.ops-details{margin:6px 0 12px}
+.ops-card details.ops-details > summary,.ops-card details.ops-admin > summary{list-style:none;appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid #DCE7D4;background:#F8FBF5;color:#2F4A32;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.ops-card details.ops-details > summary::-webkit-details-marker,.ops-card details.ops-admin > summary::-webkit-details-marker{display:none}
+.ops-card details.ops-details > summary::marker,.ops-card details.ops-admin > summary::marker{content:""}
+.ops-card details.ops-details[open] > summary,.ops-card details.ops-admin[open] > summary{background:#445C46;border-color:#445C46;color:#fff}
+.ops-card details.ops-details > *:not(summary){margin-top:9px}
+.ops-card details.ops-admin{margin:12px 0 0}
+.ops-card details.ops-admin > summary{border:1px dashed #D9CFBB;background:#FBF8F2;color:#6E6A5D;border-radius:12px}
+.ops-card details.ops-admin[open] > summary{background:#F2EDE2;border-style:solid;color:#3F4A3C}
 .a4-prevbar{position:fixed;left:0;right:0;bottom:0;z-index:90;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;
   padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.97);border-top:1px solid #E1D7C4;
   box-shadow:0 -10px 30px -24px rgba(36,48,60,.7)}
@@ -4273,6 +4314,8 @@ body.print-a4.a4-preview #a4Print{display:block!important}
                 </div>
               </div>
 
+              <div class="ymd-bar" id="ckYmd" role="group" aria-label="점검일 연·월·일 선택"></div>
+
               <div class="checkbar">
                 <div class="progress" aria-hidden="true"><i id="ckBar"></i></div>
                 <span class="count" id="ckCount">0 / 12</span>
@@ -4301,6 +4344,8 @@ body.print-a4.a4-preview #a4Print{display:block!important}
                   <p>제목과 내용을 남기면 시간순으로 쌓입니다. 인수인계 때 그대로 확인할 수 있어요.</p>
                 </div>
               </div>
+
+              <div class="ymd-bar" id="logYmd" role="group" aria-label="기록 연·월·일 선택"></div>
 
               <div class="log-layout">
                 <form class="log-form" id="logForm" autocomplete="off">
@@ -4402,6 +4447,8 @@ body.print-a4.a4-preview #a4Print{display:block!important}
                 <button class="att-tab" type="button" role="tab" data-att-tab="work" aria-selected="false">📊 근무현황부</button>
                 <button class="att-tab" type="button" role="tab" data-att-tab="leave" aria-selected="false">📝 휴가신청서 <span class="n" id="attTabN2">0</span></button>
               </div>
+
+              <div class="ymd-bar" id="attYmd" role="group" aria-label="근무 기록 연·월·일 선택"></div>
 
               <!-- 1) 교사출퇴근부 -->
               <div class="att-panel on" id="att-panel-time" role="tabpanel" aria-label="교사출퇴근부">
@@ -4832,6 +4879,189 @@ body.print-a4.a4-preview #a4Print{display:block!important}
   window.SEC_DESC = {init: initSecDesc, rules: RULES};
   initSecDesc();
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initSecDesc);
+})();
+</script>
+
+<script id="ymd-picker">
+/* 2026-12-19 — 연·월·일 드롭다운 선택창 공통 도우미 (초곡샬레 앱 전 화면)
+   · 연도(전체 연도 + 2026~2035년) · 월(전체 월 + 1~12월) · 일(전체 일 + 그 달의 실제 일수 28~31일)
+   · html(opts) → 마크업 · read(host) → {y,m,d} · bind(host, cb) → change 처리 · effective(state) → YYYY-MM-DD */
+(function(){
+  'use strict';
+  var YEARS = (function(){ var a=[]; for(var y=2026; y<=2035; y++) a.push(String(y)); return a; })();
+  function pad(n){ n=+n; return n<10 ? '0'+n : ''+n; }
+  function norm(v){ return (v==null || v==='' || v==='all') ? 'all' : String(v); }
+  function normState(s){ s = s || {}; return { y:norm(s.y), m:norm(s.m), d:norm(s.d) }; }
+  function any(s){ s = normState(s); return s.y!=='all' || s.m!=='all' || s.d!=='all'; }
+  function days(y, m){
+    if(m === 'all' || m == null) return 31;
+    var mm = +m; if(!(mm>=1 && mm<=12)) return 31;
+    var yy = (y && y!=='all') ? +y : 2024;
+    return new Date(yy, mm, 0).getDate();
+  }
+  function parse(v){
+    var s = String(v||'');
+    var m = s.match(/(20[2-3][0-9])\s*[-.\/]\s*(\d{1,2})\s*[-.\/]\s*(\d{1,2})/);
+    if(m) return { y:m[1], m:String(+m[2]), d:String(+m[3]) };
+    m = s.match(/(20[2-3][0-9])\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일/);
+    if(m) return { y:m[1], m:String(+m[2]), d:String(+m[3]) };
+    m = s.match(/(20[2-3][0-9])\s*[-.\/]\s*(\d{1,2})(?![0-9])/);
+    if(m) return { y:m[1], m:String(+m[2]), d:'' };
+    return null;
+  }
+  function todayStr(){ var d=new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+  function effective(s, base){
+    s = normState(s);
+    var b = String(base || todayStr()).split('-');
+    var y = (s.y!=='all') ? s.y : b[0];
+    var mm = (s.m!=='all') ? +s.m : (+b[1]);
+    if(!(mm>=1 && mm<=12)) mm = +b[1];
+    var max = days(y, String(mm));
+    var dd = (s.d!=='all') ? Math.min(+s.d, max) : Math.min(+b[2], max);
+    if(!(dd>=1)) dd = 1;
+    return y + '-' + pad(mm) + '-' + pad(dd);
+  }
+  function label(s){
+    s = normState(s);
+    if(!any(s)) return '전체';
+    var o = '';
+    if(s.y!=='all') o += s.y + '년';
+    if(s.m!=='all') o += (o?' ':'') + (+s.m) + '월';
+    if(s.d!=='all') o += (o?' ':'') + (+s.d) + '일';
+    return o;
+  }
+  function tokMatch(t, s){
+    s = normState(s); t = t || {};
+    if(s.y!=='all' && String(t.y||'') !== s.y) return false;
+    if(s.m!=='all'){ if(!t.m || String(+t.m) !== s.m) return false; }
+    if(s.d!=='all'){ if(!t.d || String(+t.d) !== s.d) return false; }
+    return true;
+  }
+  function match(v, s){
+    s = normState(s);
+    if(!any(s)) return true;
+    var p = parse(v); if(!p) return false;
+    return tokMatch(p, s);
+  }
+  function dateTokens(str){
+    var out = [], m, s = String(str||'');
+    function add(y, mo, d){
+      mo = mo ? (+mo>=1 && +mo<=12 ? String(+mo) : '') : '';
+      d = d ? (+d>=1 && +d<=31 ? String(+d) : '') : '';
+      if(!mo) d = '';
+      out.push({ y:String(y), m:mo, d:d });
+    }
+    var r1 = /(20[2-3][0-9])\s*[-.\/]\s*(\d{1,2})(?:\s*[-.\/]\s*(\d{1,2}))?/g;
+    while((m = r1.exec(s))) add(m[1], m[2], m[3]);
+    var r2 = /(20[2-3][0-9])\s*년(?:\s*(\d{1,2})\s*월)?(?:\s*(\d{1,2})\s*일)?/g;
+    while((m = r2.exec(s))) add(m[1], m[2], m[3]);
+    var r3 = /(20[2-3][0-9])(?![0-9])/g;
+    while((m = r3.exec(s))) add(m[1], '', '');
+    return out;
+  }
+  function optsY(cur){ return '<option value="all"'+(cur==='all'?' selected':'')+'>전체 연도</option>' + YEARS.map(function(y){ return '<option value="'+y+'"'+(cur===y?' selected':'')+'>'+y+'년</option>'; }).join(''); }
+  function optsM(cur){ var h = '<option value="all"'+(cur==='all'?' selected':'')+'>전체 월</option>'; for(var i=1;i<=12;i++){ var v=String(i); h += '<option value="'+v+'"'+(cur===v?' selected':'')+'>'+i+'월</option>'; } return h; }
+  function optsD(cur, max){ var h = '<option value="all"'+(cur==='all'?' selected':'')+'>전체 일</option>'; for(var i=1;i<=max;i++){ var v=String(i); h += '<option value="'+v+'"'+(cur===v?' selected':'')+'>'+i+'일</option>'; } return h; }
+  function html(o){
+    o = o || {};
+    var s = normState(o.st);
+    var id = o.idp || 'ymd';
+    var max = days(s.y, s.m);
+    var dc = (s.d==='all') ? 'all' : String(Math.min(+s.d, max));
+    var lbl = (o.label === false) ? '' : '<span class="yr-lbl">' + (o.label || '연도별 보기') + '</span>';
+    return '<span class="ymd-wrap' + (o.wrapCls ? ' ' + o.wrapCls : '') + '" data-ymd-wrap="' + id + '">' + lbl
+      + '<span class="yr-selbox"><select id="' + id + '-y" class="yr-select ymd-y' + (s.y!=='all'?' on':'') + '" data-ymd="y" aria-label="연도 선택">' + optsY(s.y) + '</select></span>'
+      + '<span class="yr-selbox"><select id="' + id + '-m" class="yr-select ymd-m' + (s.m!=='all'?' on':'') + '" data-ymd="m" aria-label="월 선택">' + optsM(s.m) + '</select></span>'
+      + '<span class="yr-selbox"><select id="' + id + '-d" class="yr-select ymd-d' + (dc!=='all'?' on':'') + '" data-ymd="d" aria-label="일 선택">' + optsD(dc, max) + '</select></span>'
+      + '</span>';
+  }
+  function read(host){
+    if(!host) return {y:'all',m:'all',d:'all'};
+    var y = host.querySelector('[data-ymd="y"]'), m = host.querySelector('[data-ymd="m"]'), d = host.querySelector('[data-ymd="d"]');
+    return normState({ y:y&&y.value, m:m&&m.value, d:d&&d.value });
+  }
+  function refresh(host, st){
+    if(!host) return;
+    var s = normState(st);
+    var y = host.querySelector('[data-ymd="y"]'), m = host.querySelector('[data-ymd="m"]'), d = host.querySelector('[data-ymd="d"]');
+    if(!y || !m || !d) return;
+    var max = days(s.y, s.m);
+    var dc = (s.d==='all') ? 'all' : String(Math.min(+s.d, max));
+    if(d.getAttribute('data-max') !== String(max)){ d.innerHTML = optsD(dc, max); d.setAttribute('data-max', String(max)); }
+    y.value = s.y; m.value = s.m; d.value = dc;
+    y.classList.toggle('on', s.y!=='all'); m.classList.toggle('on', s.m!=='all'); d.classList.toggle('on', dc!=='all');
+  }
+  function bind(host, cb){
+    if(!host) return;
+    if(host.__ymdBound){ host.__ymdCb = cb; return; }
+    host.__ymdBound = true; host.__ymdCb = cb;
+    host.addEventListener('change', function(e){
+      var t = e.target;
+      if(!t || !t.getAttribute || !t.getAttribute('data-ymd')) return;
+      var s = read(host);
+      var max = days(s.y, s.m);
+      if(s.d !== 'all' && +s.d > max){ s.d = String(max); }
+      refresh(host, s);
+      if(typeof host.__ymdCb === 'function') host.__ymdCb(s, t.getAttribute('data-ymd'));
+    });
+  }
+  window.CHYMD = { YEARS:YEARS, html:html, read:read, refresh:refresh, bind:bind, parse:parse, effective:effective, label:label, match:match, tokMatch:tokMatch, dateTokens:dateTokens, days:days, normState:normState, any:any, todayStr:todayStr };
+})();
+</script>
+
+<script id="desc-auto">
+/* 2026-12-19 — 동적으로 그려지는 안내·설명 문단도 모두 기본 접힘 토글로 (클릭하면 펼침/접힘)
+   · 정적 섹션 토글(.sec-desc-toggle)과 같은 모양의 별도 클래스(.desc-toggle)
+   · ops-app 탭 안내(.sub) · 하단 안내(.doc-note) · 모달 안내(.modal-note/.v25-sub/.subtitle) · 서류 상세 부가 안내(.docs-hint/.law-notice) */
+(function(){
+  'use strict';
+  var SEL = ['.ops-card > .sub', '.doc-note', '.ops-card > .ops-mini', '.docs-detail .docs-hint', '.law-notice',
+             '.modal-body .modal-note', '.modal-body .doc-note', '.modal-body .subtitle', '.modal-body .v25-sub',
+             '.modal-body .sub', '.modal-body .docs-hint', '.v25-sub'];
+  function want(el){
+    if(!el || !el.parentNode) return false;
+    if(el.closest('details.desc-toggle') || el.closest('details.sec-desc-toggle')) return false;
+    if(el.closest('details.ops-details') || el.closest('details.ops-admin')) return false;
+    if(el.closest('summary') || el.closest('.a4-sheet') || el.closest('#a4Print')) return false;
+    if(el.classList.contains('ops-year-note') || el.classList.contains('docs-year-note')) return false;
+    var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
+    if(t.length < 24) return false;
+    return true;
+  }
+  function wrap(el){
+    var d = document.createElement('details'); d.className = 'desc-toggle'; d.setAttribute('data-desc', '1');
+    var sm = document.createElement('summary');
+    sm.innerHTML = '<span class="sdt-label sdt-closed">📖 안내 보기 ▾</span><span class="sdt-label sdt-open">📖 안내 접기 ▴</span>';
+    d.appendChild(sm);
+    el.parentNode.insertBefore(d, el);
+    d.appendChild(el);
+  }
+  function run(root){
+    root = root || document;
+    SEL.forEach(function(sel){
+      var list;
+      try{ list = root.querySelectorAll(sel); }catch(e){ return; }
+      [].forEach.call(list, function(el){ if(want(el)) wrap(el); });
+    });
+  }
+  window.DESC_AUTO = { run: run, sel: SEL };
+  var pending = null;
+  function schedule(){
+    if(pending) return;
+    pending = setTimeout(function(){ pending = null; try{ run(document); }catch(e){} }, 30);
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', schedule);
+  else schedule();
+  window.addEventListener('load', schedule);
+  try{
+    var mo = new MutationObserver(function(muts){
+      for(var i=0;i<muts.length;i++){
+        var m = muts[i];
+        if(m.type === 'childList' && m.addedNodes && m.addedNodes.length){ schedule(); return; }
+      }
+    });
+    if(document.body) mo.observe(document.body, { childList:true, subtree:true });
+  }catch(e){}
 })();
 </script>
 
@@ -5415,6 +5645,33 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     ]}
   ];
   var CK_KEY = 'chogok.checklist.v1';
+  /* 2026-12-19 — 점검일 연·월·일 드롭다운 (점검일 입력칸 ckDate 와 서로 맞춘다 · 기본 오늘) */
+  var CK_YMD = {y:'all', m:'all', d:'all'};
+  function ckYmdPaint(){
+    var host = document.getElementById('ckYmd'); if(!host || !window.CHYMD) return;
+    host.innerHTML = CHYMD.html({idp:'ckYmdSel', st:CK_YMD, label:'점검일 선택'});
+  }
+  function ckYmdSetFromDate(ds){
+    var p = window.CHYMD ? CHYMD.parse(ds) : null;
+    if(p) CK_YMD = {y:p.y, m:p.m, d:p.d};
+    ckYmdPaint();
+  }
+  function ckYmdInit(){
+    var host = document.getElementById('ckYmd'); if(!host || !window.CHYMD) return;
+    var inp = $('#ckDate');
+    ckYmdSetFromDate((inp && inp.value) || todayStr());
+    CHYMD.bind(host, function(v){
+      CK_YMD = {y:v.y, m:v.m, d:v.d};
+      var cur = ($('#ckDate') && $('#ckDate').value) || todayStr();
+      var eff = CHYMD.effective(CK_YMD, cur);
+      var inp2 = $('#ckDate');
+      if(inp2 && inp2.value !== eff){
+        inp2.value = eff;
+        try{ inp2.dispatchEvent(new Event('change', {bubbles:true})); }catch(e){}
+      }
+      ckYmdSetFromDate(eff);
+    });
+  }
   /* v24 — 점검 묶음·항목은 원장님이 고친다(chogok.v24.checkitems.v1). 저장된 항목이 없으면 기본 12항목. */
   function ckGroups(){
     var V = window.V24;
@@ -5475,7 +5732,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   }
   function applyCheck(state){
     if(!state) return;
-    if(state.date) $('#ckDate').value = state.date;
+    if(state.date){ $('#ckDate').value = state.date; try{ ckYmdSetFromDate(state.date); }catch(e){} }
     if(state.cls) $('#ckClass').value = state.cls;
     $('#ckWho').value = state.who || '';
     $('#ckMemo').value = state.memo || '';
@@ -5536,20 +5793,47 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     $('#ckState').textContent = '아직 저장된 기록이 없습니다';
     toast('점검표를 초기화했습니다');
   });
-  ['ckDate','ckClass','ckWho','ckMemo'].forEach(function(id){
+  ['ckClass','ckWho','ckMemo'].forEach(function(id){
     document.getElementById(id).addEventListener('change', function(){ saveCheck(true); });
   });
+  $('#ckDate').addEventListener('change', function(){ saveCheck(true); if(this.value) ckYmdSetFromDate(this.value); });
   $('#ckMemo').addEventListener('blur', function(){ saveCheck(true); });
 
   /* ---------- logs ---------- */
   var LOG_KEY = 'chogok.logs.v1';
+  /* 2026-12-19 — 기록 연·월·일 드롭다운 (목록 거르기 · 새 기록 날짜 기본값) */
+  var LOG_YMD = {y:'all', m:'all', d:'all'};
+  function logFilterOn(){ return !!(window.CHYMD && CHYMD.any(LOG_YMD)); }
+  function logYmdPaint(){
+    var host = document.getElementById('logYmd'); if(!host || !window.CHYMD) return;
+    host.innerHTML = CHYMD.html({idp:'logYmdSel', st:LOG_YMD, label:'기록 날짜'});
+  }
+  function logYmdInit(){
+    var host = document.getElementById('logYmd'); if(!host || !window.CHYMD) return;
+    logYmdPaint();
+    CHYMD.bind(host, function(v){ LOG_YMD = {y:v.y, m:v.m, d:v.d}; renderLogs(); });
+  }
+  function logAtNow(){
+    if(logFilterOn()){
+      var p = CHYMD.effective(LOG_YMD).split('-');
+      var d = new Date(); d.setFullYear(+p[0], +p[1]-1, +p[2]);
+      return d.getTime();
+    }
+    return Date.now();
+  }
   function loadLogs(){ var v = store.get(LOG_KEY, []); return Array.isArray(v) ? v : []; }
   function renderLogs(){
-    var logs = loadLogs();
-    $('#logCount').textContent = logs.length + '건';
+    var all = loadLogs();
+    var logs = all.filter(function(l){
+      if(!logFilterOn()) return true;
+      var d = new Date(l.at);
+      var ds = d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate());
+      return CHYMD.match(ds, LOG_YMD);
+    });
+    $('#logCount').textContent = logs.length + '건' + (logFilterOn() ? ' / 전체 ' + all.length + '건' : '');
     var list = $('#logList');
     if(!logs.length){
-      list.innerHTML = '<div class="empty">아직 남긴 기록이 없습니다.<br>오늘의 운영일지나 회의 내용을 첫 기록으로 남겨 보세요.</div>';
+      list.innerHTML = '<div class="empty">' + (logFilterOn() ? '<b>'+escapeHtml(CHYMD.label(LOG_YMD))+'</b>에 해당하는 기록이 없습니다.<br>위에서 연·월·일을 「전체」로 바꾸거나, 아래에 이 날짜의 기록을 새로 남겨 보세요.' : '아직 남긴 기록이 없습니다.<br>오늘의 운영일지나 회의 내용을 첫 기록으로 남겨 보세요.') + '</div>';
       return;
     }
     list.innerHTML = logs.map(function(l){
@@ -5587,14 +5871,14 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var body = $('#logBody').value.trim();
     if(!title){ toast('제목을 입력해 주세요'); $('#logTitle').focus(); return; }
     var logs = loadLogs();
-    logs.unshift({id:'l'+Date.now(), type:type, who:who, title:title, body:body, at:Date.now()});
+    logs.unshift({id:'l'+Date.now(), type:type, who:who, title:title, body:body, at:logAtNow()});
     store.set(LOG_KEY, logs.slice(0,60));
     renderLogs();
     $('#logTitle').value = ''; $('#logBody').value = '';
     var syncM = false;
     if(type === '교직원 회의록' && window.OPS_SYNC){
       try{
-        var nd = new Date();
+        var nd = new Date(logAtNow());
         var nds = nd.getFullYear()+'-'+('0'+(nd.getMonth()+1)).slice(-2)+'-'+('0'+nd.getDate()).slice(-2);
         syncM = !!(window.OPS_SYNC.onSource('meeting', nds, {quiet:true}) || {}).rec;
       }catch(e){}
@@ -9078,8 +9362,10 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   fillCkClasses();
   buildCheckGroups();
   $('#ckDate').value = todayStr();
+  ckYmdInit();
   loadCheck();
   updateProgress();
+  logYmdInit();
   renderLogs();
   renderCalendar();
   setView('home', {keepScroll:true});
@@ -9140,7 +9426,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     {id:'edu',   label:'교직원교육',    icon:'🎓', n:function(){ return 0; }}
   ];
 
-  var S = {tab:'oplog', q:'', open:{}, form:{}, editId:null, year:'all'};
+  var S = {tab:'oplog', q:'', open:{}, form:{}, editId:null, year:'all', month:'all', day:'all', autoToday:true};
   window.OPS_API = {S:S, data:D, oplogAll:oplogAll, staffAll:staffAll, commAll:commAll,
     jg:{norm:jgNorm, totals:jgRowTotals, menu:jgMenuOf, defClasses:jgDefaultClasses},
   }; /*docs-patch*/
@@ -9149,34 +9435,54 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   var panelsEl = document.getElementById('opsPanels');
   var footEl = document.getElementById('opsFoot');
 
-  /* 2026-12-19 — 연도별 보기(2026~2035) : 운영관리 서류·기록을 날짜의 연도로 거른다 */
-  var OPS_YEARS = (function(){ var a=[]; for(var y=2026; y<=2035; y++) a.push(String(y)); return a; })();
+  /* 2026-12-19 — 연도별 보기(2026~2035) : 운영관리 서류·기록을 연·월·일로 거른다 */
+  var OPS_YEARS = (window.CHYMD ? CHYMD.YEARS.slice() : (function(){ var a=[]; for(var y=2026; y<=2035; y++) a.push(String(y)); return a; })());
   function opsYearOf(d){ var m = String(d||'').match(/20[2-3][0-9](?![0-9])/); return m ? m[0] : ''; }
-  function opsYearOK(d){
-    if(!S.year || S.year === 'all') return true;
-    if(!d) return true;
-    return opsYearOf(d) === S.year;
+  function opsFilterOn(){
+    return ((S.year && S.year!=='all') || (S.month && S.month!=='all') || (S.day && S.day!=='all'));
   }
+  function opsFilterState(){ return {y:S.year||'all', m:S.month||'all', d:S.day||'all'}; }
+  function opsDateOK(d){
+    if(!opsFilterOn()) return true;
+    if(!d) return true;
+    var p = window.CHYMD ? CHYMD.parse(d) : null;
+    if(p){
+      if(S.year && S.year!=='all' && p.y !== S.year) return false;
+      if(S.month && S.month!=='all' && p.m !== String(+S.month)) return false;
+      if(S.day && S.day!=='all' && p.d !== String(+S.day)) return false;
+      return true;
+    }
+    var y = opsYearOf(d);
+    if(S.year && S.year!=='all' && y !== S.year) return false;
+    if((S.month && S.month!=='all') || (S.day && S.day!=='all')) return false;
+    return true;
+  }
+  function opsYearOK(d){ return opsDateOK(d); }
   function opsDefaultDate(){
+    if(window.CHYMD) return CHYMD.effective(opsFilterState());
     if(S.year && S.year !== 'all'){
       var d = new Date(), m = d.getMonth()+1, dd = d.getDate();
       return S.year + '-' + (m<10?'0':'') + m + '-' + (dd<10?'0':'') + dd;
     }
     return today();
   }
+  function opsSetToday(){
+    var p = today().split('-');
+    S.year = p[0]; S.month = String(+p[1]); S.day = String(+p[2]); S.autoToday = true;
+  }
   function paintOpsYears(){
     var host = document.getElementById('opsYears'); if(!host) return;
-    var cur = S.year || 'all';
-    host.innerHTML = '<span class="yr-lbl">연도별 보기</span>'
-      + '<button type="button" class="yr" data-ops-yr="all" aria-pressed="'+(cur==='all')+'">전체</button>'
-      + OPS_YEARS.map(function(y){ return '<button type="button" class="yr" data-ops-yr="'+y+'" aria-pressed="'+(cur===y)+'" aria-label="'+y+'년">'+y+'</button>'; }).join('')
-      + '<div class="ops-year-note">' + (cur==='all' ? '2026~2035년 중 한 해를 고르면 그 해 기록만 보입니다.' : '🗓️ <b>'+esc(cur)+'년</b> 기록만 보는 중 — 새 기록의 날짜는 '+esc(cur)+'년으로 기본 채워집니다.') + '</div>';
+    var st = opsFilterState();
+    var note = opsFilterOn()
+      ? '🗓️ <b>'+esc(CHYMD.label(st))+'</b> 기록만 보는 중 — 새 기록의 날짜는 '+esc(opsDefaultDate())+'으로 기본 채워집니다.'
+      : '연도·월·일을 고르면 그 날짜의 기록만 보입니다. (2026~2035년)';
+    host.innerHTML = CHYMD.html({idp:'opsYmd', st:st, label:'연도별 보기'}) + '<div class="ops-year-note">' + note + '</div>';
   }
   var opsYearsHost = document.getElementById('opsYears');
-  if(opsYearsHost) opsYearsHost.addEventListener('click', function(e){
-    var b = e.target.closest('[data-ops-yr]'); if(!b) return;
-    S.year = b.getAttribute('data-ops-yr');
-    S.q = ''; S.open = {}; S.form = {};
+  if(opsYearsHost) CHYMD.bind(opsYearsHost, function(v){
+    S.year = v.y; S.month = v.m; S.day = v.d;
+    S.autoToday = false;
+    S.q = ''; S.open = {}; S.form = {}; S.editId = null;
     if(typeof render === 'function') render();
   });
 
@@ -9202,7 +9508,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var tinfo = TABS.filter(function(t){ return t.id === tab; })[0];
     var lbl = tinfo ? tinfo.label : tab;
     var mine = opsCustom(tab).filter(function(x){ return opsYearOK(x.date); });
-    var h = '<div class="ops-card opx-card"><h3>✏️ 내가 추가한 문서 · 운영관리 서류 관리</h3>'
+    var h = '<div class="ops-card opx-card"><details class="ops-details ops-admin"><summary><span class="sdt-closed">⚙️ 관리 — 내가 추가한 문서 · 서류 숨기기 ▾</span><span class="sdt-open">⚙️ 관리 접기 ▴</span></summary>'
       + '<div class="ops-tools opx-tools">'
       +   '<button class="ops-btn primary" type="button" data-opx-add="1">✏️ 이 서류에 문서 추가</button>'
       +   '<button class="ops-btn" type="button" data-opx-tabdel="'+esc(tab)+'">🗑️ 이 서류('+esc(lbl)+') 숨기기</button>'
@@ -9211,7 +9517,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(opsAddOpen === tab){
       h += '<div class="opx-form">'
         + '<div class="opx-grid">'
-        +   '<div><label for="opxDate">날짜 (선택)</label><input id="opxDate" type="date" value="'+((S.year && S.year !== 'all') ? esc(opsDefaultDate()) : '')+'"></div>'
+        +   '<div><label for="opxDate">날짜 (선택)</label><input id="opxDate" type="date" value="'+(opsFilterOn() ? esc(opsDefaultDate()) : '')+'"></div>'
         +   '<div class="full"><label for="opxTitle">문서명</label><input id="opxTitle" type="text" maxlength="80" placeholder="예: 2026년 12월 운영위원회 회의 메모"></div>'
         +   '<div class="full"><label for="opxBody">내용</label><textarea id="opxBody" maxlength="4000"></textarea></div>'
         + '</div>'
@@ -9239,14 +9545,22 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       });
       h += '</div>';
     }
-    h += '</div>';
+    h += '</details></div>';
     return h;
   }
   panelsEl.innerHTML = TABS.map(function(t){ return '<div class="ops-panel" id="ops-'+t.id+'" role="tabpanel"></div>'; }).join('');
 
   tabsEl.addEventListener('click', function(e){
     var b = e.target.closest('[data-tab]'); if(!b) return;
-    S.tab = b.dataset.tab; S.q=''; render();
+    S.tab = b.dataset.tab; S.q=''; S.open = {}; S.form = {}; S.editId = null;
+    if(S.autoToday){
+      /* 운영일지로 시작한 상태 — 다른 관리 탭은 전체 기간으로 보여 준다 */
+      if(S.tab === 'oplog') opsSetToday();
+      else { S.year='all'; S.month='all'; S.day='all'; }
+    } else if(S.tab === 'oplog' && !opsFilterOn()){
+      opsSetToday();
+    }
+    render();
   });
 
   function setTabSel(){
@@ -9581,7 +9895,17 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   var jgDirty = false;
   function jgBind(p, isEdit){
     var d = document.getElementById('jg-date');
-    if(d) d.addEventListener('change', function(){ jgAutoFill(true); jgFillMenu(false); });
+    if(d) d.addEventListener('change', function(){
+      var dv = d.value;
+      if(dv && window.CHYMD){
+        var p = CHYMD.parse(dv);
+        if(p && (S.year!==p.y || S.month!==p.m || S.day!==p.d)){
+          S.year = p.y; S.month = p.m; S.day = p.d; S.autoToday = false;
+          S.editId = null; S.form.oplog = true; S.open.oplog = null; render(); return;
+        }
+      }
+      jgAutoFill(true); jgFillMenu(false);
+    });
     JG_CLASSES.forEach(function(n,i){
       ['jg-now-'+i,'jg-att-'+i].forEach(function(id){
         var e = document.getElementById(id); if(e) e.addEventListener('input', jgRecalc);
@@ -9671,18 +9995,22 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   }
   function panelOplog(){
     var list = oplogAll();
-    var nJg = U.oplog.filter(function(r){ return r.form==='jg'; }).length;
-    var h = '<div class="ops-card"><h3>🗓️ 운영일지 <span class="ops-tag">키즈노트 '+D.kidsOplog.length+'건 · 내가 쓴 '+U.oplog.length+'건</span></h3>'
+    var formDate = opsDefaultDate();
+    /* 고른 날짜(기본 오늘)의 운영일지가 이미 있으면 불러와 수정 상태로, 없으면 빈 새 작성 폼으로 */
+    var mineForDate = null;
+    U.oplog.forEach(function(r){ if(r && r.form==='jg' && String(r.date||'')===String(formDate)) mineForDate = r; });
+    if(S.editId && !U.oplog.filter(function(r){ return r.id===S.editId; })[0]) S.editId = null;
+    if(!S.editId && mineForDate) S.editId = mineForDate.id;
+    var viewing = (S.open.oplog != null && list[S.open.oplog] && !S.form.oplog);
+    var _st = opsFilterState();
+    var h = '<div class="ops-card"><h3>🗓️ 운영일지 <span class="ops-tag">'+esc(CHYMD.label(_st))+' · 내가 쓴 '+U.oplog.length+'건</span></h3>'
+      + '<details class="ops-details" id="oplogDesc"><summary><span class="sdt-closed">📖 안내 보기 ▾</span><span class="sdt-open">📖 안내 접기 ▴</span></summary>'
       + '<div class="sub">날짜마다 한 장씩 저장되는 운영일지입니다. <b>키즈노트</b> 전자문서+ &gt; 운영관리 &gt; 운영일지에 등록돼 있던 2026년 기록 '+D.kidsOplog.length+'건(3월~10월)을 원문 그대로 옮겼습니다. <b>2025년까지의 샘플 일지는 “원장쌤” 미니앱의 🗄️ 한그루 백업에 있습니다.</b> 새로 쓰는 일지는 키즈노트 운영일지와 같은 형식으로 작성되고, 날짜를 고르면 그날 급간식 식단이 자동으로 들어갑니다.</div>'
-      + '<div class="ops-tools" style="margin-top:12px">'
-      + '<input type="text" id="opsQ-oplog" placeholder="날짜·반·식단·특이사항 검색 (예: 2026-09, 수족구)" value="'+esc(S.q)+'">'
-      + '<button class="ops-btn primary" type="button" data-form="oplog">＋ 새 운영일지</button>'
-      + '<button class="ops-btn ghost" type="button" data-printlist="1">🖨️ 목록 인쇄</button>'
-      + '</div>';
-    if(S.form.oplog){
+      + '</details>';
+    if(!viewing){
       var edit = S.editId ? U.oplog.filter(function(r){ return r.id===S.editId; })[0] : null;
-      h += '<div class="ops-form jg-form" style="border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0">'
-        + '<div class="jg-form-h">'+(edit?'운영일지 수정 · '+esc(edit.date):'새 운영일지 · 키즈노트 형식')+'</div>'
+      h += '<div class="ops-form jg-form" id="oplogFormBox" style="border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0">'
+        + '<div class="jg-form-h">'+(edit ? '🗓️ '+esc(edit.date)+' 운영일지 · 저장된 기록을 불러와 수정합니다' : '🗓️ '+esc(formDate)+' 운영일지 · 저장된 기록이 없어 새로 씁니다')+'</div>'
         + oplogFormHTML(edit) + '</div>';
     }
     h += '</div>';
@@ -9697,12 +10025,17 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var q = S.q.trim().toLowerCase();
     var isDateQ = /^\d{4}(-\d{1,2}){0,2}$/.test(q);
     var shown = list.filter(function(r){
-      if(!opsYearOK(r.form === 'jg' ? r.date : (r.date || r.d))) return false;
+      if(!opsDateOK(r.form === 'jg' ? r.date : (r.date || r.d))) return false;
       if(!q) return true;
       if(isDateQ) return String(r.date||r.d||'').indexOf(q)===0;
       return oplogSearchText(r).toLowerCase().indexOf(q)>=0;
     });
-    h += '<div class="ops-card"><h3>📚 일지 목록 <span class="ops-tag">'+shown.length+'건</span></h3><div class="ops-list">'
+    h += '<div class="ops-card"><details class="ops-details" id="oplogHistory"'+(S.q?' open':'')+'><summary><span class="sdt-closed">📚 지난 운영일지 목록 보기 · '+shown.length+'건 ▾</span><span class="sdt-open">📚 지난 운영일지 목록 접기 ▴</span></summary>'
+      + '<div class="ops-tools">'
+      + '<input type="text" id="opsQ-oplog" placeholder="날짜·반·식단·특이사항 검색 (예: 2026-09, 수족구)" value="'+esc(S.q)+'">'
+      + '<button class="ops-btn ghost" type="button" data-printlist="1">🖨️ 목록 인쇄</button>'
+      + '</div><div class="ops-list">'
+
       + (shown.length? shown.map(function(r){
           var i = list.indexOf(r);
           if(r.src==='키즈노트'){
@@ -9729,8 +10062,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
             + '<span><span class="t">'+esc((r.special||'').slice(0,60)||'특이사항 없음')+'</span>'
             + '<span class="m"><b>한그루</b> · 작성 ' + esc(r.writer||'-') + ' · 현원 '+(r.now!=null?r.now:'-')+' · 출석 '+(r.attend!=null?r.attend:'-')+(r.mine?' · 이 플랫폼에서 작성':'')+'</span></span>'
             + '<span class="go">열람 →</span></button>';
-        }).join('') : '<div class="ops-empty">' + ((S.year && S.year !== 'all') ? esc(S.year) + '년에 해당하는 일지가 없습니다. — 위에서 연도를 「전체」로 바꾸면 다른 해 일지를 볼 수 있습니다.' : '해당하는 일지가 없습니다.') + '</div>')
-      + '</div><div class="doc-note">키즈노트 운영일지는 2026년 3월 2일부터 10월 16일까지 <b>'+D.kidsOplog.length+'건</b>이 저장돼 있습니다(1·2월·11월은 저장본 없음 · 마지막 등록 2026-10-16). 항목 이름·선택값·식단·출결 메모는 키즈노트 화면의 원문을 그대로 옮겼고, 당직·회의 시각은 키즈노트에 UTC로 저장된 값을 한국시간으로 환산해 표시했습니다. 새로 작성한 일지는 이 브라우저에 저장되며 A4 공문서(담당·원장 결재란)로 바로 인쇄됩니다.</div></div>';
+        }).join('') : '<div class="ops-empty">' + (opsFilterOn() ? esc(CHYMD.label(opsFilterState())) + '에 해당하는 일지가 없습니다. — 위에서 연·월·일을 「전체」로 바꾸면 다른 날 일지를 볼 수 있습니다.' : '해당하는 일지가 없습니다.') + '</div>')
+      + '</div><div class="doc-note">키즈노트 운영일지는 2026년 3월 2일부터 10월 16일까지 <b>'+D.kidsOplog.length+'건</b>이 저장돼 있습니다(1·2월·11월은 저장본 없음 · 마지막 등록 2026-10-16). 항목 이름·선택값·식단·출결 메모는 키즈노트 화면의 원문을 그대로 옮겼고, 당직·회의 시각은 키즈노트에 UTC로 저장된 값을 한국시간으로 환산해 표시했습니다. 새로 작성한 일지는 이 브라우저에 저장되며 A4 공문서(담당·원장 결재란)로 바로 인쇄됩니다.</div></details></div>';
     return h;
   }
   function docOplog(r){
@@ -9938,7 +10271,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
             + '<span class="d">'+esc(m.date)+'</span>'
             + '<span><span class="t">'+esc(m.title||'운영위원회')+'</span><span class="m">위원장 '+esc(m.chair||'-')+' · '+esc(m.place||'장소 미기재')+' · 참석 '+esc(m.attend||'-')+'/'+esc(m.total||'-')+(m.mine?' · 이 플랫폼에서 작성':'')+'</span></span>'
             + '<span class="go">열람 →</span></button>';
-        }).join('') || '<div class="ops-empty">'+((S.year && S.year !== 'all') ? esc(S.year)+'년에 해당하는 회의록이 없습니다.' : '회의록이 없습니다.')+'</div>'
+        }).join('') || '<div class="ops-empty">'+(opsFilterOn() ? esc(CHYMD.label(opsFilterState()))+'에 해당하는 회의록이 없습니다.' : '회의록이 없습니다.')+'</div>'
       + '</div><div class="doc-note">한그루 운영관리 &gt; 운영위원회 &gt; 회의록에 등록된 지난 회의록은 <b>“원장쌤” 미니앱의 🗄️ 한그루 백업</b>으로 옮겨 연도별로 열람·인쇄합니다. 이 화면에는 2026년 현행 기준인 <b>회칙</b>과 <b>회의 시 유의사항</b>만 남겼습니다.</div></div>';
     return h;
   }
@@ -9974,7 +10307,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       + '</tbody></table>'
       + '<div class="doc-note">점검 체크리스트·설치동의서·영상물요청서·영상정보관리대장·설치운영 점검표는 한그루에 저장된 문서가 없어, 이 플랫폼에서 바로 작성할 수 있도록 입력 서식을 열어 둡니다.</div></div>';
 
-    h += '<div class="ops-card"><h3>📋 CCTV 점검일지 쓰기 <span class="ops-tag">내가 쓴 '+cctvRows.length+'건'+((S.year && S.year !== 'all') ? ' ('+esc(S.year)+'년)' : '')+'</span></h3>'
+    h += '<div class="ops-card"><h3>📋 CCTV 점검일지 쓰기 <span class="ops-tag">내가 쓴 '+cctvRows.length+'건'+(opsFilterOn() ? ' ('+esc(CHYMD.label(opsFilterState()))+')' : '')+'</span></h3>'
       + '<div class="ops-tools"><button class="ops-btn" type="button" data-form="cctv">＋ 새 점검일지</button>'
       + '<button class="ops-btn ghost" type="button" data-printlist="1">🖨️ 목록 인쇄</button></div>';
     if(S.form.cctv){
@@ -9992,7 +10325,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
           return '<button class="ops-row" type="button" data-open="cctv" data-i="'+i+'">'
             + '<span class="d">'+esc(r.date)+'</span><span><span class="t">'+esc((r.memo||'CCTV 점검').slice(0,50))+'</span>'
             + '<span class="m">점검자 '+esc(r.who||'-')+' · 설치 '+esc(r.count||'-')+' · 녹화 '+esc(r.rec||'-')+'</span></span><span class="go">열람 →</span></button>';
-        }).join('') : '<div class="ops-empty">'+((S.year && S.year !== 'all') ? esc(S.year)+'년에 쓴 CCTV 점검 기록이 없습니다.' : '이 플랫폼에서 작성한 CCTV 기록이 아직 없습니다.')+'</div>')
+        }).join('') : '<div class="ops-empty">'+(opsFilterOn() ? esc(CHYMD.label(opsFilterState()))+'에 쓴 CCTV 점검 기록이 없습니다.' : '이 플랫폼에서 작성한 CCTV 기록이 아직 없습니다.')+'</div>')
       + '</div></div>';
     var open = S.open.cctv;
     if(open != null && U.cctv[open]){
@@ -10049,7 +10382,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
             + '<span class="d">'+esc(m.date)+'</span>'
             + '<span><span class="t">'+esc(m.name||'교직원 회의록')+'</span><span class="m">'+esc(m.time||'')+' · '+esc(m.place||'장소 미기재')+' · 참석 '+esc(m.count||'-')+' · 담당 '+esc(m.writer||'-')+(m.mine?' · 이 플랫폼에서 작성':'')+'</span></span>'
             + '<span class="go">열람 →</span></button>';
-        }).join('') : '<div class="ops-empty">'+((S.year && S.year !== 'all' && !q) ? esc(S.year)+'년에 해당하는 회의록이 없습니다.' : '검색 결과가 없습니다.')+'</div>')
+        }).join('') : '<div class="ops-empty">'+((opsFilterOn() && !q) ? esc(CHYMD.label(opsFilterState()))+'에 해당하는 회의록이 없습니다.' : '검색 결과가 없습니다.')+'</div>')
       + '</div></div>';
     return h;
   }
@@ -10076,7 +10409,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       + '<div class="ops-card"><h3>📜 직무교육 이수증 대장 <span class="ops-tag">법정 서식 · 입력·저장·A4 인쇄</span></h3>'
       + '<div class="sub">교직원이 받은 직무교육·역량계발 교육을 이수증과 함께 대장에 적습니다. 이수증 원본은 함께 보관합니다.</div>'
       + '<div class="ops-tools" style="margin-top:10px"><button class="ops-btn primary" type="button" data-edu-law="1">📜 직무교육 이수증 대장 열기</button></div></div>'
-      + '<div class="ops-card"><h3>📘 교육 이수 기록 <span class="ops-tag">내가 쓴 '+((U.edu||[]).filter(function(r){ return opsYearOK(r.date); }).length)+'건'+((S.year && S.year !== 'all') ? ' ('+esc(S.year)+'년)' : '')+'</span></h3>'
+      + '<div class="ops-card"><h3>📘 교육 이수 기록 <span class="ops-tag">내가 쓴 '+((U.edu||[]).filter(function(r){ return opsYearOK(r.date); }).length)+'건'+(opsFilterOn() ? ' ('+esc(CHYMD.label(opsFilterState()))+')' : '')+'</span></h3>'
       + '<div class="ops-tools"><button class="ops-btn" type="button" data-form="edu">＋ 교육 기록 추가</button></div>'
       + (S.form.edu? '<div class="ops-form" style="border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0">'
           + '<div class="row2"><div><label>교육일</label><input type="date" id="ed-date" value="'+opsDefaultDate()+'"></div>'
@@ -10089,7 +10422,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       + '<div class="ops-list" style="margin-top:10px">'
       + (function(){ var er = (U.edu||[]).filter(function(r){ return opsYearOK(r.date); });
           return er.length ? er.map(function(r){ return '<div class="ops-row" style="cursor:default"><span class="d">'+esc(r.date)+'</span><span><span class="t">'+esc(r.name||'교육')+'</span><span class="m">'+esc(r.host||'')+' · '+esc(r.who||'')+' '+esc(r.memo||'')+'</span></span><span class="go"></span></div>'; }).join('')
-            : '<div class="ops-empty">'+((S.year && S.year !== 'all' && U.edu && U.edu.length) ? esc(S.year)+'년에 쓴 교육 기록이 없습니다.' : '이 플랫폼에서 작성한 교육 기록이 아직 없습니다.')+'</div>'; })()
+            : '<div class="ops-empty">'+((opsFilterOn() && U.edu && U.edu.length) ? esc(CHYMD.label(opsFilterState()))+'에 쓴 교육 기록이 없습니다.' : '이 플랫폼에서 작성한 교육 기록이 아직 없습니다.')+'</div>'; })()
       + '</div></div>';
   }
 
@@ -10106,9 +10439,9 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     else if(S.tab==='cctv') p.innerHTML = panelCctv();
     else if(S.tab==='staff') p.innerHTML = panelStaff();
     else if(S.tab==='edu') p.innerHTML = panelEdu();
-    try{ p.innerHTML = opsExtraHTML(S.tab) + p.innerHTML; }catch(e){}
+    try{ p.innerHTML = p.innerHTML + opsExtraHTML(S.tab); }catch(e){}
     Array.prototype.forEach.call(panelsEl.children, function(x){ x.classList.toggle('on', x.id==='ops-'+S.tab); });
-    if(S.tab==='oplog' && S.form.oplog) jgBind(p, !!S.editId);
+    if(S.tab==='oplog' && p.querySelector('#jg-date')) jgBind(p, !!S.editId);
     try{ if(window.DL && window.DL.afterOps) window.DL.afterOps(S.tab, p); }catch(e){}
     var qEl = p.querySelector('input[id^="opsQ-"]');
     if(qEl){
@@ -10653,6 +10986,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     date = date || today();
     var res = v22sync(date, {create:true});
     S.tab = 'oplog'; S.q = ''; S.open.oplog = null;
+    var pp = String(date).split('-');
+    if(pp.length === 3 && window.CHYMD){ S.year = pp[0]; S.month = String(+pp[1]); S.day = String(+pp[2]); S.autoToday = false; }
     S.editId = res.rec ? res.rec.id : null;
     S.form.oplog = true;
     render();
@@ -10761,6 +11096,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
 
   if(window.OPS_API){ window.OPS_API.sync = {collect:v22collect, run:v22sync, onSource:v22on, openDay:v22openDay, render:render, state:S}; }
 
+  opsSetToday();
   paintOpsTabs();
   render();
   window.__opsRepaint = function(){ try{ paintOpsTabs(); render(); }catch(e){} };
@@ -12289,15 +12625,26 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     bodyEl.innerHTML = h;
     bind(bodyEl);
     status('');
-    /* 2026-12-19 — 연도별 보기 중이면 '연도' 칸을 그 해로 채운다(빈 칸일 때만) */
+    /* 2026-12-19 — 연도·월·일 보기 중이면 '연도' 칸과 대표 '날짜' 칸을 고른 날짜로 채운다(빈 칸일 때만) */
     try{
-      var yn = window.__DOCS_YEAR;
-      if(yn && yn !== 'all'){
+      var ymdS = window.__DOCS_YMD || {y:window.__DOCS_YEAR||'all', m:'all', d:'all'};
+      var ymdOn = !!((ymdS.y && ymdS.y!=='all') || (ymdS.m && ymdS.m!=='all') || (ymdS.d && ymdS.d!=='all'));
+      if(ymdOn && window.CHYMD){
+        var yn2 = CHYMD.effective(ymdS).slice(0, 4);
         var yi = bodyEl.querySelector('.law-form input[data-k="f.year"]');
         if(yi && !String(yi.value || '').trim()){
-          yi.value = yn;
-          sv(cur, 'f.year', yn);
+          yi.value = yn2;
+          sv(cur, 'f.year', yn2);
           persist();
+        }
+        if((ymdS.m && ymdS.m!=='all') || (ymdS.d && ymdS.d!=='all')){
+          var di = bodyEl.querySelector('.law-form input[data-k="f.date"]');
+          if(di && !String(di.value || '').trim()){
+            var dv = CHYMD.effective(ymdS);
+            di.value = dv;
+            sv(cur, 'f.date', dv);
+            persist();
+          }
         }
       }
     }catch(e){}
@@ -12853,50 +13200,67 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     return false;
   }
 
-  /* 2026-12-19 — 연도별 보기(2026~2035) : 작성 날짜·적용 연도 기준으로 목록을 거른다 */
-  var DOCS_YEARS = (function(){ var a=[]; for(var y=2026; y<=2035; y++) a.push(String(y)); return a; })();
+  /* 2026-12-19 — 연도별 보기(2026~2035) : 작성 날짜·적용 연도·월·일 기준으로 목록을 거른다 */
+  var DOCS_YEARS = (window.CHYMD ? CHYMD.YEARS.slice() : (function(){ var a=[]; for(var y=2026; y<=2035; y++) a.push(String(y)); return a; })());
   var DOC_YEAR_CACHE = {};
-  function docYearList(s){
+  function docDateList(s){
+    if(window.CHYMD) return CHYMD.dateTokens(s);
     var m = String(s||'').match(/20[2-3][0-9](?![0-9])/g), out = [];
     if(!m) return out;
-    m.forEach(function(y){ if(out.indexOf(y)<0) out.push(y); });
+    m.forEach(function(y){ out.push({y:y, m:'', d:''}); });
     return out;
   }
-  function docsMenuYears(m){
+  function docYearList(s){
+    var out = [];
+    docDateList(s).forEach(function(t){ if(out.indexOf(t.y)<0) out.push(t.y); });
+    return out;
+  }
+  function docsFilterOn(){
+    return ((ST.year && ST.year!=='all') || (ST.month && ST.month!=='all') || (ST.day && ST.day!=='all'));
+  }
+  function docsFilterState(){ return {y:ST.year||'all', m:ST.month||'all', d:ST.day||'all'}; }
+  function docsSyncYmd(){ window.__DOCS_YEAR = ST.year; window.__DOCS_YMD = {y:ST.year||'all', m:ST.month||'all', d:ST.day||'all'}; }
+  function docsMenuDates(m){
     if(!m) return [];
-    var ys = [], add = function(a){ (a||[]).forEach(function(y){ if(ys.indexOf(y)<0) ys.push(y); }); };
-    if(m.kind==='custom') return docYearList(m._year || m.docDate || '');
+    var ys = [], add = function(toks){ (toks||[]).forEach(function(t){ ys.push(t); }); };
+    if(m.kind==='custom') return docDateList((m.docDate || '') + ' ' + (m._year || ''));
     if(m.kind==='ops' || m.kind==='ledger' || m.state==='link' || m.state==='locked' || ATT_LINK[m.name]) return [];
     var isForm = (m.kind==='law') || (!m.doc && (m.state==='form' || m.state==='zero') && window.LAW && window.LAW.genericPaint);
     if(isForm){
       var db = (window.LAW && window.LAW.DB) || {};
       var rec = (m.kind==='law') ? db[m.law] : db['gen:' + m.name];
-      var ck = m.id + '|' + (rec ? String(rec.ts||0) : '');
+      var ck = m.kind + '|' + m.id + '|' + (rec ? String(rec.ts||0) : '');
       if(DOC_YEAR_CACHE[ck]) return DOC_YEAR_CACHE[ck];
-      if(rec && rec.v) add(docYearList(JSON.stringify(rec.v)));
-      if(!ys.length) add([m.kind==='law' ? '2027' : '2026']);
+      if(rec && rec.v) add(docDateList(JSON.stringify(rec.v)));
+      if(!ys.length) add([{y:(m.kind==='law' ? '2027' : '2026'), m:'', d:''}]);
       DOC_YEAR_CACHE[ck] = ys;
       return ys;
     }
     if(m.kind==='arch' && m.doc && A.docs[m.doc]){
       if(DOC_YEAR_CACHE[m.id]) return DOC_YEAR_CACHE[m.id];
       var d = A.docs[m.doc];
-      add(docYearList(m.name));
-      add(docYearList((d.title||'') + ' ' + (d.meta||'')));
-      add(docYearList(htmlToText(d.body||'').slice(0, 4000)));
-      if(!ys.length) add(['2026']);
+      add(docDateList(m.name));
+      add(docDateList((d.title||'') + ' ' + (d.meta||'')));
+      add(docDateList(htmlToText(d.body||'').slice(0, 4000)));
+      if(!ys.length) add([{y:'2026', m:'', d:''}]);
       DOC_YEAR_CACHE[m.id] = ys;
       return ys;
     }
     return ys;
   }
+  function docsMenuYears(m){
+    var out = [];
+    docsMenuDates(m).forEach(function(t){ if(out.indexOf(t.y)<0) out.push(t.y); });
+    return out;
+  }
   function docsYearOK(m){
-    var y = ST.year;
-    if(!y || y === 'all') return true;
-    if(m && m.kind === 'law') return true;  /* 법정 서식은 어느 해든 새로 쓸 수 있다(연도 칸에 고른 해 자동 입력) */
-    var ys = docsMenuYears(m);
-    if(!ys.length) return true;             /* 연도 없는 공통 메뉴(운영일지 화면·링크·잠금) */
-    return ys.indexOf(y) >= 0;
+    if(!docsFilterOn()) return true;
+    if(m && m.kind === 'law') return true;  /* 법정 서식은 어느 해든 새로 쓸 수 있다(연도·날짜 칸에 고른 날짜 자동 입력) */
+    var ds = docsMenuDates(m);
+    if(!ds.length) return true;             /* 연도 없는 공통 메뉴(운영일지 화면·링크·잠금) */
+    var st = docsFilterState();
+    if(window.CHYMD) return ds.some(function(t){ return CHYMD.tokMatch(t, st); });
+    return ds.some(function(t){ return st.y==='all' || t.y===st.y; });
   }
   function docsMakeCustom(x, cat){
     var c = cat || CATS.filter(function(cc){ return cc.id === x.cat; })[0] || CATS[0];
@@ -12914,7 +13278,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   }
 
   var ATT_LINK = {'출퇴근부':'time', '근무상황부':'work', '근무현황부':'work', '휴가/조퇴/외출/출장 신청서':'leave'};
-  var ST = {cat:'A', sel:'', q:'', year:'all'};
+  var ST = {cat:'A', sel:'', q:'', year:'all', month:'all', day:'all'};
   var first = CATS[0].menus.filter(function(m){ return m.kind==='ops' && m.tab==='oplog'; })[0] || CATS[0].menus[0];
   ST.sel = first ? first.id : '';
 
@@ -13058,7 +13422,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var laws = vis.filter(function(m){ return m.kind==='law'; });
     var data = vis.filter(function(m){ return m.rank===0 && m.kind!=='law' && m.kind!=='custom' && !m._archAdded; });
     var rest = vis.filter(function(m){ return m.kind!=='law' && m.kind!=='custom' && !m._archAdded && m.rank!==0; });
-    if(ST.year && ST.year !== 'all') h += '<div class="docs-hint" data-year-hint="1" style="margin:0 0 8px">🗓️ <b>'+esc(ST.year)+'년</b> 보기 — 이 해 문서·서식만 보입니다. 법정 서식은 어느 해든 새로 쓸 수 있고, 「연도」 칸에 '+esc(ST.year)+'이 자동으로 들어갑니다.</div>';
+    if(docsFilterOn()) h += '<div class="docs-hint" data-year-hint="1" style="margin:0 0 8px">🗓️ <b>'+esc(CHYMD.label(docsFilterState()))+'</b> 보기 — 이 기간의 문서·서식만 보입니다. 법정 서식은 어느 해든 새로 쓸 수 있고, 「연도」 칸에 '+esc(CHYMD.effective(docsFilterState()).slice(0,4))+'이 자동으로 들어갑니다.</div>';
     if(custom.length) h += '<div class="dm-group">✏️ 내가 추가한 서류 <span>'+custom.length+'</span></div>' + custom.map(itemHTML).join('');
     if(laws.length) h += '<div class="dm-group law">📜 법정 서식 — 입력·저장·A4 인쇄 <span>'+laws.length+'</span></div>' + laws.map(itemHTML).join('');
     if(data.length) h += '<div class="dm-group">📂 2026년 현행 서류 <span>'+data.length+'</span></div>' + data.map(itemHTML).join('');
@@ -13066,7 +13430,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     menuEl.innerHTML = h;
     if(statsEl){
       statsEl.innerHTML = '<span><b>'+vis.length+'</b>개 메뉴</span>'
-        + (ST.year && ST.year !== 'all' ? '<span>· 🗓️ <b>'+esc(ST.year)+'년</b> 보기</span>' : '')
+        + (docsFilterOn() ? '<span>· 🗓️ <b>'+esc(CHYMD.label(docsFilterState()))+'</b> 보기</span>' : '')
         + '<span>· 📜 법정 서식 <b>'+laws.length+'</b></span>'
         + '<span>· 2026 현행 <b>'+data.length+'</b></span>'
         + (custom.length? '<span>· ✏️ 내가 추가 <b>'+custom.length+'</b></span>' : '')
@@ -13075,7 +13439,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   }
   function renderTabs(){
     tabsEl.innerHTML = CATS.map(function(c){
-      var n = (ST.year && ST.year !== 'all') ? c.menus.filter(function(m){ return !docHid(m) && docsYearOK(m); }).length : c.menus.length;
+      var n = docsFilterOn() ? c.menus.filter(function(m){ return !docHid(m) && docsYearOK(m); }).length : c.menus.length;
       return '<button type="button" class="docs-tab" role="tab" data-cat="'+c.id+'" aria-selected="'+(ST.cat===c.id?'true':'false')+'">'
         + '<span aria-hidden="true">'+c.icon+'</span>'+esc(c.name)+'<span class="tn">'+n+'</span></button>';
     }).join('');
@@ -13083,16 +13447,16 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   var yearsEl = el('docsYears');
   function renderYears(){
     if(!yearsEl) return;
-    var cur = ST.year || 'all';
-    yearsEl.innerHTML = '<span class="yr-lbl">연도별 보기</span>'
-      + '<button type="button" class="yr" data-yr="all" aria-pressed="'+(cur==='all')+'">전체</button>'
-      + DOCS_YEARS.map(function(y){ return '<button type="button" class="yr" data-yr="'+y+'" aria-pressed="'+(cur===y)+'" aria-label="'+y+'년">'+y+'</button>'; }).join('')
-      + '<div class="docs-year-note" id="docsYearNote">' + (cur==='all' ? '2026~2035년 중 한 해를 고르면 그 해 문서만 봅니다.' : '🗓️ <b>'+esc(cur)+'년</b> 문서만 보는 중 — 법정 서식은 어느 해든 새로 쓸 수 있습니다.') + '</div>';
+    var st = docsFilterState();
+    var note = docsFilterOn()
+      ? '🗓️ <b>'+esc(CHYMD.label(st))+'</b> 문서만 보는 중 — 법정 서식은 어느 해든 새로 쓸 수 있습니다.'
+      : '연도·월·일을 고르면 그 날짜의 문서만 봅니다. (2026~2035년)';
+    yearsEl.innerHTML = CHYMD.html({idp:'docsYmd', st:st, label:'연도별 보기'})
+      + '<div class="docs-year-note" id="docsYearNote">' + note + '</div>';
   }
-  if(yearsEl) yearsEl.addEventListener('click', function(e){
-    var b = e.target.closest('[data-yr]'); if(!b) return;
-    ST.year = b.getAttribute('data-yr');
-    window.__DOCS_YEAR = ST.year;
+  if(yearsEl) CHYMD.bind(yearsEl, function(st){
+    ST.year = st.y; ST.month = st.m; ST.day = st.d;
+    docsSyncYmd();
     renderYears(); renderTabs(); renderMenu();
     var cat = CATS.filter(function(c){ return c.id===ST.cat; })[0];
     var vis = cat ? cat.menus.filter(function(m){ return !docHid(m) && docsYearOK(m); }) : [];
@@ -13104,6 +13468,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     [['ops',paneOps],['ledger',paneLedger]].forEach(function(p){
       p[1].classList.toggle('on', p[0]===k);
     });
+    var sd = document.getElementById('sec-docs');
+    if(sd) sd.classList.toggle('docs-ops-pane', k==='ops');
   }
   function metaOf(it){
     var bits = [];
@@ -13151,6 +13517,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         }, 90);
         return true;
       }
+      var box1 = document.querySelector('#ops-'+it.tab+' .ops-form');
+      if(box1){ try{ box1.scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){} writeFocus(box1); return true; }
     }
     /* 법정·일반 서식이 이미 열려 있으면 그 양식의 첫 칸으로 */
     var body0 = document.getElementById('docsDBody');
@@ -13225,7 +13593,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       showPane('none');
       var ad = (it.kind==='arch' && it.doc) ? A.docs[it.doc] : null;
       if(ad){
-        bodyEl.innerHTML = '<div class="docs-hint" style="margin:0 0 10px">이관된 원본 서류입니다. <b>✏️ 작성하기</b>를 누르면 같은 이름의 빈 작성 양식(입력·체크·저장·A4 인쇄)이 열려 그 자리에서 새로 쓸 수 있습니다.</div>'
+        bodyEl.innerHTML = '<details class="desc-toggle"><summary><span class="sdt-closed">📖 안내 보기 ▾</span><span class="sdt-open">📖 안내 접기 ▴</span></summary><div class="docs-hint">이관된 원본 서류입니다. <b>✏️ 작성하기</b>를 누르면 같은 이름의 빈 작성 양식(입력·체크·저장·A4 인쇄)이 열려 그 자리에서 새로 쓸 수 있습니다.</div></details>'
           + '<div class="arch-raw">' + (ad.body || '') + '</div>'
           + (ad.note ? '<div class="doc-note">' + esc(ad.note) + '</div>' : '');
       } else if(it.kind==='arch' && it.state==='locked'){
@@ -13248,12 +13616,33 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       hb.textContent = '📝 한글문서로 보기';
       acts.appendChild(hb);
     }
-    if(it.kind==='ledger' || it.kind==='arch' || it.kind==='ops') return;
-    if(!acts || acts.querySelector('[data-docs-del]')) return;
-    var b = document.createElement('button');
-    b.type = 'button'; b.className = 'btn ghost'; b.setAttribute('data-docs-del', it.id);
-    b.textContent = '🗑️ 삭제';
-    acts.appendChild(b);
+    if(!(it.kind==='ledger' || it.kind==='arch' || it.kind==='ops') && acts && !acts.querySelector('[data-docs-del]')){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'btn ghost'; b.setAttribute('data-docs-del', it.id);
+      b.textContent = '🗑️ 삭제';
+      acts.appendChild(b);
+    }
+    docsTidyActs();
+  }
+  /* 2026-12-19 — 머리 첫 줄은 「✏️ 작성하기 · 🖨️ A4 인쇄」만 · 미리보기/저장/비우기/한글 양식/한글문서로 보기/삭제는 「⋯ 더보기」 접힘 안으로 */
+  function docsTidyActs(){
+    var acts = headEl.querySelector('.acts'); if(!acts) return;
+    var keep = function(el){
+      return el.hasAttribute('data-write') || el.hasAttribute('data-a4') || el.hasAttribute('data-law-print') || el.hasAttribute('data-att-a4') || el.hasAttribute('data-ledger-open');
+    };
+    var det = acts.querySelector('details.head-more');
+    var box = det ? det.querySelector('.head-more-list') : null;
+    [].slice.call(acts.children).forEach(function(el){
+      if(el.tagName !== 'BUTTON') return;
+      if(keep(el)) return;
+      if(!det){
+        det = document.createElement('details'); det.className = 'head-more';
+        det.innerHTML = '<summary class="head-more-btn" aria-label="더보기 (보조 메뉴)">⋯ 더보기</summary>';
+        box = document.createElement('div'); box.className = 'head-more-list';
+        det.appendChild(box); acts.appendChild(det);
+      }
+      if(el.parentNode !== box) box.appendChild(el);
+    });
   }
   function docsDelete(it){
     if(!it) return;
@@ -13303,7 +13692,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     host.innerHTML = '<div class="dc-addform"><b>✏️ 서류 목록에 문서 추가</b>'
       + '<div class="dc-af-grid">'
       +   '<div><label for="dcAfCat">대분류</label><select id="dcAfCat">' + catOpts + '</select></div>'
-      +   '<div><label for="dcAfDate">날짜 (선택)</label><input id="dcAfDate" type="date"></div>'
+      +   '<div><label for="dcAfDate">날짜 (선택)</label><input id="dcAfDate" type="date" value="' + (docsFilterOn() ? esc(CHYMD.effective(docsFilterState())) : '') + '"></div>'
       +   '<div class="full"><label for="dcAfTitle">서류명</label><input id="dcAfTitle" type="text" maxlength="80" placeholder="예: 2026년 12월 교직원 간담회 기록"></div>'
       +   '<div class="full"><label for="dcAfSub">한 줄 설명 (선택)</label><input id="dcAfSub" type="text" maxlength="120"></div>'
       +   '<div class="full"><label for="dcAfBody">내용</label><textarea id="dcAfBody" maxlength="4000"></textarea></div>'
@@ -13317,7 +13706,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       if(!XD){ docsToast('저장소를 불러오지 못했습니다'); return; }
       var ddate = document.getElementById('dcAfDate').value;
       var cit = XD.add({ prefix: 'du', scope: 'docs', cat: document.getElementById('dcAfCat').value,
-        date: ddate, year: ddate ? ddate.slice(0, 4) : ((ST.year && ST.year !== 'all') ? ST.year : ''), title: title,
+        date: ddate, year: ddate ? ddate.slice(0, 4) : (docsFilterOn() ? CHYMD.effective(docsFilterState()).slice(0, 4) : ''), title: title,
         sub: (document.getElementById('dcAfSub').value || '').trim(), body: document.getElementById('dcAfBody').value || '' });
       if(!cit){ docsToast('저장하지 못했습니다 — 기기 저장 공간을 확인해 주세요'); return; }
       var it = docsMakeCustom(cit);
@@ -14154,7 +14543,12 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     hwpBuild:function(){ return docsHwpDoc(); },
     hwp:function(){ return docsDownloadHtml(); },
     years:function(){ return DOCS_YEARS.slice(); },
-    setYear:function(y){ ST.year = (y==null?'all':String(y)); window.__DOCS_YEAR = ST.year; renderYears(); renderTabs(); renderMenu(); },
+    setYear:function(y){ ST.year = (y==null?'all':String(y)); ST.month='all'; ST.day='all'; docsSyncYmd(); renderYears(); renderTabs(); renderMenu(); },
+    setMonth:function(m){ ST.month = (m==null?'all':String(m)); docsSyncYmd(); renderYears(); renderTabs(); renderMenu(); },
+    setDay:function(d){ ST.day = (d==null?'all':String(d)); docsSyncYmd(); renderYears(); renderTabs(); renderMenu(); },
+    setFilter:function(y,m,d){ ST.year=(y==null?'all':String(y)); ST.month=(m==null?'all':String(m)); ST.day=(d==null?'all':String(d)); docsSyncYmd(); renderYears(); renderTabs(); renderMenu(); },
+    filter:function(){ return docsFilterState(); },
+    defaultDate:function(){ return docsFilterOn() ? CHYMD.effective(docsFilterState()) : ''; },
     closePreview:function(){ closeA4Preview(); },
     print:function(id){ if(id) ST.sel = id; printCurrent(false); },
     preview:function(id){ if(id && BYID[id]){ ST.sel = id; renderMenu(); renderDetail(); } printCurrent(true); },
@@ -14176,6 +14570,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
 
   /* ------------------------------------------------------------------ 8. 시작 */
   window.__DOCS_YEAR = ST.year;
+  docsSyncYmd();
   renderYears(); renderTabs(); renderMenu(); renderDetail();
   window.DOCS_READY = true;
 })();
@@ -14226,6 +14621,71 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     me:'', lvSel:'', lvFilter:'all',
     unlocked:false, relockTimer:null
   };
+
+  /* 2026-12-19 — 연·월·일 드롭다운 (출퇴근부·근무현황부·휴가신청서 공통 막대) */
+  var lvYmd = {y:'all', m:'all', d:'all'};
+  function attYmdCur(){
+    if(st.tab==='time'){
+      if(st.mode==='month'){ var p=String(st.month||ymOf(todayStr())).split('-'); return {y:p[0]||'all', m:p[1]?String(+p[1]):'all', d:'all'}; }
+      var q=String(st.date||todayStr()).split('-'); return {y:q[0], m:String(+q[1]), d:String(+q[2])};
+    }
+    if(st.tab==='work'){
+      var w=String(st.workMonth||ymOf(todayStr())).split('-');
+      var wd=st.workDate ? (window.CHYMD ? CHYMD.parse(st.workDate) : null) : null;
+      return {y:w[0]||'all', m:w[1]?String(+w[1]):'all', d:(wd&&wd.d)?wd.d:'all'};
+    }
+    return {y:lvYmd.y||'all', m:lvYmd.m||'all', d:lvYmd.d||'all'};
+  }
+  function attYmdPaint(){
+    var host=document.getElementById('attYmd'); if(!host || !window.CHYMD) return;
+    host.innerHTML = CHYMD.html({idp:'attYmdSel', st:attYmdCur(), label:'날짜 선택'});
+  }
+  function lvYmdMatch(a){
+    if(!window.CHYMD || !CHYMD.any(lvYmd)) return true;
+    var f=CHYMD.parse(a.from), t=CHYMD.parse(a.to||a.from);
+    if(!f) return false; if(!t) t=f;
+    var d0=new Date(+f.y, +f.m-1, +f.d), d1=new Date(+t.y, +t.m-1, +t.d);
+    if(d1<d0) d1=d0;
+    for(var k=0;k<400;k++){
+      var ds=d0.getFullYear()+'-'+two(d0.getMonth()+1)+'-'+two(d0.getDate());
+      if(CHYMD.match(ds, lvYmd)) return true;
+      if(d0>=d1) break;
+      d0.setDate(d0.getDate()+1);
+    }
+    return false;
+  }
+  function lvDefaultDate(){
+    return (window.CHYMD && CHYMD.any(lvYmd)) ? CHYMD.effective(lvYmd) : todayStr();
+  }
+  function attYmdApply(v, kind){
+    if(st.tab==='leave'){
+      lvYmd={y:v.y, m:v.m, d:v.d};
+      var defD=lvDefaultDate();
+      var f=$('#lvFrom'), t=$('#lvTo'); if(f) f.value=defD; if(t) t.value=defD;
+      try{ recalcDays(); }catch(e){}
+      renderLeave();
+      return;
+    }
+    if(st.tab==='work'){
+      var ty=todayStr();
+      var y=(v.y==='all') ? ty.slice(0,4) : v.y;
+      var mm=(v.m==='all') ? ty.slice(5,7) : two(+v.m);
+      st.workMonth=y+'-'+mm;
+      if(v.d==='all'){ st.workDate=''; }
+      else { var mx=daysInMonth(st.workMonth); st.workDate=st.workMonth+'-'+two(Math.min(+v.d, mx)); }
+      renderWork();
+      return;
+    }
+    var eff=window.CHYMD ? CHYMD.effective(v, st.date||todayStr()) : (st.date||todayStr());
+    st.date=eff; st.month=ymOf(eff);
+    if(st.mode==='month' && kind==='d'){ st.mode='day'; }
+    renderTime();
+  }
+  function attYmdInit(){
+    var host=document.getElementById('attYmd'); if(!host || !window.CHYMD) return;
+    attYmdPaint();
+    CHYMD.bind(host, function(v, kind){ attYmdApply(v, kind); });
+  }
 
   /* ---------------- 날짜 도구 ---------------- */
   function two(n){ return n<10 ? '0'+n : ''+n; }
@@ -14542,6 +15002,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(meSel){ meSel.value = st.me; }
     bindMeSel(meSel);
     updateTabCounts();
+    try{ attYmdPaint(); }catch(e){}
   }
   function bindMeSel(sel){
     if(!sel || sel._bound) return;
@@ -14654,6 +15115,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     }
     dh += '</tbody></table>';
     var wd=$('#attWorkDetail'); if(wd) wd.innerHTML = dh;
+    try{ attYmdPaint(); }catch(e){}
   }
 
   /* ---------------- 휴가신청서 ---------------- */
@@ -14670,8 +15132,9 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       nSel.value = st.me || NAMES[0];
     }
     var from=$('#lvFrom'), to=$('#lvTo'), ap=$('#lvApplied'), days=$('#lvDays');
-    if(from && !from.value){ from.value = todayStr(); }
-    if(to && !to.value){ to.value = from ? from.value : todayStr(); }
+    var defD=lvDefaultDate();
+    if(from && !from.value){ from.value = defD; }
+    if(to && !to.value){ to.value = from ? from.value : defD; }
     if(ap && !ap.value){ ap.value = todayStr(); }
     if(days && !days.value){ days.value = String(kindDays(kSel?kSel.value:'연차', from.value, to.value)); }
   }
@@ -14746,10 +15209,11 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     renderLeaveForm();
     var doc=$('#lvDoc'); if(doc) doc.innerHTML = leaveDocHTML(selApp());
     var ds=$('#lvDocState'); if(ds) ds.textContent = selApp() ? (selApp().name+' · '+selApp().kind) : '선택 없음';
-    var list=leaveAll().filter(function(a){ return st.lvFilter==='all' || a.status===st.lvFilter; });
+    try{ attYmdPaint(); }catch(e){}
+    var list=leaveAll().filter(function(a){ return (st.lvFilter==='all' || a.status===st.lvFilter) && lvYmdMatch(a); });
     var wrap=$('#lvList'); if(!wrap) return;
     if(!list.length){
-      wrap.innerHTML = '<div class="att-empty">'+(leaveAll().length? '이 조건의 신청서가 없습니다.' : '아직 저장된 휴가신청서가 없습니다. 위에서 첫 신청서를 작성해 보세요.')+'</div>';
+      wrap.innerHTML = '<div class="att-empty">'+((leaveAll().length && (st.lvFilter!=='all' || (window.CHYMD && CHYMD.any(lvYmd)))) ? CHYMD.label(lvYmd)+' 조건의 신청서가 없습니다. — 위에서 연·월·일을 「전체」로 바꾸면 다른 기간 신청서를 볼 수 있습니다.' : (leaveAll().length? '이 조건의 신청서가 없습니다.' : '아직 저장된 휴가신청서가 없습니다. 위에서 첫 신청서를 작성해 보세요.'))+'</div>';
       return;
     }
     wrap.innerHTML = list.map(function(a){
@@ -14917,6 +15381,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     ['time','work','leave'].forEach(function(k){
       var p=document.getElementById('att-panel-'+k); if(p) p.classList.toggle('on', k===st.tab);
     });
+    try{ attYmdPaint(); }catch(e){}
   });
   $$('[data-att-mode]', sec).forEach(function(b){
     b.addEventListener('click', function(){ st.mode=b.dataset.attMode; renderTime(); });
@@ -14977,7 +15442,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   $('#lvSave').addEventListener('click', saveLeaveApp);
   $('#lvReset').addEventListener('click', function(){
     ['lvReason','lvEmergency','lvDeputy'].forEach(function(id){ var el=document.getElementById(id); if(el) el.value=''; });
-    $('#lvFrom').value=todayStr(); $('#lvTo').value=todayStr(); $('#lvApplied').value=todayStr();
+    $('#lvFrom').value=lvDefaultDate(); $('#lvTo').value=lvDefaultDate(); $('#lvApplied').value=todayStr();
     $('#lvKind').value='연차'; recalcDays(); $('#lvMsg').textContent='';
   });
   $('#lvFilter').addEventListener('change', function(){ st.lvFilter=this.value; renderLeave(); });
@@ -15032,6 +15497,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   if(kSel){ kSel.innerHTML = KIND_LIST.map(function(k){ return '<option value="'+esc(k)+'">'+esc(k)+'</option>'; }).join(''); }
   var sSel=$('#attWorkStaff');
   if(sSel){ sSel.innerHTML = '<option value="전체">전체</option>'+STAFF.map(function(s){ return '<option value="'+esc(s.name)+'">'+esc(s.name)+'</option>'; }).join(''); }
+  attYmdInit();
   renderTime(); renderWork(); renderLeave(); updateTabCounts();
 
   /* 외부(6대분류 서류 메뉴)에서 열기 · 검증용 API */
@@ -15047,6 +15513,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       renderTime(); renderWork(); renderLeave();
     },
     state:st,
+    ymd:function(){ return { tab:st.tab, cur:attYmdCur(), lv:lvYmd }; },
     rows:rowsAll,
     leave:leaveAll,
     ledger:function(){ return LEDGER_LEAVE; },
@@ -17256,7 +17723,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(!b){
       b = document.createElement('button');
       b.type = 'button'; b.className = 'v9-favbtn';
-      acts.appendChild(b);
+      (acts.querySelector('.head-more-list') || acts).appendChild(b);
     }
     if(b.getAttribute('data-v9-fav') !== nm) b.setAttribute('data-v9-fav', nm);
     var on = isFav(nm) ? '1' : '0';
@@ -19704,6 +20171,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       }
       var ok = false;
       if(name){ try{ ok = !!(window.DOCS_A4 && window.DOCS_A4.openName && window.DOCS_A4.openName(name)); }catch(e){ ok = false; } }
+      /* 2026-12-19 — 메뉴에서 서류를 열면 목록을 접고 그 서류의 작성·인쇄 화면이 첫 화면의 주인공이 된다 */
+      if(ok){ var dd = document.getElementById('sec-docs'); if(dd) dd.classList.add('doc-focus'); }
       if(name && !ok){
         var q = document.getElementById('docsQ');
         if(q){ q.value = name; try{ q.dispatchEvent(new Event('input', { bubbles:true })); }catch(e){} }
@@ -24137,6 +24606,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       + '<div style="font-size:17px;font-weight:800;color:var(--navy);letter-spacing:-.03em">' + esc(p[0]) + '년 ' + (+p[1]) + '월</div>'
       + '<button class="v25-chip" type="button" data-ck-today="1">오늘</button>'
       + '</div>';
+    h += '<div class="ymd-bar" id="ckModalYmd" style="margin:6px 0 8px"></div>';
     h += '<div class="v25-cal">' + ['일','월','화','수','목','금','토'].map(function(x, i){
       return '<div class="dw' + (i === 0 ? ' sun' : '') + '">' + x + '</div>';
     }).join('') + '</div>';
@@ -24183,6 +24653,14 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
           b.addEventListener('click', function(){ ckState.date = b.getAttribute('data-ck-day'); renderTop(); });
         });
         q('[data-ck-today]', body).addEventListener('click', function(){ ckState.date = todayK(); renderTop(); });
+        var ckYh = document.getElementById('ckModalYmd');
+        if(ckYh && window.CHYMD){
+          ckYh.innerHTML = CHYMD.html({idp:'ckModalYmdSel', st:(CHYMD.parse(ckDate()) || {y:'all', m:'all', d:'all'}), label:'점검일'});
+          CHYMD.bind(ckYh, function(v){
+            ckState.date = CHYMD.effective(v, ckDate());
+            renderTop();
+          });
+        }
         q('[data-ck-set]', body).addEventListener('click', function(){ push('checkSet'); });
         qa('[data-ck-pv]', body).forEach(function(b){
           b.addEventListener('click', function(){ push('checkDocs', { group:b.getAttribute('data-ck-pv') }); });
