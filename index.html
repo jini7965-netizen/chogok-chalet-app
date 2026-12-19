@@ -3183,6 +3183,15 @@ body.print-a4.a4-preview #a4Print{display:block!important}
   .batch-page{page-break-after:always;break-after:page}
   .batch-page:last-child,.batch-page.last-on{page-break-after:auto!important;break-after:auto!important}
 }
+/* ---- v28f — 알림장 묶음 인쇄 사진 격자(단건 A4 인쇄 .nb-sheet-photos와 같은 모양) ---- */
+.a4-photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6mm;margin:2mm 0 0}
+.a4-photo-grid img{display:block;width:100%;aspect-ratio:4/3;max-height:70mm;object-fit:cover;border:.5pt solid #bbb;border-radius:1.2mm;background:#F4F1E8;page-break-inside:avoid;break-inside:avoid}
+.a4-photo-grid.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.a4-photo-grid.n1{grid-template-columns:1fr;max-width:132mm;margin-left:auto;margin-right:auto}
+.a4-photo-grid.n1 img{aspect-ratio:16/10;max-height:86mm}
+@media print{
+  .a4-photo-grid img{border:.5pt solid #999;border-radius:0;background:#fff}
+}
 </style>
 </head>
 <style id="vault-style">
@@ -7028,11 +7037,18 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
               ['수면', esc((n.life||{}).sleep || '-') + ((n.life||{}).sleepT ? ' (' + esc(n.life.sleepT) + ')' : ''), '배변', esc((n.life||{}).toilet || '-')]
             ];
             var photos = (n.photos || []).filter(function(p){ return safeUrl(p.url); });
+            /* v28f — 묶음·월별 인쇄에도 사진 포함(단건 A4 인쇄 .nb-sheet-photos와 같은 격자 · 사진 0장이면 빈 영역 없음) */
+            var photoBlock = photos.length
+              ? '<div class="a4-photo-grid' + (photos.length === 1 ? ' n1' : ((photos.length === 2 || photos.length === 4) ? ' n2' : '')) + '" data-nb-photos="' + photos.length + '">'
+                + photos.map(function(p, i){ return '<img src="' + esc(safeUrl(p.url)) + '" alt="알림장 사진 ' + (i + 1) + '">'; }).join('')
+                + '</div>'
+              : '';
             var body = '<table class="a4-tbl"><colgroup><col style="width:16%"><col style="width:34%"><col style="width:16%"><col style="width:34%"></colgroup><tbody>'
               + rows.map(function(r){ return '<tr><th class="lb">'+r[0]+'</th><td>'+r[1]+'</td><th class="lb">'+r[2]+'</th><td>'+r[3]+'</td></tr>'; }).join('')
               + '</tbody></table>'
               + '<div class="a4-section-title">'+esc(n.title || '알림장')+'</div>'
               + '<table class="a4-tbl"><tbody><tr><td class="box" style="font-size:9pt;line-height:1.7">'+esc(n.body || '-').replace(/\n/g, '<br>')+'</td></tr></tbody></table>'
+              + photoBlock
               + (((n.videos||[]).length || (n.files||[]).length) ? '<div class="a4-note" style="margin-top:2mm">첨부 · ' + (n.videos||[]).map(function(v){ return esc(v.name); }).concat((n.files||[]).map(function(f){ return esc(f.name); })).join(', ') + '</div>' : '');
             return {title:'알림장', sub:esc(n.date)+' · '+esc(n.cls)+(n.child ? ' · '+esc(n.child) : ' · 반 전체'), a1:n.who||'담임교사', a2:'예시 원장', body:body};
           }
@@ -14514,7 +14530,12 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       '.a4-raw .ops-table th,.a4-raw .ops-table td{border:.5pt solid #222;padding:1.1mm 1.2mm;font-size:8pt;vertical-align:top}',
       '.a4-raw .ops-table th{background:#F4F5F7;font-weight:700;text-align:center}',
       '.a4-raw .doc-note,.a4-raw .arch-empty{display:none!important}',
-      '.a4-raw .obs-stats,.a4-raw .obs-tools,.a4-raw .obs-list{display:none!important}'
+      '.a4-raw .obs-stats,.a4-raw .obs-tools,.a4-raw .obs-list{display:none!important}',
+      '.a4-photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6mm;margin:2mm 0 0}',
+      '.a4-photo-grid img{display:block;width:100%;aspect-ratio:4/3;max-height:70mm;object-fit:cover;border:.5pt solid #bbb;border-radius:1.2mm;background:#F4F1E8;page-break-inside:avoid;break-inside:avoid}',
+      '.a4-photo-grid.n2{grid-template-columns:repeat(2,minmax(0,1fr))}',
+      '.a4-photo-grid.n1{grid-template-columns:1fr;max-width:132mm;margin-left:auto;margin-right:auto}',
+      '.a4-photo-grid.n1 img{aspect-ratio:16/10;max-height:86mm}'
     ].join('\n');
   }
   function hwpInlineHtml(html){
@@ -14531,6 +14552,12 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     Array.prototype.forEach.call(box.querySelectorAll('.a4-titles h1'), function(e){ addCss(e, 'font-size:17pt;font-weight:bold;text-align:center;margin:0'); });
     Array.prototype.forEach.call(box.querySelectorAll('.a4-foot'), function(e){ addCss(e, 'text-align:right;font-size:8.2pt;margin-top:3.5mm'); });
     Array.prototype.forEach.call(box.querySelectorAll('.a4-section-title'), function(e){ addCss(e, 'font-size:9pt;font-weight:bold;margin:3mm 0 1.4mm'); });
+    Array.prototype.forEach.call(box.querySelectorAll('.a4-photo-grid'), function(e){ addCss(e, 'display:flex;flex-wrap:wrap;gap:2mm;margin:2mm 0 0'); });
+    Array.prototype.forEach.call(box.querySelectorAll('.a4-photo-grid img'), function(e){
+      var g = e.parentNode, n = (g && g.querySelectorAll) ? g.querySelectorAll('img').length : 0;
+      var w = n === 1 ? '50%' : ((n === 2 || n === 4) ? '48%' : '31%');
+      addCss(e, 'display:block;width:' + w + ';height:auto;max-height:70mm;object-fit:cover;border:0.5pt solid #bbb;border-radius:1.2mm;margin:0 0 1.6mm');
+    });
     return box.innerHTML;
   }
   function hwpFileName(title){
