@@ -12829,7 +12829,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   });
 
   f({
-    id:'plan', name:'보육계획안', cat:'D',
+    id:'plan', name:'보육계획안', alt:['보육계획안 (키즈노트)'], cat:'D', /* v28j */
     ret:'보존 3년', basis:'2026 평가제 4-1 검토문서 · 표준보육과정',
     short:'연간·월간·주간 계획 · 담임·원장 확인',
     hint:'현장평가월 기준 1개월 전부터의 월간·주간 계획안을 확인합니다',
@@ -13305,7 +13305,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   });
 
   f({
-    id:'adaptlog', name:'신입원아 적응일지', cat:'D', newMenu:true,
+    id:'adaptlog', name:'신입원아 적응일지', alt:['신입원아 적응일지 (키즈노트)'], cat:'D', newMenu:true, /* v28j */
     ret:'보존 3년', basis:'2026 평가제 4-1·4-2 검토문서 · 2026 보육사업안내 입소 적응 지원',
     short:'적응 기간 일별 등·하원·식사·낮잠·놀이·정서 기록',
     hint:'첫날부터 7일 동안 하루 한 줄씩 적고, 보호자와 어떤 이야기를 나눴는지 남깁니다',
@@ -13427,7 +13427,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   });
 
   f({
-    id:'parentorient', name:'신입원아 부모 오리엔테이션', cat:'E', newMenu:true,
+    id:'parentorient', name:'신입원아 부모 오리엔테이션', alt:['신입원아 부모 오리엔테이션 (키즈노트)'], cat:'E', newMenu:true, /* v28j */
     ret:'보존 3년', basis:'2026 보육사업안내 입소 안내 · 2026 평가제 4-1',
     short:'신입원아 부모 오리엔테이션 일시·안내 내용·참석 확인',
     hint:'입소 전 보호자에게 안내한 내용을 적고, 참석한 보호자의 확인을 받아 둡니다',
@@ -14454,6 +14454,1035 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     ]
   });
 
+
+  /* ============================================================ v28j — 임시 공통 양식 전면 교체 2차 (D·E·F 46개) */
+
+  /* ---------------- D 아동관리 ---------------- */
+
+  /* 원아 명부 (아동관리 D-0) — 이관 샘플(children)은 DOCS_ARCH_APPEND 로 보존 */
+  f({
+    id:'childroster', name:'원아 명부', cat:'D',
+    ret:'보존 3년', basis:'시행규칙 별표8 아목 9) · 2026 보육사업안내 입소·원아 관리',
+    short:'원아명·생년월일·성별·입소일·보호자·연락처·등하원 시간',
+    hint:'재원 아동의 인적 사항과 반·보호자·등하원 시간을 원아별로 적어 두고, 입퇴소·반 변동이 있으면 바로 고칩니다',
+    sections:[
+      {t:'kv', fields:[
+        {k:'date', l:'기준일', type:'date'},
+        {k:'total', l:'현원(명)', type:'num'},
+        {k:'writer', l:'작성자'},
+        {k:'conf', l:'확인(원장)'}
+      ]},
+      {t:'grid', id:'cr', title:'원아 명부', rowHead:'원아명', rhw:'13%', prefill:'children',
+       cols:[
+        {k:'birth', l:'생년월일', w:'12%', type:'date'},
+        {k:'sex', l:'성별', w:'7%', type:'sel', options:['남','여']},
+        {k:'in', l:'입소일', w:'12%', type:'date'},
+        {k:'guard', l:'보호자', w:'11%'},
+        {k:'tel', l:'연락처', w:'14%'},
+        {k:'time', l:'등·하원 시간', w:'13%'},
+        {k:'note', l:'비고', type:'long'}
+       ]},
+      {t:'blocks', id:'crn', items:[{k:'memo', l:'입퇴소·반 변동 사항', rows:2}]}
+    ]
+  });
+
+  /* 관찰기록 (키즈노트 2026) — 이관 샘플(k_obs)은 DOCS_ARCH_APPEND 로 보존 */
+  f({
+    id:'obsrec', name:'관찰기록 (키즈노트 2026)', cat:'D',
+    ret:'보존 3년', basis:'2026 평가제 4-1·4-2 검토문서 · 표준보육과정 관찰·기록',
+    short:'관찰일·관찰 영역·상황·관찰 내용·지원 계획·기록자',
+    hint:'원아별 관찰일과 놀이·활동 장면을 적고, 관찰 영역(신체운동·건강 / 의사소통 / 사회관계 / 예술경험 / 자연탐구)과 지원 내용을 남깁니다',
+    sections:[
+      {t:'kv', fields:[
+        {k:'from', l:'관찰 기간(시작)', type:'date'},
+        {k:'to', l:'관찰 기간(끝)', type:'date'},
+        {k:'cls', l:'반'},
+        {k:'teacher', l:'담임'},
+        {k:'nm', l:'원아명', type:'sel', options:'children'},
+        {k:'birth', l:'생년월일', type:'date'}
+      ]},
+      {t:'grid', id:'ob', title:'관찰기록', rowHead:'연번', rhw:'5%', n:8, add:true,
+       cols:[
+        {k:'date', l:'관찰일', w:'11%', type:'date'},
+        {k:'area', l:'관찰 영역', w:'14%', type:'sel', options:['신체운동·건강','의사소통','사회관계','예술경험','자연탐구']},
+        {k:'place', l:'상황·장소', w:'12%'},
+        {k:'body', l:'관찰 내용', type:'long'},
+        {k:'support', l:'지원·놀이 계획', type:'long'},
+        {k:'who', l:'기록자', w:'8%'}
+       ]},
+      {t:'blocks', id:'obs', title:'관찰 요약', items:[
+        {k:'eval', l:'영아 발달·놀이 성향 요약', rows:3},
+        {k:'next', l:'다음 관찰·지원 계획', rows:2}
+      ]}
+    ]
+  });
+
+  /* 발달평가 (키즈노트 2026) — 이관 샘플(k_grow)은 DOCS_ARCH_APPEND 로 보존 */
+  f({
+    id:'devgrow', name:'발달평가 (키즈노트 2026)', cat:'D',
+    ret:'보존 3년', basis:'2026 평가제 4-1·4-2 검토문서 · 표준보육과정 · 2026 보육사업안내 발달평가',
+    short:'평가 기간·영역별 발달 평가·지원·종합 평가·보호자 전달',
+    hint:'관찰 기록을 바탕으로 5개 영역(신체운동·건강, 의사소통, 사회관계, 예술경험, 자연탐구)의 발달 평가와 종합 소견을 적습니다',
+    sections:[
+      {t:'kv', fields:[
+        {k:'from', l:'평가 기간(시작)', type:'date'},
+        {k:'to', l:'평가 기간(끝)', type:'date'},
+        {k:'nm', l:'원아명', type:'sel', options:'children'},
+        {k:'birth', l:'생년월일', type:'date'},
+        {k:'cls', l:'반'},
+        {k:'teacher', l:'담임'},
+        {k:'age', l:'만 나이'}
+      ]},
+      {t:'grid', id:'dev', title:'영역별 발달 평가', rowHead:'발달 영역', rhw:'16%',
+       cols:[{k:'body', l:'평가 내용', type:'long'}, {k:'support', l:'지원·가정 연계', type:'long'}],
+       rows:[
+        {id:'d1', l:'신체운동·건강'}, {id:'d2', l:'의사소통'}, {id:'d3', l:'사회관계'},
+        {id:'d4', l:'예술경험'}, {id:'d5', l:'자연탐구'}
+       ]},
+      {t:'blocks', id:'devs', title:'종합', items:[
+        {k:'sum', l:'종합 평가', rows:3},
+        {k:'plan', l:'다음 기 지원 계획', rows:2},
+        {k:'talk', l:'보호자 면담·전달 사항', rows:2}
+      ]}
+    ]
+  });
+
+  /* 기본보육일지 (키즈노트 2026) — 이관 샘플(k_journal)은 DOCS_ARCH_APPEND 로 보존 */
+  f({
+    id:'basicjournal', name:'기본보육일지 (키즈노트 2026)', cat:'D',
+    ret:'보존 3년', basis:'시행규칙 별표8 아목 9) · 2026 평가제 4-1·4-2 · 2026 보육사업안내 Ⅱ-7',
+    short:'보육일·반·출결·일과별 놀이·활동·평가·지원 계획',
+    hint:'그날의 기본보육 일과를 시각 순으로 적고, 놀이·활동 내용과 평가, 다음날 지원 계획을 남깁니다',
+    sections:[
+      {t:'kv', fields:[
+        {k:'date', l:'보육일', type:'date'},
+        {k:'cls', l:'반'},
+        {k:'age', l:'만 나이'},
+        {k:'teacher', l:'담임'},
+        {k:'now', l:'현원', type:'num'},
+        {k:'att', l:'출석', type:'num'},
+        {k:'abs', l:'결석', type:'num'},
+        {k:'conf', l:'확인(원장)'}
+      ]},
+      {t:'grid', id:'day', title:'일과 운영', rowHead:'구분', rhw:'13%',
+       cols:[{k:'st', l:'시작', w:'8%', type:'time'}, {k:'en', l:'종료', w:'8%', type:'time'}, {k:'body', l:'놀이·활동 내용', type:'long'}],
+       rows:[
+        {id:'j1', l:'등원·맞이'}, {id:'j2', l:'오전간식'}, {id:'j3', l:'오전 놀이'}, {id:'j4', l:'바깥놀이'},
+        {id:'j5', l:'점심'}, {id:'j6', l:'낮잠·휴식'}, {id:'j7', l:'오후 놀이'}, {id:'j8', l:'오후간식'}, {id:'j9', l:'귀가·통합보육'}
+       ]},
+      {t:'blocks', id:'jdone', title:'평가 및 계획', items:[
+        {k:'play', l:'놀이·활동 평가', rows:3},
+        {k:'next', l:'다음날 지원 계획', rows:2},
+        {k:'memo', l:'특이사항(건강·안전·학부모 연락)', rows:2}
+      ]}
+    ]
+  });
+
+  /* 아동권리존중 체크리스트 */
+  f({
+    id:'childrights', name:'아동권리존중 체크리스트', cat:'D',
+    ret:'보존 3년', basis:'2026 평가제 3-3 아동권리 존중 · 유엔 아동권리협약',
+    short:'아동권리 존중 자기점검 — 존중·참여·보호·차별 금지·발달 지원',
+    hint:'아동의 권리가 보육 현장에서 지켜지고 있는지 항목별로 점검해 ○ 양호 / △ 보완 / × 미흡으로 표시하고 개선 방안을 적습니다',
+    sections:[
+      {t:'kv', fields:[
+        {k:'date', l:'점검일', type:'date'},
+        {k:'cls', l:'반·구분'},
+        {k:'who', l:'점검자'},
+        {k:'conf', l:'확인(원장)'}
+      ]},
+      {t:'grid', id:'rg', title:'아동권리 존중 체크리스트', rowHead:'점검 항목', rhw:'38%',
+       cols:[{k:'res', l:'결과', w:'9%', type:'mark'}, {k:'act', l:'개선·실천 사항', type:'long'}, {k:'ck', l:'확인', w:'7%', type:'check'}],
+       rows:[
+        {id:'r1', l:'영아의 이름을 부르고 존중하며 개별 애정을 표현한다'},
+        {id:'r2', l:'영아의 의사·몸짓·표정을 읽고 반응해 준다'},
+        {id:'r3', l:'차별 없이 모든 영아를 동등하게 대한다'},
+        {id:'r4', l:'체벌·협박·정서적 학대 등 신체·정서적 폭력을 하지 않는다'},
+        {id:'r5', l:'놀이·휴식·식사 등 일상에서 선택할 기회를 준다'},
+        {id:'r6', l:'영아의 사생활(화장실·잠자리·배변)을 보호한다'},
+        {id:'r7', l:'영아 간 갈등 시 위협·강요 없이 스스로 해결하도록 돕는다'},
+        {id:'r8', l:'영아의 사진·영상·개인정보를 보호한다'},
+        {id:'r9', l:'아동학대 예방 교육과 신고 체계를 알고 있다'},
+        {id:'r10', l:'권리존중 교육·캠페인을 운영하고 가정에 안내한다'}
+       ]},
+      {t:'blocks', id:'rgs', title:'개선 계획', items:[
+        {k:'weak', l:'미흡·보완 사항', rows:2},
+        {k:'plan', l:'개선 실천 계획·교육', rows:2}
+      ]}
+    ]
+  });
+
+  /* 영유아 가족문제 지원 */
+  f({
+    id:'familysupport', name:'영유아 가족문제 지원', cat:'D',
+    ret:'보존 5년', basis:'2026 보육사업안내 가족 지원·위기가정 아동 · 2026 평가제 4-2',
+    short:'지원 일자·대상·가족 상황·지원 내용·연계 기관·후속 조치',
+    hint:'가족의 어려움이 있는 영아와 보호자를 돕기 위한 상담·연계 내용을 적고, 비밀을 지켜 보관합니다',
+    sections:[
+      {t:'kv', fields:[
+        {k:'date', l:'지원·상담일', type:'date'},
+        {k:'nm', l:'원아명', type:'sel', options:'children'},
+        {k:'cls', l:'반'},
+        {k:'guard', l:'보호자(관계)'},
+        {k:'who', l:'담당·면담자'},
+        {k:'conf', l:'확인(원장)'}
+      ]},
+      {t:'grid', id:'fs', title:'가족문제 지원 기록', rowHead:'연번', rhw:'5%', n:6, add:true,
+       cols:[
+        {k:'date', l:'일자', w:'11%', type:'date'},
+        {k:'kind', l:'지원 구분', w:'13%', type:'sel', options:['개별상담','가정방문','기관 연계','물품·급식 지원','부모교육 안내','기타']},
+        {k:'issue', l:'가족 상황·문제', type:'long'},
+        {k:'act', l:'지원 내용·연계', type:'long'},
+        {k:'org', l:'연계 기관(복지관·건강가정지원센터 등)', w:'16%'},
+        {k:'next', l:'후속 조치', w:'12%'}
+       ]},
+      {t:'blocks', id:'fsn', title:'지원 총평', items:[
+        {k:'agree', l:'보호자 동의·비밀 보호 조치', rows:2},
+        {k:'eval', l:'지원 결과·앞으로의 계획', rows:3}
+      ]}
+    ]
+  });
+
+  /* 지역사회연계 보육프로그램 — (키즈노트) 쌍둥이도 같은 서식 */
+  f({
+    id:'localkids', name:'지역사회연계 보육프로그램', alt:['지역사회 연계활동 계획·보고 (키즈노트)'], cat:'D',
+    ret:'보존 3년', basis:'2026 평가제 4-2 지역사회 연계 · 2026 보육사업안내',
+    short:'연계 기관·프로그램명·일자·대상·내용·인원·결과',
+    hint:'지역사회 기관·자원과 연계한 보육프로그램의 계획과 실시 결과를 한 표에 적습니다',
+    sections:[
+      {t:'kv', fields:[{k:'year', l:'연도'}, {k:'who', l:'담당'}, {k:'conf', l:'확인(원장)'}]},
+      {t:'grid', id:'lk', title:'지역사회연계 보육프로그램', rowHead:'연번', rhw:'5%', n:8, add:true,
+       cols:[
+        {k:'date', l:'일자', w:'11%', type:'date'},
+        {k:'org', l:'연계 기관·자원', w:'15%'},
+        {k:'title', l:'프로그램명', w:'16%'},
+        {k:'cls', l:'대상(반)', w:'9%'},
+        {k:'place', l:'장소', w:'10%'},
+        {k:'body', l:'활동 내용', type:'long'},
+        {k:'n', l:'인원', w:'6%', type:'num'},
+        {k:'who', l:'담당', w:'7%'},
+        {k:'result', l:'결과·평가', w:'12%'}
+       ]},
+      {t:'blocks', id:'lks', title:'총평', items:[{k:'eval', l:'연계 활동 평가·개선점', rows:3}]}
+    ]
+  });
+
+  /* 퇴소신청서 */
+  f({
+    id:'exitreq', name:'퇴소신청서', cat:'D',
+    ret:'보존 3년', basis:'2026 보육사업안내 입·퇴소 절차 · 시행규칙 별표8',
+    short:'원아·보호자·퇴소 희망일·퇴소 사유·정산·서류 반환·보호자 확인',
+    hint:'퇴소를 원하는 원아와 희망일·사유를 적고, 보육료 정산과 서류 반환을 확인합니다',
+    sections:[
+      {t:'kv', fields:[
+        {k:'date', l:'신청일', type:'date'},
+        {k:'nm', l:'원아명', type:'sel', options:'children'},
+        {k:'birth', l:'생년월일', type:'date'},
+        {k:'cls', l:'반'},
+        {k:'in', l:'입소일', type:'date'},
+        {k:'guard', l:'보호자 성명'},
+        {k:'rel', l:'관계', type:'sel', options:['모','부','조부모','기타']},
+        {k:'tel', l:'연락처'},
+        {k:'want', l:'퇴소 희망일', type:'date'},
+        {k:'reason', l:'퇴소 사유', type:'sel', options:['이사','취업·이직','가정 양육','건강 문제','기관 변동','장기 결석','기타']},
+        {k:'who', l:'접수·담당'},
+        {k:'conf', l:'확인(원장)'}
+      ]},
+      {t:'blocks', id:'ex', title:'안내·확인 사항', items:[
+        {k:'detail', l:'퇴소 사유 상세', rows:2},
+        {k:'pay', l:'보육료·연장보육료 정산 확인', rows:2},
+        {k:'doc', l:'반환·인계 서류(생활기록부·알림장 등)', rows:2},
+        {k:'ask', l:'보호자 요청·건의 사항', rows:2}
+      ]}
+    ]
+  });
+
+  /* 입학신청서 */
+  f({
+    id:'admission', name:'입학신청서', cat:'D',
+    ret:'보존 5년', basis:'2026 보육사업안내 입소 신청 · 시행규칙 별표8 아목 9)',
+    short:'원아·보호자·희망 반·입소 희망일·가족 정보·개인정보 동의',
+    hint:'입학을 신청한 원아의 인적 사항과 희망 반·입소일, 보호자 정보를 적고 개인정보 동의를 확인합니다',
+    sections:[
+      {t:'kv', fields:[
+        {k:'date', l:'접수일', type:'date'},
+        {k:'nm', l:'원아 성명'},
+        {k:'birth', l:'생년월일', type:'date'},
+        {k:'sex', l:'성별', type:'sel', options:['남','여']},
+        {k:'wantCls', l:'희망 반', type:'sel', options:['새싹반(만 0세)','풀잎반(만 1세)','잎새반(만 2세)','기타']},
+        {k:'wantDate', l:'입소 희망일', type:'date'},
+        {k:'guard', l:'보호자 성명'},
+        {k:'rel', l:'관계', type:'sel', options:['모','부','조부모','기타']},
+        {k:'tel', l:'연락처'},
+        {k:'addr', l:'주소'},
+        {k:'who', l:'접수자'},
+        {k:'conf', l:'확인(원장)'}
+      ]},
+      {t:'blocks', id:'ad', title:'신청 내용', items:[
+        {k:'family', l:'가족 구성·양육 상황', rows:2},
+        {k:'prev', l:'이전 어린이집 이용 이력', rows:2},
+        {k:'health', l:'건강·알레르기·투약 등 알릴 사항', rows:2},
+        {k:'ask', l:'보호자 요청·질문', rows:2},
+        {k:'agree', l:'개인정보 수집·이용 동의 확인(보호자 서명)', rows:2}
+      ]}
+    ]
+  });
+
+  /* 입소관리·아동 서류함 (키즈노트) */
+  f({
+    id:'enrollfiles', name:'입소관리·아동 서류함 (키즈노트)', cat:'D',
+    ret:'보존 5년', basis:'시행규칙 별표8 아목 9) · 2026 보육사업안내 입소 서류',
+    short:'원아별 입소·아동 서류 제출 현황·제출일·보관 위치',
+    hint:'원아가 입소할 때 내야 하는 서류를 서류별로 두고 제출 여부와 제출일을 확인합니다',
+    sections:[
+      {t:'kv', fields:[
+        {k:'date', l:'기준일', type:'date'},
+        {k:'nm', l:'원아명', type:'sel', options:'children'},
+        {k:'cls', l:'반'},
+        {k:'in', l:'입소일', type:'date'},
+        {k:'who', l:'담당'},
+        {k:'conf', l:'확인(원장)'}
+      ]},
+      {t:'grid', id:'ef', title:'입소·아동 서류 제출 현황', rowHead:'서류명', rhw:'30%',
+       cols:[{k:'res', l:'제출', w:'9%', type:'sel', options:['제출','미제출','해당 없음']},
+             {k:'date', l:'제출일', w:'12%', type:'date'},
+             {k:'place', l:'보관 위치', w:'15%'},
+             {k:'note', l:'비고', type:'long'}],
+       rows:[
+        {id:'e1', l:'입학신청서'}, {id:'e2', l:'보육료 수납 계좌·지원 신청서'}, {id:'e3', l:'주민등록등본(가족관계 확인)'},
+        {id:'e4', l:'건강검진 결과서'}, {id:'e5', l:'예방접종 내역서'}, {id:'e6', l:'개인정보 수집·이용 동의서'},
+        {id:'e7', l:'귀가동의서'}, {id:'e8', l:'응급처치·투약 동의서'}, {id:'e9', l:'영상정보(CCTV) 처리·열람 동의서'},
+        {id:'e10', l:'알레르기·식품 민감 정보 확인서'}
+       ]},
+      {t:'blocks', id:'efn', items:[{k:'memo', l:'추가 제출·보완 사항', rows:2}]}
+    ]
+  });
+
+  /* 우리 원 문서(기본반) — 기본보육 반 운영 문서철 */
+  f({
+    id:'docs_class', name:'우리 원 문서(기본반)', cat:'D',
+    ret:'보존 3년', basis:'시행규칙 별표8 아목 9) · 2026 보육사업안내 문서 관리',
+    short:'연도·월·분류(기본보육·일과·놀이 등)·제목·작성자·보관위치·보존연한',
+    hint:'기본보육 반 운영에 관한 문서를 연도·월별로 제목·작성자·보관위치와 함께 차례로 적습니다',
+    sections:[
+      {t:'kv', fields:[{k:'year', l:'연도'}, {k:'month', l:'월', type:'sel', options:V28I_MONTHS}, {k:'who', l:'관리 담당'}]},
+      {t:'grid', id:'dc', title:'문서철 기록부(기본반)', rowHead:'연번', rhw:'5%', n:10, add:true,
+       cols:[
+        {k:'date', l:'작성일', w:'11%', type:'date'},
+        {k:'kind', l:'분류', w:'11%', type:'sel', options:['기본보육','일과운영','놀이·활동','관찰·기록','반 운영','기타']},
+        {k:'title', l:'제목', type:'long'},
+        {k:'writer', l:'작성자', w:'10%'},
+        {k:'loc', l:'보관위치', w:'12%'},
+        {k:'keep', l:'보존연한', w:'10%', type:'sel', options:['1년','3년','5년','준영구','영구']},
+        {k:'file', l:'파일·증빙', w:'11%'},
+        {k:'note', l:'비고'}
+       ]}
+    ]
+  });
+
+  /* 우리 원 문서(아동) — D-23 · E-22 두 메뉴가 함께 씀 */
+  f({
+    id:'docs_child', name:'우리 원 문서(아동)', cat:'D',
+    ret:'보존 5년', basis:'시행규칙 별표8 아목 9) · 2026 보육사업안내 아동 문서 관리',
+    short:'연도·월·분류(입소·건강·안전·관찰·동의서 등)·제목·작성자·보관위치·보존연한',
+    hint:'아동 관련 문서를 연도·월별로 제목·작성자·보관위치와 함께 차례로 적습니다',
+    sections:[
+      {t:'kv', fields:[{k:'year', l:'연도'}, {k:'month', l:'월', type:'sel', options:V28I_MONTHS}, {k:'who', l:'관리 담당'}]},
+      {t:'grid', id:'dch', title:'문서철 기록부(아동)', rowHead:'연번', rhw:'5%', n:10, add:true,
+       cols:[
+        {k:'date', l:'작성일', w:'11%', type:'date'},
+        {k:'kind', l:'분류', w:'11%', type:'sel', options:['입소','건강·안전','관찰·발달','상담·면담','동의서','기타']},
+        {k:'title', l:'제목', type:'long'},
+        {k:'writer', l:'작성자', w:'10%'},
+        {k:'loc', l:'보관위치', w:'12%'},
+        {k:'keep', l:'보존연한', w:'10%', type:'sel', options:['1년','3년','5년','준영구','영구']},
+        {k:'file', l:'파일·증빙', w:'11%'},
+        {k:'note', l:'비고'}
+       ]}
+    ]
+  });
+
+  /* ---------------- E 학부모관리 ---------------- */
+
+  /* 알림장 — (키즈노트 2026) 쌍둥이도 같은 서식 · 이관 샘플(k_report)은 DOCS_ARCH_APPEND 로 보존 */
+  f({
+    id:'dailyreport', name:'알림장', alt:['알림장 (키즈노트 2026)'], cat:'E',
+    ret:'보존 1년', basis:'2026 보육사업안내 알림장 · 2026 평가제 4-1 부모 소통',
+    short:'알림일·반·원아명·기분·건강·식사·낮잠·배변·놀이·가정 연계·보호자 확인',
+    hint:'그날 원아의 기분·건강·식사·낮잠·배변과 놀이 활동을 적어 가정에 전하고, 보호자 확인을 받습니다',
+    sections:[
+      {t:'kv', fields:[
+        {k:'date', l:'알림일', type:'date'},
+        {k:'cls', l:'반'},
+        {k:'nm', l:'원아명', type:'sel', options:'children'},
+        {k:'teacher', l:'담임'}
+      ]},
+      {t:'grid', id:'dr', title:'오늘의 생활', rowHead:'구분', rhw:'13%',
+       cols:[{k:'body', l:'기록', type:'long'}],
+       rows:[
+        {id:'h1', l:'등원·기분'}, {id:'h2', l:'건강·체온'}, {id:'h3', l:'오전간식'}, {id:'h4', l:'점심'},
+        {id:'h5', l:'낮잠'}, {id:'h6', l:'배변·위생'}, {id:'h7', l:'오후간식'}
+       ]},
+      {t:'blocks', id:'dra', title:'활동·전달', items:[
+        {k:'play', l:'오늘의 놀이·활동', rows:3},
+        {k:'note', l:'특이사항·투약·가정 연계', rows:2},
+        {k:'prep', l:'다음날 준비물·안내', rows:2},
+        {k:'check', l:'보호자 확인(성명·확인)', rows:1}
+      ]}
+    ]
+  });
+
+  /* 부모만족도조사 및 결과분석 */
+  f({
+    id:'parentsat', name:'부모만족도조사 및 결과분석', cat:'E',
+    ret:'보존 3년', basis:'2026 평가제 4-2 부모 만족도 조사 · 2026 보육사업안내',
+    short:'조사 기간·배부/회수·문항별 결과·의견·결과 분석·개선 계획',
+    hint:'부모 만족도 조사의 문항별 결과와 의견을 모아 분석하고, 개선 계획과 공개 방법을 남깁니다',
+    sections:[
+      {t:'kv', fields:[
+        {k:'from', l:'조사 기간(시작)', type:'date'},
+        {k:'to', l:'조사 기간(끝)', type:'date'},
+        {k:'target', l:'조사 대상'},
+        {k:'method', l:'조사 방법', type:'sel', options:['설문지','온라인 설문','면담','기타']},
+        {k:'give', l:'배부(부)', type:'num'},
+        {k:'back', l:'회수(부)', type:'num'},
+        {k:'who', l:'담당'},
+        {k:'conf', l:'확인(원장)'}
+      ]},
+      {t:'grid', id:'ps', title:'문항별 결과', rowHead:'연번', rhw:'5%', n:8, add:true,
+       cols:[
+        {k:'area', l:'영역', w:'12%', type:'sel', options:['보육환경','보육과정','급식·영양','안전·건강','소통·알림장','교사 전문성','운영·행정','기타']},
+        {k:'q', l:'문항', type:'long'},
+        {k:'score', l:'평균(5점)', w:'9%', type:'num'},
+        {k:'good', l:'좋은 점·의견', type:'long'},
+        {k:'fix', l:'개선 요청', type:'long'}
+       ]},
+      {t:'blocks', id:'pss', title:'결과 분석', items:[
+        {k:'sum', l:'전체 결과 분석', rows:3},
+        {k:'plan', l:'개선·운영 반영 계획', rows:3},
+        {k:'open', l:'결과 공개 방법', rows:2}
+      ]}
+    ]
+  });
+
+  /* 학부모 참여명단 */
+  f({
+    id:'parentjoin', name:'학부모 참여명단', cat:'E',
+    ret:'보존 3년', basis:'2026 평가제 4-2 부모 참여 · 2026 보육사업안내',
+    short:'활동명·일시·장소 · 보호자명·원아명·참여 구분·참여 시간·확인',
+    hint:'부모 참여 활동에 참여한 보호자의 이름과 참여 구분·시간을 적고 확인을 받습니다',
+    sections:[
+      {t:'kv', fields:[
+        {k:'name', l:'활동명'},
+        {k:'date', l:'일시', type:'date'},
+        {k:'place', l:'장소'},
+        {k:'who', l:'담당'},
+        {k:'conf', l:'확인(원장)'}
+      ]},
+      {t:'grid', id:'pj', title:'참여 명단', rowHead:'연번', rhw:'5%', n:10, add:true,
+       cols:[
+        {k:'guard', l:'보호자명', w:'14%'},
+        {k:'child', l:'원아명', w:'13%'},
+        {k:'rel', l:'관계', w:'8%', type:'sel', options:['모','부','조부모','기타']},
+        {k:'kind', l:'참여 구분', w:'14%', type:'sel', options:['참관','행사 지원','봉사','운영위원','부모교육','기타']},
+        {k:'from', l:'참여 시작', w:'10%', type:'time'},
+        {k:'to', l:'참여 종료', w:'10%', type:'time'},
+        {k:'ck', l:'확인', w:'7%', type:'check'},
+        {k:'note', l:'비고'}
+       ]},
+      {t:'blocks', id:'pjn', items:[{k:'memo', l:'참여 소감·평가', rows:2}]}
+    ]
+  });
+
+  /* 연장보육이용 신청서 */
+  f({
+    id:'extcare', name:'연장보육이용 신청서', cat:'E',
+    ret:'보존 3년', basis:'2026 보육사업안내 연장보육 운영 · 시행규칙 별표8',
+    short:'신청일·원아·보호자·이용 희망일·이용 시간·사유·요일별 시간·보호자 확인',
+    hint:'연장보육을 이용하려는 원아의 이용 희망일·시간대와 사유를 적고 보호자 확인을 받습니다',
+    sections:[
+      {t:'kv', fields:[
+        {k:'date', l:'신청일', type:'date'},
+        {k:'nm', l:'원아명', type:'sel', options:'children'},
+        {k:'birth', l:'생년월일', type:'date'},
+        {k:'cls', l:'반'},
+        {k:'guard', l:'보호자 성명'},
+        {k:'rel', l:'관계', type:'sel', options:['모','부','조부모','기타']},
+        {k:'tel', l:'연락처'},
+        {k:'from', l:'이용 시작일', type:'date'},
+        {k:'to', l:'이용 종료일', type:'date'},
+        {k:'time', l:'이용 희망 시간', type:'sel', options:['16:00~17:00','17:00~18:00','18:00~19:00','19:00~19:30','기타']},
+        {k:'reason', l:'이용 사유', type:'sel', options:['맞벌이·취업','취업 준비','직업교육','질병·건강','긴급·기타']},
+        {k:'who', l:'담당'},
+        {k:'conf', l:'확인(원장)'}
+      ]},
+      {t:'grid', id:'ec', title:'이용 요일·시간', rowHead:'요일', rhw:'12%',
+       cols:[{k:'ck', l:'이용', w:'10%', type:'check'}, {k:'from', l:'시작', w:'16%', type:'time'}, {k:'to', l:'종료', w:'16%', type:'time'}, {k:'note', l:'비고', type:'long'}],
+       rows:[{id:'m', l:'월'}, {id:'t', l:'화'}, {id:'w', l:'수'}, {id:'th', l:'목'}, {id:'f', l:'금'}]},
+      {t:'blocks', id:'ecn', items:[
+        {k:'detail', l:'이용 사유 상세·요청 사항', rows:2},
+        {k:'agree', l:'보호자 확인(서명)', rows:1}
+      ]}
+    ]
+  });
+
+  /* 상(하)위반편성 신청서 */
+  f({
+    id:'updown', name:'상(하)위반편성 신청서', cat:'E',
+    ret:'보존 3년', basis:'2026 보육사업안내 반 편성(상·하위 반) · 2026 평가제 4-1',
+    short:'신청일·원아·현재 반·희망 반·사유·희망 시기·보호자·담당 의견·원장 확인',
+    hint:'아이의 발달·연령에 맞춰 상위(또는 하위) 반 편성을 신청하는 내용과 사유를 적습니다',
+    sections:[
+      {t:'kv', fields:[
+        {k:'date', l:'신청일', type:'date'},
+        {k:'nm', l:'원아명', type:'sel', options:'children'},
+        {k:'birth', l:'생년월일', type:'date'},
+        {k:'cls', l:'현재 반'},
+        {k:'want', l:'희망 반 편성', type:'sel', options:['상위 반','하위 반']},
+        {k:'wantCls', l:'희망 반'},
+        {k:'when', l:'희망 시기', type:'date'},
+        {k:'guard', l:'보호자 성명'},
+        {k:'rel', l:'관계', type:'sel', options:['모','부','조부모','기타']},
+        {k:'who', l:'담당'},
+        {k:'conf', l:'확인(원장)'}
+      ]},
+      {t:'blocks', id:'ud', title:'신청 사유·의견', items:[
+        {k:'reason', l:'신청 사유', rows:3},
+        {k:'guardOp', l:'보호자 의견', rows:2},
+        {k:'teacherOp', l:'담당 교사 의견(발달·또래 관계)', rows:3},
+        {k:'result', l:'편성 결과·통보', rows:2}
+      ]}
+    ]
+  });
+
+  /* 연장보육 이용 수요조사서 */
+  f({
+    id:'extsurvey', name:'연장보육 이용 수요조사서', cat:'E',
+    ret:'보존 3년', basis:'2026 보육사업안내 연장보육 수요 조사',
+    short:'조사 기간·원아별 필요 여부·희망 요일·시간·사유·수요 집계',
+    hint:'가정별 연장보육 필요 여부와 희망 요일·시간을 조사해 연장보육 반 편성의 기초 자료로 씁니다',
+    sections:[
+      {t:'kv', fields:[
+        {k:'from', l:'조사 기간(시작)', type:'date'},
+        {k:'to', l:'조사 기간(끝)', type:'date'},
+        {k:'target', l:'조사 대상'},
+        {k:'who', l:'담당'},
+        {k:'conf', l:'확인(원장)'}
+      ]},
+      {t:'grid', id:'es', title:'원아별 수요', rowHead:'원아명', rhw:'13%', prefill:'children',
+       cols:[
+        {k:'need', l:'연장보육 필요', w:'11%', type:'sel', options:['필요','불필요','미회신']},
+        {k:'days', l:'희망 요일', w:'14%'},
+        {k:'time', l:'희망 시간', w:'13%'},
+        {k:'reason', l:'사유', type:'long'},
+        {k:'note', l:'비고', w:'12%'}
+       ]},
+      {t:'blocks', id:'ess', title:'수요 집계', items:[
+        {k:'sum', l:'수요 인원·시간대별 집계', rows:2},
+        {k:'plan', l:'연장보육 반 편성 반영', rows:2}
+      ]}
+    ]
+  });
+
+  /* 부모교육·부모참여 프로그램 계획안 — (키즈노트) 쌍둥이도 같은 서식 */
+  f({
+    id:'parentplan', name:'부모교육·부모참여 프로그램 계획안', alt:['부모교육·참여활동 계획·보고 (키즈노트)'], cat:'E',
+    ret:'보존 3년', basis:'2026 평가제 4-2 · 2026 보육사업안내 부모교육·부모참여',
+    short:'프로그램명·구분·일시·대상·목적·내용·준비·평가·실시 결과',
+    hint:'부모교육과 부모참여 프로그램의 목적·내용·준비물·진행 방법을 계획하고, 실시 결과와 평가를 남깁니다',
+    sections:[
+      {t:'kv', fields:[
+        {k:'name', l:'프로그램명'},
+        {k:'kind', l:'구분', type:'sel', options:['부모교육','부모참여활동','소통·상담']},
+        {k:'date', l:'일시', type:'date'},
+        {k:'time', l:'시각', type:'time'},
+        {k:'place', l:'장소'},
+        {k:'target', l:'대상', type:'sel', options:['전체 보호자','반별 보호자','신입원아 보호자','희망 보호자']},
+        {k:'who', l:'담당·강사'},
+        {k:'n', l:'예상 인원', type:'num'}
+      ]},
+      {t:'blocks', id:'pp', title:'계획', items:[
+        {k:'goal', l:'목적·기대효과', rows:2},
+        {k:'body', l:'내용·진행 방법', rows:4},
+        {k:'prep', l:'준비물·예산', rows:2}
+      ]},
+      {t:'blocks', id:'ppr', title:'실시 결과·평가', items:[
+        {k:'result', l:'실시 결과(참여 인원·진행)', rows:2},
+        {k:'eval', l:'평가·개선점', rows:3},
+        {k:'photo', l:'사진·증빙 보관', rows:1}
+      ]}
+    ]
+  });
+
+  /* 행사계획 및 평가보고서 */
+  f({
+    id:'eventreport', name:'행사계획 및 평가보고서', cat:'E',
+    ret:'보존 3년', basis:'2026 평가제 4-1·4-2 검토문서 · 2026 보육사업안내 행사 운영',
+    short:'행사명·일시·장소·대상·목적·계획·진행·참여 인원·평가·개선점',
+    hint:'원내 행사의 계획과 실시 결과를 한 장에 적고, 평가와 개선점, 사진·증빙 보관을 남깁니다',
+    sections:[
+      {t:'kv', fields:[
+        {k:'name', l:'행사명'},
+        {k:'date', l:'실시일', type:'date'},
+        {k:'time', l:'시간', type:'time'},
+        {k:'place', l:'장소'},
+        {k:'cls', l:'대상(반)'},
+        {k:'who', l:'담당·작성자'},
+        {k:'n', l:'참여 인원', type:'num'},
+        {k:'conf', l:'확인(원장)'}
+      ]},
+      {t:'blocks', id:'evp', title:'행사 계획', items:[
+        {k:'goal', l:'목적·기대효과', rows:2},
+        {k:'prep', l:'준비물·사전 준비', rows:2},
+        {k:'order', l:'진행 순서', rows:4}
+      ]},
+      {t:'blocks', id:'evr', title:'실시 결과·평가보고', items:[
+        {k:'result', l:'실시 결과(참여 인원·진행)', rows:2},
+        {k:'good', l:'잘된 점·아쉬운 점', rows:2},
+        {k:'eval', l:'평가·개선점', rows:3},
+        {k:'photo', l:'사진·증빙 보관', rows:1}
+      ]}
+    ]
+  });
+
+  /* 출석인정요청서 */
+  f({
+    id:'attendcert', name:'출석인정요청서', cat:'E',
+    ret:'보존 3년', basis:'2026 보육사업안내 출석인정(결석 처리) · 시행규칙 별표8',
+    short:'신청일·원아·결석 기간·사유·증빙·보호자 확인·원장 확인',
+    hint:'질병·병원진료·경조사 등으로 결석한 기간의 출석인정을 요청하고 증빙을 갖춥니다',
+    sections:[
+      {t:'kv', fields:[
+        {k:'date', l:'신청일', type:'date'},
+        {k:'nm', l:'원아명', type:'sel', options:'children'},
+        {k:'birth', l:'생년월일', type:'date'},
+        {k:'cls', l:'반'},
+        {k:'guard', l:'보호자 성명'},
+        {k:'rel', l:'관계', type:'sel', options:['모','부','조부모','기타']},
+        {k:'from', l:'결석 시작일', type:'date'},
+        {k:'to', l:'결석 종료일', type:'date'},
+        {k:'days', l:'결석 일수', type:'num'},
+        {k:'reason', l:'사유', type:'sel', options:['질병','병원 진료','경조사','재난·천재지변','법정 감염병 격리','기타']},
+        {k:'proof', l:'증빙', type:'sel', options:['진단서','처방전·약국 영수증','병원 확인서','청첩장·부고장','기타']},
+        {k:'who', l:'접수·담당'},
+        {k:'conf', l:'확인(원장)'}
+      ]},
+      {t:'blocks', id:'ac', title:'요청 내용', items:[
+        {k:'detail', l:'사유 상세', rows:2},
+        {k:'req', l:'출석인정 요청·보호자 확인(서명)', rows:2},
+        {k:'res', l:'처리 결과', rows:2}
+      ]}
+    ]
+  });
+
+  /* 가정통신문 */
+  f({
+    id:'homeletter', name:'가정통신문', cat:'E',
+    ret:'보존 3년', basis:'2026 보육사업안내 가정 연계 · 2026 평가제 4-2',
+    short:'발송일·제목·대상·작성자·안내 내용·일정·준비물·협조 사항',
+    hint:'가정에 보내는 안내문을 작성해 발송일과 대상, 일정·준비물·협조 사항을 적습니다',
+    sections:[
+      {t:'kv', fields:[
+        {k:'date', l:'발송일', type:'date'},
+        {k:'title', l:'제목'},
+        {k:'target', l:'대상', type:'sel', options:['전체 가정','반별 가정','신입원아 가정','해당 가정']},
+        {k:'method', l:'발송 방법', type:'sel', options:['종이 가정통신문','알림장','앱 공지','문자','이메일']},
+        {k:'who', l:'작성자'},
+        {k:'conf', l:'확인(원장)'}
+      ]},
+      {t:'blocks', id:'hl', title:'안내 내용', items:[
+        {k:'intro', l:'인사·안내 요약', rows:2},
+        {k:'body', l:'주요 안내 사항', rows:5},
+        {k:'when', l:'일정·기한', rows:2},
+        {k:'prep', l:'준비물·참고 사항', rows:2},
+        {k:'coop', l:'협조·회신 사항', rows:2}
+      ]}
+    ]
+  });
+
+  /* 사진앨범 */
+  f({
+    id:'photoalbum', name:'사진앨범', cat:'E',
+    ret:'보존 3년', basis:'2026 평가제 4-2 부모 소통 · 2026 보육사업안내',
+    short:'촬영일·활동명·사진 설명·참여 원아·촬영자·초상권 동의·보관처',
+    hint:'행사·활동 사진을 촬영일·활동명과 함께 정리하고, 초상권 동의와 보관처를 적습니다',
+    sections:[
+      {t:'kv', fields:[
+        {k:'date', l:'기준일', type:'date'},
+        {k:'cls', l:'반'},
+        {k:'who', l:'담당'},
+        {k:'conf', l:'확인(원장)'}
+      ]},
+      {t:'grid', id:'pa', title:'사진 기록', rowHead:'연번', rhw:'5%', n:8, add:true,
+       cols:[
+        {k:'date', l:'촬영일', w:'11%', type:'date'},
+        {k:'title', l:'활동·행사명', w:'16%'},
+        {k:'desc', l:'사진 설명', type:'long'},
+        {k:'kids', l:'참여 원아', w:'12%'},
+        {k:'who', l:'촬영자', w:'8%'},
+        {k:'agree', l:'초상권 동의', w:'10%', type:'sel', options:['동의','부분 동의','미동의']},
+        {k:'where', l:'보관처', w:'11%', type:'sel', options:['원 앨범','알림장','앱 공유','전시']},
+        {k:'note', l:'비고', w:'8%'}
+       ]},
+      {t:'blocks', id:'pan', items:[{k:'memo', l:'사진 활용·비고', rows:2}]}
+    ]
+  });
+
+  /* 보육수요조사 */
+  f({
+    id:'caresurvey', name:'보육수요조사', cat:'E',
+    ret:'보존 3년', basis:'시행규칙 별표8 아목 9) · 2026 보육사업안내 입소 대기·수요 조사',
+    short:'조사 기간·대상 연령·희망 반·보육 형태·지역·수요 분석·반영',
+    hint:'지역의 영아 보육 수요를 조사해 희망 연령·시간대·보육 형태를 모으고 운영 반영 계획을 적습니다',
+    sections:[
+      {t:'kv', fields:[
+        {k:'from', l:'조사 기간(시작)', type:'date'},
+        {k:'to', l:'조사 기간(끝)', type:'date'},
+        {k:'target', l:'조사 대상'},
+        {k:'method', l:'조사 방법', type:'sel', options:['설문','방문·전화','온라인 신청','기타']},
+        {k:'who', l:'담당'},
+        {k:'conf', l:'확인(원장)'}
+      ]},
+      {t:'grid', id:'cs', title:'보육 수요 조사', rowHead:'연번', rhw:'5%', n:8, add:true,
+       cols:[
+        {k:'date', l:'조사일', w:'11%', type:'date'},
+        {k:'age', l:'대상 연령', w:'10%', type:'sel', options:['만 0세','만 1세','만 2세','기타']},
+        {k:'kind', l:'희망 보육', w:'13%', type:'sel', options:['기본보육','연장보육','시간제보육','방과후','기타']},
+        {k:'time', l:'희망 시간', w:'13%'},
+        {k:'area', l:'거주 지역(동)', w:'13%'},
+        {k:'note', l:'요청·특이사항', type:'long'},
+        {k:'ck', l:'확인', w:'7%', type:'check'}
+       ]},
+      {t:'blocks', id:'css', title:'수요 분석', items:[
+        {k:'sum', l:'연령·시간대별 수요 분석', rows:3},
+        {k:'plan', l:'반 편성·운영 반영 계획', rows:2}
+      ]}
+    ]
+  });
+
+  /* 어린이집 간 연계·협력운영 (키즈노트) */
+  f({
+    id:'knlink', name:'어린이집 간 연계·협력운영 (키즈노트)', cat:'E',
+    ret:'보존 3년', basis:'2026 평가제 4-2 어린이집 간 연계·협력 · 2026 보육사업안내',
+    short:'연계 어린이집·일자·내용·참여 인원·담당·결과·총평',
+    hint:'이웃 어린이집과 함께한 공동 행사·교류·자문·물품 나눔 등을 적고, 협력 운영의 결과와 평가를 남깁니다',
+    sections:[
+      {t:'kv', fields:[{k:'year', l:'연도'}, {k:'who', l:'담당'}, {k:'conf', l:'확인(원장)'}]},
+      {t:'grid', id:'kl', title:'어린이집 간 연계·협력 기록', rowHead:'연번', rhw:'5%', n:8, add:true,
+       cols:[
+        {k:'date', l:'일자', w:'11%', type:'date'},
+        {k:'org', l:'연계 어린이집', w:'15%'},
+        {k:'kind', l:'연계 구분', w:'12%', type:'sel', options:['공동 행사','교류·견학','자문·컨설팅','물품·자원 나눔','기타']},
+        {k:'body', l:'연계 내용', type:'long'},
+        {k:'n', l:'참여 인원', w:'7%', type:'num'},
+        {k:'who', l:'담당', w:'8%'},
+        {k:'result', l:'결과·비고', w:'12%'}
+       ]},
+      {t:'blocks', id:'kls', title:'총평', items:[{k:'eval', l:'협력 운영 총평·앞으로의 계획', rows:3}]}
+    ]
+  });
+
+  /* ---------------- F 기타종사자관리 ---------------- */
+
+  /* 대체교사 */
+  f({
+    id:'subteacher', name:'대체교사', cat:'F',
+    ret:'보존 3년', basis:'2026 보육사업안내 대체교사 지원 · 시행규칙 별표8 아목 3)',
+    short:'성명·자격·근무 기간·담당 반·대체 사유·경력 조회·건강 확인·근무 기록',
+    hint:'대체교사의 인적 사항·자격과 근무 기간·담당 반·대체 사유를 적고, 범죄 경력 조회와 건강 확인을 남깁니다',
+    sections:[
+      {t:'kv', fields:[
+        {k:'nm', l:'성명'},
+        {k:'birth', l:'생년월일', type:'date'},
+        {k:'tel', l:'연락처'},
+        {k:'qual', l:'자격', type:'sel', options:['보육교사 1급','보육교사 2급','보육교사(취득 예정)','기타']},
+        {k:'from', l:'근무 시작일', type:'date'},
+        {k:'to', l:'근무 종료일', type:'date'},
+        {k:'cls', l:'담당 반'},
+        {k:'reason', l:'대체 사유', type:'sel', options:['연차·휴가','병가','보수교육','경조사','기타']},
+        {k:'check1', l:'성범죄·아동학대 경력 조회', type:'sel', options:['조회 완료','해당 없음','미확인']},
+        {k:'check2', l:'건강진단(보건증) 확인', type:'sel', options:['확인','미확인']},
+        {k:'who', l:'담당·확인자'},
+        {k:'conf', l:'확인(원장)'}
+      ]},
+      {t:'grid', id:'st', title:'근무 기록', rowHead:'연번', rhw:'5%', n:6, add:true,
+       cols:[
+        {k:'date', l:'근무일', w:'12%', type:'date'},
+        {k:'from', l:'출근', w:'10%', type:'time'},
+        {k:'to', l:'퇴근', w:'10%', type:'time'},
+        {k:'cls', l:'담당 반·업무', w:'18%'},
+        {k:'body', l:'활동·인수인계 내용', type:'long'},
+        {k:'ck', l:'확인', w:'7%', type:'check'}
+       ]},
+      {t:'blocks', id:'stn', items:[{k:'memo', l:'업무 인수인계·비고', rows:2}]}
+    ]
+  });
+
+  /* 대체조리사 */
+  f({
+    id:'subcook', name:'대체조리사', cat:'F',
+    ret:'보존 3년', basis:'2026 보육사업안내 급식 운영 · 식품위생법',
+    short:'성명·조리 자격·건강진단·근무 기간·대체 사유·위생교육·근무 기록',
+    hint:'대체조리사의 자격·건강진단·위생교육 이수 여부와 근무 기간·대체 사유를 적습니다',
+    sections:[
+      {t:'kv', fields:[
+        {k:'nm', l:'성명'},
+        {k:'birth', l:'생년월일', type:'date'},
+        {k:'tel', l:'연락처'},
+        {k:'qual', l:'조리 자격', type:'sel', options:['조리사 면허','조리기능사','조리 실무 경력','기타']},
+        {k:'from', l:'근무 시작일', type:'date'},
+        {k:'to', l:'근무 종료일', type:'date'},
+        {k:'reason', l:'대체 사유', type:'sel', options:['연차·휴가','병가','보수교육','경조사','기타']},
+        {k:'check1', l:'건강진단결과서(보건증)', type:'sel', options:['확인','미확인']},
+        {k:'check2', l:'위생교육 이수', type:'sel', options:['이수','미이수']},
+        {k:'check3', l:'성범죄·아동학대 경력 조회', type:'sel', options:['조회 완료','미확인']},
+        {k:'who', l:'담당·확인자'},
+        {k:'conf', l:'확인(원장)'}
+      ]},
+      {t:'grid', id:'sc', title:'근무·급식 기록', rowHead:'연번', rhw:'5%', n:6, add:true,
+       cols:[
+        {k:'date', l:'근무일', w:'12%', type:'date'},
+        {k:'from', l:'출근', w:'10%', type:'time'},
+        {k:'to', l:'퇴근', w:'10%', type:'time'},
+        {k:'menu', l:'급식 메뉴', type:'long'},
+        {k:'note', l:'위생·인수인계 확인', type:'long'},
+        {k:'ck', l:'확인', w:'7%', type:'check'}
+       ]},
+      {t:'blocks', id:'scn', items:[{k:'memo', l:'인수인계·비고', rows:2}]}
+    ]
+  });
+
+  /* 실습생 */
+  f({
+    id:'trainee', name:'실습생', cat:'F',
+    ret:'보존 3년', basis:'2026 보육사업안내 보육실습 · 시행규칙 별표8 아목 3)',
+    short:'성명·학교·실습 기간·지도교사·실습 내용·서약·총평',
+    hint:'실습생의 소속 학교와 실습 기간, 지도교사, 실습 일정과 평가를 적고 비밀 유지 서약을 받습니다',
+    sections:[
+      {t:'kv', fields:[
+        {k:'nm', l:'성명'},
+        {k:'birth', l:'생년월일', type:'date'},
+        {k:'tel', l:'연락처'},
+        {k:'school', l:'학교·학과'},
+        {k:'from', l:'실습 시작일', type:'date'},
+        {k:'to', l:'실습 종료일', type:'date'},
+        {k:'teacher', l:'실습 지도교사'},
+        {k:'cls', l:'실습 반'},
+        {k:'check', l:'성범죄·아동학대 경력 조회', type:'sel', options:['조회 완료','미확인']},
+        {k:'who', l:'담당·확인자'},
+        {k:'conf', l:'확인(원장)'}
+      ]},
+      {t:'grid', id:'tr', title:'실습 일정·내용', rowHead:'연번', rhw:'5%', n:6, add:true,
+       cols:[
+        {k:'date', l:'실습일', w:'12%', type:'date'},
+        {k:'time', l:'실습 시간', w:'14%'},
+        {k:'body', l:'실습 내용', type:'long'},
+        {k:'eval', l:'지도·평가', type:'long'},
+        {k:'ck', l:'확인', w:'7%', type:'check'}
+       ]},
+      {t:'blocks', id:'trn', title:'서약·총평', items:[
+        {k:'agree', l:'비밀 유지·아동학대 예방 서약 확인', rows:2},
+        {k:'sum', l:'실습 총평', rows:2}
+      ]}
+    ]
+  });
+
+  /* 특별활동강사 */
+  f({
+    id:'specialteacher', name:'특별활동강사', cat:'F',
+    ret:'보존 3년', basis:'2026 보육사업안내 특별활동 · 시행규칙 별표8 아목 3)',
+    short:'성명·활동 분야·소속·담당 반·요일·시간·계약 기간·자격·조회·교육',
+    hint:'특별활동 강사의 소속·자격과 담당 반·요일·시간, 계약 기간을 적고 경력 조회와 안전·위생 교육을 확인합니다',
+    sections:[
+      {t:'kv', fields:[
+        {k:'nm', l:'성명'},
+        {k:'birth', l:'생년월일', type:'date'},
+        {k:'tel', l:'연락처'},
+        {k:'org', l:'소속 기관'},
+        {k:'field', l:'활동 분야', type:'sel', options:['체육','음악','미술','영어','가베·수학','오감·요리','기타']},
+        {k:'cls', l:'담당 반'},
+        {k:'day', l:'요일·시간'},
+        {k:'from', l:'계약 시작일', type:'date'},
+        {k:'to', l:'계약 종료일', type:'date'},
+        {k:'qual', l:'자격·경력'},
+        {k:'check1', l:'성범죄·아동학대 경력 조회', type:'sel', options:['조회 완료','미확인']},
+        {k:'check2', l:'건강진단(보건증) 확인', type:'sel', options:['확인','미확인']},
+        {k:'check3', l:'아동학대 예방·안전교육', type:'sel', options:['이수','미이수']},
+        {k:'who', l:'담당·확인자'}
+      ]},
+      {t:'blocks', id:'sp', title:'활동·평가', items:[
+        {k:'plan', l:'연간 활동 계획·내용', rows:3},
+        {k:'memo', l:'수업 운영·비고', rows:2}
+      ]}
+    ]
+  });
+
+  /* 시니어교사 */
+  f({
+    id:'senior', name:'시니어교사', cat:'F',
+    ret:'보존 3년', basis:'2026 보육사업안내 경력 보육교직원 활용 · 2026 평가제',
+    short:'성명·경력·자격·담당 반·활동 기간·요일·시간·역할·건강 확인',
+    hint:'경력 보육교직원(시니어교사)의 경력·자격과 담당 반·활동 시간, 역할을 적습니다',
+    sections:[
+      {t:'kv', fields:[
+        {k:'nm', l:'성명'},
+        {k:'birth', l:'생년월일', type:'date'},
+        {k:'tel', l:'연락처'},
+        {k:'qual', l:'자격·경력'},
+        {k:'cls', l:'담당 반'},
+        {k:'from', l:'활동 시작일', type:'date'},
+        {k:'to', l:'활동 종료일', type:'date'},
+        {k:'day', l:'활동 요일·시간'},
+        {k:'role', l:'역할', type:'sel', options:['보육 보조','놀이 지원','상담·멘토링','교육 지원','기타']},
+        {k:'check1', l:'성범죄·아동학대 경력 조회', type:'sel', options:['조회 완료','미확인']},
+        {k:'check2', l:'건강진단(보건증) 확인', type:'sel', options:['확인','미확인']},
+        {k:'who', l:'담당·확인자'},
+        {k:'conf', l:'확인(원장)'}
+      ]},
+      {t:'blocks', id:'sn', title:'활동 내용', items:[
+        {k:'body', l:'활동 내용·지원 사항', rows:3},
+        {k:'memo', l:'비고', rows:2}
+      ]}
+    ]
+  });
+
+  /* 키즈클린 — 청소·방역 업체 작업 관리 */
+  f({
+    id:'kidsclean', name:'키즈클린', cat:'F',
+    ret:'보존 3년', basis:'2026 보육사업안내 위생·방역 관리 · 시행규칙 별표8',
+    short:'업체명·담당자·작업 일자·구역·내용·사용 약품·교육·확인',
+    hint:'청소·방역 업체(키즈클린)의 작업 일자와 구역, 작업 내용·사용 약품과 안전 교육 확인을 적습니다',
+    sections:[
+      {t:'kv', fields:[
+        {k:'org', l:'업체명'},
+        {k:'nm', l:'담당자'},
+        {k:'tel', l:'연락처'},
+        {k:'date', l:'작업일', type:'date'},
+        {k:'from', l:'작업 시작', type:'time'},
+        {k:'to', l:'작업 종료', type:'time'},
+        {k:'check1', l:'성범죄·아동학대 경력 조회', type:'sel', options:['조회 완료','미확인']},
+        {k:'check2', l:'안전·위생 교육', type:'sel', options:['이수','미이수']},
+        {k:'who', l:'입회·확인자'},
+        {k:'conf', l:'확인(원장)'}
+      ]},
+      {t:'grid', id:'kc', title:'작업 기록', rowHead:'구역', rhw:'16%',
+       cols:[
+        {k:'body', l:'작업 내용', type:'long'},
+        {k:'chem', l:'사용 약품·농도', w:'16%'},
+        {k:'vent', l:'환기·안전 조치', w:'16%'},
+        {k:'ck', l:'확인', w:'7%', type:'check'}
+       ],
+       rows:[
+        {id:'k1', l:'놀이실'}, {id:'k2', l:'교실·비품'}, {id:'k3', l:'화장실·세면대'}, {id:'k4', l:'주방·식당'}, {id:'k5', l:'현관·계단'}, {id:'k6', l:'바깥놀이터'}
+       ]},
+      {t:'blocks', id:'kcn', items:[{k:'memo', l:'특이사항·비고', rows:2}]}
+    ]
+  });
+
+  /* 자원봉사 */
+  f({
+    id:'volunteer', name:'자원봉사', cat:'F',
+    ret:'보존 3년', basis:'2026 보육사업안내 지역사회 자원봉사 · 2026 평가제 4-2',
+    short:'성명·소속·봉사 일자·분야·내용·교육·서약·확인',
+    hint:'자원봉사자의 소속과 봉사 일자·내용을 적고, 아동학대 예방 서약과 안전·위생 교육을 확인합니다',
+    sections:[
+      {t:'kv', fields:[
+        {k:'nm', l:'성명'},
+        {k:'birth', l:'생년월일', type:'date'},
+        {k:'tel', l:'연락처'},
+        {k:'org', l:'소속'},
+        {k:'date', l:'봉사일', type:'date'},
+        {k:'from', l:'시작', type:'time'},
+        {k:'to', l:'종료', type:'time'},
+        {k:'field', l:'봉사 분야', type:'sel', options:['놀이 지원','행사 지원','급식·배식 지원','환경 정비','재능 기부','기타']},
+        {k:'check1', l:'성범죄·아동학대 경력 조회', type:'sel', options:['조회 완료','미확인']},
+        {k:'check2', l:'안전·위생 교육', type:'sel', options:['이수','미이수']},
+        {k:'who', l:'담당·확인자'},
+        {k:'conf', l:'확인(원장)'}
+      ]},
+      {t:'blocks', id:'vo', title:'봉사 내용', items:[
+        {k:'body', l:'봉사 내용', rows:3},
+        {k:'agree', l:'아동학대 예방·비밀 유지 서약 확인', rows:1},
+        {k:'memo', l:'비고', rows:2}
+      ]}
+    ]
+  });
+
+  /* 기타종사자 오리엔테이션 및 준수사항 — (키즈노트) 쌍둥이도 같은 서식 */
+  f({
+    id:'otherorient', name:'기타종사자 오리엔테이션 및 준수사항', alt:['기타 종사자 오리엔테이션 (키즈노트)'], cat:'F',
+    ret:'보존 3년', basis:'2026 평가제 3-3 · 2026 보육사업안내 기타종사자 관리 · 아동학대 예방',
+    short:'실시일·대상 구분·진행자·운영 안내·아동학대 예방·안전·위생·준수사항·참석 확인',
+    hint:'대체교사·조리사·실습생·특별활동강사 등 기타종사자에게 어린이집 운영과 준수사항을 안내하고 참석 확인을 받습니다',
+    sections:[
+      {t:'kv', fields:[
+        {k:'date', l:'실시일', type:'date'},
+        {k:'target', l:'대상 구분', type:'sel', options:['대체교사','대체조리사','실습생','특별활동강사','시니어교사','키즈클린','자원봉사','기타']},
+        {k:'place', l:'장소'},
+        {k:'who', l:'진행자'},
+        {k:'n', l:'참석 인원', type:'num'},
+        {k:'conf', l:'확인(원장)'}
+      ]},
+      {t:'blocks', id:'oo', title:'오리엔테이션 내용', items:[
+        {k:'org', l:'기관 소개·운영 시간·조직', rows:2},
+        {k:'daily', l:'하루 일과·담당 업무', rows:2},
+        {k:'rights', l:'아동권리·아동학대 예방·성폭력 예방', rows:3},
+        {k:'safe', l:'안전·응급·화재 대피', rows:2},
+        {k:'hyg', l:'위생·급식·감염병 예방', rows:2},
+        {k:'privacy', l:'개인정보·CCTV·비밀 유지', rows:2},
+        {k:'rule', l:'준수사항 서약(출퇴근·복장·호칭·금지 행위)', rows:3}
+      ]},
+      {t:'grid', id:'oj', title:'참석 확인', rowHead:'연번', rhw:'5%', n:6, add:true,
+       cols:[{k:'nm', l:'성명', w:'18%'}, {k:'kind', l:'구분', w:'16%'}, {k:'ck', l:'확인(서명)', w:'12%', type:'check'}, {k:'note', l:'비고'}]}
+    ]
+  });
+
+  /* 대체/단기/실습교사 등 출근부 */
+  f({
+    id:'subattend', name:'대체/단기/실습교사 등 출근부', cat:'F',
+    ret:'보존 3년', basis:'시행규칙 별표8 아목 3) · 2026 보육사업안내 기타종사자 근태 관리',
+    short:'연월·일자·성명·구분·출근·퇴근·담당 반·확인',
+    hint:'대체교사·단기교사·실습생·대체조리사·특별활동강사 등 기타종사자의 하루 출퇴근을 적습니다',
+    sections:[
+      {t:'kv', fields:[{k:'ym', l:'연월(날짜 선택)', type:'date'}, {k:'who', l:'관리 담당'}, {k:'conf', l:'확인(원장)'}]},
+      {t:'grid', id:'sa', title:'기타종사자 출근부', rowHead:'연번', rhw:'5%', n:10, add:true,
+       cols:[
+        {k:'date', l:'일자', w:'11%', type:'date'},
+        {k:'nm', l:'성명', w:'12%'},
+        {k:'kind', l:'구분', w:'13%', type:'sel', options:['대체교사','단기교사','실습생','대체조리사','특별활동강사','시니어교사','키즈클린','자원봉사']},
+        {k:'in', l:'출근', w:'9%', type:'time'},
+        {k:'out', l:'퇴근', w:'9%', type:'time'},
+        {k:'cls', l:'담당 반·업무', w:'13%'},
+        {k:'ck', l:'확인', w:'7%', type:'check'},
+        {k:'note', l:'비고', type:'long'}
+       ]},
+      {t:'blocks', id:'san', items:[{k:'memo', l:'월간 근무 메모', rows:2}]}
+    ]
+  });
+
+  /* 대체·실습·특별활동 강사 서류 (키즈노트) */
+  f({
+    id:'otherfiles', name:'대체·실습·특별활동 강사 서류 (키즈노트)', cat:'F',
+    ret:'보존 3년', basis:'시행규칙 별표8 아목 3) · 2026 보육사업안내 기타종사자 서류 관리',
+    short:'성명·구분·자격증·건강진단·경력 조회·서약·동의서 제출 현황',
+    hint:'대체교사·실습생·특별활동강사 등이 낸 서류를 사람별로 확인하고 제출일을 적습니다',
+    sections:[
+      {t:'kv', fields:[{k:'date', l:'기준일', type:'date'}, {k:'who', l:'담당'}, {k:'conf', l:'확인(원장)'}]},
+      {t:'grid', id:'of', title:'기타종사자 서류 제출 현황', rowHead:'성명', rhw:'12%', n:8, add:true,
+       cols:[
+        {k:'kind', l:'구분', w:'12%', type:'sel', options:['대체교사','단기교사','실습생','대체조리사','특별활동강사','시니어교사','키즈클린','자원봉사']},
+        {k:'qual', l:'자격증·경력 증명', w:'12%', type:'sel', options:['제출','미제출','해당 없음']},
+        {k:'health', l:'건강진단(보건증)', w:'12%', type:'sel', options:['제출','미제출','해당 없음']},
+        {k:'crime', l:'성범죄·아동학대 경력 조회', w:'12%', type:'sel', options:['조회 완료','미확인']},
+        {k:'pledge', l:'서약서·비밀 유지 동의', w:'12%', type:'sel', options:['제출','미제출']},
+        {k:'privacy', l:'개인정보 동의서', w:'11%', type:'sel', options:['제출','미제출']},
+        {k:'date', l:'제출일', w:'11%', type:'date'},
+        {k:'note', l:'비고', type:'long'}
+       ]},
+      {t:'blocks', id:'ofn', items:[{k:'memo', l:'보완·추가 제출 사항', rows:2}]}
+    ]
+  });
+
   window.LAW_SPECS = S;
 })();
 
@@ -15437,8 +16466,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     '운영위원회 회칙·회의 유의사항 (키즈노트)': {tab:'comm',  note:'운영위원회 회칙·회의 유의사항 수정'},
     'CCTV 관리 (키즈노트)':                {tab:'cctv',  note:'CCTV 설치·점검·열람 관리'}
   };
-  /* v28i — '우리 원 문서(연·월)'은 1차(A·B·C)만 전용 문서철로 바꾸고 D·E·F는 2차로 남긴다 */
-  var LAW_DUP_SCOPE = {'우리 원 문서(연·월)': {A:1, B:1, C:1}};
+  /* v28j — 2차에서 D·E·F까지 전용 문서철로 바꿔 1차의 LAW_DUP_SCOPE('우리 원 문서(연·월)') 가드를 해제했다 */
   var CATS = [], BYID = {}, ALL = [];
   var gi = 0;
   A.cats.forEach(function(c){
@@ -15468,7 +16496,6 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         it.count = it.tab ? liveCount(it.tab) : it.count;
       }
       var LF = (window.LAW && window.LAW.byName) ? window.LAW.byName[it.name] : null;
-      if(LF && LAW_DUP_SCOPE[it.name] && !LAW_DUP_SCOPE[it.name][c.id]) LF = null; /* v28i */
       if(LF && it.kind !== 'ops' && it.kind !== 'ledger'){
         it.kind = 'law'; it.law = LF.id; it.state = 'law'; it.ret = LF.ret;
         it.note = LF.short || LF.hint || ('법정 서식 · ' + LF.ret);
