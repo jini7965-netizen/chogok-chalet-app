@@ -9965,6 +9965,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     eduAll:function(){ return (U.edu||[]).slice(); }, cctvAll:function(){ return (U.cctv||[]).slice(); }, u:function(){ return U; },
     jg:{norm:jgNorm, totals:jgRowTotals, menu:jgMenuOf, defClasses:jgDefaultClasses},
     rulesCur:function(){ return rulesCur(); }, rulesEdit:function(){ rulesEditStart(); }, rulesHwp:function(){ rulesHwp(); },
+    commEdit:function(){ commEditStart(); }, /* v28i */
     wonCur:function(){ return wonCur(); }, wonEdit:function(){ wonEditStart(); }, wonHwp:function(){ wonHwp(); },
   }; /*docs-patch*/
 
@@ -12611,7 +12612,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   });
 
   f({
-    id:'keepfood', name:'보존식일지', cat:'C',
+    id:'keepfood', name:'보존식일지', alt:['보존식일지 (키즈노트)'], cat:'C', /* v28i */
     ret:'보존 3년', basis:'2026 보육사업안내 p.106–109 · 식품위생법 시행규칙',
     short:'150g 이상 · -18℃ 이하 · 144시간 · 채취자',
     hint:'제공한 모든 급식·간식·대체음식을 종류별 1인분 150g 이상 채취해 -18℃ 이하에서 144시간 보관합니다(용기에 보존일·폐기일·채취자·메뉴명 기재)',
@@ -12780,7 +12781,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   });
 
   f({
-    id:'staffdocs', name:'교사 건강검진 및 필수서류 총괄표', cat:'B',
+    id:'staffdocs', name:'교사 건강검진 및 필수서류 총괄표', alt:['교직원 서류함·서류제출 확인표 (키즈노트)'], cat:'B', /* v28i */
     ret:'준영구', basis:'2026 보육사업안내 p.177–180 채용 구비서류',
     short:'채용 구비서류·범죄경력 조회 제출 현황',
     hint:'주민등록등본은 3개월 이내, 채용신체검사서는 1년 이내 서류입니다. 단기근로·실습생은 건강진단결과서로 갈음합니다',
@@ -13256,7 +13257,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
 
   /* ============================================================ 2026-12-19 — 키즈노트 전자문서+ 대조로 더한 초곡샬레 표준 서식 9종 */
   f({
-    id:'docreg', name:'문서접수·발송대장', cat:'A', newMenu:true,
+    id:'docreg', name:'문서접수·발송대장', alt:['문서접수·발송대장 (키즈노트)'], cat:'A', newMenu:true, /* v28i */
     ret:'보존 3년', basis:'시행규칙 별표8 아목 1) · 2026 보육사업안내 문서 관리',
     short:'받은 문서·보낸 문서의 번호·일자·담당·처리결과',
     hint:'받은 공문과 보낸 공문을 번호를 붙여 차례로 적고, 원본은 문서함에 함께 보관합니다',
@@ -13348,7 +13349,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   });
 
   f({
-    id:'safeedu', name:'연간 안전교육계획안·일지', cat:'C', newMenu:true,
+    id:'safeedu', name:'연간 안전교육계획안·일지', alt:['안전교육일지·연간계획안 (키즈노트)'], cat:'C', newMenu:true, /* v28i */
     ret:'보존 3년', basis:'시행규칙 별표8 3.가.3) · 2026 보육사업안내 아동 안전교육 연간계획',
     short:'연간 안전교육 계획(12개월)과 월별 실시일지',
     hint:'월별 주제로 계획을 세우고, 실시한 날짜·내용·참여 인원을 그 달 줄에 적습니다',
@@ -13449,6 +13450,1007 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       {t:'grid', id:'join', title:'참석 확인', rowHead:'연번', rhw:'5%', n:6, add:true,
        cols:[{k:'guard',l:'보호자명',w:'22%'},{k:'child',l:'원아명',w:'22%'},{k:'rel',l:'관계',w:'14%'},{k:'ck',l:'참석 확인',w:'12%',type:'check'},{k:'note',l:'비고'}]},
       {t:'blocks', id:'petc', title:'기타', items:[{k:'memo', l:'질문·요청 사항', rows:2}]}
+    ]
+  });
+
+
+  /* ============================================================ v28i — 임시 공통 양식 전면 교체 1차 (A·B·C 49개) */
+  var V28I_MONTHS = ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'];
+
+  /* ---------------- A 운영관리 ---------------- */
+
+  /* 미세먼지점검표 · 미세먼지 점검표 — 같은 항목으로 두 메뉴가 있어 두 서식을 둔다 */
+  function pmCheckSections(){
+    return [
+      {t:'kv', fields:[
+        {k:'ym', l:'점검 월(날짜 선택)', type:'date'},
+        {k:'writer', l:'작성자'},
+        {k:'conf', l:'확인(원장)'}
+      ]},
+      {t:'grid', id:'pm', title:'미세먼지 측정·조치 기록', rowHead:'연번', rhw:'5%', n:10, add:true,
+       cols:[
+        {k:'date', l:'점검일', w:'11%', type:'date'},
+        {k:'time', l:'측정시각', w:'9%', type:'time'},
+        {k:'place', l:'장소', w:'10%', type:'sel', options:['실외','실내']},
+        {k:'pm10', l:'PM10(㎍/㎥)', w:'11%', type:'num'},
+        {k:'pm25', l:'PM2.5(㎍/㎥)', w:'11%', type:'num'},
+        {k:'grade', l:'등급', w:'10%', type:'sel', options:['좋음','보통','나쁨','매우나쁨']},
+        {k:'act', l:'환기·야외활동 조치', type:'long'},
+        {k:'purif', l:'공기청정기 가동', w:'11%', type:'sel', options:['가동','미가동']},
+        {k:'who', l:'점검자', w:'9%'}
+       ]},
+      {t:'blocks', id:'pmnote', items:[{k:'memo', l:'특이사항·조치', rows:2}]}
+    ];
+  }
+  f({
+    id:'pmcheck', name:'미세먼지점검표', cat:'A',
+    ret:'보존 3년', basis:'2026 보육사업안내 미세먼지 대응 · 고농도 미세먼지 대응 매뉴얼',
+    short:'점검일·측정시각·장소·PM10·PM2.5·등급·환기·야외활동·공기청정기·점검자',
+    hint:'측정 시각과 장소별 PM10·PM2.5 농도와 등급을 적고, 환기·야외활동 조치와 공기청정기 가동 여부를 남깁니다',
+    sections: pmCheckSections()
+  });
+  f({
+    id:'pmcheck_kn', name:'미세먼지 점검표', cat:'C',
+    ret:'보존 3년', basis:'2026 보육사업안내 미세먼지 대응 · 고농도 미세먼지 대응 매뉴얼',
+    short:'점검일·측정시각·장소·PM10·PM2.5·등급·환기·야외활동·공기청정기·점검자',
+    hint:'측정 시각과 장소별 PM10·PM2.5 농도와 등급을 적고, 환기·야외활동 조치와 공기청정기 가동 여부를 남깁니다',
+    sections: pmCheckSections()
+  });
+
+  /* 교사 회의록 (키즈노트 2026) */
+  f({
+    id:'teachermeet', name:'교사 회의록 (키즈노트 2026)', cat:'A',
+    ret:'보존 3년', basis:'2026 평가제 1-2·3-1 검토문서 · 2026 보육사업안내 교직원 협의',
+    short:'회의일·시간·장소·참석·논의·전달사항·결정·제안',
+    hint:'회의 일시와 참석자를 적고, 안건별 논의·전달사항과 결정·제안, 담당과 기한을 남깁니다',
+    sections:[
+      {t:'kv', fields:[
+        {k:'date', l:'회의일', type:'date'},
+        {k:'time', l:'시간', type:'time'},
+        {k:'name', l:'회의명'},
+        {k:'place', l:'장소'},
+        {k:'who', l:'진행·작성자'},
+        {k:'n', l:'참석 인원', type:'num'}
+      ]},
+      {t:'grid', id:'ag', title:'안건 및 논의', rowHead:'연번', rhw:'5%', n:6, add:true,
+       cols:[
+        {k:'title', l:'안건', w:'16%'},
+        {k:'talk', l:'논의·전달사항', type:'long'},
+        {k:'dec', l:'결정·제안', type:'long'},
+        {k:'who', l:'담당', w:'9%'},
+        {k:'due', l:'기한', w:'10%', type:'date'}
+       ]},
+      {t:'blocks', id:'tm', title:'전달·협의 사항', items:[
+        {k:'attend', l:'참석자', rows:2},
+        {k:'memo', l:'후속 조치·비고', rows:2}
+      ]}
+    ]
+  });
+
+  /* 교재교구대장 (키즈노트 2026) */
+  f({
+    id:'kledger', name:'교재교구대장 (키즈노트 2026)', cat:'A',
+    ret:'보존 3년', basis:'시행규칙 별표8 아목 1) 비품·교재교구 관리',
+    short:'구분·품명·모델·규격·보관장소·취득일·수량·상태',
+    hint:'교재교구의 품명·규격·보관장소·취득일을 적고, 상태(양호·보수 필요·폐기)를 함께 관리합니다',
+    sections:[
+      {t:'kv', fields:[
+        {k:'date', l:'기준일', type:'date'},
+        {k:'writer', l:'작성자'},
+        {k:'conf', l:'확인(원장)'}
+      ]},
+      {t:'grid', id:'kl', title:'교재교구 현황', rowHead:'연번', rhw:'5%', n:10, add:true,
+       cols:[
+        {k:'kind', l:'구분', w:'9%', type:'sel', options:['교재','교구','도서','비품']},
+        {k:'nm', l:'품명', w:'20%'},
+        {k:'spec', l:'모델·규격', w:'12%'},
+        {k:'loc', l:'보관장소', w:'11%'},
+        {k:'get', l:'취득일', w:'11%', type:'date'},
+        {k:'q', l:'수량', w:'7%', type:'num'},
+        {k:'price', l:'취득가액(원)', w:'11%', type:'num'},
+        {k:'state', l:'상태', w:'9%', type:'sel', options:['양호','보수 필요','폐기']},
+        {k:'note', l:'비고'}
+       ]}
+    ]
+  });
+
+  /* 여비명세서 */
+  f({
+    id:'travel', name:'여비명세서', cat:'A',
+    ret:'보존 5년', basis:'2026 보육사업안내 예산 집행 · 지방자치단체 여비 규정',
+    short:'출장자·직위·출장일·출장지·목적·교통비·식비·숙박비·일비·합계·영수증',
+    hint:'출장 목적과 일시, 교통비·식비·숙박비·일비를 적고 영수증 첨부 여부를 확인합니다',
+    sections:[
+      {t:'kv', fields:[
+        {k:'name', l:'출장자', type:'sel', options:'staff'},
+        {k:'pos', l:'직위'},
+        {k:'date', l:'출장일', type:'date'},
+        {k:'dest', l:'출장지'},
+        {k:'purpose', l:'출장 목적', wide:true}
+      ]},
+      {t:'kv', fields:[
+        {k:'traffic', l:'교통비(원)', type:'num'},
+        {k:'meal', l:'식비(원)', type:'num'},
+        {k:'stay', l:'숙박비(원)', type:'num'},
+        {k:'daily', l:'일비(원)', type:'num'},
+        {k:'total', l:'합계(원)', type:'num'},
+        {k:'receipt', l:'영수증 유무', type:'sel', options:['있음','없음','일부']}
+      ]},
+      {t:'grid', id:'tv', title:'여비 세부 내역', rowHead:'연번', rhw:'5%', n:4, add:true,
+       cols:[
+        {k:'when', l:'일자', w:'12%', type:'date'},
+        {k:'item', l:'항목', w:'14%', type:'sel', options:['교통비','식비','숙박비','일비','기타']},
+        {k:'body', l:'내용'},
+        {k:'amt', l:'금액(원)', w:'14%', type:'num'},
+        {k:'ev', l:'영수증', w:'9%', type:'check'}
+       ]},
+      {t:'blocks', id:'trn', items:[{k:'memo', l:'비고', rows:2}]}
+    ]
+  });
+
+  /* 쇼핑몰 영수증 */
+  f({
+    id:'shopreceipt', name:'쇼핑몰 영수증', cat:'A',
+    ret:'보존 5년', basis:'2026 보육사업안내 회계 증빙 · 전자상거래 결제 증빙',
+    short:'거래처·품목·금액·결제일·결제수단·주문번호·증빙',
+    hint:'온라인 쇼핑몰 결제 건마다 거래처·품목·금액·결제일과 주문번호를 적고 영수증을 첨부합니다',
+    sections:[
+      {t:'kv', fields:[
+        {k:'ym', l:'결제 월(날짜 선택)', type:'date'},
+        {k:'writer', l:'작성자'}
+      ]},
+      {t:'grid', id:'sr', title:'쇼핑몰 결제 내역', rowHead:'연번', rhw:'5%', n:8, add:true,
+       cols:[
+        {k:'date', l:'결제일', w:'11%', type:'date'},
+        {k:'shop', l:'거래처(쇼핑몰)', w:'15%'},
+        {k:'item', l:'품목', type:'long'},
+        {k:'q', l:'수량', w:'7%', type:'num'},
+        {k:'amt', l:'금액(원)', w:'12%', type:'num'},
+        {k:'pay', l:'결제수단', w:'10%', type:'sel', options:['법인카드','개인카드','계좌이체','현금','포인트']},
+        {k:'no', l:'주문번호', w:'12%'},
+        {k:'ev', l:'증빙', w:'8%', type:'check'},
+        {k:'note', l:'비고'}
+       ]},
+      {t:'blocks', id:'srn', items:[{k:'memo', l:'특이사항', rows:2}]}
+    ]
+  });
+
+  /* 문서보관함 */
+  f({
+    id:'docbox', name:'문서보관함', cat:'A',
+    ret:'보존 3년', basis:'시행규칙 별표8 · 2026 보육사업안내 문서 보존 연한',
+    short:'분류·문서명·기준기간·보존연한·보관위치·담당',
+    hint:'보관 중인 문서를 종류별로 적고 보존연한과 보관 위치를 확인합니다',
+    sections:[
+      {t:'kv', fields:[{k:'date', l:'기준일', type:'date'}, {k:'who', l:'관리 담당'}]},
+      {t:'grid', id:'db', title:'문서 보관 목록', rowHead:'연번', rhw:'5%', n:8, add:true,
+       cols:[
+        {k:'kind', l:'분류', w:'11%', type:'sel', options:['운영관리','교직원','아동','건강·안전','학부모','회계','기타']},
+        {k:'title', l:'문서명', type:'long'},
+        {k:'from', l:'기준연도·기간', w:'12%'},
+        {k:'keep', l:'보존연한', w:'10%', type:'sel', options:['1년','3년','5년','준영구','영구']},
+        {k:'loc', l:'보관위치', w:'12%'},
+        {k:'who', l:'담당', w:'9%'},
+        {k:'note', l:'비고'}
+       ]}
+    ]
+  });
+
+  /* 외부 계약서 및 견적서 관리 */
+  f({
+    id:'contract', name:'외부 계약서 및 견적서 관리', cat:'A',
+    ret:'보존 5년', basis:'2026 보육사업안내 계약·지출 증빙 관리',
+    short:'구분·계약명·거래처·금액·계약일·기간·증빙',
+    hint:'계약서와 견적서를 구분해 적고, 계약기간·금액·증빙서류 보관 여부를 확인합니다',
+    sections:[
+      {t:'kv', fields:[{k:'year', l:'연도'}, {k:'who', l:'관리 담당'}]},
+      {t:'grid', id:'ct', title:'계약·견적 관리대장', rowHead:'연번', rhw:'5%', n:8, add:true,
+       cols:[
+        {k:'kind', l:'구분', w:'9%', type:'sel', options:['계약서','견적서','계약+견적']},
+        {k:'title', l:'계약명', type:'long'},
+        {k:'org', l:'거래처', w:'14%'},
+        {k:'amt', l:'금액(원)', w:'11%', type:'num'},
+        {k:'date', l:'계약(견적)일', w:'11%', type:'date'},
+        {k:'from', l:'계약 시작', w:'11%', type:'date'},
+        {k:'to', l:'계약 종료', w:'11%', type:'date'},
+        {k:'ev', l:'증빙', w:'8%', type:'check'},
+        {k:'note', l:'비고'}
+       ]}
+    ]
+  });
+
+  /* 방문자 리스트 — 연락처는 샘플 값 없이 빈 칸 */
+  f({
+    id:'visitor', name:'방문자 리스트', cat:'A',
+    ret:'보존 1년', basis:'2026 보육사업안내 출입 관리 · 시행규칙 별표8',
+    short:'방문일·방문자·소속·목적·입·퇴실시각·담당자 확인',
+    hint:'방문자의 소속과 방문 목적, 입실·퇴실 시각을 적고 담당자 확인을 받습니다',
+    sections:[
+      {t:'kv', fields:[{k:'ym', l:'기준 월(날짜 선택)', type:'date'}, {k:'who', l:'관리 담당'}]},
+      {t:'grid', id:'vs', title:'방문 기록', rowHead:'연번', rhw:'5%', n:10, add:true,
+       cols:[
+        {k:'date', l:'방문일', w:'11%', type:'date'},
+        {k:'nm', l:'방문자', w:'11%'},
+        {k:'org', l:'소속·관계', w:'13%'},
+        {k:'tel', l:'연락처', w:'13%'},
+        {k:'why', l:'방문 목적', type:'long'},
+        {k:'in', l:'입실시각', w:'9%', type:'time'},
+        {k:'out', l:'퇴실시각', w:'9%', type:'time'},
+        {k:'ck', l:'담당자 확인', w:'10%', type:'check'},
+        {k:'note', l:'비고'}
+       ]}
+    ]
+  });
+
+  /* 우리 원 문서(연·월) — 1차 A·B·C 메뉴만 이 서식으로 바꾼다(D·E·F는 2차) */
+  f({
+    id:'docs_ym', name:'우리 원 문서(연·월)', cat:'A',
+    ret:'보존 3년', basis:'시행규칙 별표8 · 2026 보육사업안내 문서 관리',
+    short:'연도·월·분류·제목·작성자·보관위치·보존연한·파일',
+    hint:'그 달에 만든 원내 문서를 분류·제목·작성자·보관위치와 함께 차례로 적습니다',
+    sections:[
+      {t:'kv', fields:[{k:'year', l:'연도'}, {k:'month', l:'월', type:'sel', options:V28I_MONTHS}, {k:'who', l:'관리 담당'}]},
+      {t:'grid', id:'dy', title:'문서철 기록부', rowHead:'연번', rhw:'5%', n:10, add:true,
+       cols:[
+        {k:'date', l:'작성일', w:'11%', type:'date'},
+        {k:'kind', l:'분류', w:'10%', type:'sel', options:['운영관리','교직원','아동','건강·안전','학부모','회계','기타']},
+        {k:'title', l:'제목', type:'long'},
+        {k:'writer', l:'작성자', w:'10%'},
+        {k:'loc', l:'보관위치', w:'12%'},
+        {k:'keep', l:'보존연한', w:'10%', type:'sel', options:['1년','3년','5년','준영구','영구']},
+        {k:'file', l:'파일·증빙', w:'11%'},
+        {k:'note', l:'비고'}
+       ]}
+    ]
+  });
+
+  /* 행사계획안·행사보고서 (키즈노트) */
+  f({
+    id:'eventplan', name:'행사계획안·행사보고서 (키즈노트)', cat:'A',
+    ret:'보존 3년', basis:'2026 평가제 4-1·4-2 검토문서 · 2026 보육사업안내 행사 운영',
+    short:'행사명·일시·장소·대상·계획·진행·평가·증빙',
+    hint:'행사 계획(목적·준비·진행 순서)과 실시 결과·평가를 한 장에 함께 남깁니다',
+    sections:[
+      {t:'kv', fields:[
+        {k:'name', l:'행사명'},
+        {k:'date', l:'실시일', type:'date'},
+        {k:'time', l:'시간', type:'time'},
+        {k:'place', l:'장소'},
+        {k:'cls', l:'대상(반)'},
+        {k:'who', l:'담당·작성자'}
+      ]},
+      {t:'blocks', id:'ep', title:'행사 계획', items:[
+        {k:'goal', l:'목적·기대효과', rows:2},
+        {k:'prep', l:'준비물·사전 준비', rows:2},
+        {k:'order', l:'진행 순서', rows:4}
+      ]},
+      {t:'blocks', id:'er', title:'실시 결과·평가', items:[
+        {k:'result', l:'실시 결과(참여 인원·진행)', rows:2},
+        {k:'eval', l:'평가·개선점', rows:3},
+        {k:'photo', l:'사진·증빙 보관', rows:1}
+      ]}
+    ]
+  });
+
+  /* 비품·소모품·도서대장 (키즈노트) */
+  f({
+    id:'supply', name:'비품·소모품·도서대장 (키즈노트)', cat:'A',
+    ret:'보존 3년', basis:'시행규칙 별표8 아목 1) 비품·소모품 관리',
+    short:'구분·품명·규격·구입일·수량·금액·보관장소',
+    hint:'비품·소모품·도서를 구분해 구입일·수량·금액과 보관 장소를 적습니다',
+    sections:[
+      {t:'kv', fields:[{k:'date', l:'기준일', type:'date'}, {k:'who', l:'관리 담당'}]},
+      {t:'grid', id:'sp', title:'비품·소모품·도서 현황', rowHead:'연번', rhw:'5%', n:10, add:true,
+       cols:[
+        {k:'kind', l:'구분', w:'9%', type:'sel', options:['비품','소모품','도서','교재']},
+        {k:'nm', l:'품명', w:'20%'},
+        {k:'spec', l:'규격', w:'11%'},
+        {k:'get', l:'구입일', w:'11%', type:'date'},
+        {k:'q', l:'수량', w:'7%', type:'num'},
+        {k:'org', l:'구입처', w:'12%'},
+        {k:'amt', l:'금액(원)', w:'11%', type:'num'},
+        {k:'loc', l:'보관장소', w:'10%'},
+        {k:'note', l:'비고'}
+       ]}
+    ]
+  });
+
+  /* POS 음악·사진 앨범 */
+  f({
+    id:'posalbum', name:'POS 음악·사진 앨범', cat:'A',
+    ret:'보존 3년', basis:'2026 보육사업안내 저작권·초상권 관리 · 원내 자료 관리',
+    short:'등록일·구분·제목·활용행사·저작권·동의 확인·보관위치',
+    hint:'원내에서 쓰는 음원·사진을 등록하고, 저작권과 초상권 동의 여부를 함께 확인합니다',
+    sections:[
+      {t:'kv', fields:[{k:'year', l:'연도'}, {k:'who', l:'관리 담당'}]},
+      {t:'grid', id:'pa', title:'원내 앨범·음원 관리 대장', rowHead:'연번', rhw:'5%', n:10, add:true,
+       cols:[
+        {k:'date', l:'등록일', w:'11%', type:'date'},
+        {k:'kind', l:'구분', w:'9%', type:'sel', options:['음악','사진','영상']},
+        {k:'title', l:'제목', type:'long'},
+        {k:'event', l:'활용 행사', w:'14%'},
+        {k:'right', l:'저작권·동의 확인', w:'14%', type:'sel', options:['확인함','확인 필요','해당 없음']},
+        {k:'loc', l:'보관위치', w:'12%'},
+        {k:'note', l:'비고'}
+       ]}
+    ]
+  });
+
+  /* ---------------- B 교직원관리 ---------------- */
+
+  /* 교직원 명부 */
+  f({
+    id:'staffroster', name:'교직원 명부', cat:'B',
+    ret:'준영구', basis:'시행규칙 별표8 아목 3) 보육교직원 인사기록 · 2026 보육사업안내',
+    short:'성명·직위·담당반·자격증·임용일·보건증 유효일·보수교육',
+    hint:'교직원별 직위·담당반·자격증·임용일과 보건증 유효일·보수교육 이수 여부를 확인합니다',
+    sections:[
+      {t:'kv', fields:[{k:'date', l:'기준일', type:'date'}, {k:'who', l:'관리 담당'}]},
+      {t:'grid', id:'sr', title:'교직원 현황', rowHead:'성명', rhw:'12%', prefill:'staff',
+       cols:[
+        {k:'pos', l:'직위', w:'10%'},
+        {k:'cls', l:'담당반', w:'10%'},
+        {k:'lic', l:'자격증', w:'13%'},
+        {k:'in', l:'임용일', w:'11%', type:'date'},
+        {k:'health', l:'보건증 유효일', w:'12%', type:'date'},
+        {k:'edu', l:'보수교육', w:'11%', type:'sel', options:['이수','미이수','예정']},
+        {k:'note', l:'비고'}
+       ]}
+    ]
+  });
+
+  /* 연차대장 */
+  f({
+    id:'annualleave', name:'연차대장', cat:'B',
+    ret:'보존 3년', basis:'근로기준법 제60조 · 2026 보육사업안내 교직원 복무',
+    short:'교직원·연차 부여일수·사용일·구분(연차/반차/병가/경조)·사용일수·잔여일수',
+    hint:'교직원별 연차 부여일수와 사용일·구분(연차·반차·병가·경조)을 적고 잔여일수를 확인합니다',
+    sections:[
+      {t:'kv', fields:[{k:'year', l:'연도'}, {k:'who', l:'관리 담당'}]},
+      {t:'grid', id:'al', title:'연차 사용 기록', rowHead:'연번', rhw:'5%', n:10, add:true,
+       cols:[
+        {k:'nm', l:'교직원', w:'11%', type:'sel', options:'staff'},
+        {k:'grant', l:'연차 부여일수', w:'10%', type:'num'},
+        {k:'use', l:'사용일', w:'11%', type:'date'},
+        {k:'kind', l:'구분', w:'10%', type:'sel', options:['연차','반차','병가','경조','공가','기타']},
+        {k:'days', l:'사용일수', w:'9%', type:'num'},
+        {k:'left', l:'잔여일수', w:'9%', type:'num'},
+        {k:'note', l:'비고'}
+       ]}
+    ]
+  });
+
+  /* 복무규정 및 취업규칙 (키즈노트 2026) */
+  f({
+    id:'workrules', name:'복무규정 및 취업규칙 (키즈노트 2026)', cat:'B',
+    ret:'준영구', basis:'근로기준법 제93조 취업규칙 · 2026 보육사업안내 보육교직원 복무',
+    short:'문서명·판본·시행일·규정 전문·개정 이력',
+    hint:'복무규정·취업규칙의 판본과 시행일을 적고, 개정한 조항과 내용을 기록합니다',
+    sections:[
+      {t:'kv', fields:[
+        {k:'title', l:'문서명', wide:true},
+        {k:'date', l:'판본·시행일', type:'date'},
+        {k:'who', l:'작성자'},
+        {k:'conf', l:'확인(원장)'}
+      ]},
+      {t:'blocks', id:'wr', title:'규정 전문·요약', items:[
+        {k:'body', l:'복무규정·취업규칙 전문', rows:10},
+        {k:'memo', l:'주요 내용 메모', rows:3}
+      ]},
+      {t:'grid', id:'rev', title:'개정 이력', rowHead:'연번', rhw:'5%', n:4, add:true,
+       cols:[
+        {k:'date', l:'개정일', w:'12%', type:'date'},
+        {k:'art', l:'조항', w:'12%'},
+        {k:'before', l:'개정 전', type:'long'},
+        {k:'after', l:'개정 후', type:'long'},
+        {k:'why', l:'사유', w:'16%'}
+       ]}
+    ]
+  });
+
+  /* 신규임용 · 임면보고 절차 (교사자료) */
+  f({
+    id:'appointment', name:'신규임용 · 임면보고 절차 (교사자료)', cat:'B',
+    ret:'보존 3년', basis:'2026 보육사업안내 보육교직원 임용·임면 보고',
+    short:'임용 대상·서류 확인·범죄경력 조회·시스템 등록·승인 단계',
+    hint:'신규 임용과 임면 보고 단계를 차례로 확인하고 날짜·담당을 적습니다',
+    sections:[
+      {t:'kv', fields:[
+        {k:'nm', l:'대상자', type:'sel', options:'staff'},
+        {k:'pos', l:'직위', type:'sel', options:['원장','보육교사','연장반교사','조리사','영양사','간호사','사무원','대체교사','기타']},
+        {k:'date', l:'임용 예정일', type:'date'},
+        {k:'who', l:'담당자'}
+      ]},
+      {t:'grid', id:'ap', title:'임용·임면보고 절차 확인', rowHead:'단계', rhw:'22%',
+       cols:[
+        {k:'date', l:'확인일', w:'12%', type:'date'},
+        {k:'ck', l:'완료', w:'8%', type:'check'},
+        {k:'who', l:'담당', w:'12%'},
+        {k:'note', l:'내용·비고'}
+       ],
+       rows:[
+        {id:'p1', l:'채용 구비서류 제출', sub:'주민등록등본·채용신체검사서·자격증·보수교육 수료증'},
+        {id:'p2', l:'성범죄 경력 조회'},
+        {id:'p3', l:'아동학대관련 범죄 전력 조회'},
+        {id:'p4', l:'보육통합정보시스템 임용 등록'},
+        {id:'p5', l:'시·군·구 임면 보고(공문 제출)'},
+        {id:'p6', l:'임용 승인 후 반 배정'},
+        {id:'p7', l:'인사기록카드 정리·보관'}
+       ]},
+      {t:'blocks', id:'apn', items:[{k:'memo', l:'유의사항·비고', rows:2}]}
+    ]
+  });
+
+  /* 초과근무요청서 */
+  f({
+    id:'overtime', name:'초과근무요청서', cat:'B',
+    ret:'보존 3년', basis:'근로기준법 제53조 · 2026 보육사업안내 교직원 근무 관리',
+    short:'신청자·직위·초과근무일·시작·종료 시각·사유·승인',
+    hint:'초과근무 일자와 시작·종료 시각, 사유를 적고 원장 승인을 받습니다',
+    sections:[
+      {t:'kv', fields:[
+        {k:'name', l:'신청자', type:'sel', options:'staff'},
+        {k:'pos', l:'직위'},
+        {k:'date', l:'신청일', type:'date'},
+        {k:'day', l:'초과근무일', type:'date'},
+        {k:'from', l:'시작 시각', type:'time'},
+        {k:'to', l:'종료 시각', type:'time'},
+        {k:'hours', l:'총 시간', type:'num'},
+        {k:'app', l:'승인(원장)', type:'sel', options:['승인','반려','대기']}
+      ]},
+      {t:'blocks', id:'ot', items:[
+        {k:'why', l:'초과근무 사유', rows:3},
+        {k:'work', l:'담당 업무 내용', rows:2}
+      ]}
+    ]
+  });
+
+  /* 업무분장 */
+  f({
+    id:'duties', name:'업무분장', cat:'B',
+    ret:'보존 3년', basis:'2026 평가제 3-1 검토문서 · 2026 보육사업안내 업무분장',
+    short:'연도·성명·직위·담당반·담당 업무',
+    hint:'한 해 업무분장을 교직원별로 적고, 담당 업무와 담당반을 확인합니다',
+    sections:[
+      {t:'kv', fields:[{k:'year', l:'연도'}, {k:'date', l:'작성일', type:'date'}, {k:'who', l:'작성자'}, {k:'conf', l:'확인(원장)'}]},
+      {t:'grid', id:'dt', title:'업무분장표', rowHead:'성명', rhw:'12%', prefill:'staff',
+       cols:[
+        {k:'pos', l:'직위', w:'11%'},
+        {k:'cls', l:'담당반', w:'11%'},
+        {k:'duty', l:'담당 업무', type:'long'},
+        {k:'note', l:'비고', w:'14%'}
+       ]}
+    ]
+  });
+
+  /* 교사교육 보고/평가서 */
+  f({
+    id:'edureport', name:'교사교육 보고/평가서', cat:'B',
+    ret:'보존 3년', basis:'2026 평가제 5-3 · 영유아보육법 제23조의2 보수교육',
+    short:'교육명·주최·일시·참석자·이수시간·내용·평가',
+    hint:'다녀온 교육의 주최·일시·내용을 적고, 원에 적용할 점과 평가를 남깁니다',
+    sections:[
+      {t:'kv', fields:[
+        {k:'title', l:'교육명', wide:true},
+        {k:'host', l:'주최·기관'},
+        {k:'date', l:'교육일', type:'date'},
+        {k:'hours', l:'이수시간', type:'num'},
+        {k:'who', l:'참석자'},
+        {k:'place', l:'장소'}
+      ]},
+      {t:'blocks', id:'er', items:[
+        {k:'body', l:'교육 내용 요약', rows:4},
+        {k:'eval', l:'평가·느낀 점', rows:3},
+        {k:'apply', l:'현장 적용 계획', rows:3}
+      ]}
+    ]
+  });
+
+  /* 휴게시간관리 및 당직표 */
+  f({
+    id:'breakduty', name:'휴게시간관리 및 당직표', cat:'B',
+    ret:'보존 3년', basis:'근로기준법 제54조 휴게시간 · 2026 보육사업안내 교직원 근무 관리',
+    short:'근무시간·휴게시간 부여 확인 · 월별 당직표',
+    hint:'교직원별 휴게시간 부여를 확인하고, 월별 당직자와 근무시간을 적습니다',
+    sections:[
+      {t:'kv', fields:[{k:'ym', l:'적용 월(날짜 선택)', type:'date'}, {k:'who', l:'작성자'}, {k:'conf', l:'확인(원장)'}]},
+      {t:'grid', id:'brk', title:'휴게시간 관리', rowHead:'성명', rhw:'12%', prefill:'staff',
+       cols:[
+        {k:'work', l:'근무시간', w:'14%'},
+        {k:'start', l:'휴게 시작', w:'11%', type:'time'},
+        {k:'end', l:'휴게 종료', w:'11%', type:'time'},
+        {k:'min', l:'휴게분(분)', w:'10%', type:'num'},
+        {k:'ck', l:'부여 확인', w:'9%', type:'check'},
+        {k:'note', l:'비고'}
+       ]},
+      {t:'grid', id:'duty', title:'당직표', rowHead:'연번', rhw:'5%', n:10, add:true,
+       cols:[
+        {k:'date', l:'당직일', w:'12%', type:'date'},
+        {k:'dow', l:'요일', w:'7%'},
+        {k:'who', l:'당직자', w:'12%'},
+        {k:'time', l:'근무시간', w:'12%'},
+        {k:'role', l:'담당(개방·잠금·순찰)', type:'long'},
+        {k:'note', l:'비고'}
+       ]}
+    ]
+  });
+
+  /* 복무규정·취업규칙·오리엔테이션 */
+  f({
+    id:'ruleorient', name:'복무규정·취업규칙·오리엔테이션', cat:'B',
+    ret:'보존 3년', basis:'2026 평가제 1-2·3-1 · 2026 보육사업안내 교직원 교육',
+    short:'복무규정·취업규칙 안내와 신규·전체 교직원 오리엔테이션 기록',
+    hint:'복무규정·취업규칙을 안내한 날짜·대상·내용을 적고, 참석 교직원 확인을 받습니다',
+    sections:[
+      {t:'kv', fields:[
+        {k:'date', l:'실시일', type:'date'},
+        {k:'target', l:'대상', type:'sel', options:['신규 교직원','전체 교직원','기타']},
+        {k:'place', l:'장소'},
+        {k:'who', l:'진행자'}
+      ]},
+      {t:'grid', id:'ro', title:'안내·교육 내용', rowHead:'구분', rhw:'20%',
+       cols:[{k:'body', l:'내용', type:'long'}, {k:'data', l:'자료', w:'16%'}, {k:'ck', l:'확인', w:'8%', type:'check'}],
+       rows:[
+        {id:'r1', l:'복무규정 안내', sub:'근무시간·출퇴근·휴가·징계'},
+        {id:'r2', l:'취업규칙 안내', sub:'인사·임금·복리후생·퇴직'},
+        {id:'r3', l:'기관 안내·보육철학'},
+        {id:'r4', l:'아동학대·성폭력 예방·아동권리'},
+        {id:'r5', l:'급식·위생·감염병'},
+        {id:'r6', l:'안전·재난 대응·비상연락'},
+        {id:'r7', l:'기타'}
+       ]},
+      {t:'blocks', id:'roetc', items:[{k:'memo', l:'전달사항·비고', rows:2}]},
+      {t:'kv', fields:[{k:'sign', l:'확인(참석 교직원·원장)', wide:true}]}
+    ]
+  });
+
+  /* 교직원 복지 제공 기록 */
+  f({
+    id:'welfare', name:'교직원 복지 제공 기록', cat:'B',
+    ret:'보존 3년', basis:'2026 보육사업안내 교직원 복리후생 · 2026 평가제 5-2',
+    short:'제공일·구분·대상·내용·금액·증빙',
+    hint:'교직원에게 제공한 복지(식사·선물·휴양·경조 등)를 날짜별로 적고 증빙을 확인합니다',
+    sections:[
+      {t:'kv', fields:[{k:'year', l:'연도'}, {k:'who', l:'관리 담당'}]},
+      {t:'grid', id:'wf', title:'복지 제공 내역', rowHead:'연번', rhw:'5%', n:8, add:true,
+       cols:[
+        {k:'date', l:'제공일', w:'11%', type:'date'},
+        {k:'kind', l:'구분', w:'11%', type:'sel', options:['식사·간식','명절 선물','생일','경조','휴양·연수','건강검진','기타']},
+        {k:'who', l:'대상 교직원', w:'13%'},
+        {k:'body', l:'내용', type:'long'},
+        {k:'amt', l:'금액(원)', w:'11%', type:'num'},
+        {k:'ev', l:'증빙', w:'8%', type:'check'},
+        {k:'note', l:'비고'}
+       ]}
+    ]
+  });
+
+  /* 근태(출근부·휴가·초과근무) (키즈노트) */
+  f({
+    id:'workatt', name:'근태(출근부·휴가·초과근무) (키즈노트)', cat:'B',
+    ret:'보존 3년', basis:'근로기준법 제48조 근로시간 관리 · 2026 보육사업안내 교직원 근태',
+    short:'일자·교직원·출근·퇴근·구분·시간·사유·승인',
+    hint:'출근·퇴근 시각과 휴가·외출·초과근무 구분을 날짜별로 기록합니다',
+    sections:[
+      {t:'kv', fields:[{k:'ym', l:'귀속 월(날짜 선택)', type:'date'}, {k:'who', l:'작성자'}]},
+      {t:'grid', id:'wa', title:'근태 기록', rowHead:'연번', rhw:'5%', n:10, add:true,
+       cols:[
+        {k:'date', l:'일자', w:'11%', type:'date'},
+        {k:'nm', l:'교직원', w:'10%', type:'sel', options:'staff'},
+        {k:'in', l:'출근', w:'9%', type:'time'},
+        {k:'out', l:'퇴근', w:'9%', type:'time'},
+        {k:'kind', l:'구분', w:'11%', type:'sel', options:['출근','연차','반차','병가','경조','외출','조퇴','출장','초과근무']},
+        {k:'hours', l:'시간', w:'7%', type:'num'},
+        {k:'why', l:'사유', type:'long'},
+        {k:'app', l:'승인', w:'8%', type:'sel', options:['승인','반려','대기']},
+        {k:'note', l:'비고'}
+       ]}
+    ]
+  });
+
+  /* 근로계약서 — 근로계약서 (키즈노트) 와 같은 양식 */
+  f({
+    id:'laborcontract', name:'근로계약서', alt:['근로계약서 (키즈노트)'], cat:'B',
+    ret:'보존 3년', basis:'근로기준법 제17조 근로계약서 서면 명시 · 시행령 제22조',
+    short:'근로자·계약기간·근무장소·업무·근무시간·휴게·임금',
+    hint:'근로계약서에 임금·근무시간·휴게·휴일·연차 등을 서면으로 명시해 서명받아 보관합니다',
+    sections:[
+      {t:'kv', fields:[
+        {k:'nm', l:'근로자 성명', type:'sel', options:'staff'},
+        {k:'pos', l:'직위·업무'},
+        {k:'from', l:'계약 시작일', type:'date'},
+        {k:'to', l:'계약 종료일', type:'date'},
+        {k:'place', l:'근무 장소'},
+        {k:'date', l:'계약(작성)일', type:'date'},
+        {k:'time', l:'근무시간', wide:true},
+        {k:'break', l:'휴게시간'},
+        {k:'wage', l:'임금(월급·원)', type:'num'},
+        {k:'payday', l:'임금 지급일'},
+        {k:'holiday', l:'휴일·연차', wide:true}
+      ]},
+      {t:'blocks', id:'lc', items:[
+        {k:'duty', l:'업무 내용', rows:2},
+        {k:'etc', l:'기타 약정 사항', rows:3}
+      ]},
+      {t:'kv', fields:[
+        {k:'sign', l:'근로자 서명', wide:true},
+        {k:'rep', l:'사용자(원장) 서명'}
+      ]}
+    ]
+  });
+
+  /* 우리 원 문서(교직원) */
+  f({
+    id:'docs_staff', name:'우리 원 문서(교직원)', cat:'B',
+    ret:'보존 3년', basis:'시행규칙 별표8 아목 3) 보육교직원 문서 관리',
+    short:'연도·월·분류·제목·작성자·보관위치·보존연한·파일',
+    hint:'교직원 관련 문서를 연도·월별로 제목·작성자·보관위치와 함께 차례로 적습니다',
+    sections:[
+      {t:'kv', fields:[{k:'year', l:'연도'}, {k:'month', l:'월', type:'sel', options:V28I_MONTHS}, {k:'who', l:'관리 담당'}]},
+      {t:'grid', id:'ds', title:'문서철 기록부(교직원)', rowHead:'연번', rhw:'5%', n:10, add:true,
+       cols:[
+        {k:'date', l:'작성일', w:'11%', type:'date'},
+        {k:'kind', l:'분류', w:'11%', type:'sel', options:['인사','복무','교육','급여','평가','기타']},
+        {k:'title', l:'제목', type:'long'},
+        {k:'writer', l:'작성자', w:'10%'},
+        {k:'loc', l:'보관위치', w:'12%'},
+        {k:'keep', l:'보존연한', w:'10%', type:'sel', options:['1년','3년','5년','준영구','영구']},
+        {k:'file', l:'파일·증빙', w:'11%'},
+        {k:'note', l:'비고'}
+       ]}
+    ]
+  });
+
+  /* 업무분장·비상시 대처방안 (키즈노트) */
+  f({
+    id:'duty_emg', name:'업무분장·비상시 대처방안 (키즈노트)', cat:'B',
+    ret:'보존 3년', basis:'2026 보육사업안내 재난·응급 대응 · 2026 평가제 3-1',
+    short:'비상 상황별 임무·대처요령과 업무분장',
+    hint:'화재·지진·응급환자·실종 등 비상 상황별 담당과 대처 요령을 적고, 평상시 업무분장도 함께 둡니다',
+    sections:[
+      {t:'kv', fields:[{k:'year', l:'연도'}, {k:'who', l:'작성자'}, {k:'conf', l:'확인(원장)'}]},
+      {t:'grid', id:'em', title:'비상시 대처방안', rowHead:'비상 상황', rhw:'14%',
+       cols:[
+        {k:'role', l:'담당·역할', w:'18%'},
+        {k:'act', l:'대처요령', type:'long'},
+        {k:'call', l:'연락처·보고처', w:'16%'},
+        {k:'note', l:'비고'}
+       ],
+       rows:[
+        {id:'e1', l:'화재'}, {id:'e2', l:'지진'}, {id:'e3', l:'응급환자'}, {id:'e4', l:'아동 실종·유괴'},
+        {id:'e5', l:'재난·대피'}, {id:'e6', l:'감염병'}, {id:'e7', l:'정전·단수'}
+       ]},
+      {t:'grid', id:'dm', title:'업무분장', rowHead:'성명', rhw:'12%', prefill:'staff',
+       cols:[
+        {k:'pos', l:'직위', w:'11%'},
+        {k:'duty', l:'담당 업무', type:'long'},
+        {k:'emg', l:'비상시 임무', w:'20%'},
+        {k:'note', l:'비고', w:'12%'}
+       ]},
+      {t:'blocks', id:'emnote', items:[{k:'memo', l:'특이사항', rows:2}]}
+    ]
+  });
+
+  /* 교직원 교육계획안·보고서 (키즈노트) */
+  f({
+    id:'edukn', name:'교직원 교육계획안·보고서 (키즈노트)', cat:'B',
+    ret:'보존 3년', basis:'2026 평가제 5-3 · 영유아보육법 제23조의2 교직원 교육',
+    short:'교육 계획·실시·참석·이수시간·평가',
+    hint:'한 해 교직원 교육 계획과 실시 결과(참석 인원·이수시간·평가)를 한 표에 적습니다',
+    sections:[
+      {t:'kv', fields:[{k:'year', l:'연도'}, {k:'who', l:'작성자'}, {k:'conf', l:'확인(원장)'}]},
+      {t:'grid', id:'ek', title:'교직원 교육 계획·실시', rowHead:'연번', rhw:'5%', n:8, add:true,
+       cols:[
+        {k:'date', l:'교육일', w:'11%', type:'date'},
+        {k:'title', l:'교육명·주제', type:'long'},
+        {k:'target', l:'대상', w:'10%'},
+        {k:'method', l:'방법', w:'10%', type:'sel', options:['집합교육','온라인','기관 자체교육','컨설팅','기타']},
+        {k:'host', l:'강사·주최', w:'12%'},
+        {k:'hours', l:'이수시간', w:'8%', type:'num'},
+        {k:'n', l:'참석 인원', w:'8%', type:'num'},
+        {k:'eval', l:'평가·보고', type:'long'}
+       ]},
+      {t:'blocks', id:'ekn', items:[{k:'memo', l:'총평·개선점', rows:2}]}
+    ]
+  });
+
+  /* ---------------- C 건강·안전·위생 ---------------- */
+
+  /* 아동안전교육 및 소방훈련 일정 */
+  f({
+    id:'safetyfire', name:'아동안전교육 및 소방훈련 일정', cat:'C',
+    ret:'보존 3년', basis:'시행규칙 별표8 3.가.3)·4) · 2026 보육사업안내 아동 안전교육·소방훈련',
+    short:'연간 안전교육 주제와 월별 소방·대피훈련 일정',
+    hint:'월별 아동 안전교육 주제와 소방·대피훈련 실시 일정을 계획하고 실시 결과를 적습니다',
+    sections:[
+      {t:'kv', fields:[{k:'year', l:'연도'}, {k:'who', l:'작성자'}, {k:'conf', l:'확인(원장)'}]},
+      {t:'grid', id:'sf', title:'월별 안전교육·소방훈련 일정', rowHead:'월', rhw:'6%',
+       cols:[
+        {k:'topic', l:'안전교육 주제', w:'22%'},
+        {k:'fire', l:'소방·대피훈련 내용', w:'22%'},
+        {k:'plan', l:'예정일', w:'11%', type:'date'},
+        {k:'done', l:'실시일', w:'11%', type:'date'},
+        {k:'who', l:'실시자', w:'9%'},
+        {k:'note', l:'비고'}
+       ],
+       rows:[{id:'m1',l:'1월'},{id:'m2',l:'2월'},{id:'m3',l:'3월'},{id:'m4',l:'4월'},{id:'m5',l:'5월'},{id:'m6',l:'6월'},
+             {id:'m7',l:'7월'},{id:'m8',l:'8월'},{id:'m9',l:'9월'},{id:'m10',l:'10월'},{id:'m11',l:'11월'},{id:'m12',l:'12월'}]},
+      {t:'blocks', id:'sfn', items:[{k:'memo', l:'훈련 결과·개선점', rows:2}]}
+    ]
+  });
+
+  /* 반별 안전점검표 */
+  f({
+    id:'classcheck', name:'반별 안전점검표', cat:'C',
+    ret:'보존 3년', basis:'시행규칙 별표8 아목 11) 안전점검 · 2026 보육사업안내 Ⅱ-5',
+    short:'점검일·반·담임 · 교실 안전 항목별 결과·조치',
+    hint:'반별로 교실 안전 항목을 점검해 ○ 양호 / △ 보완 / × 불량으로 표시하고 조치를 적습니다',
+    sections:[
+      {t:'kv', fields:[
+        {k:'date', l:'점검일', type:'date'},
+        {k:'cls', l:'반', type:'sel', options:['새싹1','새싹2','잎새1','잎새2','풀잎1','풀잎2','꽃잎','꽃잎2']},
+        {k:'teacher', l:'담임'},
+        {k:'conf', l:'확인(원장)'}
+      ]},
+      {t:'grid', id:'cc', title:'교실 안전 점검', rowHead:'점검 항목', rhw:'34%',
+       cols:[
+        {k:'res', l:'결과', w:'10%', type:'mark'},
+        {k:'act', l:'조치사항', type:'long'},
+        {k:'ck', l:'확인', w:'7%', type:'check'}
+       ],
+       rows:[
+        {id:'c1', l:'바닥·미끄럼·장애물'},
+        {id:'c2', l:'문·창문·문틈 안전'},
+        {id:'c3', l:'가구·비품 모서리 보호'},
+        {id:'c4', l:'전기·콘센트·안전덮개'},
+        {id:'c5', l:'약품·소독제·위험물 보관'},
+        {id:'c6', l:'놀이감 파손·작은 부품'},
+        {id:'c7', l:'비상구·대피로 확보'},
+        {id:'c8', l:'소화기·비상연락망 비치'}
+       ]},
+      {t:'blocks', id:'ccn', items:[{k:'memo', l:'특이사항·조치', rows:2}]}
+    ]
+  });
+
+  /* 조리실·위생관리 점검표 */
+  f({
+    id:'kitchen', name:'조리실·위생관리 점검표', cat:'C',
+    ret:'보존 3년', basis:'시행규칙 별표8 아목 11) · 식품위생법 · 2026 보육사업안내 급식 위생',
+    short:'조리실·개인위생·식재료 보관·세척·소독·방충 점검',
+    hint:'조리실 운영·개인위생·식재료 보관·세척·소독·방충·해충 관리를 점검해 결과와 조치를 적습니다',
+    sections:[
+      {t:'kv', fields:[
+        {k:'date', l:'점검일', type:'date'},
+        {k:'time', l:'점검시각', type:'time'},
+        {k:'insp', l:'점검자'},
+        {k:'cook', l:'조리 담당'},
+        {k:'conf', l:'확인(원장)'}
+      ]},
+      {t:'grid', id:'kt', title:'조리실·위생 점검', rowHead:'구분', rhw:'20%',
+       cols:[
+        {k:'res', l:'결과', w:'10%', type:'mark'},
+        {k:'act', l:'조치사항', type:'long'},
+        {k:'ck', l:'확인', w:'7%', type:'check'}
+       ],
+       rows:[
+        {id:'k1', l:'조리실 청결·정리'},
+        {id:'k2', l:'위생복·위생모·위생장갑 착용'},
+        {id:'k3', l:'건강상태·상처 확인'},
+        {id:'k4', l:'식재료 보관(냉장·냉동 온도)'},
+        {id:'k5', l:'소비기한·선입선출'},
+        {id:'k6', l:'칼·도마 원료별 구분'},
+        {id:'k7', l:'식기·행주 세척·소독'},
+        {id:'k8', l:'방충·방서·해충 관리'},
+        {id:'k9', l:'쓰레기 분리·위생관리'},
+        {id:'k10', l:'소화기·가스 안전'}
+       ]},
+      {t:'blocks', id:'ktn', items:[{k:'memo', l:'특이사항·조치', rows:2}]}
+    ]
+  });
+
+  /* 차량안전점검표 */
+  f({
+    id:'vehicle', name:'차량안전점검표', cat:'C',
+    ret:'보존 3년', basis:'시행규칙 별표8 3.가.4) · 어린이집 통학차량 안전 수칙',
+    short:'차량번호·운전원·동승자 · 운행 전후 점검 항목',
+    hint:'운행 전후 차량 상태와 안전벨트·하차확인장치 작동 여부를 점검해 기록합니다',
+    sections:[
+      {t:'kv', fields:[
+        {k:'date', l:'점검일', type:'date'},
+        {k:'car', l:'차량번호'},
+        {k:'driver', l:'운전원'},
+        {k:'mate', l:'동승자'},
+        {k:'insp', l:'점검자'},
+        {k:'conf', l:'확인(원장)'}
+      ]},
+      {t:'grid', id:'vh', title:'차량 안전 점검', rowHead:'점검 항목', rhw:'34%',
+       cols:[
+        {k:'res', l:'결과', w:'10%', type:'mark'},
+        {k:'act', l:'조치사항', type:'long'},
+        {k:'ck', l:'확인', w:'7%', type:'check'}
+       ],
+       rows:[
+        {id:'v1', l:'외관·타이어·브레이크'},
+        {id:'v2', l:'안전벨트·카시트 체결'},
+        {id:'v3', l:'하차확인장치 작동'},
+        {id:'v4', l:'비상구·소화기·구급함'},
+        {id:'v5', l:'냉·난방 및 실내 청결·소독'},
+        {id:'v6', l:'동승자 탑승·인계 확인'},
+        {id:'v7', l:'운행일지·속도 준수'}
+       ]},
+      {t:'blocks', id:'vhn', items:[{k:'memo', l:'운행 전후 특이사항', rows:2}]}
+    ]
+  });
+
+  /* 비상시 대처방안 및 연락체계 */
+  f({
+    id:'emgplan', name:'비상시 대처방안 및 연락체계', cat:'C',
+    ret:'보존 3년', basis:'시행규칙 별표8 3.가.4) · 2026 보육사업안내 재난·응급 대응',
+    short:'비상 유형별 대처방안·담당·연락체계',
+    hint:'비상 상황별 대처 요령과 담당, 보고·연락 체계를 적어 두고 새 학년도에 현행화합니다',
+    sections:[
+      {t:'kv', fields:[{k:'year', l:'연도'}, {k:'who', l:'작성자'}, {k:'date', l:'현행 확인일', type:'date'}, {k:'conf', l:'확인(원장)'}]},
+      {t:'grid', id:'eg', title:'비상 유형별 대처방안', rowHead:'비상 유형', rhw:'14%',
+       cols:[
+        {k:'act', l:'대처 방안', type:'long'},
+        {k:'role', l:'담당·역할', w:'16%'},
+        {k:'call', l:'연락처·보고처', w:'16%'},
+        {k:'note', l:'비고'}
+       ],
+       rows:[
+        {id:'g1', l:'화재'}, {id:'g2', l:'지진'}, {id:'g3', l:'응급환자'}, {id:'g4', l:'아동 실종·유괴'},
+        {id:'g5', l:'재난·대피'}, {id:'g6', l:'감염병'}, {id:'g7', l:'정전·단수'}
+       ]},
+      {t:'grid', id:'net', title:'비상 연락처', rowHead:'기관·구분', rhw:'24%',
+       cols:[{k:'tel', l:'전화번호', w:'26%'}, {k:'note', l:'비고'}],
+       rows:[
+        {id:'n1', l:'119 (소방·구급)'}, {id:'n2', l:'112 (경찰·아동학대 신고)'}, {id:'n3', l:'1339 (응급의료)'},
+        {id:'n4', l:'보건소'}, {id:'n5', l:'관할 지자체'}, {id:'n6', l:'어린이집안전공제회'}
+       ]},
+      {t:'blocks', id:'flow', title:'보고 체계', items:[
+        {k:'report', l:'보고 체계 (발견자 → 담임 → 원장 → 기관·보호자)', rows:3},
+        {k:'etc', l:'기타', rows:2}
+      ]}
+    ]
+  });
+
+  /* 발열체크·감염예방 특별점검표 */
+  f({
+    id:'fever', name:'발열체크·감염예방 특별점검표', cat:'C',
+    ret:'보존 3년', basis:'감염병의 예방 및 관리에 관한 법률 · 2026 보육사업안내 감염병 관리',
+    short:'발열체크·환기·소독·손위생·감염병 의심 사례 점검',
+    hint:'등원 시 발열체크와 실내 소독·환기·위생 관리, 감염병 의심 사례 조치를 날짜별로 점검합니다',
+    sections:[
+      {t:'kv', fields:[{k:'ym', l:'점검 월(날짜 선택)', type:'date'}, {k:'who', l:'점검 담당'}, {k:'conf', l:'확인(원장)'}]},
+      {t:'grid', id:'fv', title:'일별 발열체크·감염예방 점검', rowHead:'연번', rhw:'5%', n:10, add:true,
+       cols:[
+        {k:'date', l:'점검일', w:'11%', type:'date'},
+        {k:'in', l:'등원 아동 수', w:'9%', type:'num'},
+        {k:'chk', l:'발열체크', w:'10%', type:'sel', options:['이상 없음','발열로 귀가','의심 사례']},
+        {k:'vent', l:'환기', w:'8%', type:'sel', options:['실시','미실시']},
+        {k:'dis', l:'소독·청소', w:'10%', type:'sel', options:['실시','미실시']},
+        {k:'hyg', l:'손위생·위생교육', w:'12%', type:'sel', options:['실시','미실시']},
+        {k:'case', l:'감염병 의심·확진', type:'long'},
+        {k:'act', l:'조치사항', type:'long'},
+        {k:'who', l:'점검자', w:'8%'}
+       ]},
+      {t:'blocks', id:'fvn', items:[{k:'memo', l:'특별점검 사항·비고', rows:2}]}
+    ]
+  });
+
+  /* 급식운영일지 (키즈노트) */
+  f({
+    id:'mealday', name:'급식운영일지 (키즈노트)', cat:'C',
+    ret:'보존 3년', basis:'2026 보육사업안내 p.106–109 · 식품위생법',
+    short:'식단·원산지·알레르기·검식·배식·위생 점검',
+    hint:'그날의 급·간식 메뉴와 원산지·알레르기 유발식품, 검식 결과와 위생 확인을 적습니다',
+    sections:[
+      {t:'kv', fields:[
+        {k:'date', l:'급식일', type:'date'},
+        {k:'dow', l:'요일'},
+        {k:'kids', l:'급식 아동 수', type:'num'},
+        {k:'staffn', l:'교직원 수', type:'num'},
+        {k:'cook', l:'조리 담당'},
+        {k:'taster', l:'검식자'}
+      ]},
+      {t:'grid', id:'md', title:'식단', rowHead:'끼니', rhw:'12%',
+       cols:[{k:'menu', l:'메뉴', type:'long'}, {k:'org', l:'원산지', w:'18%'}, {k:'alg', l:'알레르기 유발식품', w:'18%'}, {k:'note', l:'비고', w:'12%'}],
+       rows:[{id:'b', l:'오전간식'}, {id:'l', l:'점심'}, {id:'a', l:'오후간식'}, {id:'d', l:'저녁'}]},
+      {t:'grid', id:'ts', title:'검식', rowHead:'항목', rhw:'12%',
+       cols:[{k:'res', l:'결과', w:'28%'}, {k:'act', l:'조치'}],
+       rows:[{id:'t1', l:'맛'}, {id:'t2', l:'온도'}, {id:'t3', l:'이물'}, {id:'t4', l:'염도·양'}]},
+      {t:'grid', id:'hy', title:'위생·운영 확인', rowHead:'구분', rhw:'20%',
+       cols:[{k:'ck', l:'확인', w:'10%', type:'check'}, {k:'note', l:'내용·비고'}],
+       rows:[
+        {id:'h1', l:'위생복·위생모·장갑 착용'},
+        {id:'h2', l:'식재료 검수·소비기한 확인'},
+        {id:'h3', l:'보존식 채취·보관'},
+        {id:'h4', l:'식기·조리기구 세척·소독'},
+        {id:'h5', l:'배식 위생·잔반 처리'}
+       ]}
+    ]
+  });
+
+  /* 식자재 검수일지 (키즈노트) */
+  f({
+    id:'foodinspect', name:'식자재 검수일지 (키즈노트)', cat:'C',
+    ret:'보존 3년', basis:'식품위생법 · 2026 보육사업안내 급식 식자재 검수',
+    short:'검수일·거래처·품명·수량·원산지·소비기한·온도·검수결과',
+    hint:'입고된 식자재의 품명·수량·원산지·소비기한과 냉장·냉동 온도를 확인해 합격 여부를 적습니다',
+    sections:[
+      {t:'kv', fields:[
+        {k:'date', l:'검수일', type:'date'},
+        {k:'org', l:'거래처'},
+        {k:'who', l:'검수자'},
+        {k:'conf', l:'확인(원장)'}
+      ]},
+      {t:'grid', id:'fi', title:'식자재 검수 기록', rowHead:'연번', rhw:'5%', n:10, add:true,
+       cols:[
+        {k:'nm', l:'품명', w:'18%'},
+        {k:'q', l:'수량', w:'8%', type:'num'},
+        {k:'unit', l:'단위', w:'7%'},
+        {k:'org2', l:'원산지', w:'11%'},
+        {k:'exp', l:'소비기한', w:'11%', type:'date'},
+        {k:'temp', l:'온도(℃)', w:'8%', type:'num'},
+        {k:'res', l:'검수결과', w:'10%', type:'sel', options:['합격','보류','반품']},
+        {k:'note', l:'비고'}
+       ]},
+      {t:'blocks', id:'fin', items:[{k:'memo', l:'특이사항·조치', rows:2}]}
+    ]
+  });
+
+  /* 급식·안전 체크리스트 (키즈노트) */
+  f({
+    id:'mealsafety', name:'급식·안전 체크리스트 (키즈노트)', cat:'C',
+    ret:'보존 3년', basis:'시행규칙 별표8 아목 11) · 2026 보육사업안내 Ⅱ-5 급식·안전 점검',
+    short:'급식 위생·안전 분야 일일 체크리스트',
+    hint:'급식 위생과 안전 분야 항목을 차례로 확인해 ○ 양호 / △ 보완 / × 불량으로 표시합니다',
+    sections:[
+      {t:'kv', fields:[
+        {k:'date', l:'점검일', type:'date'},
+        {k:'insp', l:'점검자'},
+        {k:'conf', l:'확인(원장)'}
+      ]},
+      {t:'grid', id:'ms', title:'급식·안전 체크리스트', rowHead:'점검 항목', rhw:'38%',
+       cols:[{k:'res', l:'결과', w:'10%', type:'mark'}, {k:'act', l:'조치사항', type:'long'}, {k:'ck', l:'확인', w:'7%', type:'check'}],
+       rows:[
+        {id:'m1', l:'위생복·위생모·장갑 착용'},
+        {id:'m2', l:'식재료 검수·소비기한 확인'},
+        {id:'m3', l:'보존식 150g 이상·144시간'},
+        {id:'m4', l:'칼·도마 원료별 구분'},
+        {id:'m5', l:'식단표 원산지·알레르기 표시'},
+        {id:'m6', l:'조리실·식기 세척·소독'},
+        {id:'m7', l:'실내외 놀이기구 안전'},
+        {id:'m8', l:'문·계단·전기·가스 안전'},
+        {id:'m9', l:'소방시설·비상구 확보'},
+        {id:'m10', l:'구급함·비상연락망 비치'}
+       ]},
+      {t:'blocks', id:'msn', items:[{k:'memo', l:'특이사항·조치', rows:2}]}
+    ]
+  });
+
+  /* 감염병·비상연락·알레르기 지침 (키즈노트) */
+  f({
+    id:'knguide', name:'감염병·비상연락·알레르기 지침 (키즈노트)', cat:'C',
+    ret:'보존 3년', basis:'감염병의 예방 및 관리에 관한 법률 · 2026 보육사업안내 감염병·응급·식품알레르기 관리',
+    short:'감염병 예방·비상연락·식품알레르기 지침과 관리대장',
+    hint:'감염병 예방·대응, 비상연락체계, 식품알레르기 관리와 응급 대응을 한 곳에 정리합니다',
+    sections:[
+      {t:'kv', fields:[{k:'year', l:'연도'}, {k:'who', l:'관리 담당'}, {k:'date', l:'현행 확인일', type:'date'}, {k:'conf', l:'확인(원장)'}]},
+      {t:'blocks', id:'kg', title:'지침', items:[
+        {k:'infect', l:'감염병 예방·등원 관리', rows:3},
+        {k:'emg', l:'비상연락체계·보고', rows:2},
+        {k:'alg', l:'식품알레르기 예방·응급 대응', rows:3}
+      ]},
+      {t:'grid', id:'num', title:'비상 연락처', rowHead:'기관·구분', rhw:'24%',
+       cols:[{k:'tel', l:'전화번호', w:'26%'}, {k:'note', l:'비고'}],
+       rows:[
+        {id:'n1', l:'119 (소방·구급)'}, {id:'n2', l:'112 (경찰·아동학대 신고)'}, {id:'n3', l:'1339 (응급의료)'},
+        {id:'n4', l:'보건소'}, {id:'n5', l:'관할 지자체'}, {id:'n6', l:'어린이집안전공제회'}
+       ]},
+      {t:'grid', id:'algn', title:'식품알레르기 관리대장', rowHead:'원아명', rhw:'12%', prefill:'children',
+       cols:[{k:'food', l:'알레르기 유발식품', w:'18%'}, {k:'sym', l:'증상', w:'14%'}, {k:'act', l:'대체식·대처', type:'long'},
+             {k:'guard', l:'보호자 통보', w:'12%'}, {k:'ck', l:'확인', w:'7%', type:'check'}, {k:'note', l:'비고', w:'12%'}]}
     ]
   });
 
@@ -13930,6 +14932,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     bodyEl.innerHTML = h;
     bind(bodyEl);
     status('');
+    try{ if(window.DOCS_ARCH_APPEND) window.DOCS_ARCH_APPEND(s.id, bodyEl); }catch(e0){} /* v28i */
     /* 2026-12-19 — 연도·월·일 보기 중이면 '연도' 칸과 대표 '날짜' 칸을 고른 날짜로 채운다(빈 칸일 때만) */
     try{
       var ymdS = window.__DOCS_YMD || {y:window.__DOCS_YEAR||'all', m:'all', d:'all'};
@@ -14427,8 +15430,15 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     'CCTV 관리':     {tab:'cctv',   note:'내부관리계획 2025.03은 🗄️ 한그루 백업'},
     '교직원 회의록': {tab:'staff',  note:'지난 회의록은 🗄️ 한그루 백업'},
     '교직원교육':    {tab:'edu',    note:'알자 보수교육 안내 · 직무교육 이수증 대장' },
-    '물품대장':      {ledger:1,     note:'비품·교재교구 샘플 · 사진 1장'}
+    '물품대장':      {ledger:1,     note:'비품·교재교구 샘플 · 사진 1장'},
+    /* v28i — (키즈노트) 쌍둥이 메뉴는 이미 검증된 운영관리 패널(운영규정·운영위원회·CCTV)로 잇는다 */
+    '운영안내서·운영규정 (키즈노트)':        {tab:'rules', note:'운영규정 판본·전문 직접 수정'},
+    '운영위원회 회의록 (키즈노트)':          {tab:'comm',  note:'운영위원회 회의록 작성 · 회칙 수정'},
+    '운영위원회 회칙·회의 유의사항 (키즈노트)': {tab:'comm',  note:'운영위원회 회칙·회의 유의사항 수정'},
+    'CCTV 관리 (키즈노트)':                {tab:'cctv',  note:'CCTV 설치·점검·열람 관리'}
   };
+  /* v28i — '우리 원 문서(연·월)'은 1차(A·B·C)만 전용 문서철로 바꾸고 D·E·F는 2차로 남긴다 */
+  var LAW_DUP_SCOPE = {'우리 원 문서(연·월)': {A:1, B:1, C:1}};
   var CATS = [], BYID = {}, ALL = [];
   var gi = 0;
   A.cats.forEach(function(c){
@@ -14458,6 +15468,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         it.count = it.tab ? liveCount(it.tab) : it.count;
       }
       var LF = (window.LAW && window.LAW.byName) ? window.LAW.byName[it.name] : null;
+      if(LF && LAW_DUP_SCOPE[it.name] && !LAW_DUP_SCOPE[it.name][c.id]) LF = null; /* v28i */
       if(LF && it.kind !== 'ops' && it.kind !== 'ledger'){
         it.kind = 'law'; it.law = LF.id; it.state = 'law'; it.ret = LF.ret;
         it.note = LF.short || LF.hint || ('법정 서식 · ' + LF.ret);
@@ -14951,6 +15962,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       /* v28h — 운영규정·원관리는 genericSpec() 임시 표 대신 전용 편집 폼을 바로 연다 */
       if(it.tab==='rules' && window.OPS_API && OPS_API.rulesEdit){ OPS_API.rulesEdit(); return true; }
       if(it.tab==='won' && window.OPS_API && OPS_API.wonEdit){ OPS_API.wonEdit(); return true; }
+      /* v28i — 운영위원회 회칙·회의 유의사항(키즈노트)은 회칙 수정 폼으로 */
+      if(it.name==='운영위원회 회칙·회의 유의사항 (키즈노트)' && window.OPS_API && OPS_API.commEdit){ OPS_API.commEdit(); return true; }
       var fb = document.querySelector('#ops-'+it.tab+' [data-form="'+it.tab+'"]');
       if(fb){
         fb.click();
@@ -16052,6 +17065,27 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   }
 
   /* ---- 현재 선택 메뉴의 A4 모형 ---- */
+  /* v28i — 임시 표를 전용 법정 서식으로 바꾼 이관 항목은 원본(샘플)을 접힌 「이관 원본 보기」로 남긴다 */
+  window.DOCS_ARCH_APPEND = function(lawId, bodyEl){
+    try{
+      if(!bodyEl || bodyEl.querySelector('.arch-orig-keep')) return;
+      var it = null;
+      for(var i=0;i<ALL.length;i++){
+        var m = ALL[i];
+        if(m.kind==='law' && m.law===lawId && m.doc && A.docs[m.doc]){ it = m; break; }
+      }
+      if(!it) return;
+      var ad = A.docs[it.doc];
+      var det = document.createElement('details');
+      det.className = 'desc-toggle arch-orig-keep';
+      det.innerHTML = '<summary><span class="sdt-label sdt-closed">🗂️ 이관 원본(2026 샘플) 보기 ▾</span><span class="sdt-label sdt-open">🗂️ 이관 원본(2026 샘플) 접기 ▴</span></summary>'
+        + '<div class="doc-note arch-orig-head"><b>' + esc(ad.title || it.name) + '</b>' + (ad.meta ? ' · ' + esc(ad.meta) : '') + '</div>'
+        + '<div class="arch-raw">' + (ad.body || '') + '</div>'
+        + (ad.note ? '<div class="doc-note">' + esc(ad.note) + '</div>' : '');
+      bodyEl.appendChild(det);
+    }catch(e){}
+  };
+
   function modelFor(it){
     if(!it) return null;
     if(it.kind==='law' && window.LAW) return window.LAW.model(it.law);
