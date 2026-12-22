@@ -2077,6 +2077,13 @@ body.print-cue .tsection-head .sec-desc-toggle{display:none!important}
 .law-sec{margin:0 0 18px}
 .law-sec h4{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:#3F4A3C;margin:0 0 7px;letter-spacing:-.02em}
 .law-hint{font-size:11.5px;color:#8A8577;line-height:1.55;margin:0 0 8px}
+.law-bulk{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 6px}
+.law-bulk-l{font-size:11px;font-weight:800;color:#5A6155;letter-spacing:-.01em}
+.law-bulk-btn{appearance:none;border:1px solid #D6CEBB;background:#fff;border-radius:999px;padding:5px 10px;min-height:32px;font:inherit;font-size:11px;font-weight:800;color:#3F4A3C;cursor:pointer;white-space:nowrap;line-height:1.2}
+.law-bulk-btn:hover{background:#F1EADA}
+.law-bulk-btn:active{background:#E4EFE5;border-color:#7E9C7F}
+.law-foot{font-size:10.5px;color:#8A8577;line-height:1.5;margin:5px 2px 0}
+.a4-note{font-size:6.8pt;color:#333;line-height:1.35;margin:.8mm 0 0}
 .law-scroll{overflow-x:auto;border:1px solid #E7DFCE;border-radius:10px;background:#fff;-webkit-overflow-scrolling:touch}
 .law-tbl{width:100%;border-collapse:collapse;font-size:12px;min-width:540px}
 .law-tbl th,.law-tbl td{border:1px solid #EDE5D6;padding:0;vertical-align:middle}
@@ -2579,12 +2586,18 @@ body.print-a4.a4-preview #a4Print{display:block!important}
 .cs-subtitle{margin:2px 0 4px;font-size:11px;font-weight:900;color:#3F4A3C;letter-spacing:-.01em}
 .cs-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 8px}
 .cs-scroll .cs-tbl{min-width:330px;margin:0}
-.cs-mx .cs-grp{background:#F6F2E8;text-align:center;font-size:10.5px;font-weight:900;color:#3F4A3C;width:44px;padding:4px 2px;line-height:1.25}
-.cs-mx .cs-item{background:#FCFBF7;text-align:left;font-size:10.5px;font-weight:700;color:#2B332A;line-height:1.35;padding:5px 5px}
-.cs-mx thead th:first-child{width:auto}
+.cs-mx .cs-grp-h{width:32px;font-size:9.5px;padding:4px 1px;line-height:1.2}
+.cs-mx .cs-item-h{text-align:left;padding:4px 5px;font-size:10.5px;line-height:1.25}
+.cs-mx .cs-grp{background:#F6F2E8;text-align:center;font-size:9.5px;font-weight:900;color:#3F4A3C;width:32px;padding:4px 1px;line-height:1.2;word-break:keep-all}
+.cs-mx .cs-item{background:#FCFBF7;text-align:left;font-size:10.5px;font-weight:700;color:#2B332A;line-height:1.35;padding:5px 4px;word-break:keep-all}
 .cs-mx td{padding:1px}
-.cs-mx .cs-msel{font-size:10.5px;padding:6px 2px;text-align:center}
-.cs-mx .cs-mk{width:60px}
+.cs-mx .cs-msel{font-size:10px;padding:6px 0;text-align:center;width:100%}
+.cs-mx .cs-mk,.cs-mx .cs-mk-h{width:18%}
+.cs-bulk{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:0 0 5px}
+.cs-bulk-l{font-size:10.5px;font-weight:800;color:#5A6155}
+.cs-bbtn{appearance:none;border:1px solid #D6CEBB;background:#fff;border-radius:999px;padding:5px 9px;min-height:30px;font:inherit;font-size:10.5px;font-weight:800;color:#3F4A3C;cursor:pointer;white-space:nowrap;line-height:1.2}
+.cs-bbtn:active{background:#E4EFE5;border-color:#7E9C7F}
+@media print{.cs-bulk{display:none!important}}
 .cs-grid th{background:#F6F2E8;font-size:10px;font-weight:800;text-align:center;padding:4px 3px}
 .cs-grid tbody th{background:#FCFBF7;font-weight:700;text-align:left;font-size:10.5px;padding:4px 5px}
 .cs-grid tbody th i{display:block;font-style:normal;font-weight:600;font-size:9px;color:#8A8577}
@@ -11724,10 +11737,23 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(sec.add) h += '<button type="button" class="cs-add" data-cctv-add="'+esc(sec.id)+'" data-cctv-id="'+esc(id)+'">＋ 행 추가</button>';
     return h;
   }
+  function cctvMatrixBulkHTML(id, sec){
+    if(!sec || !sec.bulk) return '';
+    return '<div class="cs-bulk" data-cctv-bulk="'+esc(sec.id)+'" data-cctv-id="'+esc(id)+'" role="group" aria-label="전체선택">'
+      + '<span class="cs-bulk-l">전체선택</span>'
+      + '<button type="button" class="cs-bbtn" data-cctv-bulk-mark="○">양호 ○</button>'
+      + '<button type="button" class="cs-bbtn" data-cctv-bulk-mark="△">보통 △</button>'
+      + '<button type="button" class="cs-bbtn" data-cctv-bulk-mark="×">불량 ×</button>'
+      + '</div>';
+  }
   function cctvMatrixHTML(id, sec){
     var cols = sec.cols || [];
-    var h = '<div class="cs-subtitle">'+esc(sec.title || '')+'</div><div class="cs-scroll"><table class="cs-tbl cs-mx"><thead><tr><th>'+esc(sec.rowHead || '점검 항목')+'</th>';
-    cols.forEach(function(c){ h += '<th'+(c.w ? ' style="width:'+c.w+'"' : '')+'>'+esc(c.l)+'</th>'; });
+    var hasGrp = (sec.groups || []).some(function(g){ return !!g.label; });
+    var h = '<div class="cs-subtitle">'+esc(sec.title || '')+'</div>' + cctvMatrixBulkHTML(id, sec)
+      + '<div class="cs-scroll"><table class="cs-tbl cs-mx"><thead><tr>'
+      + (hasGrp ? '<th class="cs-grp-h">구분</th>' : '')
+      + '<th class="cs-item-h" style="width:'+esc(sec.rhw || '54%')+'">'+esc(sec.rowHead || '점검 항목')+'</th>';
+    cols.forEach(function(c){ h += '<th'+((c.type === 'mark') ? ' class="cs-mk-h"' : (c.w ? ' style="width:'+c.w+'"' : ''))+'>'+esc(c.l)+'</th>'; });
     h += '</tr></thead><tbody>';
     (sec.groups || []).forEach(function(g){
       var rs = g.rows || [];
@@ -12020,6 +12046,26 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       var cbase = Math.max((csec && csec.rows ? csec.rows.length : 0), (csec && csec.n) || 6, parseInt(cctvG(caddId, '_n.' + caddSec), 10) || 0);
       try{ window.LAW.set(caddId, '_n.' + caddSec, String(cbase + 5)); window.LAW.save(); }catch(e0){}
       render(); return;
+    }
+    if(t.closest && t.closest('[data-cctv-bulk-mark]')){
+      var cbulkEl = t.closest('[data-cctv-bulk-mark]');
+      var cbulkWrap = cbulkEl.closest('[data-cctv-bulk]');
+      var cbulkSecId = cbulkWrap ? cbulkWrap.getAttribute('data-cctv-bulk') : '';
+      var cbulkId = cbulkWrap ? (cbulkWrap.getAttribute('data-cctv-id') || CCTV_UI.tab) : CCTV_UI.tab;
+      var cbulkMark = cbulkEl.getAttribute('data-cctv-bulk-mark') || '';
+      var cbulkSpec = cctvSpec(cbulkId), cbulkSec = null;
+      (cbulkSpec && cbulkSpec.sections || []).forEach(function(x){ if(x.id === cbulkSecId) cbulkSec = x; });
+      if(cbulkSec){
+        try{
+          (cbulkSec.groups||[]).forEach(function(g){ (g.rows||[]).forEach(function(r){
+            (cbulkSec.cols||[]).forEach(function(c){ if((c.type||'') === 'mark') window.LAW.set(cbulkId, 'g.' + cbulkSec.id + '.' + r.id + '.' + c.k, cbulkMark); });
+          }); });
+          window.LAW.save();
+        }catch(e3){}
+        render();
+        toastMsg('전체선택 ' + cbulkMark + ' — 점검 결과를 한 번에 채웠습니다.');
+      }
+      return;
     }
     if(t.closest && t.closest('[data-cctv-act]')){
       var cactEl = t.closest('[data-cctv-act]');
@@ -12865,78 +12911,236 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   function f(o){ S.push(o); return o; }
 
   /* ============================================================ 매일 쓰는 핵심 서식 */
+  /* 2026-12-23 — v28 보완⑱: 한그루 「통합안전점검표(일별)」 C-1 대조 · 3분야 59항목 전체(급식 16 · 안전 18 · 실내청결·위생 25) */
   f({
-    id:'safety_daily', name:'통합안전점검표(일별)', cat:'C',
+    id:'safety_daily', name:'통합안전점검표(일별)', cat:'C', signCols:['점검자','원장'],
     ret:'보존 3년', basis:'시행규칙 별표8 아목 11) · 2026 보육사업안내 Ⅱ-5',
-    short:'일별 3분야(급식·안전·차량) · 월~토 · 조치사항',
-    hint:'○ 양호 / △ 보완 필요 / × 불량 — 칸을 누르면 차례로 바뀝니다',
+    short:'일별 3분야 59항목(급식 16 · 안전 18 · 실내청결·위생 25) · 월~토 · 조치사항',
+    hint:'○ 양호 / △ 보완 필요 / × 불량 — 칸을 누르면 차례로 바뀝니다. 분야별 [전체선택]으로 한 번에 채울 수 있습니다',
     sections:[
       {t:'kv', fields:[
         {k:'week', l:'주 시작일(월)', type:'date'},
         {k:'insp', l:'점검자'},
         {k:'conf', l:'확인(원장)'}
       ]},
-      {t:'matrix', id:'sm', title:'일별 점검 결과 (월~토)', rowHead:'점검 항목',
-       cols:[{k:'mon',l:'월',w:'7%',type:'mark'},{k:'tue',l:'화',w:'7%',type:'mark'},{k:'wed',l:'수',w:'7%',type:'mark'},
-             {k:'thu',l:'목',w:'7%',type:'mark'},{k:'fri',l:'금',w:'7%',type:'mark'},{k:'sat',l:'토',w:'7%',type:'mark'},
+      {t:'matrix', id:'sm1', title:'① 급식 분야 (16항목)', rowHead:'점검 항목', rhw:'42%', bulk:true,
+       foot:'※ **가 표시된 점검사항은 집단급식소 아닌 어린이집의 경우 권고사항입니다.',
+       cols:[{k:'mon',l:'월',w:'6%',type:'mark'},{k:'tue',l:'화',w:'6%',type:'mark'},{k:'wed',l:'수',w:'6%',type:'mark'},
+             {k:'thu',l:'목',w:'6%',type:'mark'},{k:'fri',l:'금',w:'6%',type:'mark'},{k:'sat',l:'토',w:'6%',type:'mark'},
              {k:'note',l:'조치사항',type:'text'}],
        groups:[
-        {label:'① 급식 분야', rows:[
-          {id:'g1',l:'위생복·위생모·위생장갑 착용'},
-          {id:'g2',l:'소비기한 확인 및 선입선출'},
-          {id:'g3',l:'보존식 150g 이상 · -18℃ 이하 144시간 보관'},
-          {id:'g4',l:'칼·도마 원료별 구분 사용'},
-          {id:'g5',l:'식자재 입고·검수일지 기록'},
-          {id:'g6',l:'식단표 원산지 기재 · 알레르기 유발식품 표시'},
-          {id:'g7',l:'검식일지 작성(맛·온도·이물)'},
-          {id:'g8',l:'조리실·식기 세척·소독 상태'}
+        {label:'위생 관리 및 식재료 관리', rows:[
+          {id:'fm1',l:'작업 전 건강상태를 확인한다. (감기, 설사, 손 상처자 등 조리금지)'},
+          {id:'fm2',l:'위생복, 위생화, 앞치마, 위생모를 착용하고, 배식 시에는 배식 전용기구, 마스크, 위생장갑을 사용하고 있다.'},
+          {id:'fm3',l:'소비기한(유통기한) 확인 및 선입선출을 준수하고 있다.'},
+          {id:'fm4',l:'식재료 보관실은 항상 청결을 유지하고 있다.'},
+          {id:'fm5',l:'보존식 보존 및 관리기준을 준수하고 있다. (배식 직전 소독된 전용 용기에 150g 이상 채취하여 144시간 냉동 보관 / 20인 초과 어린이집 의무사항)'},
+          {id:'fm6',l:'어류·육류·채소류를 취급하는 칼·도마는 각각 구분하여 사용하고 있다.'},
+          {id:'fm7',l:'식기류 및 조리기구의 세척, 소독을 철저히 하고 있다.'},
+          {id:'fm8',l:'세제, 소독제, 살충제를 구분할 수 있게 관리하여 분리보관하고, 방충, 방서 등을 위한 조치 및 관리를 하고 있다. (50인 이상 어린이집은 정기적인 방역 소독필증 보관)'},
+          {id:'fm9',l:'식재료의 입고 날짜를 기록·관리하고 있다.'},
+          {id:'fm10',l:'식재료 검수일지를 작성하고 보관하고 있다.'}
         ]},
-        {label:'② 안전 분야', rows:[
-          {id:'a1',l:'실내외 놀이기구 파손·날카로운 부분'},
-          {id:'a2',l:'문·창문·계단 난간 안전'},
-          {id:'a3',l:'전기·가스·콘센트 안전'},
-          {id:'a4',l:'약품·위험물 보관함 잠금'},
-          {id:'a5',l:'소방시설·비상구 장애물 없음'},
-          {id:'a6',l:'바닥 미끄럼·장애물'},
-          {id:'a7',l:'CCTV·비상벨 작동 상태'},
-          {id:'a8',l:'구급함·비상연락망 비치'}
+        {label:'작업 관리', rows:[
+          {id:'fw1',l:'조리 후 2시간 이내 배식하고 있다.'},
+          {id:'fw2',l:'영양사가 작성한 식단을 사용하고 있다.'},
+          {id:'fw3',l:'영양사나 교사는 검식 후 검식일지 작성 및 배식 점검을 하고 있다.'},
+          {id:'fw4',l:'농수산물 및 그 가공품(농수산물의 원산지 표시 등에 관한 법률 시행령 제3조제5항 참조)을 조리하여 제공하는 경우 식단표에 원산지를 기재하여 공개하고 있다.**'}
         ]},
-        {label:'③ 차량 분야', rows:[
-          {id:'c1',l:'운행 전 외관·타이어·브레이크 점검'},
-          {id:'c2',l:'안전벨트·카시트 체결'},
-          {id:'c3',l:'하차확인장치 작동'},
-          {id:'c4',l:'동승자 탑승·인계 확인'},
-          {id:'c5',l:'냉·난방 및 차량 실내 청결'},
-          {id:'c6',l:'안전운전·규정 속도 준수'},
-          {id:'c7',l:'승하차 장소 안전 확보'}
+        {label:'시설 설비 관리', rows:[
+          {id:'fs1',l:'조리장 바닥과 배수로에 물고임 및 냄새역류가 없도록 관리하고 있다.'},
+          {id:'fs2',l:'후드, 환풍기를 청결하게 관리하고 있다.'}
+        ]}
+       ]},
+      {t:'matrix', id:'sm2', title:'② 안전 분야 (18항목)', rowHead:'점검 항목', rhw:'42%', bulk:true,
+       cols:[{k:'mon',l:'월',w:'6%',type:'mark'},{k:'tue',l:'화',w:'6%',type:'mark'},{k:'wed',l:'수',w:'6%',type:'mark'},
+             {k:'thu',l:'목',w:'6%',type:'mark'},{k:'fri',l:'금',w:'6%',type:'mark'},{k:'sat',l:'토',w:'6%',type:'mark'},
+             {k:'note',l:'조치사항',type:'text'}],
+       groups:[
+        {label:'실외 환경', rows:[
+          {id:'ae1',l:'어린이집 보호벽 및 주변의 관리 상태는 양호한가?'},
+          {id:'ae2',l:'실외놀이 공간 주변의 돌, 유리조각, 요철, 녹이 슨 부분, 벗겨진 페인트, 돌출된 모서리가 방치되어 있지는 않은가?'},
+          {id:'ae3',l:'놀이터 바닥에 오물, 방치된 물웅덩이가 없는가?'}
+        ]},
+        {label:'실내 환경', rows:[
+          {id:'ai1',l:'문과 창문 등의 추락 위험은 없는가?'},
+          {id:'ai2',l:'바닥에는 다칠 수 있거나 미끄러운 곳이 없는가?'},
+          {id:'ai3',l:'복도, 계단, 비상계단, 미끄럼대 등에 방치된 물건이 없어 피난계단, 미끄럼대 등을 사용하기에 양호한가?'},
+          {id:'ai4',l:'보육용품이나 비품 유리창 등에 날카로운 모서리 등이 없는가?'},
+          {id:'ai5',l:'전기포트, 뜨거운 차, 글루건 등은 영유아의 손이 닿지 않은 곳에 보관되어 있는가?'},
+          {id:'ai6',l:'세면대, 정수기 등 뜨거운 온수가 나오는 곳에 안전 조치가 되어 있는가?'}
+        ]},
+        {label:'놀잇감 및 놀이기구', rows:[
+          {id:'at1',l:'망가져 날카롭고 위험한 것 또는 부품이 빠지거나 작은 볼트 등이 빠진 것은 없는가?'},
+          {id:'at2',l:'유해 색소가 칠해진 놀잇감은 없는가?'},
+          {id:'at3',l:'영유아가 삼킬만한 작은 놀잇감이나 부품은 없는가?'},
+          {id:'at4',l:'놀잇감 및 놀이기구의 수납 상태가 양호한가?'}
+        ]},
+        {label:'화장실·세면대', rows:[
+          {id:'aw1',l:'화장실내 세제나 락스 등 위험한 물건이 영유아들의 손이 닿는 곳에 방치되어 있지 않는가?'}
+        ]},
+        {label:'전기·화기·위험물', rows:[
+          {id:'af1',l:'콘센트는 안전덮개로 보호되어 있는가?'},
+          {id:'af2',l:'화기에 의한 안전사고 위험은 없는가?'},
+          {id:'af3',l:'위험물에 의한 안전사고 위험은 없는가?'},
+          {id:'af4',l:'가스밸브와 가스중간밸브 잠금은 양호한가?'}
+        ]}
+       ]},
+      {t:'matrix', id:'sm3', title:'③ 실내청결 및 위생분야 (25항목)', rowHead:'점검 항목', rhw:'42%', bulk:true,
+       cols:[{k:'mon',l:'월',w:'6%',type:'mark'},{k:'tue',l:'화',w:'6%',type:'mark'},{k:'wed',l:'수',w:'6%',type:'mark'},
+             {k:'thu',l:'목',w:'6%',type:'mark'},{k:'fri',l:'금',w:'6%',type:'mark'},{k:'sat',l:'토',w:'6%',type:'mark'},
+             {k:'note',l:'조치사항',type:'text'}],
+       groups:[
+        {label:'실내청결 및 위생', rows:[
+          {id:'ch1',l:'현관은 잘 정리되어 있고 복도와 통로, 계단, 창문 등이 깨끗이 닦여있다.'},
+          {id:'ch2',l:'보육실의 놀이 공간, 유희실, 자료실, 교사실 등이 청결하다.'},
+          {id:'ch3',l:'보육실은 창문을 자주 열어 환기를 하고 있어서 실내에서 탁한 공기가 느껴지거나 냄새가 나는 일이 없다.'},
+          {id:'ch4',l:'실내 습도가 적절히 유지되고 있다.'},
+          {id:'ch5',l:'끓여서 식힌 물이나 생수가 위생적인 용기에 준비되어 있다.'},
+          {id:'ch6',l:'개인용 물컵이 청결하게 관리되고 있다.'},
+          {id:'ch7',l:'영유아의 개별 침구가 청결하게 정리되어 있다.'},
+          {id:'ch8',l:'영유아의 놀이감이 청결하게 관리되고 있다.'}
+        ]},
+        {label:'칫솔위생', rows:[
+          {id:'cb1',l:'칫솔건조기 콘센트는 꽂아져 있는가?'},
+          {id:'cb2',l:'살균기 작동은 정상적으로 작동하는가?'},
+          {id:'cb3',l:'안전한 장소에 부착되어 있는가?'},
+          {id:'cb4',l:'전기선 연결 상태는 안전한가?'},
+          {id:'cb5',l:'칫솔은 위생적으로 보관되어 있는가?'},
+          {id:'cb6',l:'소독기 안은 청결한가?'},
+          {id:'cb7',l:'칫솔은 위생 건조가 되었는가?'},
+          {id:'cb8',l:'마모가 심한 칫솔은 없는가?'}
+        ]},
+        {label:'화장실 청소 및 소독', rows:[
+          {id:'cr1',l:'아동의 개인 수건이 비치되어있고, 건조되어 있는 상태인가?'},
+          {id:'cr2',l:'핸드드라이기는 작동하는가?'},
+          {id:'cr3',l:'환풍기 작동은 잘 되는가?'},
+          {id:'cr4',l:'세면대는 청결한가?'},
+          {id:'cr5',l:'화장실 바닥은 미끄럽지 않은가?'},
+          {id:'cr6',l:'변기의 세척 및 상태는 위생적인가?'},
+          {id:'cr7',l:'고무매트는 청결한가?'},
+          {id:'cr8',l:'소독은 잘 이루어지고 있는가?'},
+          {id:'cr9',l:'약품 (세제·락스) 관리는 지정된 장소에 보관하는가?'}
         ]}
        ]}
     ]
   });
 
+  /* 2026-12-23 — v28 보완⑱: 한그루 「통합안전점검표(월별)」 C-2 + 「놀이시설 안전점검 실시대장」 C-2-2 대조
+     2분야 59항목 전체(실내외안전관리 30 · 화재안전 및 급식경영관리 29) + 놀이시설 안전점검 실시대장(월 1회 이상) */
   f({
-    id:'safety_month', name:'통합안전점검표(월별)·놀이시설점검', cat:'C',
-    ret:'보존 3년', basis:'시행규칙 별표8 아목 11) · 중앙육아종합지원센터 서식',
-    short:'월별 8구분 · 점검결과·조치사항',
-    hint:'월 1회, 8개 구분을 모두 확인하고 조치사항을 기록합니다',
+    id:'safety_month', name:'통합안전점검표(월별)·놀이시설점검', cat:'C', signCols:['점검자','원장'],
+    ret:'보존 3년', basis:'시행규칙 별표8 아목 11) · 어린이 놀이시설 안전관리법 제15조 · 2026 보육사업안내 Ⅱ-5',
+    short:'월별 2분야 59항목(실내외안전관리 30 · 화재안전 및 급식경영관리 29) + 놀이시설 안전점검 실시대장',
+    hint:'월 1회 — 분야별 [전체선택](양호○/보통△/불량×)으로 채우고 조치사항을 적으며, 놀이시설은 월 1회 이상 실시대장에 기록(3년 보관)합니다',
     sections:[
       {t:'kv', fields:[
         {k:'date', l:'점검일', type:'date'},
         {k:'insp', l:'점검자'},
         {k:'conf', l:'확인(원장)'}
       ]},
-      {t:'grid', id:'mg', title:'월별 점검 (8개 구분)', rowHead:'구분', rhw:'36%',
-       cols:[{k:'res',l:'점검결과',w:'12%',type:'mark'},{k:'act',l:'조치사항',type:'text'},{k:'ck',l:'확인',w:'7%',type:'check'}],
-       rows:[
-        {id:'m1',l:'1. 안전관리 체계', sub:'안전점검 계획·일지, 종사자 안전교육 이수, 비상연락망'},
-        {id:'m2',l:'2. 실외 환경', sub:'놀이터 바닥·울타리·출입문, 배수 상태'},
-        {id:'m3',l:'3. 실내 환경', sub:'교실·놀이감·가구 파손, 환기·온도'},
-        {id:'m4',l:'4. 현관·통로·계단·비상구', sub:'장애물, 미끄럼 방지, 유도등'},
-        {id:'m5',l:'5. 화장실·세면대', sub:'미끄럼 방지, 잠금장치, 위생 상태'},
-        {id:'m6',l:'6. 실내외 놀이기구', sub:'정기점검, 파손·고정 상태'},
-        {id:'m7',l:'7. 전기·가스·위험물·소방시설', sub:'차단기, 가스밸브, 소화기 압력'},
-        {id:'m8',l:'8. 비상대피시설', sub:'대피로·집결지, 대피훈련 기록'}
-       ]}
+      {t:'matrix', id:'mm1', title:'① 실내외안전관리분야 (30항목)', rowHead:'점검 항목', rhw:'56%', bulk:true,
+       cols:[{k:'res',l:'점검결과',w:'12%',type:'mark'},{k:'act',l:'조치사항',type:'text'},{k:'ck',l:'확인',w:'8%',type:'check'}],
+       groups:[
+        {label:'안전관리', rows:[
+          {id:'am1',l:'안전관리의 책임 및 위기관리 체계가 적합한가?'},
+          {id:'am2',l:'일별 안전점검 체크리스트에 의해 관리되고 있는가?'},
+          {id:'am3',l:'응급전화번호 및 비상연락망 등이 잘 관리되고 있는가?'}
+        ]},
+        {label:'실외환경', rows:[
+          {id:'ao1',l:'어린이집 주변에 감전 위험은 없는가?'},
+          {id:'ao2',l:'위험한 적치물, 축대 붕괴, 맨홀 등에 대한 위험은 없는가?'}
+        ]},
+        {label:'실내환경', rows:[
+          {id:'an1',l:'모든 설비는 움직이거나 떨어지지 않도록 바닥과 벽면에 단단히 고정되어 있는가?'},
+          {id:'an2',l:'창문, 방충망의 상태는 안전한가?'}
+        ]},
+        {label:'현관·통로·계단·비상구', rows:[
+          {id:'ah1',l:'출입문, 현관문 등의 안전장치는 정상 작동하는가?'},
+          {id:'ah2',l:'계단, 통로부분에 미끄럼 방지처리가 되어있는가?'},
+          {id:'ah3',l:'계단의 안전 상태는 양호한가?'}
+        ]},
+        {label:'화장실·세면대', rows:[
+          {id:'aw1',l:'화장실 내 전기 콘센트 등 전기용품은 안전한가?'},
+          {id:'aw2',l:'세면대의 고정 상태는 안전한가?'}
+        ]},
+        {label:'실내외놀이기구 및 공간', rows:[
+          {id:'ap1',l:'모든 놀이기구가 바닥에 안전하게 고정되어 있는가?'},
+          {id:'ap2',l:'놀이 시설물의 상태(틈새나 간격)가 영유아의 몸에 끼이지 않는 넓이 인가?'},
+          {id:'ap3',l:'기초대, 지지대 등 매설부분이 노출되지 않았는가?'},
+          {id:'ap4',l:'모든 놀이기구 아래와 주위(안전지대)의 충격흡수재 성능은 양호한가?'},
+          {id:'ap5',l:'보수가 필요한 놀잇감 및 놀이기구가 방치되어 있지는 않은가?'},
+          {id:'ap6',l:'놀이기구의 높이가 영유아에게 적합한가?'},
+          {id:'ap7',l:'어린이제품안전특별법, 품질경영 및 공산품 안전관리법 등에 의한 안전검사(kc 인증 등)를 필한 제품인가?'}
+        ]},
+        {label:'전기·가스·위험물 안전관리', rows:[
+          {id:'ae1',l:'전선, 콘센트, 플러그 등 손상된 부분은 없는가?'},
+          {id:'ae2',l:'한 개의 콘센트에 용량을 초과해 사용하고 있지 않은가?'},
+          {id:'ae3',l:'분배전반 및 각종 전기기구의 노후 및 파손된 것은 없는가?'},
+          {id:'ae4',l:'가스경보기의 설치상태가 양호한가?'}
+        ]},
+        {label:'소방시설 관리', rows:[
+          {id:'af1',l:'대피를 위한 대피도가 잘 관리되어 있는가?'},
+          {id:'af2',l:'소화기, 스프링쿨러 등 소화장비의 작동 및 관리상태는 양호한가?'},
+          {id:'af3',l:'자동화재 탐지설비의 설치상태가 양호한가?'},
+          {id:'af4',l:'옥내소화전의 관리 및 작동이 양호한가?'}
+        ]},
+        {label:'비상대피시설관리', rows:[
+          {id:'ab1',l:'비상계단 및 미끄럼대 등이 화재 등 유사시 사용이 가능한가?'},
+          {id:'ab2',l:'피난유도등 유도표지 등이 잘 갖추어져 있고 정상 작동하는가?'},
+          {id:'ab3',l:'건물 내 대피경로에 장애가 되는 요소는 없는가?'}
+        ]}
+       ]},
+      {t:'matrix', id:'mm2', title:'② 화재안전 및 급식경영관리분야 (29항목)', rowHead:'점검 항목', rhw:'56%', bulk:true,
+       cols:[{k:'res',l:'점검결과',w:'12%',type:'mark'},{k:'act',l:'조치사항',type:'text'},{k:'ck',l:'확인',w:'8%',type:'check'}],
+       groups:[
+        {label:'화재안전', rows:[
+          {id:'fc1',l:'소방계획 등 긴급사태에 대비한 계획이 수립되어 있다.'},
+          {id:'fc2',l:'화재 등 긴급사태에 대비한 훈련을 월 1회 이상 실시하고 있다.'},
+          {id:'fc3',l:'인근 소방서와 비상연락체계를 구축하고 있다.'},
+          {id:'fc4',l:'응급상황 시 대피 요령과 종사자의 업무분담표, 응급처치 및 신고방법, 비상출구나 계단의 사용 절차 등을 마련하고 훈련하고 있다.'},
+          {id:'fc5',l:'전기, 가스, 화재 안전점검을 받았다.'},
+          {id:'fc6',l:'시설설비에 관한 규정상의 안전지침을 지킨다.'},
+          {id:'fc7',l:'커튼, 실내장식물, 카페트, 벽지 등은 방염된 제품을 사용한다.'},
+          {id:'fc8',l:'비상 대피 시설 주변에 장애물이 없다.'},
+          {id:'fc9',l:'비상통로에는 내부로부터의 신속한 탈출을 방해하는 잠금장치가 설치되어 있지 않다.'},
+          {id:'fc10',l:'비상구의 잠금장치는 문 안쪽에 설치되어 있다.'},
+          {id:'fc11',l:'화재경보용 연기탐지기, 스프링쿨러, 누전차단기, 가스 누출차단기, 가스자동차단장치 등이 제대로 작동하고 있다.'},
+          {id:'fc12',l:'소화기는 각 교실마다 설치되어 있다.'},
+          {id:'fc13',l:'소화기는 눈에 잘 보이는 곳에 비치되어 있다.'},
+          {id:'fc14',l:'소화기 사용법을 알고 화재 시 능숙하게 사용할 수 있다.'},
+          {id:'fc15',l:'응급처치를 위한 비상약품 등이 갖추어져 있다.'}
+        ]},
+        {label:'냉난방기 관리', rows:[
+          {id:'fh1',l:'방충, 방서를 위한 적정 설비가 구비되어 있고 정기적으로 관리하고 있다.'},
+          {id:'fh2',l:'에어컨 및 난방기 작동은 잘 되는가?'},
+          {id:'fh3',l:'필터 청소는 월 1회 주기적으로 깨끗하게 관리하고 있는가?'},
+          {id:'fh4',l:'냉난방기 바람이 나오는 곳은 청결하게 유지되는가?'},
+          {id:'fh5',l:'냉난방기 사용 후 콘센트 코드를 뽑아 안전한 관리를 유지하는가?'},
+          {id:'fh6',l:'냉난방기 주변에 물이나 이물질이 없도록 주변 관리를 하는가?'},
+          {id:'fh7',l:'적정한 온도를 유지하는가?'}
+        ]},
+        {label:'급식경영관리', rows:[
+          {id:'fk1',l:'어린이집에서 직접 조리하고 있다.'},
+          {id:'fk2',l:'표준 레시피를 사용하고 있다.'},
+          {id:'fk3',l:'급식일지를 작성하고 보관하고 있다.'},
+          {id:'fk4',l:'위생점검일지를 작성하고 보관하고 있다.'},
+          {id:'fk5',l:'운영위원회를 통해 자체점검을 실시하고 있다.'},
+          {id:'fk6',l:'급식 내용을 공개(실물전시, 홈페이지 게시 등)하고 있다.'},
+          {id:'fk7',l:'조리장을 오염작업 구역과 비오염 작업 구역으로 구분하고 있다.'}
+        ]}
+       ]},
+      {t:'grid', id:'play', title:'놀이시설 안전점검 실시대장 (월 1회 이상 · 3년 보관)', rowHead:'연번', rhw:'5%', n:5, add:true,
+       hint:'어린이 놀이시설 안전관리법 제15조 — 관리주체는 월 1회 이상 안전점검(연결상태·노후정도·변형 상태·청결상태·안전수칙 표시상태·부대시설 파손 상태·위험물질 존재여부)을 실시하고 실시대장에 기록합니다. 위해를 가할 우려가 있으면 이용을 금지하고 1개월 이내에 안전점검기관에 안전진단을 신청합니다.',
+       cols:[
+        {k:'date', l:'점검일', w:'11%', type:'date'},
+        {k:'name', l:'점검시설(놀이기구)명', w:'20%'},
+        {k:'res', l:'점검결과', w:'13%', type:'sel', options:['양호','주의 요함','수리 요함','이용 금지']},
+        {k:'note', l:'특이사항', type:'long'},
+        {k:'file', l:'진단결과 첨부', w:'9%', type:'check'},
+        {k:'who', l:'점검자', w:'10%'}
+       ]},
+      {t:'blocks', id:'mmn', title:'놀이시설 점검 종합의견 · 조치', items:[{k:'memo', l:'종합의견·조치', rows:3}]}
     ]
   });
 
@@ -13559,11 +13763,13 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     ]
   });
 
+  /* 2026-12-23 — v28 보완⑱: 2026 보육사업안내 부록5(별지 제10호) 기준 보완 — 안내판 기재사항·필수 설치구역·설치목적 외 사용 금지·
+     3개월 1회 이상 삭제·영상정보 열람대장·관리대장(3년)·삭제·파기 관리대장 · 중복 문구 정리 · 표별 전체선택(bulk) */
   f({
     id:'cctv_check', name:'CCTV 점검 체크리스트', cat:'G', code:'G-21',
     ret:'보존 3년', basis:'영유아보육법 제15조의4·제15조의5 제3항 · 2026 보육사업안내 부록5 별지 제10호',
-    short:'월 1회 이상 · 내부관리계획 이행 점검 · 설치·운영 사항 점검',
-    hint:'월 1회 이상 점검해 결과(양호○/보통△/불량×)와 조치사항·종합의견을 적고 영상정보 관리대장에 기록합니다',
+    short:'월 1회 이상 · 내부관리계획 이행 점검(20항목) · 설치·운영 사항 점검(13항목)',
+    hint:'월 1회 이상 점검해 결과(양호○/보통△/불량×)와 조치사항·종합의견을 적고 영상정보 관리대장에 기록합니다. 표마다 [전체선택]으로 한 번에 채울 수 있습니다',
     sections:[
       {t:'kv', fields:[
         {k:'date', l:'점검일자', type:'date'},
@@ -13572,20 +13778,21 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         {k:'cam', l:'설치 대수'},
         {k:'conf', l:'확인(원장)'}
       ]},
-      {t:'matrix', id:'ck', title:'내부관리계획 이행 점검표', rowHead:'점검 항목', rhw:'54%',
+      {t:'matrix', id:'ck', title:'내부관리계획 이행 점검표', rowHead:'점검 항목', rhw:'54%', bulk:true,
        cols:[{k:'res', l:'점검결과', w:'12%', type:'mark'},{k:'act', l:'조치사항', type:'text'}],
        groups:[
         {label:'관리적 조치', rows:[
           {id:'m1', l:'관리책임자(원장)가 지정되어 있는가?'},
           {id:'m2', l:'영상정보처리기기 내부관리계획을 수립·운영 중인가? (월 1회 이상)'},
           {id:'m3', l:'내부관리계획을 홈페이지·게시판에 공개·게시하고 있는가?'},
-          {id:'m4', l:'CCTV 설치 안내판을 게시하고 있는가?'},
-          {id:'m5', l:'설치·운영 점검과 정기적인 모니터링을 실시하고 있는가? (월 1회 이상)'}
+          {id:'m4', l:'CCTV 설치 안내판을 게시하고, 설치목적·설치장소·촬영범위·촬영시간·관리책임자 성명·연락처를 기재하고 있는가?'},
+          {id:'m5', l:'필수 설치구역(보육실·공동놀이실·놀이터·식당·강당)에 1대 이상 설치되어 있는가?'},
+          {id:'m6', l:'설치·운영 점검과 정기적인 모니터링을 실시하고 있는가? (월 1회 이상)'}
         ]},
         {label:'기술적 조치', rows:[
           {id:'t1', l:'영상정보 관리 컴퓨터 부팅 암호 및 로그인 암호가 설정되어 있는가?'},
           {id:'t2', l:'영상정보 관리 컴퓨터 로그인 기록이 남도록 설정되어 있는가?'},
-          {id:'t3', l:'영상정보처리기기의 영상정보 접근 권한이 제한되어 있는가?(관리책임자·운영담당자 등)'},
+          {id:'t3', l:'영상정보처리기기의 영상정보 접근 권한이 제한되어 있는가? (관리책임자·운영담당자·실시간 모니터링 전담자)'},
           {id:'t4', l:'CCTV 촬영상태·저장장치 상태·녹화기능이 정상인가?'}
         ]},
         {label:'물리적 조치', rows:[
@@ -13593,32 +13800,34 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         ]},
         {label:'보관관리', rows:[
           {id:'k1', l:'CCTV 카메라를 임의로 조작하거나 다른 곳을 비추지 않는가?'},
-          {id:'k2', l:'설치 목적과 관계없는 회전·확대 기능을 사용하지 않는가?'},
-          {id:'k3', l:'영상자료 저장기간이 60일 이상인가?'},
-          {id:'k4', l:'영상자료 화질이 HD(100만 화소) 이상이고 100만 화소(1280×720)·10프레임/초 이상 저장되는가?'},
-          {id:'k5', l:'영상정보 삭제 주기를 준수하고 있는가?'},
-          {id:'k6', l:'영상정보 관리대장을 기록·관리하고 있는가? (최근 3년)'},
-          {id:'k7', l:'CCTV 관리업체와 위수탁 계약을 체결하고 관리·감독하는가?'}
+          {id:'k2', l:'설치 목적과 관계없는 회전·확대(zoom-in) 기능을 사용하지 않는가?'},
+          {id:'k3', l:'영상정보 녹음기능이 없는 장치를 사용하고 있는가?'},
+          {id:'k4', l:'영상자료 저장기간이 60일 이상인가?'},
+          {id:'k5', l:'영상자료 화질이 HD(1280×720, 100만 화소) 이상이고 초당 10프레임 이상으로 저장되는가?'},
+          {id:'k6', l:'영상정보를 최소 3개월에 1회 이상 삭제하고, 삭제·파기 관리대장에 기록하고 있는가?'},
+          {id:'k7', l:'영상정보 관리대장·열람대장을 기록·관리하고 있는가? (최근 3년)'},
+          {id:'k8', l:'설치 목적 외의 용도로 영상정보를 사용하거나 제3자에게 제공하지 않는가?'},
+          {id:'k9', l:'CCTV 관리업체와 위수탁 계약을 체결하고 관리·감독하는가?'}
         ]}
        ]},
-      {t:'matrix', id:'ck2', title:'설치·운영 사항 점검표', rowHead:'점검 항목', rhw:'54%',
+      {t:'matrix', id:'ck2', title:'설치·운영 사항 점검표', rowHead:'점검 항목', rhw:'54%', bulk:true,
        cols:[{k:'res', l:'점검결과', w:'12%', type:'mark'},{k:'act', l:'조치사항', type:'text'}],
        groups:[
         {label:'설치 기준', rows:[
           {id:'i1', l:'각 보육실·공동놀이실·놀이터·식당·강당에 1대 이상 설치되어 있는가?'},
           {id:'i2', l:'출입로·계단·중요실 등 추가 설치 구역이 적절한가?'},
-          {id:'i3', l:'카메라 성능이 HD(100만 화소) 이상인가?'},
+          {id:'i3', l:'카메라 성능이 HD(100만 화소=1280×720) 이상인가?'},
           {id:'i4', l:'촬영시간·촬영범위가 적정하고 사각지대가 최소화되었는가?'},
           {id:'i5', l:'임의로 조작이 가능하거나 녹음기능이 있는 장치가 아닌가?'},
-          {id:'i6', l:'설치 안내판을 출입구 등 정보주체가 쉽게 인식할 수 있는 곳에 설치하였는가?'},
+          {id:'i6', l:'설치 안내판을 출입구 등 정보주체가 쉽게 인식할 수 있는 곳에 설치하고, 설치목적·장소·촬영범위·촬영시간·관리책임자 성명·연락처를 기재하였는가?'},
           {id:'i7', l:'영상정보가 저장되는 장치 또는 기기를 적정하게 설치·운영하고 있는가?'}
         ]},
         {label:'운영·보관 기준', rows:[
           {id:'i8', l:'영상정보 보관기간이 60일 이상인가?'},
-          {id:'i9', l:'영상정보 삭제 주기가 정해져 있고 지켜지는가?'},
+          {id:'i9', l:'영상정보 삭제 주기가 정해져 있고 지켜지는가? (최소 3개월에 1회 이상 삭제)'},
           {id:'i10', l:'열람은 법정 사유(보호자 요청·수사기관·법원 등)에 한하여 허용되는가?'},
           {id:'i11', l:'열람 시 보호자와의 관계를 확인하는 서류·증표를 제출받았는가?'},
-          {id:'i12', l:'영상정보 열람대장·관리대장을 기록·관리하고 있는가?'},
+          {id:'i12', l:'영상정보 열람대장·관리대장을 기록·관리하고 있는가? (최근 3년)'},
           {id:'i13', l:'관리업체와 위수탁 계약 시 영상정보 보호를 위한 안전조치를 하였는가?'}
         ]}
        ]},
@@ -14729,33 +14938,53 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   });
 
   /* 반별 안전점검표 */
+  /* 반별 안전점검표 — 2026-12-23 v28 보완⑱: 한그루 C-3 「반별 안전점검표」 대조 · 주간(월~금) ·
+     보육실내 시설설비 13항목 + 보육실내 놀잇감 12항목 = 25항목 (기존 8항목 요약 교체) */
   f({
-    id:'classcheck', name:'반별 안전점검표', cat:'C',
+    id:'classcheck', name:'반별 안전점검표', cat:'C', signCols:['점검자','원장'],
     ret:'보존 3년', basis:'시행규칙 별표8 아목 11) 안전점검 · 2026 보육사업안내 Ⅱ-5',
-    short:'점검일·반·담임 · 교실 안전 항목별 결과·조치',
-    hint:'반별로 교실 안전 항목을 점검해 ○ 양호 / △ 보완 / × 불량으로 표시하고 조치를 적습니다',
+    short:'반별 · 주간(월~금) 25항목(보육실내 시설설비 13 · 보육실내 놀잇감 12) · 조치사항',
+    hint:'반별로 매주 보육실내 시설설비·놀잇감을 점검해 ○ 양호 / △ 보완 / × 불량으로 표시하고 조치를 적습니다. [전체선택]으로 한 번에 채울 수 있습니다',
     sections:[
       {t:'kv', fields:[
-        {k:'date', l:'점검일', type:'date'},
+        {k:'week', l:'주 시작일(월)', type:'date'},
         {k:'cls', l:'반', type:'sel', options:['새싹1','새싹2','잎새1','잎새2','풀잎1','풀잎2','꽃잎','꽃잎2']},
         {k:'teacher', l:'담임'},
         {k:'conf', l:'확인(원장)'}
       ]},
-      {t:'grid', id:'cc', title:'교실 안전 점검', rowHead:'점검 항목', rhw:'34%',
-       cols:[
-        {k:'res', l:'결과', w:'10%', type:'mark'},
-        {k:'act', l:'조치사항', type:'long'},
-        {k:'ck', l:'확인', w:'7%', type:'check'}
-       ],
-       rows:[
-        {id:'c1', l:'바닥·미끄럼·장애물'},
-        {id:'c2', l:'문·창문·문틈 안전'},
-        {id:'c3', l:'가구·비품 모서리 보호'},
-        {id:'c4', l:'전기·콘센트·안전덮개'},
-        {id:'c5', l:'약품·소독제·위험물 보관'},
-        {id:'c6', l:'놀이감 파손·작은 부품'},
-        {id:'c7', l:'비상구·대피로 확보'},
-        {id:'c8', l:'소화기·비상연락망 비치'}
+      {t:'matrix', id:'cc', title:'반별 안전점검 (월~금)', rowHead:'점검 내용', rhw:'42%', bulk:true,
+       cols:[{k:'mon',l:'월',w:'7%',type:'mark'},{k:'tue',l:'화',w:'7%',type:'mark'},{k:'wed',l:'수',w:'7%',type:'mark'},
+             {k:'thu',l:'목',w:'7%',type:'mark'},{k:'fri',l:'금',w:'7%',type:'mark'},{k:'note',l:'조치사항',type:'text'}],
+       groups:[
+        {label:'보육실내 시설설비', rows:[
+          {id:'cs1',l:'의자나 책상 등의 설비가 부서지거나 날카로운 부분이 없고 못이나 부품 등이 빠져 나와 있지 않다.'},
+          {id:'cs2',l:'문이 부드럽게 열리고 닫히며 손 끼임 방지장치가 있다.'},
+          {id:'cs3',l:'벽면에 돌출된 부위가 없다.'},
+          {id:'cs4',l:'비가 올 때 천장이나 벽에서 누수 되는 곳이 없다.'},
+          {id:'cs5',l:'깨진 유리창이 없고 창틀에 파손된 부분이 없다.'},
+          {id:'cs6',l:'교구장, 수납장, 창문, 형광등, 게시판, 칠판, 융판 등이 흔들리지 않고 안정적으로 되어 있다.'},
+          {id:'cs7',l:'교구장, 수납장 등은 안전을 위해 아래쪽에 무거운 물건을 보관하고, 선반에는 물건이 떨어지지 않도록 지지대가 설치되어 있다.'},
+          {id:'cs8',l:'바닥이 미끄럽거나 돌출된 부분이 없고 압핀이나 못 등이 떨어져 있지 않다.'},
+          {id:'cs9',l:'공기청정기는 먼지 없이 깨끗하게 사용하고 있다.'},
+          {id:'cs10',l:'창문에는 창문보호대나 난간이 설치되어 있다.'},
+          {id:'cs11',l:'블라인드 줄이 짧게 정리되어 있다.'},
+          {id:'cs12',l:'전기콘센트에는 안전덮개가 있다.'},
+          {id:'cs13',l:'전선줄이 손상된 부분이 없고 길게 늘어져 영유아의 손에 닿거나 걸려 넘어지지 않도록 되어 있다.'}
+        ]},
+        {label:'보육실내 놀잇감', rows:[
+          {id:'ct1',l:'약품이나 교사용 가위, 세척제 등의 위험한 물건은 영유아의 손이 닿지 않는 곳에 보관되어 있다.'},
+          {id:'ct2',l:'마실 물이 위생적으로 준비되어 있고, 물 컵이 청결하게 관리된다.'},
+          {id:'ct3',l:'보육교사와 영유아 모두 손을 깨끗이 씻는다. (기저귀 갈아준 후, 수유 전후 반드시 손을 씻는다. 손 소독)'},
+          {id:'ct4',l:'보육실내 거미줄과 구석에 먼지가 없고 청결하다.'},
+          {id:'ct5',l:'놀잇감이 부서지거나 날카로운 모서리가 없다.'},
+          {id:'ct6',l:'놀잇감에 유해색소가 칠해져 있거나 칠이 벗겨져 있는 부분이 없다.'},
+          {id:'ct7',l:'영아가 삼킬만한 작은 놀잇감이나 부품이 없다.'},
+          {id:'ct8',l:'볼트와 너트 및 부품 등이 빠진 것이 없고, 나무로 된 놀잇감은 가시가 없다.'},
+          {id:'ct9',l:'놀잇감 및 놀이기구의 수납상태가 양호하다.'},
+          {id:'ct10',l:'놀잇감의 높이나 놀이기구의 높이는 영유아에게 적합하다.'},
+          {id:'ct11',l:'위험한 놀잇감이 방치되어 있지 않고, 영아들이 입에 넣기 쉬운 놀잇감은 매일 세척&소독한다.'},
+          {id:'ct12',l:'보육실내 모든 놀잇감은 청결하다.'}
+        ]}
        ]},
       {t:'blocks', id:'ccn', items:[{k:'memo', l:'특이사항·조치', rows:2}]}
     ]
@@ -16247,7 +16476,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
 
   function secGridhtml(sec, v){
     var rows = rowsOf(sec, v);
-    var h='<div class="law-scroll"><table class="law-tbl"><thead><tr>';
+    var h=bulkBarHTML(sec)+'<div class="law-scroll"><table class="law-tbl"><thead><tr>';
     if(sec.rowHead!==false) h += '<th class="rh" style="width:'+(sec.rhw||'6%')+'">'+esc(sec.rowHead||'연번')+'</th>';
     (sec.cols||[]).forEach(function(c){ h += '<th'+(c.w?' style="width:'+c.w+'"':'')+'>'+esc(c.l)+'</th>'; });
     h += '</tr></thead><tbody>';
@@ -16262,9 +16491,19 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     return h;
   }
 
+  /* 2026-12-23 — v28 보완⑱: 표 전체를 한 번에 채우는 [전체선택] (양호○ / 보통△ / 불량×) */
+  function bulkBarHTML(sec){
+    if(!sec || !sec.bulk) return '';
+    return '<div class="law-bulk" data-bulk="'+esc(sec.id)+'" role="group" aria-label="전체선택">'
+      + '<span class="law-bulk-l">전체선택</span>'
+      + '<button type="button" class="law-bulk-btn" data-bulk-mark="○">양호 ○</button>'
+      + '<button type="button" class="law-bulk-btn" data-bulk-mark="△">보통 △</button>'
+      + '<button type="button" class="law-bulk-btn" data-bulk-mark="×">불량 ×</button>'
+      + '</div>';
+  }
   function secMatrixhtml(sec, v){
     var cols = sec.cols||[];
-    var h='<div class="law-scroll"><table class="law-tbl mk-tbl"><thead><tr><th class="rh" style="width:'+(sec.rhw||'30%')+'">'+esc(sec.rowHead||'점검 항목')+'</th>';
+    var h=bulkBarHTML(sec)+'<div class="law-scroll"><table class="law-tbl mk-tbl"><thead><tr><th class="rh" style="width:'+(sec.rhw||'30%')+'">'+esc(sec.rowHead||'점검 항목')+'</th>';
     cols.forEach(function(c){ h += '<th'+(c.w?' style="width:'+c.w+'"':'')+'>'+esc(c.l)+'</th>'; });
     h += '</tr></thead><tbody>';
     (sec.groups||[]).forEach(function(g){
@@ -16276,6 +16515,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       });
     });
     h += '</tbody></table></div>';
+    if(sec.foot) h += '<p class="law-foot">'+esc(sec.foot)+'</p>';
     return h;
   }
 
@@ -16562,6 +16802,23 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       }
     });
     var onDocClick = function(e){
+      var bulkBtn = e.target.closest ? e.target.closest('[data-bulk-mark]') : null;
+      if(bulkBtn){
+        var bulkWrap = bulkBtn.closest('.law-bulk');
+        var bulkSecId = bulkWrap ? bulkWrap.getAttribute('data-bulk') : '';
+        var bulkMark = bulkBtn.getAttribute('data-bulk-mark') || '';
+        var bulkSec = (BY[cur] && bulkSecId) ? findSec(cur, bulkSecId) : null;
+        if(bulkSec){
+          (bulkSec.groups||[]).forEach(function(g){ (g.rows||[]).forEach(function(r){
+            (bulkSec.cols||[]).forEach(function(c){ if((c.type||'')==='mark') sv(cur, keyOf(bulkSec, r.id, c), bulkMark); });
+          }); });
+          (bulkSec.rows||[]).forEach(function(r){
+            (bulkSec.cols||[]).forEach(function(c){ if((c.type||'')==='mark') sv(cur, keyOf(bulkSec, r.id, c), bulkMark); });
+          });
+          persist(); paint({law:cur}); toast('전체선택 ' + bulkMark + ' — 점검 결과를 한 번에 채웠습니다.');
+        }
+        return;
+      }
       var mk = e.target.closest ? e.target.closest('.mk') : null;
       if(mk){
         var marks = (mk.dataset.marks||'○△×').split('');
@@ -16791,13 +17048,14 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       (g.rows||[]).forEach(function(r){
         h += '<tr><th style="text-align:left;font-weight:400">'+esc(r.l)+(r.sub?' <span style="font-size:6.4pt;color:#333">· '+esc(r.sub)+'</span>':'')+'</th>';
         cols.forEach(function(c){
-          var val = fmtOut(pv(v, keyOf(sec, r.id, c)));
-          h += '<td'+((c.type==='mark')?' class="c"':'')+'>'+br(val)+'</td>';
+          var raw = pv(v, keyOf(sec, r.id, c));
+          var val = c.type==='check' ? (raw?'○':'') : fmtOut(raw);
+          h += '<td'+((c.type==='mark'||c.type==='check')?' class="c"':'')+'>'+br(val)+'</td>';
         });
         h += '</tr>';
       });
     });
-    return h+'</tbody></table>';
+    return h+'</tbody></table>'+(sec.foot ? '<div class="a4-note">'+esc(sec.foot)+'</div>' : '');
   }
   function checkPrint(sec, v){
     var rows = rowsOf(sec, v);
@@ -24448,7 +24706,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         { id:'bus',      name:'차량 탑승체크',   ico:'bus',    act:{k:'v25', key:'bus'},         covers:['bus'] },
         { id:'cctv',     name:'CCTV 관리',       ico:'🎥',    act:{k:'docs', name:'CCTV 관리'},  covers:['ops:cctv'], lawBadge:true },
         { id:'fire',     name:'소방계획·훈련',   ico:'🧯',    act:{k:'docs', name:'소방계획·월별 훈련 기록'}, covers:[] },
-        { id:'safemonth',name:'월별 안전·놀이시설 체크리스트', ico:'🛝', act:{k:'docs', name:'통합안전점검표(월별)·놀이시설점검'}, covers:[] },
+        /* 2026-12-23 — v28 보완⑱: 월별·반별 안전점검표를 고르기 창으로(메뉴 53개 구성 유지 · 반별 안전점검표 연결) */
+        { id:'safemonth',name:'월별 안전·놀이시설 체크리스트', ico:'🛝', act:{k:'docs', names:['통합안전점검표(월별)·놀이시설점검','반별 안전점검표'], cat:'C'}, covers:[] },
         { id:'safeedu',  name:'연간 안전교육계획안·일지', ico:'🚨', act:{k:'docs', name:'연간 안전교육계획안·일지'}, covers:[] },
         { id:'infect',   name:'감염병·사고 보고', ico:'🦠',  act:{k:'docs', names:['감염병 발생현황 보고서','영유아 사고보고서']}, covers:[] },
         { id:'emg',      name:'비상연락체계·비상연락망', ico:'📞', act:{k:'docs', name:'비상연락체계·비상연락망'}, covers:[] },
