@@ -2586,7 +2586,7 @@ body.print-a4.a4-preview #a4Print{display:block!important}
 .cs-foot{margin-top:6px;text-align:right;font-size:10px;font-weight:800;letter-spacing:.08em;color:#5C5B52}
 .cctv-acts{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
 .cctv-acts .ops-btn{min-height:40px;font-size:12px;padding:8px 12px}
-.cctv-fold{margin:10px 0 0}
+.cctv-fold{margin:2px 0 8px}
 .cctv-fold > summary{list-style:none;appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:8px 14px;border-radius:999px;
   border:1px solid #DCE3D0;background:#F8FBF5;color:#3F4A3C;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
 .cctv-fold > summary::-webkit-details-marker{display:none}
@@ -11801,6 +11801,13 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       + '<div class="cctv-tabs" role="tablist" aria-label="CCTV 법정 서식 '+tabs.length+'종">'
       + tabs.map(function(t){ return '<button type="button" class="cctv-tab" role="tab" data-cctv-tab="'+esc(t.id)+'" aria-selected="'+(cur===t.id?'true':'false')+'">'+esc(t.label)+'</button>'; }).join('')
       + '</div>';
+    /* 긴 내부관리계획 전문은 어느 탭에서든 기본 접힘 — 탭 바로 아래 '📄 내부관리계획 전문 보기'를 누를 때만 펼침(인쇄 버튼 유지) */
+    h += '<details class="cctv-fold"><summary><span class="sdt-closed">📄 내부관리계획 전문 보기 ▾</span><span class="sdt-open">📄 내부관리계획 전문 접기 ▴</span></summary>'
+      + '<div class="cctv-plan-doc"><div class="cctv-plan-h"><b>'+esc(p.title)+'</b><span>'+esc(p.date)+' · '+esc(p.writer||'')+'</span></div>'
+      + '<div class="doc-body tight">'+pre(p.text)+'</div>'
+      + '<div class="cctv-acts" style="margin-top:10px">'+printBtn('cctv','내부관리계획 인쇄')+'</div>'
+      + '<div class="cctv-note">한그루 운영관리 &gt; CCTV 관리에 등록된 내부관리계획 본문입니다(2025년 03월). 처음에는 접혀 있고 필요할 때만 펼칩니다.</div></div>'
+      + '</details>';
     if(cur === 'cctv_check'){
       h += '<div class="cctv-subtabs" role="group" aria-label="점검표 보기">'
         + '<button type="button" class="cctv-subtab" data-cctv-view="plan" aria-pressed="'+(CCTV_UI.view==='install'?'false':'true')+'">내부관리계획 이행 점검</button>'
@@ -11814,13 +11821,6 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       + '<button type="button" class="ops-btn ghost" data-cctv-act="reset" data-cctv-id="'+esc(cur)+'">↺ 초기화</button>'
       + '<button type="button" class="ops-btn ghost" data-ops-law="'+esc(cur)+'">📄 서류 화면에서 열기</button>'
       + '</div>';
-    /* 긴 내부관리계획 전문은 어느 탭에서든 기본 접힘 — '📄 내부관리계획 전문 보기'를 누를 때만 펼침(인쇄 버튼 유지) */
-    h += '<details class="cctv-fold"><summary><span class="sdt-closed">📄 내부관리계획 전문 보기 ▾</span><span class="sdt-open">📄 내부관리계획 전문 접기 ▴</span></summary>'
-      + '<div class="cctv-plan-doc"><div class="cctv-plan-h"><b>'+esc(p.title)+'</b><span>'+esc(p.date)+' · '+esc(p.writer||'')+'</span></div>'
-      + '<div class="doc-body tight">'+pre(p.text)+'</div>'
-      + '<div class="cctv-acts" style="margin-top:10px">'+printBtn('cctv','내부관리계획 인쇄')+'</div>'
-      + '<div class="cctv-note">한그루 운영관리 &gt; CCTV 관리에 등록된 내부관리계획 본문입니다(2025년 03월). 처음에는 접혀 있고 필요할 때만 펼칩니다.</div></div>'
-      + '</details>';
     h += '</div>';
     h += '<details class="ops-details cctv-ref"><summary><span class="sdt-closed">📦 CCTV 관련 서식 '+(D.cctv.forms.length)+'종(한그루 이관 참고) 보기 ▾</span><span class="sdt-open">📦 CCTV 관련 서식 '+(D.cctv.forms.length)+'종 접기 ▴</span></summary>'
       + '<table class="ops-table"><thead><tr><th>서식</th><th>한그루 등록</th><th>확인 내용</th></tr></thead><tbody>'
