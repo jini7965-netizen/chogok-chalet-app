@@ -2674,6 +2674,26 @@ body.print-a4.a4-preview #a4Print{display:block!important}
 .v9-chip[aria-pressed="true"] b{color:#F7D9A8}
 .v9-chips-label{font-size:11px;font-weight:800;color:var(--muted-2);letter-spacing:.02em;margin-left:4px}
 .v9-chips-empty{font-size:11.2px;color:var(--muted-2);font-weight:600}
+/* 2026-12-22 — 📜 법정 서식 (참고) 작은 탭 · 참고 목록 */
+.v9-chip.v9-lawref{border-color:#EBD9B8;background:#FBF7EC;color:#7A4E22}
+.v9-chip.v9-lawref b{color:#8A5A2B}
+.v9-chip.v9-lawref[aria-pressed="true"]{background:#8A5A2B;border-color:#8A5A2B;color:#fff}
+.v9-chip.v9-lawref[aria-pressed="true"] b{color:#FBE9C8}
+#sec-docs .lawref-box{display:flex;flex-direction:column;gap:6px}
+#sec-docs .lawref-head{display:flex;flex-direction:column;gap:7px;background:#FBF4E6;border:1px solid #EFE2C8;border-radius:12px;padding:9px 10px;margin-bottom:2px}
+#sec-docs .lawref-title{font-size:12.5px;font-weight:900;color:#7A4E22;letter-spacing:-.01em;line-height:1.4}
+#sec-docs .lawref-sub{display:block;font-size:10.5px;font-weight:700;color:#9A7A52;margin-top:2px;line-height:1.5}
+#sec-docs .lawref-scope{display:flex;flex-wrap:wrap;gap:5px}
+#sec-docs .lawref-pill{font:inherit;font-size:11px;font-weight:800;border:1px solid #E4D4B6;background:#fff;color:#7A5A34;border-radius:999px;padding:5px 9px;cursor:pointer;white-space:nowrap}
+#sec-docs .lawref-pill b{color:#8A5A2B}
+#sec-docs .lawref-pill[aria-pressed="true"]{background:#8A5A2B;border-color:#8A5A2B;color:#fff}
+#sec-docs .lawref-pill[aria-pressed="true"] b{color:#FBE9C8}
+#sec-docs .lawref-item{display:flex;flex-direction:column;align-items:stretch;gap:3px;width:100%;text-align:left;font:inherit;cursor:pointer;background:#fff;border:1px solid #EDE5D6;border-radius:11px;padding:9px 10px;transition:border-color .14s ease,background .14s ease}
+#sec-docs .lawref-item:hover{border-color:#D9C6A4;background:#FFFCF6}
+#sec-docs .lawref-item .lr-top{display:flex;align-items:flex-start;justify-content:space-between;gap:6px}
+#sec-docs .lawref-item .lr-nm{font-size:12.5px;font-weight:800;color:#2F352C;letter-spacing:-.02em;line-height:1.35;text-align:left}
+#sec-docs .lawref-item .lr-basis{font-size:10.8px;color:#8A8577;line-height:1.5;text-align:left}
+#sec-docs .lawref-item .lr-go{font-size:10.8px;font-weight:800;color:#8A5A2B;margin-top:1px;text-align:left}
 
 .v9-star{
   flex:none;margin-left:6px;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;
@@ -4677,7 +4697,7 @@ body.print-a4.a4-preview #a4Print{display:block!important}
       <h2>📚 서류·기록 통합 메뉴 (2026 이관 · 2027 법정 서식)</h2>
       <details class="sec-desc-toggle" id="secDocsDesc">
         <summary><span class="sdt-label sdt-closed">📖 메뉴 안내 보기 ▾</span><span class="sdt-label sdt-open">📖 메뉴 안내 접기 ▴</span></summary>
-        <p>한그루 ERP와 키즈노트 전자문서+에 저장된 <b>2026년 현행 서류</b>를 <b>운영관리 · 교직원관리 · 기타종사자관리 · 아동관리 · 건강·안전·위생 · 학부모관리</b> 6개 대분류로 모았습니다. <b>2025년까지의 한그루 과거 문서는 '원장쌤' 미니앱의 🗄️ 한그루 백업</b>으로 옮겨, 이 화면에는 현행 2026~2027년 서류만 둡니다. 서류마다 <b>한그루</b> / <b>키즈노트 2026</b> 출처를 표시하고, 대분류를 누르고 서류를 고르면 오른쪽(모바일은 아래)에 목록·본문이 바로 열립니다. 검색과 새 작성, 인쇄를 그 자리에서 할 수 있고, 인쇄는 담당·원장 결재란이 있는 A4 공문서 양식으로 출력됩니다. <b>2027 새학기 기준</b>으로 영유아보육법 시행규칙 별표8 · 2026 어린이집 평가제 · 2026 보육사업안내에 맞춘 <b>법정 서식</b>을 실제 양식으로 갖추고, 서류마다 <b>법정 보존기간</b>을 표시했습니다.</p>
+        <p>한그루 ERP와 키즈노트 전자문서+에 저장된 <b>2026년 현행 서류</b>를 <b>운영관리 · 교직원관리 · 기타종사자관리 · 아동관리 · 건강·안전·위생 · 학부모관리</b> 6개 대분류로 모았습니다. <b>2025년까지의 한그루 과거 문서는 '원장쌤' 미니앱의 🗄️ 한그루 백업</b>으로 옮겨, 이 화면에는 현행 2026~2027년 서류만 둡니다. 서류마다 <b>한그루</b> / <b>키즈노트 2026</b> 출처를 표시하고, 대분류를 누르고 서류를 고르면 오른쪽(모바일은 아래)에 목록·본문이 바로 열립니다. 검색과 새 작성, 인쇄를 그 자리에서 할 수 있고, 인쇄는 담당·원장 결재란이 있는 A4 공문서 양식으로 출력됩니다. <b>2027 새학기 기준</b>으로 영유아보육법 시행규칙 별표8 · 2026 어린이집 평가제 · 2026 보육사업안내에 맞춘 <b>법정 서식</b>을 실제 양식으로 갖추고, 서류마다 <b>법정 보존기간</b>을 표시했습니다. 법정 서식이 있는 필수 서류는 각 대분류 목록에서 <b>📜 배지</b>로 표시되고 누르면 바로 법정 서식 작성·저장·A4 인쇄가 열리며, 서식 모음은 작은 <b>「📜 법정 서식 (참고)」</b> 탭에서 볼 수 있습니다.</p>
       </details>
     </div>
     <div class="tsection-actions">
@@ -4715,7 +4735,7 @@ body.print-a4.a4-preview #a4Print{display:block!important}
     </div>
   </div>
 
-  <div class="ops-mini">※ 2027 법정 서식은 왼쪽 메뉴의 <b>일지·알림장 / 아동·출결 / 교직원·근무 / 안전·위생·물품 / 운영·법정관리</b>에서 한 화면씩 열 수 있습니다. 한그루 ERP 6개 대분류 89개 메뉴(2026-11-26 기준)와 키즈노트 전자문서+ 8개 대분류 81개 메뉴(2026-11-27 기준)를 확인해, 실제 문서가 있는 메뉴를 위쪽에 모았습니다(초록 <b>이관됨</b> 배지). 서식만 있거나 0건인 메뉴는 아래 ‘서식 · 빈 메뉴’에 모여 있어 실제 서류를 찾기 쉽습니다.</div>
+  <div class="ops-mini">※ 2027 법정 서식은 따로 떼어 두지 않고 이 통합 목록 안에 그대로 들어 있습니다. 법정 서식이 있는 필수 서류는 이름 옆에 <b>📜 보존기간</b> 배지가 붙고, 누르면 법정 서식 양식으로 바로 <b>작성·저장·A4 인쇄</b>됩니다. 전체 법정 서식 118종의 서식명·보존기간·법령 근거는 목록 위의 작은 <b>「📜 법정 서식 (참고)」</b> 탭에서 모아 볼 수 있습니다. 한그루 ERP 6개 대분류 89개 메뉴(2026-11-26 기준)와 키즈노트 전자문서+ 8개 대분류 81개 메뉴(2026-11-27 기준)를 확인해, 필수 서류를 6개 대분류 한 목록으로 모았습니다(초록 <b>이관됨</b> 배지).</div>
 </section>
 
 <section class="card tsection scroll-target" id="sec-ops">
@@ -11528,11 +11548,21 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       + '<div style="margin-top:16px;display:flex;gap:8px">'+printBtn('cctv','내부관리계획 인쇄')+'</div>'
       + '<div class="doc-note">한그루 운영관리 &gt; CCTV 관리 &gt; CCTV 내부관리계획에 등록된 본문 그대로입니다(2025년 03월).</div></div>';
 
+    /* 2026-12-22 — CCTV 관련 법정 서식(영상정보 열람대장·관리대장)으로 바로 열기 */
+    var cctvLaw = (window.LAW_SPECS || []).filter(function(s){ return s.id==='cctv_view' || s.id==='cctv_mgr'; });
+    if(cctvLaw.length){
+      h += '<div class="ops-card"><h3>📜 CCTV 법정 서식 <span class="ops-tag">입력·저장·A4 인쇄</span></h3>'
+        + '<div class="sub">CCTV 운영에 꼭 필요한 법정 서식입니다. 누르면 법정 서식 양식으로 바로 열려 작성·저장·A4 인쇄할 수 있습니다.</div>'
+        + '<div class="ops-tools" style="margin-top:10px;flex-wrap:wrap">'
+        + cctvLaw.map(function(s){ return '<button class="ops-btn primary" type="button" data-ops-law="'+esc(s.id)+'">📜 '+esc(s.name)+' · '+esc(s.ret||'법정 서식')+'</button>'; }).join('')
+        + '</div>'
+        + '<div class="doc-note">근거 · ' + cctvLaw.map(function(s){ return esc(s.name)+' — '+esc(s.basis||''); }).join(' / ') + '</div></div>';
+    }
     h += '<div class="ops-card"><h3>🗂️ CCTV 관련 서식 <span class="ops-tag">'+(D.cctv.forms.length)+'종</span></h3>'
       + '<table class="ops-table"><thead><tr><th>서식</th><th>한그루 등록</th><th>확인 내용</th></tr></thead><tbody>'
       + D.cctv.forms.map(function(f){ return '<tr><td><b>'+esc(f.name)+'</b></td><td>'+(f.count?f.count+'건':'0건')+'</td><td>'+esc(f.note)+'</td></tr>'; }).join('')
       + '</tbody></table>'
-      + '<div class="doc-note">점검 체크리스트·설치동의서·영상물요청서·영상정보관리대장·설치운영 점검표는 한그루에 저장된 문서가 없어, 이 플랫폼에서 바로 작성할 수 있도록 입력 서식을 열어 둡니다.</div></div>';
+      + '<div class="doc-note">점검 체크리스트·설치동의서·영상물요청서·영상정보관리대장·설치운영 점검표는 한그루에 저장된 문서가 없습니다. 영상정보 열람대장·영상정보 관리대장은 위 <b>📜 CCTV 법정 서식</b> 버튼에서 법정 서식으로 작성·저장·A4 인쇄하고, CCTV 점검일지는 아래 <b>📋 CCTV 점검일지 쓰기</b>에서 바로 기록합니다.</div></div>';
 
     h += '<div class="ops-card"><h3>📋 CCTV 점검일지 쓰기 <span class="ops-tag">내가 쓴 '+cctvRows.length+'건'+(opsFilterOn() ? ' ('+esc(CHYMD.label(opsFilterState()))+')' : '')+'</span></h3>'
       + '<div class="ops-tools"><button class="ops-btn" type="button" data-form="cctv">＋ 새 점검일지</button>'
@@ -11756,6 +11786,11 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     }
     if(t.closest && t.closest('[data-edu-law]')){
       try{ if(window.DOCS_A4 && DOCS_A4.openName) DOCS_A4.openName('직무교육 이수증 대장'); }catch(e0){}
+      return;
+    }
+    if(t.closest && t.closest('[data-ops-law]')){
+      var ols = (window.LAW_SPECS || []).filter(function(s){ return s.id===t.closest('[data-ops-law]').getAttribute('data-ops-law'); })[0];
+      if(ols){ try{ if(window.DOCS_A4 && DOCS_A4.openName) DOCS_A4.openName(ols.name); }catch(e1){} }
       return;
     }
     var oxAdd = t.closest('[data-opx-add]');
@@ -16353,16 +16388,29 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   }
 
   /* ---------------- 새 분류(신설 법정 서류) ---------------- */
+  /* 2026-12-22 — 📜 법정 서식을 별도 대분류(법정서식(2027))로 떼어 두지 않고,
+     성격에 맞는 6개 대분류의 필수 서류로 합쳐 넣는다. (법정 서식 모음은 작은 「📜 법정 서식 (참고)」 탭) */
+  var G_CAT = {
+    asset:'A', budget:'A', ledgerbook:'A', cash:'A', insurance:'A', cctv_view:'A', cctv_mgr:'A',
+    hrcard:'B', labor:'B', wage:'B', payslip:'B', resign:'B', training:'B',
+    accident:'C', infect:'C', fire:'C',
+    applicants:'D', enrolled:'D',
+    privacy:'E'
+  };
   function extraMenus(){
     var byCat = {};
-    F.forEach(function(s){ if(s.newMenu || s.cat==='G'){ (byCat[s.cat] = byCat[s.cat]||[]).push(s); } });
+    F.forEach(function(s){
+      if(s.newMenu || s.cat==='G'){
+        var c = (s.cat==='G') ? (G_CAT[s.id] || 'A') : s.cat;
+        (byCat[c] = byCat[c]||[]).push(s);
+      }
+    });
     var out = [];
     Object.keys(byCat).forEach(function(cat){
       var menus = byCat[cat].map(function(s){
         return {name:s.name, code:s.code||'', state:'form', count:null, note:s.short||s.hint||'', doc:'', src:''};
       });
-      if(cat==='G') out.push({id:'G', name:'법정서식(2027)', icon:'📜', menus:menus});
-      else out.push({id:cat, merge:true, menus:menus});
+      out.push({id:cat, merge:true, menus:menus});
     });
     return out;
   }
@@ -16876,7 +16924,64 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(m.doc && A.docs[m.doc]) return docText(m).toLowerCase().indexOf(q)>=0;
     return false;
   }
+  /* 2026-12-22 — 📜 법정 서식 (참고) 작은 탭 상태 · 참고 목록
+     · 기본 목록은 대분류마다 하나의 통합 목록(분리 헤더 없음).
+     · 작은 탭을 누르면 법정 서식만(서식명 · 보존기간 · 법령 근거 · 작성/인쇄 열기) 모아 본다. */
+  var LAWREF = false, LAWREF_ALL = false, LAWREF_MAP = null;
+  function lawRefMenuMap(){
+    if(LAWREF_MAP) return LAWREF_MAP;
+    LAWREF_MAP = {};
+    ALL.forEach(function(m){ if(m.kind==='law' && m.law && !LAWREF_MAP[m.law]) LAWREF_MAP[m.law] = m; });
+    return LAWREF_MAP;
+  }
+  function lawRefCat(s){
+    var mp = lawRefMenuMap(), it = mp[s.id];
+    return it ? it.cat : (s.cat==='G' ? '' : s.cat);
+  }
+  function lawRefSpecs(){
+    return (window.LAW_SPECS || []).filter(function(s){ return !!s && !!s.name; });
+  }
+  function syncLawRefBtn(){
+    var b = document.querySelector('#v9DocChips [data-v9-lawref]');
+    if(b) b.setAttribute('aria-pressed', LAWREF ? 'true' : 'false');
+    if(sec) sec.classList.toggle('lawref-on', LAWREF);
+  }
+  function renderLawRef(){
+    var specs = lawRefSpecs();
+    var cat = CATS.filter(function(c){ return c.id===ST.cat; })[0];
+    var q = ST.q.trim().toLowerCase();
+    var inCat = function(s){ return LAWREF_ALL || !!q || lawRefCat(s)===ST.cat; };
+    var matchL = function(s){
+      if(!q) return true;
+      return (String(s.name||'')+' '+String(s.ret||'')+' '+String(s.basis||'')+' '+String(s.short||'')+' '+String(s.hint||'')).toLowerCase().indexOf(q) >= 0;
+    };
+    var catN = specs.filter(function(s){ return lawRefCat(s)===ST.cat; }).length;
+    var items = specs.filter(function(s){ return inCat(s) && matchL(s); });
+    var catLbl = cat ? esc(cat.icon+' '+cat.name) : '현재 대분류';
+    var h = '<div class="lawref-box">'
+      + '<div class="lawref-head"><div class="lawref-title">📜 법정 서식 (참고) <span class="lawref-sub">서식명 · 법정 보존기간 · 법령 근거 — 누르면 법정 서식으로 바로 작성·저장·A4 인쇄</span></div>'
+      + '<div class="lawref-scope">'
+      + '<button type="button" class="lawref-pill" data-lawref-scope="cat" aria-pressed="'+(LAWREF_ALL?'false':'true')+'">'+catLbl+' <b>'+catN+'</b></button>'
+      + '<button type="button" class="lawref-pill" data-lawref-scope="all" aria-pressed="'+(LAWREF_ALL?'true':'false')+'">전체 6개 대분류 <b>'+specs.length+'</b></button>'
+      + '</div></div>';
+    if(!items.length) h += '<div class="docs-hint">'+(q ? '‘'+esc(ST.q)+'’에 해당하는 법정 서식이 없습니다.<br>다른 검색어로 찾아보세요.' : '이 대분류에 연결된 법정 서식이 없습니다.')+'</div>';
+    items.forEach(function(s){
+      h += '<button type="button" class="lawref-item" data-lawref-open="'+esc(s.id)+'" aria-label="'+esc(s.name)+' 법정 서식 열기">'
+        + '<span class="lr-top"><span class="lr-nm">'+esc(s.name)+'</span><span class="dm-badge b-law">📜 '+esc(s.ret||'법정 서식')+'</span></span>'
+        + '<span class="lr-basis">근거 · '+esc(s.basis||'-')+(s.short ? ' — '+esc(s.short) : '')+'</span>'
+        + '<span class="lr-go">✍ 열어서 작성 · 저장 · A4 인쇄 →</span>'
+        + '</button>';
+    });
+    h += '</div>';
+    menuEl.innerHTML = h;
+    if(statsEl){
+      statsEl.innerHTML = '<span>📜 법정 서식 (참고) <b>'+items.length+'</b>종</span>'
+        + (q ? '<span>· ‘'+esc(ST.q)+'’ 검색 · 전체 6개 대분류</span>' : '<span>· '+(LAWREF_ALL ? '전체 6개 대분류' : catLbl)+'</span>')
+        + '<span>· 영유아보육법 시행규칙 별표8 · 2026 보육사업안내 기준</span>';
+    }
+  }
   function renderMenu(){
+    if(LAWREF){ renderLawRef(); return; }
     var cat = CATS.filter(function(c){ return c.id===ST.cat; })[0];
     if(!cat) return;
     var q = ST.q.trim().toLowerCase();
@@ -16902,17 +17007,14 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var rest = vis.filter(function(m){ return m.kind!=='law' && m.kind!=='custom' && !m._archAdded && m.rank!==0; });
     if(docsFilterOn()) h += '<div class="docs-hint" data-year-hint="1" style="margin:0 0 8px">🗓️ <b>'+esc(CHYMD.label(docsFilterState()))+'</b> 보기 — 이 기간의 문서·서식만 보입니다. 법정 서식은 어느 해든 새로 쓸 수 있고, 「연도」 칸에 '+esc(CHYMD.effective(docsFilterState()).slice(0,4))+'이 자동으로 들어갑니다.</div>';
     if(custom.length) h += '<div class="dm-group">✏️ 내가 추가한 서류 <span>'+custom.length+'</span></div>' + custom.map(itemHTML).join('');
-    if(laws.length) h += '<div class="dm-group law">📜 법정 서식 — 입력·저장·A4 인쇄 <span>'+laws.length+'</span></div>' + laws.map(itemHTML).join('');
-    if(data.length) h += '<div class="dm-group">📂 2026년 현행 서류 <span>'+data.length+'</span></div>' + data.map(itemHTML).join('');
-    if(rest.length)  h += '<div class="dm-group rest">✍ 서식 · 직접 작성 <span>'+rest.length+'</span></div>' + rest.map(itemHTML).join('');
+    /* 분리 헤더 없이 기존 우선순위 그대로 한 목록으로: 법정 서식 → 현행 이관 → 직접 작성 서류 */
+    h += laws.map(itemHTML).join('') + data.map(itemHTML).join('') + rest.map(itemHTML).join('');
     menuEl.innerHTML = h;
     if(statsEl){
       statsEl.innerHTML = '<span><b>'+vis.length+'</b>개 메뉴</span>'
         + (docsFilterOn() ? '<span>· 🗓️ <b>'+esc(CHYMD.label(docsFilterState()))+'</b> 보기</span>' : '')
-        + '<span>· 📜 법정 서식 <b>'+laws.length+'</b></span>'
-        + '<span>· 2026 현행 <b>'+data.length+'</b></span>'
-        + (custom.length? '<span>· ✏️ 내가 추가 <b>'+custom.length+'</b></span>' : '')
-        + '<span>· 서식·빈 메뉴 <b>'+rest.length+'</b></span>';
+        + '<span>· 📜 법정 서식 적용 <b>'+laws.length+'</b>개</span>'
+        + (custom.length? '<span>· ✏️ 내가 추가 <b>'+custom.length+'</b></span>' : '');
     }
   }
   function renderTabs(){
@@ -18200,12 +18302,24 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   /* ------------------------------------------------------------------ 7. 이벤트 */
   tabsEl.addEventListener('click', function(e){
     var b = e.target.closest('[data-cat]'); if(!b) return;
+    if(LAWREF){ LAWREF = false; LAWREF_ALL = false; syncLawRefBtn(); }
     ST.cat = b.dataset.cat; ST.q = ''; if(qEl) qEl.value = '';
     renderTabs(); renderMenu();
     var cat = CATS.filter(function(c){ return c.id===ST.cat; })[0];
     if(cat && cat.menus.length && !cat.menus.some(function(m){ return m.id===ST.sel; })) select(cat.menus[0].id);
   });
   menuEl.addEventListener('click', function(e){
+    var lrs = e.target.closest ? e.target.closest('[data-lawref-scope]') : null;
+    if(lrs){ LAWREF_ALL = lrs.getAttribute('data-lawref-scope')==='all'; renderMenu(); return; }
+    var lro = e.target.closest ? e.target.closest('[data-lawref-open]') : null;
+    if(lro){
+      var lid = lro.getAttribute('data-lawref-open');
+      var lm = lawRefMenuMap()[lid];
+      if(lm){ select(lm.id); return; }
+      var sp0 = lawRefSpecs().filter(function(x){ return x.id===lid; })[0];
+      if(sp0 && window.LAW && window.LAW.open) window.LAW.open(sp0.name);
+      return;
+    }
     var b = e.target.closest('[data-id]'); if(!b) return;
     if(DOCS_SEL){
       batchToggle('doc:' + b.getAttribute('data-id'));
@@ -18217,6 +18331,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     select(b.dataset.id);
   });
   function select(id){
+    if(LAWREF){ LAWREF = false; LAWREF_ALL = false; syncLawRefBtn(); }
     ST.sel = id;
     var it = BYID[id];
     if(it && it.cat !== ST.cat){ ST.cat = it.cat; renderTabs(); }
@@ -18349,6 +18464,23 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       var it = ALL.filter(function(m){ return m.name === nm; })[0];
       if(!it) return false;
       select(it.id); return true;
+    },
+    lawRefOn:function(){ return LAWREF; },
+    lawRefAll:function(){ return LAWREF_ALL; },
+    lawRefToggle:function(v){
+      LAWREF = (v == null) ? !LAWREF : !!v;
+      if(!LAWREF) LAWREF_ALL = false;
+      syncLawRefBtn(); renderMenu();
+      return LAWREF;
+    },
+    lawRefOff:function(){ if(!LAWREF) return false; LAWREF = false; LAWREF_ALL = false; syncLawRefBtn(); renderMenu(); return false; },
+    lawRefItems:function(){
+      var q = ST.q.trim().toLowerCase();
+      return lawRefSpecs().filter(function(s){
+        var inCat = LAWREF_ALL || !!q || lawRefCat(s)===ST.cat;
+        var ok = !q || (String(s.name||'')+' '+String(s.ret||'')+' '+String(s.basis||'')+' '+String(s.short||'')).toLowerCase().indexOf(q) >= 0;
+        return inCat && ok;
+      }).map(function(s){ return {id:s.id, name:s.name, ret:s.ret||'', basis:s.basis||'', cat:lawRefCat(s)}; });
     },
     write:function(){ return openWrite(); },
     state:ST, cats:CATS
@@ -21457,6 +21589,10 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     }else{
       h += '<span class="v9-chips-empty">아직 없습니다 · 서류를 열면 여기에 남습니다</span>';
     }
+    /* 2026-12-22 — 📜 법정 서식 (참고) 작은 탭: 평소엔 작은 알약 하나, 누르면 법정 서식 참고 목록 */
+    var refOn = !!(window.DOCS_A4 && window.DOCS_A4.lawRefOn && window.DOCS_A4.lawRefOn());
+    var lawN = (window.LAW_SPECS || []).length;
+    h += '<button class="v9-chip v9-lawref" type="button" data-v9-lawref aria-pressed="' + (refOn ? 'true' : 'false') + '" title="법정 서식 참고 목록 (서식명 · 보존기간 · 법령 근거)">📜 법정 서식 (참고) <b>' + lawN + '</b></button>';
     box.innerHTML = h;
   }
 
@@ -21536,8 +21672,14 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var chips = document.getElementById('v9DocChips');
     if(chips){
       chips.addEventListener('click', function(e){
+        var lr = e.target.closest('[data-v9-lawref]');
+        if(lr){
+          if(window.DOCS_A4 && window.DOCS_A4.lawRefToggle) window.DOCS_A4.lawRefToggle();
+          return;
+        }
         var t = e.target.closest('[data-v9-favonly]');
         if(t){
+          if(window.DOCS_A4 && window.DOCS_A4.lawRefOff) window.DOCS_A4.lawRefOff();
           favOnly = !favOnly;
           renderChips();
           applyFavFilter();
