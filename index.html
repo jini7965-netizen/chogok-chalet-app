@@ -2664,6 +2664,47 @@ body.print-a4.a4-preview #a4Print{display:block!important}
 #sec-docs.doc-focus .tsection-head{display:none!important}
 #sec-docs.doc-focus, #sec-docs.doc-open{padding-top:14px}
 
+/* 2026-12-23 — v28 보완㉑ (클로드 메모 53): 교사용 체크리스트 창
+   · 맨 위: 서류 이름 · 날짜 선택(연·월·일) · (여러 장이면) 작은 서식 탭
+   · 저장 · A4 인쇄 · 한글문서 한 줄 + ⋯ 더보기
+   · 설명·법령 근거·안내는 「안내 보기 ▾」 하나로 접고, 그 바로 아래 작성표를 펼친다 */
+#sec-docs.cl-mode .docs-years{display:none!important}
+#sec-docs.cl-mode .docs-detail{padding-top:10px}
+#sec-docs.cl-mode .docs-dhead{border-bottom:0;padding-bottom:0;margin-bottom:8px;display:block}
+.cl-top{display:block;min-width:0;flex:1 1 100%;width:100%}
+.cl-headrow{display:flex;align-items:center;gap:6px;min-width:0;margin:0 0 6px}
+.cl-headrow h3{margin:0;min-width:0;font-size:14.5px;line-height:1.25;letter-spacing:-.03em;color:#2F352C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cl-daterow{display:flex;align-items:center;gap:6px;min-width:0;margin:0 0 6px}
+.cl-date-l{flex:none;font-size:11px;font-weight:900;color:#8A8577;letter-spacing:.02em;white-space:nowrap}
+.cl-ymdhost{display:flex;flex:1 1 0;min-width:0}
+.cl-ymdhost .ymd-wrap{flex:1 1 auto;flex-wrap:nowrap;gap:4px;min-width:0;width:100%;max-width:100%}
+.cl-ymdhost .ymd-wrap .yr-lbl{display:none}
+.cl-ymdhost .yr-selbox{flex:1 1 0;min-width:0}
+.cl-ymdhost .yr-select{width:100%;min-width:0;min-height:36px;padding:0 17px 0 7px;font-size:12px;border-radius:10px}
+.cl-ymdhost .yr-selbox:first-child{flex:1.15 1 0}
+.cl-ymdhost .yr-selbox::after{right:7px;width:6px;height:6px;margin-top:-4px}
+.cl-tabs{display:flex;gap:5px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 6px;padding-bottom:1px}
+.cl-tab{flex:0 0 auto;appearance:none;border:1px solid #D9CFBB;background:#fff;border-radius:999px;padding:6px 10px;min-height:32px;font:inherit;font-size:11.5px;font-weight:800;color:#4A5342;letter-spacing:-.01em;white-space:nowrap;cursor:pointer}
+.cl-tab[aria-selected="true"]{background:#445C46;border-color:#445C46;color:#fff}
+#sec-docs .docs-dhead .acts.cl-acts{display:flex;flex-wrap:nowrap;gap:5px;align-items:center;margin:0 0 6px}
+#sec-docs .docs-dhead .acts.cl-acts > .btn{flex:0 0 auto;padding:8px 10px;font-size:12px;white-space:nowrap}
+#sec-docs .docs-dhead .acts.cl-acts > [data-law-save]{background:#5F7A61;border-color:#5F7A61;color:#fff}
+#sec-docs .docs-dhead .acts.cl-acts details.head-more{flex:0 0 auto}
+#sec-docs .docs-dhead .acts.cl-acts details.head-more > summary{min-height:36px;padding:0 11px}
+.cl-guide{margin:0 0 10px;border-top:1px dashed #E7DFCE;padding-top:6px}
+.cl-guide > summary{list-style:none;appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:5px 12px;border-radius:999px;border:1px solid #DCE7D4;background:#F8FBF5;color:#2F4A32;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.cl-guide > summary::-webkit-details-marker{display:none}
+.cl-guide > summary::marker{content:""}
+.cl-guide[open] > summary{background:#445C46;border-color:#445C46;color:#fff}
+.cl-guide > summary .sdt-open{display:none}
+.cl-guide[open] > summary .sdt-closed{display:none}
+.cl-guide[open] > summary .sdt-open{display:inline}
+.cl-guide .cl-guide-body{margin-top:8px;border:1px solid #EFE7D8;border-radius:12px;padding:10px 12px;background:#FCFBF8}
+.cl-guide .cl-guide-body .meta{margin:0;font-size:11.5px;color:#7C7668;line-height:1.6}
+.cl-guide .cl-notice{font-size:11.5px;line-height:1.6;color:#5C5B52;margin-top:8px}
+.cl-guide .cl-moved-hint{font-size:11.5px;line-height:1.6;color:#5C5B52;margin-top:8px}
+@media print{.cl-daterow,.cl-tabs,.cl-acts,.cl-guide > summary{display:none!important}}
+
 </style>
 <style id="meal26-style">
 /* ================= 식단표 · 월간(2026년 12월) ================= */
@@ -17201,6 +17242,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         }
       }
     }catch(e){}
+    /* 2026-12-23 — v28 보완㉑: 교사용 메뉴에서 연 체크리스트 창이면 설명 접힘·작성표 바로 열기 배치로 */
+    try{ if(window.DOCS_CL && window.DOCS_CL.afterPaint) window.DOCS_CL.afterPaint(s); }catch(eCl){}
   }
 
   function bind(bodyEl){
@@ -18420,6 +18463,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   function docsTidyActs(){
     var acts = headEl.querySelector('.acts'); if(!acts) return;
     var keep = function(el){
+      /* v28 보완㉑ — 체크리스트 창(cl-mode)의 첫 줄은 저장 · A4 인쇄 · 한글문서만 */
+      if(CL.on) return el.hasAttribute('data-law-save') || el.hasAttribute('data-law-print') || el.hasAttribute('data-hwp-export');
       return el.hasAttribute('data-write') || el.hasAttribute('data-a4') || el.hasAttribute('data-law-print') || el.hasAttribute('data-att-a4') || el.hasAttribute('data-ledger-open');
     };
     var det = acts.querySelector('details.head-more');
@@ -19553,6 +19598,159 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     t.textContent = c ? ('📚 서류·기록 › ' + c.icon + ' ' + c.name) : '📚 서류·기록';
     t.title = t.textContent;
   }
+  /* ============================================================
+     2026-12-23 — v28 보완㉑ (클로드 메모 53): 교사용 체크리스트 창 통일
+       · 교사용 업무 분류 메뉴에서 연 법정 서식 창(cl-mode)은 설명·법령 근거·안내·참고를
+         「📖 안내 보기 ▾」 하나로 접고(기본 접힘), 그 바로 아래 작성표를 펼친 상태로 보여 준다.
+       · 맨 위: ← 이전(v26 바) · 서류 이름 · 날짜 선택(연·월·일) · (여러 장이면) 작은 서식 탭
+       · 저장 · A4 인쇄 · 한글문서 버튼은 한 줄에 (나머지는 ⋯ 더보기)
+       · 기존 저장 키(chogok.law.v1)·기록·다른 화면 동작은 그대로
+     ============================================================ */
+  var CL = { on:false, group:null, menu:'' };
+  /* 여러 장인 메뉴의 위쪽 작은 탭 — 이름이 길면 읽기 쉬운 짧은 이름으로 (title·data-cl-form 은 원래 이름) */
+  var CL_SHORT = {
+    '통합안전점검표(월별)·놀이시설점검':'통합안전점검표(월별)',
+    '급식일지 및 식자재 검수일지':'급식일지',
+    '보육교직원 인사기록카드':'인사기록카드',
+    '감염병 발생현황 보고서':'감염병 현황보고'
+  };
+  function clShort(nm){ return CL_SHORT[nm] || nm; }
+  function clCurName(){ var it = BYID[ST.sel]; return it ? it.name : ''; }
+  function clOff(){
+    CL.on = false; CL.group = null; CL.menu = '';
+    var d = document.getElementById('sec-docs'); if(d && d.classList) d.classList.remove('cl-mode');
+  }
+  function clStart(group, menuName){
+    var bd = document.getElementById('docsDBody');
+    if(!bd || !bd.querySelector('.law-form')){ clOff(); return false; }
+    CL.on = true;
+    CL.group = (group && group.length > 1) ? group.slice() : null;
+    CL.menu = menuName || '';
+    var d = document.getElementById('sec-docs'); if(d && d.classList) d.classList.add('cl-mode');
+    renderDetail();
+    return true;
+  }
+  function clScrollTop(){
+    try{
+      var d = document.getElementById('sec-docs'); if(!d) return;
+      var bar = document.getElementById('v26Bar');
+      var pin = 0;
+      if(bar){
+        var st = parseFloat(bar.style.top || '');
+        if(!isFinite(st)){ var ab = document.querySelector('.appbar'); st = (ab ? ab.offsetHeight : 70) + 4; }
+        pin = st + bar.offsetHeight;
+      }
+      var y = d.getBoundingClientRect().top + window.pageYOffset - pin - 4;
+      window.scrollTo({ top: Math.max(0, y), behavior:'smooth' });
+    }catch(e){}
+  }
+  function clSwitchTo(nm){
+    if(!CL.on) return false;
+    var it = ALL.filter(function(m){ return m.name === nm; })[0];
+    if(!it) return false;
+    ST.sel = it.id;
+    if(it.cat && it.cat !== ST.cat){ ST.cat = it.cat; renderTabs(); }
+    docsSetOpen(true);
+    renderMenu(); renderDetail();
+    clScrollTop();
+    return true;
+  }
+  function clYmdChanged(st){
+    ST.year = st.y; ST.month = st.m; ST.day = st.d;
+    docsSyncYmd();
+    renderYears(); renderTabs(); renderMenu();
+    if(CL.on) renderDetail();
+  }
+  function clAfterPaint(spec){
+    if(!CL.on) return;
+    var head = document.getElementById('docsDHead'), body = document.getElementById('docsDBody');
+    if(!head || !body) return;
+    if(!body.querySelector('.law-form')){ clOff(); return; }
+    var acts = head.querySelector('.acts');
+    if(!acts) return;
+    var h3 = head.querySelector('h3');
+    var meta = head.querySelector('.meta');
+    var curName = clCurName();
+
+    var top = document.createElement('div'); top.className = 'cl-top'; top.setAttribute('data-cl-top', '1');
+    var row = document.createElement('div'); row.className = 'cl-headrow';
+    if(h3) row.appendChild(h3);
+    top.appendChild(row);
+
+    /* 날짜 선택 — 연·월·일 (고르면 그 날짜로 연도·날짜 칸을 채운다) */
+    var dr = document.createElement('div'); dr.className = 'cl-daterow';
+    var lb = document.createElement('span'); lb.className = 'cl-date-l'; lb.textContent = '날짜 선택';
+    dr.appendChild(lb);
+    var host = document.createElement('span'); host.className = 'cl-ymdhost'; host.id = 'clYmdHost';
+    if(window.CHYMD){
+      host.innerHTML = CHYMD.html({ idp:'clYmd', st:docsFilterState(), label:false });
+      try{ CHYMD.bind(host, clYmdChanged); }catch(e0){}
+    }
+    dr.appendChild(host);
+    top.appendChild(dr);
+
+    /* 여러 장이면 위쪽 작은 서식 탭 — 고르기 창 없이 바로 전환 */
+    if(CL.group && CL.group.length > 1){
+      var tabs = document.createElement('div'); tabs.className = 'cl-tabs'; tabs.setAttribute('role', 'tablist');
+      tabs.setAttribute('aria-label', (CL.menu || '서류') + ' 서식 고르기');
+      tabs.innerHTML = CL.group.map(function(nm){
+        var on = (nm === curName);
+        return '<button type="button" class="cl-tab" role="tab" data-cl-form="' + esc(nm) + '" aria-selected="' + (on ? 'true' : 'false') + '" title="' + esc(nm) + '">' + esc(clShort(nm)) + '</button>';
+      }).join('');
+      top.appendChild(tabs);
+    }
+
+    /* 버튼 한 줄 — 저장 · A4 인쇄 · 한글문서 + ⋯ 더보기 */
+    var saveB = acts.querySelector('[data-law-save]');
+    var printB = acts.querySelector('[data-law-print]');
+    var hwpB = acts.querySelector('[data-hwp-export]');
+    if(!hwpB){
+      hwpB = document.createElement('button');
+      hwpB.type = 'button'; hwpB.className = 'btn ghost'; hwpB.setAttribute('data-hwp-export', '1');
+      acts.appendChild(hwpB);
+    }
+    hwpB.textContent = '📝 한글문서';
+    var more = acts.querySelector('details.head-more');
+    var moreList;
+    if(!more){
+      more = document.createElement('details'); more.className = 'head-more cl-more';
+      more.innerHTML = '<summary class="head-more-btn" aria-label="더보기 (보조 메뉴)">⋯</summary>';
+      moreList = document.createElement('div'); moreList.className = 'head-more-list';
+      more.appendChild(moreList);
+    } else {
+      more.classList.add('cl-more');
+      moreList = more.querySelector('.head-more-list');
+      if(!moreList){ moreList = document.createElement('div'); moreList.className = 'head-more-list'; more.appendChild(moreList); }
+    }
+    [].slice.call(acts.children).forEach(function(el){
+      if(el === saveB || el === printB || el === hwpB || el === more) return;
+      moreList.appendChild(el);
+    });
+    if(saveB) saveB.textContent = '저장';
+    if(printB) printB.textContent = '🖨️ A4 인쇄';
+    var keep = [saveB, printB, hwpB, more].filter(Boolean);
+    acts.classList.add('cl-acts');
+    keep.forEach(function(el){ acts.appendChild(el); });
+    top.appendChild(acts);
+
+    /* 안내 보기 — 설명 · 법령 근거 · 안내 · 참고(기본 접힘) */
+    var guide = document.createElement('details'); guide.className = 'cl-guide';
+    guide.innerHTML = '<summary><span class="sdt-label sdt-closed">📖 안내 보기 ▾</span><span class="sdt-label sdt-open">📖 안내 접기 ▴</span></summary>';
+    var gb = document.createElement('div'); gb.className = 'cl-guide-body';
+    if(meta) gb.appendChild(meta);
+    var noti = body.querySelector('.law-notice');
+    if(noti){ noti.classList.remove('law-notice'); noti.classList.add('cl-notice'); gb.appendChild(noti); }
+    [].slice.call(body.querySelectorAll('.law-form .law-hint')).forEach(function(el){
+      el.classList.add('cl-moved-hint'); gb.appendChild(el);
+    });
+    guide.appendChild(gb);
+    top.appendChild(guide);
+
+    head.innerHTML = '';
+    head.appendChild(top);
+  }
+  window.DOCS_CL = { afterPaint: clAfterPaint };
+
   /* 2026-12-22 — v28 보완⑰: 서류를 열기 직전 화면을 v26 뒤로가기 스택에 쌓는다 */
   function docsNavPush(){
     try{ if(window.V26 && window.V26.nav && window.V26.nav.push) return window.V26.nav.push(); }catch(e){}
@@ -19560,6 +19758,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   }
   function select(id){
     if(LAWREF){ LAWREF = false; LAWREF_ALL = false; syncLawRefBtn(); }
+    if(CL.on) clOff();   /* v28 보완㉑ — 목록에서 다른 서류를 열면 체크리스트 창 배치를 벗어난다 */
     ST.sel = id;
     var it = BYID[id];
     if(it && it.cat !== ST.cat){ ST.cat = it.cat; renderTabs(); }
@@ -19569,6 +19768,18 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       var d = el('docsDetail'); if(d) d.scrollIntoView({behavior:'smooth',block:'start'});
     }
   }
+  /* 2026-12-23 — v28 보완㉑: 체크리스트 창 위쪽 작은 서식 탭 — 누르면 그 자리에서 서식이 바뀐다 */
+  (function(){
+    var h = document.getElementById('docsDHead');
+    if(!h) return;
+    h.addEventListener('click', function(e){
+      var t = e.target.closest ? e.target.closest('[data-cl-form]') : null;
+      if(!t) return;
+      e.preventDefault();
+      clSwitchTo(t.getAttribute('data-cl-form'));
+    });
+  })();
+
   /* 다른 화면의 바로가기: data-doc-name 으로 서류를 바로 연다 */
   window.addEventListener('click', function(e){
     var b = e.target.closest && e.target.closest('[data-doc-name]'); if(!b) return;
@@ -19714,12 +19925,15 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     },
     write:function(){ return openWrite(); },
     state:ST, cats:CATS, syncCrumb:docsSyncCrumb,
+    /* 2026-12-23 — v28 보완㉑: 교사용 체크리스트 창(cl-mode) */
+    clStart:clStart, clOff:clOff, clSwitchTo:clSwitchTo, clScrollTop:clScrollTop, clOn:function(){ return CL.on; }, clGroup:function(){ return CL.group ? CL.group.slice() : null; },
     /* 2026-12-22 — v28 보완⑰: 「← 이전」을 위해 직전 화면의 서류 상태를 저장·복원한다 */
     snapshot:function(){
       var d = document.getElementById('sec-docs');
       return { cat:ST.cat, sel:ST.sel, q:ST.q, year:ST.year, month:ST.month, day:ST.day,
         lawref:!!LAWREF, lawrefAll:!!LAWREF_ALL,
-        docFocus:!!(d && d.classList.contains('doc-focus')), docOpen:!!(d && d.classList.contains('doc-open')) };
+        docFocus:!!(d && d.classList.contains('doc-focus')), docOpen:!!(d && d.classList.contains('doc-open')),
+        cl: CL.on ? { group: CL.group ? CL.group.slice() : null, menu: CL.menu || '' } : null };
     },
     restore:function(s){
       if(!s) return false;
@@ -19733,7 +19947,13 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       LAWREF = !!s.lawref; LAWREF_ALL = !!s.lawrefAll;
       syncLawRefBtn();
       docsSyncYmd();
-      renderYears(); renderTabs(); renderMenu(); renderDetail();
+      renderYears(); renderTabs(); renderMenu();
+      /* v28 보완㉑ — 체크리스트 창(cl-mode) 상태도 함께 되돌린다 */
+      if(s.cl){
+        CL.on = true; CL.group = (s.cl.group && s.cl.group.length > 1) ? s.cl.group.slice() : null; CL.menu = s.cl.menu || '';
+        var dc = document.getElementById('sec-docs'); if(dc && dc.classList) dc.classList.add('cl-mode');
+      } else { clOff(); }
+      renderDetail();
       docsSetOpen(!!s.docOpen);
       var d = document.getElementById('sec-docs');
       if(d) d.classList.toggle('doc-focus', !!s.docFocus);
@@ -25327,6 +25547,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     try{ window.scrollTo({top:0, behavior:'auto'}); }catch(e){ window.scrollTo(0,0); }
   }
   function v26Home2(){
+    try{ if(window.DOCS_A4 && DOCS_A4.clOff) DOCS_A4.clOff(); }catch(e){}
     v26NavReset();
     v26SetState('home');
     var stack = document.getElementById('teacherStack');
@@ -25339,6 +25560,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   }
   /* v28g — 「← 이전 화면」: 연 서류 화면을 닫고 직전 분류의 메뉴 칸으로 돌아간다 */
   function v26BackMenu(){
+    try{ if(window.DOCS_A4 && DOCS_A4.clOff) DOCS_A4.clOff(); }catch(e){}
     var stack = document.getElementById('teacherStack');
     if(stack){
       Array.prototype.forEach.call(stack.children, function(el){ if(el.classList) el.classList.remove('v26-on'); });
@@ -25429,6 +25651,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(sn.fromSeq != null) v26NavSeq = sn.fromSeq;
     if(sn.docs && window.DOCS_A4 && window.DOCS_A4.restore){
       try{ window.DOCS_A4.restore(sn.docs); }catch(e){}
+    } else {
+      try{ if(window.DOCS_A4 && DOCS_A4.clOff) DOCS_A4.clOff(); }catch(e){}
     }
     if(sn.state === 'panel' && sn.section){
       if(stack){
@@ -25447,6 +25671,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         stack.classList.add('v26-single');
       }
       if(sd){ sd.classList.remove('doc-focus'); }
+      try{ if(window.DOCS_A4 && DOCS_A4.clOff) DOCS_A4.clOff(); }catch(e){}
       v26PaintGrid(sn.sel);
       v26SetState('cat');
     } else {
@@ -25455,6 +25680,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         stack.classList.add('v26-single');
       }
       if(sd){ sd.classList.remove('doc-focus'); }
+      try{ if(window.DOCS_A4 && DOCS_A4.clOff) DOCS_A4.clOff(); }catch(e){}
       v26SetState('home');
       v26PaintStars();
     }
@@ -25485,6 +25711,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var sd = document.getElementById('sec-docs');
     if(v26State === 'panel' && sd && (sd.classList.contains('doc-focus') || sd.classList.contains('doc-open'))){
       sd.classList.remove('doc-focus'); sd.classList.remove('doc-open');
+      try{ if(window.DOCS_A4 && DOCS_A4.clOff) DOCS_A4.clOff(); }catch(e){}
       try{ if(window.DOCS_A4 && DOCS_A4.syncCrumb) DOCS_A4.syncCrumb(); }catch(e){}
       try{ window.scrollTo({ top: Math.max(0, Math.round(sd.getBoundingClientRect().top + (window.pageYOffset || 0) - 84)), behavior: 'auto' }); }catch(e){}
       v26NavPaint();
@@ -25558,7 +25785,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(f){ try{ f.focus(); }catch(e){} }
     return true;
   }
-  function v26DocsGo(name, cat){
+  function v26DocsGo(name, cat, group, menuName){
     v26NavPush();
     v26Quiet++;
     v26Reveal('sec-docs', {noScroll:true});
@@ -25572,13 +25799,26 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       if(name){ try{ ok = !!(window.DOCS_A4 && window.DOCS_A4.openName && window.DOCS_A4.openName(name, true)); }catch(e){ ok = false; } }
       /* 2026-12-19 — 메뉴에서 서류를 열면 목록을 접고 그 서류의 작성·인쇄 화면이 첫 화면의 주인공이 된다 */
       if(ok){ var dd = document.getElementById('sec-docs'); if(dd) dd.classList.add('doc-focus'); }
+      /* 2026-12-23 — v28 보완㉑ (클로드 메모 53): 체크리스트 창은 설명 접힘 · 법정 서식 작성표 바로 열기 */
+      if(ok && window.DOCS_A4 && window.DOCS_A4.clStart){
+        try{ window.DOCS_A4.clStart(group || null, menuName || ''); }catch(eCl){}
+      }
       if(name && !ok){
         var q = document.getElementById('docsQ');
         if(q){ q.value = name; try{ q.dispatchEvent(new Event('input', { bubbles:true })); }catch(e){} }
       }
       } finally { v26Quiet--; }
       var el = document.getElementById('sec-docs');
-      if(el){ try{ el.scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){} }
+      if(el){
+        try{
+          /* v28 보완㉑ — 체크리스트 창은 고정 바(← 이전 · 서류 이름) 바로 아래에 제목·날짜 선택이 오도록 */
+          if(window.DOCS_A4 && window.DOCS_A4.clOn && window.DOCS_A4.clOn() && window.DOCS_A4.clScrollTop){
+            window.DOCS_A4.clScrollTop();
+          } else {
+            el.scrollIntoView({behavior:'smooth', block:'start'});
+          }
+        }catch(e){ try{ el.scrollIntoView({behavior:'smooth', block:'start'}); }catch(e2){} }
+      }
     }, 80);
   }
   function v26Run(id){
@@ -25602,8 +25842,10 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       return true;
     }
     if(a.k === 'docs'){
-      if(a.names && a.names.length > 1){ return v26PickOpen(it, a.names); }
-      v26DocsGo(a.name, a.cat);
+      /* 2026-12-23 — v28 보완㉑ (클로드 메모 53): 여러 장인 메뉴(월별 안전점검·급식·보존식 등)는
+         고르기 창을 거치지 않고 가장 자주 쓰는 첫 서식을 바로 열고, 나머지는 위쪽 작은 탭으로 */
+      if(a.names && a.names.length > 1){ v26DocsGo(a.names[0], a.cat, a.names, it.name); return true; }
+      v26DocsGo(a.name, a.cat, null, it.name);
       return true;
     }
     return false;
