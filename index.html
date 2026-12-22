@@ -380,6 +380,11 @@ a{color:inherit}
 }
 .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--sage);background:#fff}
 .field textarea{resize:vertical;min-height:76px;line-height:1.55}
+/* 2026-12-22 — 아이폰 날짜 입력칸(:date·:time)이 카드 밖으로 삐져나오지 않게 */
+.field,.check-meta .field,.form-grid .field{min-width:0}
+.field input,.field select,.field textarea{max-width:100%;box-sizing:border-box;min-width:0}
+.field input[type="date"],.field input[type="time"]{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;text-align:left}
+.field input[type="date"]::-webkit-date-and-time-value,.field input[type="time"]::-webkit-date-and-time-value{text-align:left}
 .checkbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .progress{flex:1;min-width:160px;height:7px;border-radius:999px;background:#EFE8DA;overflow:hidden}
 .progress i{display:block;height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#8AA789,var(--sage));transition:width .3s ease}
@@ -1267,6 +1272,9 @@ a{color:inherit}
 .v26-ico svg{width:25px;height:25px;display:block}
 .v26-item-name{display:block;font-size:13.5px;font-weight:800;color:var(--navy);letter-spacing:-.02em;line-height:1.38;
   word-break:keep-all;overflow-wrap:break-word;padding-right:20px}
+/* 2026-12-22 — 업무 분류 메뉴가 법정 서식으로 바로 열리는 항목임을 알리는 작은 배지 */
+.v26-lawtag{display:inline-flex;align-items:center;gap:3px;max-width:100%;font-size:9.5px;font-weight:800;letter-spacing:.01em;
+  color:#8A5A2B;background:#FBF0DC;border:1px solid #EFDDBB;border-radius:999px;padding:2px 7px;line-height:1.3;white-space:nowrap}
 .v26-star{position:absolute;top:5px;right:5px;width:34px;height:34px;border:0;background:transparent;border-radius:50%;
   color:#CFC5B0;font-size:17px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
 .v26-star:hover{background:#F7F2E6;color:#C08A2C}
@@ -2523,6 +2531,83 @@ body.print-a4.a4-preview #a4Print{display:block!important}
 .a4-prevbar button.ghost{background:#F6F2E8}
 @media screen{body.print-a4.a4-preview{padding-bottom:110px}}
 @media print{.a4-prevbar{display:none!important}}
+
+/* ================= 2026-12-22 — v28 보완⑯: CCTV 법정 서식 컴팩트 탭 · A4 공문서형 시트 ================= */
+.cctv-law-card{padding-top:14px}
+.cctv-tabs{display:flex;gap:6px;flex-wrap:wrap;padding:2px 1px 6px;margin:2px 0 0}
+.cctv-tab{flex:0 0 auto;appearance:none;border:1px solid #D9CFBB;background:#fff;border-radius:999px;padding:7px 11px;min-height:34px;
+  font:inherit;font-size:11px;font-weight:800;color:#4A5342;letter-spacing:-.01em;white-space:nowrap;cursor:pointer}
+.cctv-tab[aria-selected="true"]{background:#445C46;border-color:#445C46;color:#fff}
+.cctv-subtabs{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 8px}
+.cctv-subtab{appearance:none;border:1px solid #DCE3D0;background:#F8FBF5;border-radius:10px;padding:8px 11px;min-height:36px;
+  font:inherit;font-size:11.5px;font-weight:800;color:#3F4A3C;cursor:pointer}
+.cctv-subtab[aria-pressed="true"]{background:#E4EFE5;border-color:#7E9C7F;color:#2F4A32}
+.cs-paper{background:#fff;border:1px solid #D7CCB6;border-radius:12px;padding:12px 10px 10px;margin:4px 0 0;
+  box-shadow:0 12px 26px -22px rgba(36,48,60,.55);overflow:hidden}
+.cs-head{display:flex;align-items:flex-start;gap:8px;margin-bottom:8px;padding-bottom:8px;border-bottom:1.5px solid #2F3A30}
+.cs-titles{flex:1;min-width:0;text-align:center;padding-top:2px}
+.cs-title{margin:0;font-size:14px;font-weight:900;color:#232B24;letter-spacing:-.02em;line-height:1.32}
+.cs-meta{margin-top:4px;font-size:9.5px;color:#7A7466;line-height:1.45}
+.cs-meta .law-ret{font-size:9px;padding:1px 6px}
+.cs-sign{flex:none;border-collapse:collapse;table-layout:fixed;width:96px}
+.cs-sign th,.cs-sign td{border:1px solid #9D927C;text-align:center;font-size:9.5px;color:#2B332A;padding:2px 1px;background:#fff}
+.cs-sign th{background:#F6F2E8;font-weight:800;height:18px}
+.cs-sign th.v{width:20px;line-height:1.1;font-size:9px}
+.cs-sign td{height:30px}
+.cs-tbl{width:100%;border-collapse:collapse;table-layout:fixed;margin:0 0 8px}
+.cs-tbl th,.cs-tbl td{border:1px solid #B7AC97;padding:3px;font-size:11px;color:#2B332A;vertical-align:middle;word-break:keep-all;overflow-wrap:anywhere}
+.cs-tbl thead th{background:#F6F2E8;font-size:10.5px;font-weight:800;text-align:center}
+.cs-kv th{background:#F6F2E8;font-weight:800;text-align:center;width:27%;font-size:10.5px;padding:5px 3px;color:#3F4A3C}
+.cs-kv td{padding:2px 3px}
+.cs-kv .cs-fixed{font-weight:800;font-size:11px;padding:5px 6px;color:#3F4A3C}
+.cs-blocks th{background:#F6F2E8;font-weight:800;text-align:center;width:27%;font-size:10.5px;padding:5px 3px;color:#3F4A3C}
+.cs-in{width:100%;max-width:100%;min-width:0;box-sizing:border-box;border:0;background:transparent;font:inherit;font-size:11.5px;color:#232B24;padding:5px 4px;border-radius:4px}
+.cs-in:focus{outline:2px solid #9DB49E;background:#FBFDF9}
+.cs-in.cs-ctr{text-align:center}
+.cs-lt{display:block;border:0;resize:vertical;line-height:1.45;min-height:44px}
+.cs-tbl .cs-in[type="date"],.cs-tbl .cs-in[type="time"]{-webkit-appearance:none;appearance:none;display:block;text-align:center}
+.cs-ck{width:17px;height:17px;accent-color:#5F7A61;margin:3px auto;display:block}
+.cs-subtitle{margin:2px 0 4px;font-size:11px;font-weight:900;color:#3F4A3C;letter-spacing:-.01em}
+.cs-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 8px}
+.cs-scroll .cs-tbl{min-width:330px;margin:0}
+.cs-mx .cs-grp{background:#F6F2E8;text-align:center;font-size:10.5px;font-weight:900;color:#3F4A3C;width:44px;padding:4px 2px;line-height:1.25}
+.cs-mx .cs-item{background:#FCFBF7;text-align:left;font-size:10.5px;font-weight:700;color:#2B332A;line-height:1.35;padding:5px 5px}
+.cs-mx thead th:first-child{width:auto}
+.cs-mx td{padding:1px}
+.cs-mx .cs-msel{font-size:10.5px;padding:6px 2px;text-align:center}
+.cs-mx .cs-mk{width:60px}
+.cs-grid th{background:#F6F2E8;font-size:10px;font-weight:800;text-align:center;padding:4px 3px}
+.cs-grid tbody th{background:#FCFBF7;font-weight:700;text-align:left;font-size:10.5px;padding:4px 5px}
+.cs-grid tbody th i{display:block;font-style:normal;font-weight:600;font-size:9px;color:#8A8577}
+.cs-grid td{padding:1px}
+.cs-grid .cs-in{font-size:11px;padding:4px 3px}
+.cs-grid .cs-in[type="date"]{font-size:10px}
+.cs-add{appearance:none;border:1px dashed #C9BFA8;background:#FBF8F2;border-radius:9px;padding:7px 11px;font:inherit;font-size:11px;font-weight:800;color:#5A6155;margin:0 0 8px;cursor:pointer}
+.cs-foot{margin-top:6px;text-align:right;font-size:10px;font-weight:800;letter-spacing:.08em;color:#5C5B52}
+.cctv-acts{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.cctv-acts .ops-btn{min-height:40px;font-size:12px;padding:8px 12px}
+.cctv-fold{margin:10px 0 0}
+.cctv-fold > summary{list-style:none;appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:8px 14px;border-radius:999px;
+  border:1px solid #DCE3D0;background:#F8FBF5;color:#3F4A3C;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.cctv-fold > summary::-webkit-details-marker{display:none}
+.cctv-fold > summary::marker{content:""}
+.cctv-fold > summary .sdt-open{display:none}
+.cctv-fold[open] > summary{background:#445C46;border-color:#445C46;color:#fff}
+.cctv-fold[open] > summary .sdt-closed{display:none}
+.cctv-fold[open] > summary .sdt-open{display:inline}
+.cctv-plan-doc{margin-top:9px;border:1px solid #E4DCCC;border-radius:10px;padding:10px 10px 8px;background:#FCFBF7}
+.cctv-plan-h{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:11px;color:#5C5B52;margin-bottom:6px}
+.cctv-plan-h b{color:#2B332A;font-size:12px}
+.cctv-plan-doc .doc-body{font-size:11.5px;line-height:1.6;max-height:260px;overflow:auto}
+.cctv-note{font-size:10.5px;color:#8A8577;line-height:1.5;margin-top:6px}
+.cctv-ref{margin:0 0 12px}
+.cctv-ref .ops-table{margin-top:6px}
+@media print{.cctv-tabs,.cctv-subtabs,.cctv-acts,.cctv-fold > summary,.cctv-ref > summary{display:none!important}}
+
+/* 2026-12-22 — 개별 서류를 연 화면에서는 서류 목록 머리(배지·큰 제목·설명)를 숨겨 서류 본문을 바로 위로 */
+#sec-docs.doc-open .tsection-head,
+#sec-docs.doc-focus .tsection-head{display:none!important}
+#sec-docs.doc-focus, #sec-docs.doc-open{padding-top:14px}
 
 </style>
 <style id="meal26-style">
@@ -4693,8 +4778,8 @@ body.print-a4.a4-preview #a4Print{display:block!important}
 <section class="card tsection scroll-target" id="sec-docs">
   <div class="tsection-head">
     <div>
-      <span class="eyebrow navy">2026년 이관 + 2027 새학기 법정 서식</span>
-      <h2>📚 서류·기록 통합 메뉴 (2026 이관 · 2027 법정 서식)</h2>
+      <span class="eyebrow navy">2026 이관 · 2027 법정 서식</span>
+      <h2>📚 서류·기록</h2>
       <details class="sec-desc-toggle" id="secDocsDesc">
         <summary><span class="sdt-label sdt-closed">📖 메뉴 안내 보기 ▾</span><span class="sdt-label sdt-open">📖 메뉴 안내 접기 ▴</span></summary>
         <p>한그루 ERP와 키즈노트 전자문서+에 저장된 <b>2026년 현행 서류</b>를 <b>운영관리 · 교직원관리 · 기타종사자관리 · 아동관리 · 건강·안전·위생 · 학부모관리</b> 6개 대분류로 모았습니다. <b>2025년까지의 한그루 과거 문서는 '원장쌤' 미니앱의 🗄️ 한그루 백업</b>으로 옮겨, 이 화면에는 현행 2026~2027년 서류만 둡니다. 서류마다 <b>한그루</b> / <b>키즈노트 2026</b> 출처를 표시하고, 대분류를 누르고 서류를 고르면 오른쪽(모바일은 아래)에 목록·본문이 바로 열립니다. 검색과 새 작성, 인쇄를 그 자리에서 할 수 있고, 인쇄는 담당·원장 결재란이 있는 A4 공문서 양식으로 출력됩니다. <b>2027 새학기 기준</b>으로 영유아보육법 시행규칙 별표8 · 2026 어린이집 평가제 · 2026 보육사업안내에 맞춘 <b>법정 서식</b>을 실제 양식으로 갖추고, 서류마다 <b>법정 보존기간</b>을 표시했습니다. 법정 서식이 있는 필수 서류는 각 대분류 목록에서 <b>📜 배지</b>로 표시되고 누르면 바로 법정 서식 작성·저장·A4 인쇄가 열리며, 서식 모음은 작은 <b>「📜 법정 서식 (참고)」</b> 탭에서 볼 수 있습니다.</p>
@@ -5517,6 +5602,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var view = parts[0], id = parts[1];
     setView(view);
     if(view === 'teacher' && id && window.V26 && window.V26.reveal){ try{ window.V26.reveal(id); }catch(e){} }
+    /* 2026-12-22 — sec-check는 법정 서식(통합안전점검표 일별)으로 이어지므로 숨은 옛 섹션으로 스크롤하지 않는다 */
+    if(view === 'teacher' && id === 'sec-check') return;
     if(id){
       var el = document.getElementById(id);
       if(el){
@@ -11466,7 +11553,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       return;
     }
     var dd = document.getElementById('sec-docs');
-    if(dd && dd.classList.contains('doc-focus')){ dd.classList.remove('doc-focus'); toastMsg('서류 목록으로 돌아왔습니다'); return; }
+    if(dd && dd.classList.contains('doc-focus')){ dd.classList.remove('doc-focus'); dd.classList.remove('doc-open'); toastMsg('서류 목록으로 돌아왔습니다'); return; }
     try{ window.scrollTo({top:0, behavior:'smooth'}); }catch(e){}
     toastMsg('맨 위로 이동했습니다');
   }
@@ -11540,29 +11627,206 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   }
 
   /* ---------- CCTV ---------- */
+  /* 2026-12-22 — v28 보완⑯: 📜 CCTV 법정 서식 6종을 한 화면 컴팩트 탭으로 보고,
+     고른 서식 1장만 A4 공문서 모양(제목·결재란 담당/원장·기본정보·점검항목·종합의견)으로 그 자리에서 작성·저장·A4 인쇄한다.
+     저장 데이터는 법정 서식 저장소(chogok.law.v1 · window.LAW)를 그대로 쓴다(새 저장 키 없음 · 공개 샘플 표기). */
+  var CCTV_TABS = [
+    {id:'cctv_check', label:'점검 체크리스트'},
+    {id:'cctv_agree', label:'설치동의서'},
+    {id:'cctv_req',   label:'영상물요청서'},
+    {id:'cctv_mgr',   label:'영상정보관리대장'},
+    {id:'cctv_view',  label:'영상정보 열람대장'},
+    {id:'cctv_plan',  label:'내부관리계획'}
+  ];
+  var CCTV_TITLE = {
+    cctv_check: '어린이집 영상정보처리기기(CCTV) 내부관리계획 이행 점검표',
+    cctv_agree: '어린이집 폐쇄회로 텔레비전(CCTV) 설치동의서',
+    cctv_req:   '폐쇄회로 텔레비전(CCTV) 영상물 요청서',
+    cctv_mgr:   'CCTV 영상정보 관리대장',
+    cctv_view:  'CCTV 영상정보 열람대장',
+    cctv_plan:  '어린이집 영상정보처리기기(CCTV) 내부 관리계획'
+  };
+  var CCTV_UI = {tab:'cctv_check', view:'plan'};
+  var CCTV_ORG = '○○어린이집';
+  function cctvSpec(id){ return (window.LAW && window.LAW.byId) ? window.LAW.byId[id] : null; }
+  function cctvG(id, k){ try{ var v = window.LAW.get(id, k); return (v == null) ? '' : String(v); }catch(e){ return ''; } }
+  function cctvAttrs(id, k){ return ' data-cctv-id="'+esc(id)+'" data-cctv-k="'+esc(k)+'"'; }
+  function cctvCtl(id, k, col){
+    var v = cctvG(id, k), t = (col && col.type) || 'text', a = cctvAttrs(id, k);
+    if(t === 'mark'){
+      var opts = [['','선택'],['○','○ 양호'],['△','△ 보통'],['×','× 불량']].map(function(o){
+        return '<option value="'+o[0]+'"'+(v === o[0] ? ' selected' : '')+'>'+o[1]+'</option>'; }).join('');
+      return '<select class="cs-in cs-msel" aria-label="점검결과"'+a+'>'+opts+'</select>';
+    }
+    if(t === 'sel'){
+      var list = (col.options && typeof col.options === 'object' && col.options.length) ? col.options : [];
+      return '<select class="cs-in"'+a+'><option value=""></option>'+list.map(function(o){
+        return '<option value="'+esc(o)+'"'+(String(o) === v ? ' selected' : '')+'>'+esc(o)+'</option>'; }).join('')+'</select>';
+    }
+    if(t === 'check') return '<input type="checkbox" class="cs-ck"'+a+(v ? ' checked' : '')+'>';
+    if(t === 'long') return '<textarea class="cs-in cs-lt" rows="'+((col && col.rows) || 2)+'"'+a+'>'+esc(v)+'</textarea>';
+    var it = t === 'date' ? 'date' : (t === 'time' ? 'time' : (t === 'num' ? 'number' : 'text'));
+    return '<input class="cs-in'+((t==='num'||t==='date'||t==='time')?' cs-ctr':'')+'" type="'+it+'"'+a+' value="'+esc(v)+'"'+(col && col.ph ? ' placeholder="'+esc(col.ph)+'"' : '')+'>';
+  }
+  function cctvRowsOf(id, sec){
+    if(sec.prefill){
+      var R = (window.LAW && window.LAW.roster) || {};
+      var arr = (sec.prefill === 'children' ? R.children : R.staff) || [];
+      return arr.map(function(c, i){ return {id:(sec.prefill === 'children' ? 'c' : 's') + i, l:c.name, sub:(sec.prefill === 'children' ? (c.cls || '') : (c.role || ''))}; });
+    }
+    if(sec.rows) return sec.rows;
+    var n = Math.max(sec.n || 6, parseInt(cctvG(id, '_n.' + sec.id), 10) || 0), out = [];
+    for(var i = 0; i < n; i++) out.push({id:'r' + i, l:String(i + 1)});
+    return out;
+  }
+  function cctvKvHTML(id, sec){
+    var h = '<table class="cs-tbl cs-kv"><tbody>';
+    if(id === 'cctv_check') h += '<tr><th>어린이집명</th><td class="cs-fixed">'+esc(CCTV_ORG)+'</td></tr>';
+    (sec.fields || []).forEach(function(f){
+      h += '<tr><th>'+esc(f.l)+'</th><td>'+cctvCtl(id, 'f.' + f.k, f)+'</td></tr>';
+    });
+    return h + '</tbody></table>';
+  }
+  function cctvBlocksHTML(id, sec){
+    var h = '<table class="cs-tbl cs-blocks"><tbody>';
+    (sec.items || []).forEach(function(it){
+      h += '<tr><th>'+esc(it.l)+'</th><td><textarea class="cs-in cs-lt" rows="'+(it.rows || 3)+'"'+cctvAttrs(id, 'b.' + it.k)+(it.ph ? ' placeholder="'+esc(it.ph)+'"' : '')+'>'+esc(cctvG(id, 'b.' + it.k))+'</textarea></td></tr>';
+    });
+    return h + '</tbody></table>';
+  }
+  function cctvGridHTML(id, sec){
+    var rows = cctvRowsOf(id, sec);
+    if(!rows.length) return '<div class="cs-subtitle">'+esc(sec.title || '')+'</div><div class="cctv-note">명단이 없습니다.</div>';
+    var h = '<div class="cs-subtitle">'+esc(sec.title || '')+'</div><div class="cs-scroll"><table class="cs-tbl cs-grid"><thead><tr>';
+    if(sec.rowHead !== false) h += '<th>'+esc(sec.rowHead || '연번')+'</th>';
+    (sec.cols || []).forEach(function(c){ h += '<th'+(c.w ? ' style="width:'+c.w+'"' : '')+'>'+esc(c.l)+'</th>'; });
+    h += '</tr></thead><tbody>';
+    rows.forEach(function(r){
+      h += '<tr><th>'+esc(r.l)+(r.sub ? '<i>'+esc(r.sub)+'</i>' : '')+'</th>';
+      (sec.cols || []).forEach(function(c){ h += '<td>'+cctvCtl(id, 'g.' + sec.id + '.' + r.id + '.' + c.k, c)+'</td>'; });
+      h += '</tr>';
+    });
+    h += '</tbody></table></div>';
+    if(sec.add) h += '<button type="button" class="cs-add" data-cctv-add="'+esc(sec.id)+'" data-cctv-id="'+esc(id)+'">＋ 행 추가</button>';
+    return h;
+  }
+  function cctvMatrixHTML(id, sec){
+    var cols = sec.cols || [];
+    var h = '<div class="cs-subtitle">'+esc(sec.title || '')+'</div><div class="cs-scroll"><table class="cs-tbl cs-mx"><thead><tr><th>'+esc(sec.rowHead || '점검 항목')+'</th>';
+    cols.forEach(function(c){ h += '<th'+(c.w ? ' style="width:'+c.w+'"' : '')+'>'+esc(c.l)+'</th>'; });
+    h += '</tr></thead><tbody>';
+    (sec.groups || []).forEach(function(g){
+      var rs = g.rows || [];
+      rs.forEach(function(r, i){
+        h += '<tr>';
+        if(g.label && i === 0) h += '<th class="cs-grp" rowspan="'+rs.length+'">'+esc(g.label)+'</th>';
+        h += '<th class="cs-item">'+esc(r.l)+'</th>';
+        cols.forEach(function(c){ h += '<td'+(c.type === 'mark' ? ' class="cs-mk"' : '')+'>'+cctvCtl(id, 'g.' + sec.id + '.' + r.id + '.' + c.k, c)+'</td>'; });
+        h += '</tr>';
+      });
+    });
+    h += '</tbody></table></div>';
+    return h;
+  }
+  function cctvSheetHTML(id){
+    var s = cctvSpec(id); if(!s) return '';
+    var isCheck = (id === 'cctv_check');
+    var view = (CCTV_UI.view === 'install') ? 'install' : 'plan';
+    var title = CCTV_TITLE[id] || s.name;
+    if(isCheck) title = (view === 'install') ? '어린이집 영상정보처리기기(CCTV) 설치·운영 사항 점검표' : '어린이집 영상정보처리기기(CCTV) 내부관리계획 이행 점검표';
+    var h = '<div class="cs-paper" data-cctv-sheet="'+esc(id)+'">'
+      + '<div class="cs-head"><div class="cs-titles"><h3 class="cs-title">'+esc(title)+'</h3>'
+      + '<div class="cs-meta"><span class="law-ret">'+esc(s.ret || '법정 서식')+'</span> '+esc(s.basis || '')+'</div></div>'
+      + '<table class="cs-sign"><tbody><tr><th rowspan="2" class="v">결<br>재</th><th>담당</th><th>원장</th></tr><tr><td></td><td></td></tr></tbody></table></div>';
+    (s.sections || []).forEach(function(sec){
+      if(sec.t === 'matrix' && isCheck && sec.id !== (view === 'install' ? 'ck2' : 'ck')) return;
+      if(sec.t === 'kv') h += cctvKvHTML(id, sec);
+      else if(sec.t === 'grid') h += cctvGridHTML(id, sec);
+      else if(sec.t === 'matrix') h += cctvMatrixHTML(id, sec);
+      else if(sec.t === 'blocks') h += cctvBlocksHTML(id, sec);
+    });
+    h += '<div class="cs-foot">'+esc(CCTV_ORG)+'</div></div>';
+    return h;
+  }
+  function cctvCheckModel(){
+    var s = cctvSpec('cctv_check'); if(!s) return null;
+    var view = (CCTV_UI.view === 'install') ? 'install' : 'plan';
+    var title = (view === 'install') ? '어린이집 영상정보처리기기(CCTV) 설치·운영 사항 점검표' : '어린이집 영상정보처리기기(CCTV) 내부관리계획 이행 점검표';
+    var kv = (s.sections || []).filter(function(x){ return x.t === 'kv'; })[0] || {fields:[]};
+    var mx = (s.sections || []).filter(function(x){ return x.t === 'matrix' && x.id === (view === 'install' ? 'ck2' : 'ck'); })[0];
+    var bk = (s.sections || []).filter(function(x){ return x.t === 'blocks'; })[0] || {items:[]};
+    function val(v){ return esc(String(v == null ? '' : v)).replace(/\n/g, '<br>'); }
+    var body = '<table class="a4-tbl"><tbody>';
+    body += '<tr><th class="lb" style="width:18%">어린이집명</th><td>'+esc(CCTV_ORG)+'</td><th class="lb" style="width:18%">점검일자</th><td>'+val(cctvG('cctv_check','f.date'))+'</td></tr>';
+    var rows = [];
+    (kv.fields || []).forEach(function(f){ if(f.k === 'date') return; rows.push(f); });
+    for(var i = 0; i < rows.length; i += 2){
+      var a = rows[i], b2 = rows[i+1];
+      body += '<tr><th class="lb">'+esc(a.l)+'</th><td>'+val(cctvG('cctv_check','f.'+a.k))+'</td>'
+        + (b2 ? '<th class="lb">'+esc(b2.l)+'</th><td>'+val(cctvG('cctv_check','f.'+b2.k))+'</td>' : '<th class="lb"></th><td></td>') + '</tr>';
+    }
+    body += '</tbody></table>';
+    if(mx){
+      body += '<table class="a4-tbl" style="margin-top:1.5mm"><thead><tr><th style="width:12%">구분</th><th>점검 내용</th><th style="width:13%">점검결과</th><th style="width:18%">조치사항</th></tr></thead><tbody>';
+      (mx.groups || []).forEach(function(g){
+        (g.rows || []).forEach(function(r, i){
+          body += '<tr>';
+          if(g.label && i === 0) body += '<th rowspan="'+(g.rows.length)+'" style="font-size:7pt">'+esc(g.label)+'</th>';
+          body += '<td style="font-size:7.2pt;text-align:left">'+esc(r.l)+'</td><td class="c">'+val(cctvG('cctv_check','g.'+mx.id+'.'+r.id+'.res'))+'</td><td style="font-size:6.8pt">'+val(cctvG('cctv_check','g.'+mx.id+'.'+r.id+'.act'))+'</td></tr>';
+        });
+      });
+      body += '</tbody></table>';
+    }
+    (bk.items || []).forEach(function(it){
+      body += '<table class="a4-tbl" style="margin-top:1mm"><tbody><tr><th class="lb" style="width:16%">'+esc(it.l)+'</th><td style="vertical-align:top;font-size:7.6pt">'+val(cctvG('cctv_check','b.'+it.k))+'</td></tr></tbody></table>';
+    });
+    return { title:title, sub:esc((s.ret||'') + ' · ' + (s.basis||'')), a1:'', a2:'', signCols:['담당','원장'], body:body };
+  }
+  function cctvPrint(id){
+    var D4 = window.DOCS_A4 || null;
+    if(!D4 || !D4.a4){ toastMsg('인쇄 화면을 열 수 없습니다.'); return; }
+    var m = (id === 'cctv_check') ? cctvCheckModel() : (window.LAW && window.LAW.model ? window.LAW.model(id) : null);
+    if(!m){ toastMsg('인쇄할 서식을 찾지 못했습니다.'); return; }
+    D4.a4(m);
+  }
   function panelCctv(){
     var p = D.cctv.plan;
     var cctvRows = U.cctv.map(function(r,i){ return {r:r, i:i}; }).filter(function(x){ return opsYearOK(x.r.date); });
-    var h = '<div class="doc"><div class="doc-head"><h4>'+esc(p.title)+'</h4><div class="meta">'+esc(p.date)+'<br>'+esc(p.writer||'')+'</div></div>'
-      + '<div class="doc-body tight">'+pre(p.text)+'</div>'
-      + '<div style="margin-top:16px;display:flex;gap:8px">'+printBtn('cctv','내부관리계획 인쇄')+'</div>'
-      + '<div class="doc-note">한그루 운영관리 &gt; CCTV 관리 &gt; CCTV 내부관리계획에 등록된 본문 그대로입니다(2025년 03월).</div></div>';
-
-    /* 2026-12-22 — CCTV 관련 법정 서식(영상정보 열람대장·관리대장)으로 바로 열기 */
-    var cctvLaw = (window.LAW_SPECS || []).filter(function(s){ return s.id==='cctv_view' || s.id==='cctv_mgr'; });
-    if(cctvLaw.length){
-      h += '<div class="ops-card"><h3>📜 CCTV 법정 서식 <span class="ops-tag">입력·저장·A4 인쇄</span></h3>'
-        + '<div class="sub">CCTV 운영에 꼭 필요한 법정 서식입니다. 누르면 법정 서식 양식으로 바로 열려 작성·저장·A4 인쇄할 수 있습니다.</div>'
-        + '<div class="ops-tools" style="margin-top:10px;flex-wrap:wrap">'
-        + cctvLaw.map(function(s){ return '<button class="ops-btn primary" type="button" data-ops-law="'+esc(s.id)+'">📜 '+esc(s.name)+' · '+esc(s.ret||'법정 서식')+'</button>'; }).join('')
-        + '</div>'
-        + '<div class="doc-note">근거 · ' + cctvLaw.map(function(s){ return esc(s.name)+' — '+esc(s.basis||''); }).join(' / ') + '</div></div>';
+    var tabs = CCTV_TABS.filter(function(t){ return !!cctvSpec(t.id); });
+    if(!tabs.length) return '';
+    if(!tabs.some(function(t){ return t.id === CCTV_UI.tab; })) CCTV_UI.tab = tabs[0].id;
+    var cur = CCTV_UI.tab;
+    var h = '<div class="ops-card cctv-law-card">'
+      + '<h3>📜 CCTV 법정 서식 <span class="ops-tag">'+tabs.length+'종 · 입력·저장·A4 인쇄</span></h3>'
+      + '<div class="cctv-tabs" role="tablist" aria-label="CCTV 법정 서식 '+tabs.length+'종">'
+      + tabs.map(function(t){ return '<button type="button" class="cctv-tab" role="tab" data-cctv-tab="'+esc(t.id)+'" aria-selected="'+(cur===t.id?'true':'false')+'">'+esc(t.label)+'</button>'; }).join('')
+      + '</div>';
+    if(cur === 'cctv_check'){
+      h += '<div class="cctv-subtabs" role="group" aria-label="점검표 보기">'
+        + '<button type="button" class="cctv-subtab" data-cctv-view="plan" aria-pressed="'+(CCTV_UI.view==='install'?'false':'true')+'">내부관리계획 이행 점검</button>'
+        + '<button type="button" class="cctv-subtab" data-cctv-view="install" aria-pressed="'+(CCTV_UI.view==='install'?'true':'false')+'">설치·운영 사항 점검</button>'
+        + '</div>';
     }
-    h += '<div class="ops-card"><h3>🗂️ CCTV 관련 서식 <span class="ops-tag">'+(D.cctv.forms.length)+'종</span></h3>'
+    h += cctvSheetHTML(cur);
+    h += '<div class="cctv-acts">'
+      + '<button type="button" class="ops-btn primary" data-cctv-act="save" data-cctv-id="'+esc(cur)+'">💾 저장</button>'
+      + '<button type="button" class="ops-btn" data-cctv-act="print" data-cctv-id="'+esc(cur)+'">🖨️ A4 인쇄</button>'
+      + '<button type="button" class="ops-btn ghost" data-cctv-act="reset" data-cctv-id="'+esc(cur)+'">↺ 초기화</button>'
+      + '<button type="button" class="ops-btn ghost" data-ops-law="'+esc(cur)+'">📄 서류 화면에서 열기</button>'
+      + '</div>';
+    /* 긴 내부관리계획 전문은 어느 탭에서든 기본 접힘 — '📄 내부관리계획 전문 보기'를 누를 때만 펼침(인쇄 버튼 유지) */
+    h += '<details class="cctv-fold"><summary><span class="sdt-closed">📄 내부관리계획 전문 보기 ▾</span><span class="sdt-open">📄 내부관리계획 전문 접기 ▴</span></summary>'
+      + '<div class="cctv-plan-doc"><div class="cctv-plan-h"><b>'+esc(p.title)+'</b><span>'+esc(p.date)+' · '+esc(p.writer||'')+'</span></div>'
+      + '<div class="doc-body tight">'+pre(p.text)+'</div>'
+      + '<div class="cctv-acts" style="margin-top:10px">'+printBtn('cctv','내부관리계획 인쇄')+'</div>'
+      + '<div class="cctv-note">한그루 운영관리 &gt; CCTV 관리에 등록된 내부관리계획 본문입니다(2025년 03월). 처음에는 접혀 있고 필요할 때만 펼칩니다.</div></div>'
+      + '</details>';
+    h += '</div>';
+    h += '<details class="ops-details cctv-ref"><summary><span class="sdt-closed">📦 CCTV 관련 서식 '+(D.cctv.forms.length)+'종(한그루 이관 참고) 보기 ▾</span><span class="sdt-open">📦 CCTV 관련 서식 '+(D.cctv.forms.length)+'종 접기 ▴</span></summary>'
       + '<table class="ops-table"><thead><tr><th>서식</th><th>한그루 등록</th><th>확인 내용</th></tr></thead><tbody>'
       + D.cctv.forms.map(function(f){ return '<tr><td><b>'+esc(f.name)+'</b></td><td>'+(f.count?f.count+'건':'0건')+'</td><td>'+esc(f.note)+'</td></tr>'; }).join('')
       + '</tbody></table>'
-      + '<div class="doc-note">점검 체크리스트·설치동의서·영상물요청서·영상정보관리대장·설치운영 점검표는 한그루에 저장된 문서가 없습니다. 영상정보 열람대장·영상정보 관리대장은 위 <b>📜 CCTV 법정 서식</b> 버튼에서 법정 서식으로 작성·저장·A4 인쇄하고, CCTV 점검일지는 아래 <b>📋 CCTV 점검일지 쓰기</b>에서 바로 기록합니다.</div></div>';
+      + '<div class="cctv-note">한그루에 저장된 문서는 없으며, 모두 위 📜 CCTV 법정 서식 '+tabs.length+'종에서 작성·저장·A4 인쇄합니다.</div></details>';
 
     h += '<div class="ops-card"><h3>📋 CCTV 점검일지 쓰기 <span class="ops-tag">내가 쓴 '+cctvRows.length+'건'+(opsFilterOn() ? ' ('+esc(CHYMD.label(opsFilterState()))+')' : '')+'</span></h3>'
       + '<div class="ops-tools"><button class="ops-btn" type="button" data-form="cctv">＋ 새 점검일지</button>'
@@ -11724,6 +11988,40 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   /* ---------- events ---------- */
   panelsEl.addEventListener('click', function(e){
     var t = e.target;
+    /* 2026-12-22 — v28 보완⑯: CCTV 법정 서식 컴팩트 탭 · 점검표 보기 · 저장·A4 인쇄·초기화 · 행 추가 */
+    if(t.closest && t.closest('[data-cctv-tab]')){
+      CCTV_UI.tab = t.closest('[data-cctv-tab]').getAttribute('data-cctv-tab');
+      render(); return;
+    }
+    if(t.closest && t.closest('[data-cctv-view]')){
+      CCTV_UI.view = t.closest('[data-cctv-view]').getAttribute('data-cctv-view');
+      render(); return;
+    }
+    if(t.closest && t.closest('[data-cctv-add]')){
+      var caddEl = t.closest('[data-cctv-add]');
+      var caddSec = caddEl.getAttribute('data-cctv-add');
+      var caddId = caddEl.getAttribute('data-cctv-id') || CCTV_UI.tab;
+      var csp = cctvSpec(caddId), csec = null;
+      (csp && csp.sections || []).forEach(function(x){ if(x.id === caddSec) csec = x; });
+      var cbase = Math.max((csec && csec.rows ? csec.rows.length : 0), (csec && csec.n) || 6, parseInt(cctvG(caddId, '_n.' + caddSec), 10) || 0);
+      try{ window.LAW.set(caddId, '_n.' + caddSec, String(cbase + 5)); window.LAW.save(); }catch(e0){}
+      render(); return;
+    }
+    if(t.closest && t.closest('[data-cctv-act]')){
+      var cactEl = t.closest('[data-cctv-act]');
+      var cact = cactEl.getAttribute('data-cctv-act');
+      var cid = cactEl.getAttribute('data-cctv-id') || CCTV_UI.tab;
+      if(cact === 'save'){ try{ window.LAW.save(); }catch(e1){} toastMsg('CCTV 법정 서식을 저장했습니다.'); return; }
+      if(cact === 'reset'){
+        if(window.confirm('이 서식에 입력한 내용을 모두 지웁니다. 계속할까요?')){
+          try{ window.LAW.clear(cid); }catch(e2){}
+          render(); toastMsg('서식을 비웠습니다.');
+        }
+        return;
+      }
+      if(cact === 'print'){ cctvPrint(cid); return; }
+      return;
+    }
     /* v28g — 운영위원회 회칙: 이전 화면 · 닫기 · 접기 · 수정·저장·취소·날짜·복원·인쇄·한글문서 */
     if(t.closest && t.closest('[data-comm-back]')){ opsBack(); return; }
     if(t.closest && t.closest('[data-comm-close]')){ commClose(); return; }
@@ -11866,7 +12164,18 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(pl){ doPrint(false); return; }
   });
 
+  /* 2026-12-22 — v28 보완⑯: CCTV 법정 서식 시트 입력 → 법정 서식 저장소(chogok.law.v1)에 바로 저장 */
+  function cctvBindInput(e){
+    var el = e.target;
+    if(!el || !el.getAttribute) return;
+    var k = el.getAttribute('data-cctv-k'); if(!k) return;
+    var id = el.getAttribute('data-cctv-id') || CCTV_UI.tab;
+    var val = (el.type === 'checkbox') ? (el.checked ? '1' : '') : el.value;
+    try{ window.LAW.set(id, k, val); window.LAW.save(); }catch(err){}
+  }
+  panelsEl.addEventListener('input', cctvBindInput);
   panelsEl.addEventListener('change', function(e){
+    if(e.target && e.target.getAttribute && e.target.getAttribute('data-cctv-k')){ cctvBindInput(e); return; }
     var b = e.target;
     if(!b || !b.getAttribute) return;
     var k = b.getAttribute('data-bpick'); if(k == null) return;
@@ -13204,6 +13513,197 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
              {k:'act',l:'조치사항'}, {k:'who',l:'점검자',w:'11%'}],
        rows:[{id:'c1',l:'1월'},{id:'c2',l:'2월'},{id:'c3',l:'3월'},{id:'c4',l:'4월'},{id:'c5',l:'5월'},{id:'c6',l:'6월'},
              {id:'c7',l:'7월'},{id:'c8',l:'8월'},{id:'c9',l:'9월'},{id:'c10',l:'10월'},{id:'c11',l:'11월'},{id:'c12',l:'12월'}]}
+    ]
+  });
+
+  /* ============================================================ 2026-12-22 — 📜 CCTV 법정 서식 4종 + 아동학대 예방 1종 (v28 보완⑯) */
+  f({
+    id:'cctv_plan', name:'CCTV 내부관리계획', cat:'G', code:'G-20',
+    ret:'보존 3년', basis:'영유아보육법 제15조의5 제3항 · 시행령 제20조의8 제1항제3호 · 2026 보육사업안내 부록5 별지 제1호',
+    short:'설치 목적·책임자·카메라 대수·촬영시간·보관기간·안내판·삭제 주기',
+    hint:'내부 관리계획을 작성해 홈페이지 등에 공개하고, 월 1회 이상 이행 여부를 확인해 영상정보 관리대장에 적습니다',
+    sections:[
+      {t:'kv', fields:[
+        {k:'date', l:'작성일', type:'date'},
+        {k:'who', l:'작성자(원장)'},
+        {k:'chief', l:'관리책임자'},
+        {k:'staff', l:'운영담당자'}
+      ]},
+      {t:'blocks', id:'cp', title:'설치 목적 · 책임자', items:[
+        {k:'purpose', l:'설치 목적', rows:2, ph:'예: 아동학대 방지 등 영유아의 안전과 어린이집의 보안'},
+        {k:'duty', l:'책임자·운영담당자 업무', rows:2, ph:'예: 원장 — 설치·운영, 열람 요청 접수·처리, 영상정보 수집·처리 총괄'}
+      ]},
+      {t:'grid', id:'cam', title:'영상정보처리기기 설치 현황', rowHead:'설치장소', rhw:'18%', n:6, add:true,
+       cols:[{k:'n',l:'대수',w:'8%',type:'num'},{k:'spec',l:'성능(화질)',w:'15%'},{k:'time',l:'촬영시간',w:'14%'},
+             {k:'keep',l:'보관기간',w:'12%'},{k:'dev',l:'저장장치·기기',w:'16%'},{k:'view',l:'열람 장소',w:'12%'}]},
+      {t:'blocks', id:'ce', title:'안내판 · 삭제 주기 등', items:[
+        {k:'sign', l:'안내판 규격·부착장소', rows:2, ph:'예: 출입구·주출입구 복도 — 설치 목적·촬영범위·시간·관리책임자 연락처'},
+        {k:'cycle', l:'영상정보 삭제 주기', rows:1, ph:'예: 보관기간(60일) 경과 시 자동 삭제'},
+        {k:'memo', l:'그 밖의 사항', rows:2}
+      ]},
+      {t:'kv', fields:[{k:'conf', l:'확인(원장)'},{k:'confdate', l:'확인일', type:'date'}]}
+    ]
+  });
+
+  f({
+    id:'cctv_check', name:'CCTV 점검 체크리스트', cat:'G', code:'G-21',
+    ret:'보존 3년', basis:'영유아보육법 제15조의4·제15조의5 제3항 · 2026 보육사업안내 부록5 별지 제10호',
+    short:'월 1회 이상 · 내부관리계획 이행 점검 · 설치·운영 사항 점검',
+    hint:'월 1회 이상 점검해 결과(양호○/보통△/불량×)와 조치사항·종합의견을 적고 영상정보 관리대장에 기록합니다',
+    sections:[
+      {t:'kv', fields:[
+        {k:'date', l:'점검일자', type:'date'},
+        {k:'who', l:'점검자'},
+        {k:'chief', l:'관리책임자'},
+        {k:'cam', l:'설치 대수'},
+        {k:'conf', l:'확인(원장)'}
+      ]},
+      {t:'matrix', id:'ck', title:'내부관리계획 이행 점검표', rowHead:'점검 항목', rhw:'54%',
+       cols:[{k:'res', l:'점검결과', w:'12%', type:'mark'},{k:'act', l:'조치사항', type:'text'}],
+       groups:[
+        {label:'관리적 조치', rows:[
+          {id:'m1', l:'관리책임자(원장)가 지정되어 있는가?'},
+          {id:'m2', l:'영상정보처리기기 내부관리계획을 수립·운영 중인가? (월 1회 이상)'},
+          {id:'m3', l:'내부관리계획을 홈페이지·게시판에 공개·게시하고 있는가?'},
+          {id:'m4', l:'CCTV 설치 안내판을 게시하고 있는가?'},
+          {id:'m5', l:'설치·운영 점검과 정기적인 모니터링을 실시하고 있는가? (월 1회 이상)'}
+        ]},
+        {label:'기술적 조치', rows:[
+          {id:'t1', l:'영상정보 관리 컴퓨터 부팅 암호 및 로그인 암호가 설정되어 있는가?'},
+          {id:'t2', l:'영상정보 관리 컴퓨터 로그인 기록이 남도록 설정되어 있는가?'},
+          {id:'t3', l:'영상정보처리기기의 영상정보 접근 권한이 제한되어 있는가?(관리책임자·운영담당자 등)'},
+          {id:'t4', l:'CCTV 촬영상태·저장장치 상태·녹화기능이 정상인가?'}
+        ]},
+        {label:'물리적 조치', rows:[
+          {id:'p1', l:'저장장치를 잠금장치가 있는 접근 제한 구획에 보관하고 있는가?'}
+        ]},
+        {label:'보관관리', rows:[
+          {id:'k1', l:'CCTV 카메라를 임의로 조작하거나 다른 곳을 비추지 않는가?'},
+          {id:'k2', l:'설치 목적과 관계없는 회전·확대 기능을 사용하지 않는가?'},
+          {id:'k3', l:'영상자료 저장기간이 60일 이상인가?'},
+          {id:'k4', l:'영상자료 화질이 HD(100만 화소) 이상이고 100만 화소(1280×720)·10프레임/초 이상 저장되는가?'},
+          {id:'k5', l:'영상정보 삭제 주기를 준수하고 있는가?'},
+          {id:'k6', l:'영상정보 관리대장을 기록·관리하고 있는가? (최근 3년)'},
+          {id:'k7', l:'CCTV 관리업체와 위수탁 계약을 체결하고 관리·감독하는가?'}
+        ]}
+       ]},
+      {t:'matrix', id:'ck2', title:'설치·운영 사항 점검표', rowHead:'점검 항목', rhw:'54%',
+       cols:[{k:'res', l:'점검결과', w:'12%', type:'mark'},{k:'act', l:'조치사항', type:'text'}],
+       groups:[
+        {label:'설치 기준', rows:[
+          {id:'i1', l:'각 보육실·공동놀이실·놀이터·식당·강당에 1대 이상 설치되어 있는가?'},
+          {id:'i2', l:'출입로·계단·중요실 등 추가 설치 구역이 적절한가?'},
+          {id:'i3', l:'카메라 성능이 HD(100만 화소) 이상인가?'},
+          {id:'i4', l:'촬영시간·촬영범위가 적정하고 사각지대가 최소화되었는가?'},
+          {id:'i5', l:'임의로 조작이 가능하거나 녹음기능이 있는 장치가 아닌가?'},
+          {id:'i6', l:'설치 안내판을 출입구 등 정보주체가 쉽게 인식할 수 있는 곳에 설치하였는가?'},
+          {id:'i7', l:'영상정보가 저장되는 장치 또는 기기를 적정하게 설치·운영하고 있는가?'}
+        ]},
+        {label:'운영·보관 기준', rows:[
+          {id:'i8', l:'영상정보 보관기간이 60일 이상인가?'},
+          {id:'i9', l:'영상정보 삭제 주기가 정해져 있고 지켜지는가?'},
+          {id:'i10', l:'열람은 법정 사유(보호자 요청·수사기관·법원 등)에 한하여 허용되는가?'},
+          {id:'i11', l:'열람 시 보호자와의 관계를 확인하는 서류·증표를 제출받았는가?'},
+          {id:'i12', l:'영상정보 열람대장·관리대장을 기록·관리하고 있는가?'},
+          {id:'i13', l:'관리업체와 위수탁 계약 시 영상정보 보호를 위한 안전조치를 하였는가?'}
+        ]}
+       ]},
+      {t:'blocks', id:'cn', items:[{k:'memo', l:'종합의견', rows:3}]}
+    ]
+  });
+
+  f({
+    id:'cctv_agree', name:'CCTV 설치동의서', cat:'G', code:'G-22',
+    ret:'보존 3년', basis:'영유아보육법 제15조의4 제1항 제1호·제2호 · 2026 보육사업안내 부록5 별지 제2호·제5호',
+    short:'CCTV 미설치(미운영) 동의 · 네트워크 카메라 설치(운영) 동의',
+    hint:'CCTV를 설치·운영하지 않거나 네트워크 카메라를 설치할 때 보호자(보육교직원) 전원의 서면 동의를 받아 신고합니다',
+    sections:[
+      {t:'kv', fields:[
+        {k:'kind', l:'동의 구분', type:'sel', options:['CCTV 미설치(미운영) 동의서','네트워크 카메라 설치(운영) 동의서']},
+        {k:'date', l:'작성일', type:'date'},
+        {k:'from', l:'동의 기간(시작)', type:'date'},
+        {k:'to', l:'동의 기간(끝)', type:'date'},
+        {k:'who', l:'작성자(원장)'}
+      ]},
+      {t:'blocks', id:'ca', items:[
+        {k:'intro', l:'안내·설명', rows:2, ph:'CCTV 미설치(미운영) 또는 네트워크 카메라 설치(운영)에 대해 충분한 설명을 듣고 서명합니다.'}
+      ]},
+      {t:'grid', id:'par', title:'보호자 동의(원아별)', rowHead:'원아명', rhw:'16%', prefill:'children',
+       cols:[{k:'gname',l:'보호자 성명',w:'16%'},{k:'yn',l:'동의·반대',w:'16%',type:'sel',options:['동의합니다','반대합니다']},
+             {k:'date',l:'날짜',w:'14%',type:'date'},{k:'sign',l:'서명',w:'14%'},{k:'note',l:'비고'}]},
+      {t:'grid', id:'stf', title:'보육교직원 동의(네트워크 카메라)', rowHead:'성명', rhw:'16%', prefill:'staff',
+       cols:[{k:'yn',l:'동의·반대',w:'16%',type:'sel',options:['동의합니다','반대합니다']},
+             {k:'date',l:'날짜',w:'14%',type:'date'},{k:'sign',l:'서명',w:'14%'},{k:'note',l:'비고'}]},
+      {t:'kv', fields:[{k:'tel', l:'보호자 연락처'},{k:'conf', l:'확인(원장)'}]}
+    ]
+  });
+
+  f({
+    id:'cctv_req', name:'CCTV 영상물 요청서', alt:['CCTV 영상물요청서','영상물요청서','CCTV 영상정보 열람 요청서'], cat:'G', code:'G-23',
+    ret:'보존 3년', basis:'영유아보육법 제15조의5 제1항 · 시행규칙 제9조의4 · 2026 보육사업안내 부록5 별지 제6호',
+    short:'청구인·정보주체·청구영상 기록기간·설치장소·목적 및 사유',
+    hint:'열람 요청을 받은 날부터 10일 이내에 열람 장소와 시간을 정해 통지합니다(결정통지서 별지 제7호)',
+    sections:[
+      {t:'kv', fields:[
+        {k:'kind', l:'청구 구분', type:'sel', options:['열람','존재확인']},
+        {k:'date', l:'접수일', type:'date'},
+        {k:'who', l:'청구인 성명'},
+        {k:'rel', l:'정보주체와의 관계'},
+        {k:'birth', l:'청구인 생년월일', type:'date'},
+        {k:'tel', l:'연락처'},
+        {k:'addr', l:'주소', wide:true},
+        {k:'child', l:'정보주체(영유아) 성명'},
+        {k:'cbirth', l:'정보주체 생년월일', type:'date'},
+        {k:'from', l:'청구영상 기록기간(시작)', type:'date'},
+        {k:'to', l:'청구영상 기록기간(끝)', type:'date'},
+        {k:'place', l:'청구영상 설치장소'}
+      ]},
+      {t:'blocks', id:'cr', items:[
+        {k:'why', l:'목적 및 사유', rows:3, ph:'예: 자녀가 아동학대·안전사고 피해를 입었다고 의심되어 영상정보 열람을 요청합니다'},
+        {k:'doc', l:'제출 서류(관계 확인)', rows:2, ph:'예: 가족관계증명서 · 주민등록등본'}
+      ]},
+      {t:'kv', fields:[
+        {k:'result', l:'결정', type:'sel', options:['열람 허용','일부 열람','열람 연기','열람 제한(거부)']},
+        {k:'notified', l:'통지일', type:'date'},
+        {k:'when', l:'열람 일시'},
+        {k:'where', l:'열람 장소'},
+        {k:'sign', l:'청구인 서명'}
+      ]},
+      {t:'blocks', id:'cd', items:[{k:'reason', l:'결정 사유·열람 조건', rows:2}]},
+      {t:'kv', fields:[{k:'conf', l:'확인(원장)'}]}
+    ]
+  });
+
+  f({
+    id:'abuse_edu', name:'아동학대 예방 교육·신고의무자 점검표', alt:['아동학대 예방 교육 기록지','아동학대 예방교육 점검표'], cat:'G', code:'G-24',
+    ret:'보존 3년', basis:'아동복지법 제26조 제3항·시행령 제26조 제3항 · 영유아보육법 제23조·제23조의2 · 시행규칙 별표8',
+    short:'매년 1시간 이상 · 교직원별 이수 확인 · 신고의무(112)',
+    hint:'아동학대 신고의무자가 소속된 기관의 장은 소속 신고의무자에게 아동학대 예방 및 신고의무 교육을 매년 1시간 이상 실시합니다(미실시 시 300만원 이하 과태료)',
+    sections:[
+      {t:'kv', fields:[
+        {k:'year', l:'연도'},
+        {k:'date', l:'실시일', type:'date'},
+        {k:'how', l:'교육 방법', type:'sel', options:['집합교육','시청각교육','인터넷 강의','집합·인터넷 병행']},
+        {k:'host', l:'실시 기관·강사'},
+        {k:'hour', l:'교육 시간', ph:'예: 60분 이상'},
+        {k:'who', l:'작성자'}
+      ]},
+      {t:'grid', id:'edu', title:'교직원별 이수 현황', rowHead:'성명', rhw:'14%', prefill:'staff',
+       cols:[{k:'role',l:'직책',w:'11%'},{k:'date',l:'이수일',w:'12%',type:'date'},{k:'min',l:'이수 시간(분)',w:'11%',type:'num'},
+             {k:'cert',l:'이수증',w:'8%',type:'check'},{k:'yn',l:'이수',w:'11%',type:'sel',options:['이수','미이수']},
+             {k:'note',l:'비고'}]},
+      {t:'matrix', id:'chk', title:'아동학대 예방·신고의무 교육 점검 항목', rowHead:'교육 내용', rhw:'62%',
+       cols:[{k:'yn', l:'확인', w:'14%', type:'mark'},{k:'note', l:'비고', type:'text'}],
+       groups:[{rows:[
+         {id:'a1', l:'아동학대 예방 및 신고의무에 관한 법령'},
+         {id:'a2', l:'아동학대의 유형과 주요 사례'},
+         {id:'a3', l:'아동학대 발견 시 신고 방법(112·아동보호전문기관)'},
+         {id:'a4', l:'피해아동 보호 절차'},
+         {id:'a5', l:'영유아 권리존중과 훈육·체벌 금지'},
+         {id:'a6', l:'아동학대 의심 정황 발견 시 신고·대응 절차'}
+       ]}]},
+      {t:'blocks', id:'an', items:[{k:'memo', l:'미이수자 조치·교육 내용 메모', rows:3}]},
+      {t:'kv', fields:[{k:'conf', l:'확인(원장)'},{k:'confdate', l:'확인일', type:'date'}]}
     ]
   });
 
@@ -16392,8 +16892,9 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
      성격에 맞는 6개 대분류의 필수 서류로 합쳐 넣는다. (법정 서식 모음은 작은 「📜 법정 서식 (참고)」 탭) */
   var G_CAT = {
     asset:'A', budget:'A', ledgerbook:'A', cash:'A', insurance:'A', cctv_view:'A', cctv_mgr:'A',
+    cctv_plan:'A', cctv_check:'A', cctv_agree:'A', cctv_req:'A',
     hrcard:'B', labor:'B', wage:'B', payslip:'B', resign:'B', training:'B',
-    accident:'C', infect:'C', fire:'C',
+    accident:'C', infect:'C', fire:'C', abuse_edu:'C',
     applicants:'D', enrolled:'D',
     privacy:'E'
   };
@@ -16428,6 +16929,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       set:function(id,k,v){ sv(id,k,v); },
       get:function(id,k){ return gv(id,k); },
       save:function(){ persist(); },
+      clear:function(id){ try{ var sid = storeId(id); DB[sid] = {v:{}, ts:0}; persist(); return true; }catch(e){ return false; } }, /* v28 보완⑯ — CCTV 패널 초기화 */
       roster:{children:CHILDREN, staff:STAFF},
       appendRow:appendRow, submit:submit, mountParent:mountParent,
       generic:genericSpec, genericPaint:genericPaint, genericModel:genericModel,
@@ -17121,6 +17623,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
 
   function renderDetailCore(){
     var it = BYID[ST.sel];
+    docsSyncCrumb();
     if(!it){
       headEl.innerHTML = '';
       showPane('none');
@@ -18330,11 +18833,27 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     }
     select(b.dataset.id);
   });
+  /* 2026-12-22 — v28 보완⑯: 개별 서류를 고른 화면(doc-open)에서는 목록 머리(배지·큰 제목)를 접고
+     상단 길잡이를 「대분류 › 서류명」으로 바꾼다 */
+  function docsSetOpen(on){
+    var d = document.getElementById('sec-docs'); if(!d) return;
+    d.classList.toggle('doc-open', !!on);
+  }
+  function docsSyncCrumb(){
+    var t = document.getElementById('v26BarTitle'); if(!t) return;
+    var d = document.getElementById('sec-docs');
+    if(!d || !d.classList.contains('doc-open')){ t.textContent = '📚 서류·기록'; return; }
+    var it = BYID[ST.sel];
+    if(it){ t.textContent = (it.catIcon ? it.catIcon + ' ' : '') + (it.catName || '') + ' › ' + it.name; return; }
+    var c = CATS.filter(function(x){ return x.id === ST.cat; })[0];
+    t.textContent = c ? ('📚 서류·기록 › ' + c.icon + ' ' + c.name) : '📚 서류·기록';
+  }
   function select(id){
     if(LAWREF){ LAWREF = false; LAWREF_ALL = false; syncLawRefBtn(); }
     ST.sel = id;
     var it = BYID[id];
     if(it && it.cat !== ST.cat){ ST.cat = it.cat; renderTabs(); }
+    docsSetOpen(!!it);
     renderMenu(); renderDetail();
     if(window.matchMedia('(max-width:980px)').matches){
       var d = el('docsDetail'); if(d) d.scrollIntoView({behavior:'smooth',block:'start'});
@@ -18483,7 +19002,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       }).map(function(s){ return {id:s.id, name:s.name, ret:s.ret||'', basis:s.basis||'', cat:lawRefCat(s)}; });
     },
     write:function(){ return openWrite(); },
-    state:ST, cats:CATS
+    state:ST, cats:CATS, syncCrumb:docsSyncCrumb
   };
 
   /* v28e — 묶음 인쇄 공개 API */
@@ -19583,7 +20102,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   function clearFocus(){
     document.body.classList.remove('focus-mode','side-focus');
     $$('.is-focus').forEach(function(e){ e.classList.remove('is-focus'); });
-    var d = document.getElementById('sec-docs'); if(d) d.classList.remove('doc-focus');
+    var d = document.getElementById('sec-docs'); if(d){ d.classList.remove('doc-focus'); d.classList.remove('doc-open'); }
   }
   function focusSection(id){
     if(window.V26 && window.V26.reveal && id){ try{ window.V26.reveal(id, {noScroll:true}); }catch(e){} }
@@ -19680,7 +20199,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     setView('teacher');
     focusSection('sec-docs');
     var d = document.getElementById('sec-docs');
-    if(d) d.classList.remove('doc-focus');
+    if(d){ d.classList.remove('doc-focus'); d.classList.remove('doc-open'); }
   }
   window.SIDE = {open:openDoc, att:openAtt, view:openView, clear:clearFocus, all:openDocAll,
                  open_:(function(){ return false; })};
@@ -19699,7 +20218,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var b = document.createElement('button');
     b.type = 'button'; b.id = 'docBackBtn'; b.className = 'btn ghost';
     b.textContent = '📋 전체 서류 목록';
-    b.addEventListener('click', function(){ sec.classList.remove('doc-focus'); });
+    b.addEventListener('click', function(){ sec.classList.remove('doc-focus'); sec.classList.remove('doc-open'); try{ if(window.DOCS_A4 && window.DOCS_A4.syncCrumb) window.DOCS_A4.syncCrumb(); }catch(e){} });
     acts.appendChild(b);
   })();
 
@@ -23849,9 +24368,10 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       ]},
     { id:'carelog', name:'보육일지 · 계획안', tone:'sage', ico:'daylog', desc:'보육일지 · 교육계획안 · 하루 일과표',
       items:[
-        { id:'daylog',   name:'보육일지',        ico:'daylog',   act:{k:'modal', key:'daylog'},   covers:['daylog'] },
+        /* 2026-12-22 — v28 보완⑯: 메뉴를 누르면 법정 서식(보육일지·보육계획안)이 바로 열린다 */
+        { id:'daylog',   name:'보육일지',        ico:'daylog',   act:{k:'docs', name:'보육일지', cat:'D'},       covers:['daylog'] },
         /* 메모 39 — 원장님 결정으로 「일지기록」 칸만 뺐다(기능·저장 데이터는 그대로, 되돌리려면 이 줄만 복원) */
-        { id:'eduplan',  name:'교육계획안',      ico:'eduplan',  act:{k:'eduplan'},               covers:['eduplan'] },
+        { id:'eduplan',  name:'교육계획안',      ico:'eduplan',  act:{k:'docs', name:'보육계획안', cat:'D'},     covers:['eduplan'] },
         { id:'daily',    name:'하루 일과표',     ico:'🕖',       act:{k:'modal', key:'daily'},    covers:[] }
       ]},
     { id:'children', name:'원아관리', tone:'rose', ico:'attend', desc:'출석 · 반 현황 · 입소 · 관찰·발달 · 적응 · 귀가 · 투약',
@@ -23869,19 +24389,21 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       ]},
     { id:'health', name:'건강 · 안전관리', tone:'ochre', ico:'safety', desc:'점검 · 급식 · 검수 · 차량 · CCTV · 소방 · 안전교육 · 연락망',
       items:[
-        { id:'safety',   name:'일일 안전점검',   ico:'safety', act:{k:'goto', sec:'sec-check'},   covers:['safety'] },
-        { id:'menu',     name:'식단표',          ico:'menu',   act:{k:'modal', key:'menu'},      covers:['menu'] },
-        { id:'food',     name:'식자재 검수일지', ico:'food',   act:{k:'modal', key:'food'},      covers:['food'] },
+        /* 2026-12-22 — v28 보완⑯: 임의 12항목 점검표 대신 법정 서식(통합안전점검표 일별)으로 바로 연결 */
+        { id:'safety',   name:'일일 안전점검',   ico:'safety', act:{k:'docs', name:'통합안전점검표(일별)', cat:'C'}, covers:['safety'] },
+        /* 2026-12-22 — v28 보완⑯: 식단표·식자재 검수일지는 법정 서식으로 바로 연다 */
+        { id:'menu',     name:'식단표',          ico:'menu',   act:{k:'docs', name:'식단표', cat:'C'},             covers:['menu'] },
+        { id:'food',     name:'식자재 검수일지', ico:'food',   act:{k:'docs', name:'식자재 검수일지 (키즈노트)', cat:'C'}, covers:['food'] },
         { id:'meal',     name:'급식·보존식 일지', ico:'🍱',   act:{k:'docs', names:['급식일지 및 식자재 검수일지','보존식일지']}, covers:[] },
         { id:'bus',      name:'차량 탑승체크',   ico:'bus',    act:{k:'v25', key:'bus'},         covers:['bus'] },
-        { id:'cctv',     name:'CCTV 관리',       ico:'🎥',    act:{k:'docs', name:'CCTV 관리'},  covers:['ops:cctv'] },
+        { id:'cctv',     name:'CCTV 관리',       ico:'🎥',    act:{k:'docs', name:'CCTV 관리'},  covers:['ops:cctv'], lawBadge:true },
         { id:'fire',     name:'소방계획·훈련',   ico:'🧯',    act:{k:'docs', name:'소방계획·월별 훈련 기록'}, covers:[] },
         { id:'safemonth',name:'월별 안전·놀이시설 체크리스트', ico:'🛝', act:{k:'docs', name:'통합안전점검표(월별)·놀이시설점검'}, covers:[] },
         { id:'safeedu',  name:'연간 안전교육계획안·일지', ico:'🚨', act:{k:'docs', name:'연간 안전교육계획안·일지'}, covers:[] },
         { id:'infect',   name:'감염병·사고 보고', ico:'🦠',  act:{k:'docs', names:['감염병 발생현황 보고서','영유아 사고보고서']}, covers:[] },
         { id:'emg',      name:'비상연락체계·비상연락망', ico:'📞', act:{k:'docs', name:'비상연락체계·비상연락망'}, covers:[] },
         { id:'allergy',  name:'식품알레르기 질환 지침', ico:'🥜', act:{k:'docs', name:'식품알레르기 질환 지침'}, covers:[] },
-        { id:'dust',     name:'미세먼지·환기 기준', ico:'🌿',  act:{k:'goto', sec:'sec-check'},   covers:[] },
+        { id:'dust',     name:'미세먼지·환기 기준', ico:'🌿',  act:{k:'docs', name:'미세먼지 점검표', cat:'C'}, covers:[] },
         { id:'handover', name:'등·하원 인계 지침', ico:'🛡️',  act:{k:'modal', key:'handover'},  covers:[] }
       ]},
     { id:'family', name:'학부모 소통', tone:'terra', ico:'notebook', desc:'알림장 · 앨범 · 공지 · 신청·동의서 · 상담 · 부모교육',
@@ -23903,7 +24425,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     'ops:won','ops:oplog','ops:rules','ops:comm','ops:cctv','ops:staff','ops:edu'];
   var V26_SEC_LABEL = {
     'sec-check':'일일 안전 · 위생 점검', 'sec-log':'운영일지 · 교직원 회의록', 'sec-att':'교사출퇴근부 · 근무현황부',
-    'sec-docs':'서류 · 기록 통합 메뉴', 'sec-ops':'운영관리 서류',
+    'sec-docs':'📚 서류·기록', 'sec-ops':'운영관리 서류',
     'sec-doclinks':'📂 서류 바로 열기'
   };
   var V26_ALL = {};
@@ -24010,6 +24532,18 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var hint = document.getElementById('v26HomeHint');
     if(hint) hint.textContent = V26_CATS.length + '개 분류 · ' + Object.keys(V26_ALL).length + '개 메뉴';
   }
+  /* 2026-12-22 — 업무 분류 메뉴가 법정 서식(LAW_SPECS)으로 바로 열리는지 판별 */
+  function v26LawTarget(it){
+    var a = (it && it.act) || {};
+    if(a.k !== 'docs') return '';
+    var B = (window.LAW && window.LAW.byName) || {};
+    if(a.name && B[a.name]) return B[a.name].name;
+    if(a.names && a.names.length && a.names.every(function(n){ return !!B[n]; })) return a.names.join(' · ');
+    return '';
+  }
+  function v26HasLawBadge(it){
+    return !!(it && (it.lawBadge || v26LawTarget(it)));
+  }
   function v26PaintGrid(catId){
     var c = v26Cat(catId) || V26_CATS[0];
     if(!c) return;
@@ -24028,6 +24562,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         + '<button type="button" class="v26-item-btn" data-v26-item="' + esc(it.id) + '">'
         +   v26Ico(it)
         +   '<span class="v26-item-name">' + esc(it.name) + '</span>'
+        +   (v26HasLawBadge(it) ? '<span class="v26-lawtag" data-law-badge="1">📜 법정 서식</span>' : '')
         + '</button>'
         + '<button type="button" class="v26-star" data-v26-fav="' + esc(it.id) + '" aria-pressed="' + (fav ? 'true' : 'false') + '"'
         +   ' aria-label="' + esc(it.name) + ' 즐겨찾기" title="즐겨찾기">' + (fav ? '★' : '☆') + '</button>'
@@ -24073,6 +24608,9 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   }
   /* 기능 화면 열기 — 메뉴 길만 잇고 화면·동작은 그대로 쓴다 */
   function v26Reveal(secId, opts){
+    /* 2026-12-22 — v28 보완⑯: 「일일 안전·위생·미세먼지 점검표」(sec-check)는 임의 체크리스트 대신
+       법정 서식 「통합안전점검표(일별)」으로 바로 연다 */
+    if(secId === 'sec-check'){ v26DocsGo('통합안전점검표(일별)', 'C'); return true; }
     var stack = document.getElementById('teacherStack');
     var target = secId ? document.getElementById(secId) : null;
     var host = target;
@@ -28505,6 +29043,21 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   /* ============================================================
      ⑤ 통합 점검표 (체크리스트)
      ============================================================ */
+  /* 2026-12-22 — v28 보완⑯: 통합 점검표의 점검하기·서류 미리보기는 임의 체크리스트 대신 해당 법정 서식으로 바로 연다 */
+  var CHECK_LAW = {
+    meal:'급식일지 및 식자재 검수일지', safety:'통합안전점검표(일별)', self:'통합안전점검표(일별)',
+    month:'통합안전점검표(월별)·놀이시설점검', cctv:'CCTV 점검 체크리스트'
+  };
+  function checkOpenLaw(id){
+    var nm = CHECK_LAW[id] || '';
+    if(!nm) return false;
+    var ok = false;
+    try{ ok = !!(window.DOCS_A4 && window.DOCS_A4.openName && window.DOCS_A4.openName(nm)); }catch(e){ ok = false; }
+    if(!ok) return false;
+    try{ if(window.V26 && window.V26.reveal) window.V26.reveal('sec-docs'); }catch(e){}
+    try{ var sEl = document.getElementById('sec-docs'); if(sEl){ sEl.classList.add('doc-focus'); sEl.scrollIntoView({behavior:'smooth', block:'start'}); } }catch(e){}
+    return true;
+  }
   function DEF_CHK_DOCS(){
     return [
       { id:'meal', name:'급식 분야 일별 점검', group:'won', ic:'🍴', tone:'#F5C86B',
@@ -28597,7 +29150,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
             + '<button class="v25-btn primary" type="button" data-ck-go="' + esc(x.id) + '" style="padding:7px 13px;font-size:11.6px">점검하기</button></div>';
         }).join('') : '<div class="v25-mini" style="padding:6px 2px">설정에서 사용할 점검표를 켜 주세요.</div>')
       + '</div>';
-    h += '<div class="v25-mini" style="margin-top:10px">점검하기를 누르면 기존 <b>일일 안전 · 위생 · 미세먼지 점검표</b>로 이동합니다. 점검 항목은 그 화면의 <b>📋 점검 항목</b>에서 원장님이 고칠 수 있습니다.</div>';
+    h += '<div class="v25-mini" style="margin-top:10px">점검하기를 누르면 해당 <b>법정 서식</b>(통합안전점검표·급식일지·CCTV 점검 체크리스트 등)이 법령 근거·보존기간·결재란과 함께 바로 열립니다.</div>';
     return {
       title:'체크리스트', emo:'✅', sub:'통합 점검표 · 원 공통 · 반 기준',
       html:h,
@@ -28627,13 +29180,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
             dd.checks[ckDate() + '|' + id] = { at:nowIso(), cls:id === 'meal' || id === 'month' || id === 'cctv' ? '원 공통' : cls, by:'예시 교사 A' };
             if(!chkSave(dd)) return;
             closeAll();
+            if(checkOpenLaw(id)) return;
             if(window.__goto) window.__goto('teacher:sec-check');
-            setTimeout(function(){
-              var dt = document.getElementById('ckDate');
-              if(dt){ dt.value = ckDate(); try{ dt.dispatchEvent(new Event('change', { bubbles:true })); }catch(e){} }
-              var cs = document.getElementById('ckClass');
-              if(cs && (id === 'safety' || id === 'self')){ cs.value = cls; try{ cs.dispatchEvent(new Event('change', { bubbles:true })); }catch(e){} }
-            }, 260);
           });
         });
       }
@@ -28687,7 +29235,11 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       html:h,
       after:function(body){
         qa('[data-ck-doc]', body).forEach(function(b){
-          b.addEventListener('click', function(){ push('checkPreview', { id:b.getAttribute('data-ck-doc') }); });
+          b.addEventListener('click', function(){
+            var did = b.getAttribute('data-ck-doc');
+            if(CHECK_LAW[did] && checkOpenLaw(did)){ closeAll(); return; }
+            push('checkPreview', { id:did });
+          });
         });
         var bar = document.createElement('div');
         bar.className = 'v25-actions';
