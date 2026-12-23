@@ -1291,12 +1291,14 @@ a{color:inherit}
 /* 2026-12-19 — 서식이 둘인 메뉴 고르기 창 */
 .v26-pick{display:none;position:fixed;inset:0;z-index:120;background:rgba(30,40,34,.42);align-items:flex-end;justify-content:center;padding:16px}
 .v26-pick.show{display:flex}
-.v26-pick-card{width:100%;max-width:420px;background:#fff;border-radius:18px;padding:16px 16px 12px;box-shadow:0 18px 44px rgba(0,0,0,.24)}
-.v26-pick-card b{display:block;font-size:15px;font-weight:800;color:var(--navy);margin-bottom:10px}
-.v26-pick-list{display:flex;flex-direction:column;gap:8px}
-.v26-pick-btn{min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:#F8F6F0;font:inherit;font-size:14px;font-weight:800;text-align:left;color:var(--navy);cursor:pointer}
-.v26-pick-btn:hover{border-color:#D6C9B2;background:#FBF8F0}
-.v26-pick-x{margin-top:10px;width:100%;min-height:44px;border:0;border-radius:12px;background:#EFEEE8;font:inherit;font-size:14px;font-weight:800;color:#55524A;cursor:pointer}
+.v26-pick-card{width:100%;max-width:420px;max-height:86vh;display:flex;flex-direction:column;background:#fff;border-radius:18px;padding:16px 16px 12px;box-shadow:0 18px 44px rgba(0,0,0,.24)}
+.v26-pick-card b{display:block;flex:none;font-size:15px;font-weight:800;color:var(--navy);margin-bottom:10px;letter-spacing:-.02em}
+.v26-pick-list{display:flex;flex-direction:column;gap:7px;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-right:2px}
+.v26-pick-btn{flex:0 0 auto;display:flex;flex-direction:column;justify-content:center;width:100%;min-height:50px;padding:11px 14px;border:1px solid #D9CFBB;border-radius:13px;background:#F8F6F0;font:inherit;font-size:14px;font-weight:800;line-height:1.3;text-align:left;color:var(--navy);cursor:pointer;word-break:keep-all}
+.v26-pick-btn:hover{border-color:#C9BC9F;background:#FBF8F0}
+.v26-pick-btn.is-cur{border-color:#5F7A61;background:#F1F7EE}
+.v26-pick-sub{display:block;font-size:11px;font-weight:700;color:#8A8577;margin-top:3px}
+.v26-pick-x{flex:none;margin-top:10px;width:100%;min-height:44px;border:0;border-radius:12px;background:#EFEEE8;font:inherit;font-size:14px;font-weight:800;color:#55524A;cursor:pointer}
 
 /* 좁은 화면 — 분류 카드 → 칸 모음 한 줄 이동 */
 @media(max-width:759px){
@@ -2664,18 +2666,28 @@ body.print-a4.a4-preview #a4Print{display:block!important}
 #sec-docs.doc-focus .tsection-head{display:none!important}
 #sec-docs.doc-focus, #sec-docs.doc-open{padding-top:14px}
 
-/* 2026-12-23 — v28 보완㉑ (클로드 메모 53): 교사용 체크리스트 창
-   · 맨 위: 서류 이름 · 날짜 선택(연·월·일) · (여러 장이면) 작은 서식 탭
-   · 저장 · A4 인쇄 · 한글문서 한 줄 + ⋯ 더보기
-   · 설명·법령 근거·안내는 「안내 보기 ▾」 하나로 접고, 그 바로 아래 작성표를 펼친다 */
+/* 2026-12-23 — v28 보완㉑ (클로드 메모 53) → v28 보완㉒ (클로드 메모 61·62): 교사용 체크리스트 창
+   · 맨 위: 서류 이름 · (여러 장이면) 「서식 바꾸기 ▾」 · 「날짜 ▾」 한 줄(기본 오늘)
+   · 「저장」만 크게 + 「⋯」 더보기(A4 인쇄 · 한글문서 · 나머지 전부 안으로)
+   · 설명·법령 근거·안내는 「📖 안내 보기 ▾」 하나로 접고, 그 바로 아래 작성표를 펼친다 */
 #sec-docs.cl-mode .docs-years{display:none!important}
+#sec-docs.cl-mode.cctv-mode #sec-ops .ops-years,
+#sec-docs.cl-mode.cctv-mode #sec-ops .ops-navbar{display:none!important}
 #sec-docs.cl-mode .docs-detail{padding-top:10px}
 #sec-docs.cl-mode .docs-dhead{border-bottom:0;padding-bottom:0;margin-bottom:8px;display:block}
 .cl-top{display:block;min-width:0;flex:1 1 100%;width:100%}
 .cl-headrow{display:flex;align-items:center;gap:6px;min-width:0;margin:0 0 6px}
 .cl-headrow h3{margin:0;min-width:0;font-size:14.5px;line-height:1.25;letter-spacing:-.03em;color:#2F352C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cl-daterow{display:flex;align-items:center;gap:6px;min-width:0;margin:0 0 6px}
-.cl-date-l{flex:none;font-size:11px;font-weight:900;color:#8A8577;letter-spacing:.02em;white-space:nowrap}
+.cl-switch{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-width:0;min-height:44px;margin:0 0 6px;padding:8px 12px;border:1px solid #D9CFBB;border-radius:12px;background:#F8F6F0;color:#2F352C;font:inherit;font-size:13px;font-weight:900;letter-spacing:-.01em;cursor:pointer;text-align:left}
+.cl-switch:active{background:#F1EEE4}
+.cl-switch-cur{flex:none;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;font-weight:800;color:#8A8577}
+.cl-dateblock{margin:0 0 6px;min-width:0}
+.cl-daterow{display:flex;align-items:center;gap:6px;min-width:0;margin:0}
+.cl-datebtn{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-width:0;min-height:40px;padding:7px 12px;border:1px solid #D9CFBB;border-radius:12px;background:#fff;color:#2F352C;font:inherit;font-size:13px;font-weight:900;cursor:pointer}
+.cl-date-k{flex:none;color:#4A5342}
+.cl-date-v{flex:1 1 auto;min-width:0;text-align:right;font-size:12.5px;font-weight:800;color:#5C6B5A;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cl-dateedit{display:flex;align-items:center;gap:6px;margin-top:6px;min-width:0}
+.cl-dateedit[hidden]{display:none!important}
 .cl-ymdhost{display:flex;flex:1 1 0;min-width:0}
 .cl-ymdhost .ymd-wrap{flex:1 1 auto;flex-wrap:nowrap;gap:4px;min-width:0;width:100%;max-width:100%}
 .cl-ymdhost .ymd-wrap .yr-lbl{display:none}
@@ -2683,16 +2695,20 @@ body.print-a4.a4-preview #a4Print{display:block!important}
 .cl-ymdhost .yr-select{width:100%;min-width:0;min-height:36px;padding:0 17px 0 7px;font-size:12px;border-radius:10px}
 .cl-ymdhost .yr-selbox:first-child{flex:1.15 1 0}
 .cl-ymdhost .yr-selbox::after{right:7px;width:6px;height:6px;margin-top:-4px}
+.cl-date-ok{flex:none;min-height:36px;padding:0 11px;border:1px solid #5F7A61;border-radius:10px;background:#5F7A61;color:#fff;font:inherit;font-size:12px;font-weight:900;cursor:pointer}
 .cl-tabs{display:flex;gap:5px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 6px;padding-bottom:1px}
 .cl-tab{flex:0 0 auto;appearance:none;border:1px solid #D9CFBB;background:#fff;border-radius:999px;padding:6px 10px;min-height:32px;font:inherit;font-size:11.5px;font-weight:800;color:#4A5342;letter-spacing:-.01em;white-space:nowrap;cursor:pointer}
 .cl-tab[aria-selected="true"]{background:#445C46;border-color:#445C46;color:#fff}
-#sec-docs .docs-dhead .acts.cl-acts{display:flex;flex-wrap:nowrap;gap:5px;align-items:center;margin:0 0 6px}
+#sec-docs .docs-dhead .acts.cl-acts{display:flex;flex-wrap:nowrap;gap:6px;align-items:center;margin:0 0 6px}
 #sec-docs .docs-dhead .acts.cl-acts > .btn{flex:0 0 auto;padding:8px 10px;font-size:12px;white-space:nowrap}
-#sec-docs .docs-dhead .acts.cl-acts > [data-law-save]{background:#5F7A61;border-color:#5F7A61;color:#fff}
-#sec-docs .docs-dhead .acts.cl-acts details.head-more{flex:0 0 auto}
-#sec-docs .docs-dhead .acts.cl-acts details.head-more > summary{min-height:36px;padding:0 11px}
-.cl-guide{margin:0 0 10px;border-top:1px dashed #E7DFCE;padding-top:6px}
-.cl-guide > summary{list-style:none;appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:5px 12px;border-radius:999px;border:1px solid #DCE7D4;background:#F8FBF5;color:#2F4A32;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+#sec-docs .docs-dhead .acts.cl-acts > [data-law-save],
+#sec-docs .docs-dhead .acts.cl-acts > .cl-savebig{flex:1 1 auto;min-width:0;min-height:44px;padding:10px 14px;font-size:14px;font-weight:900;letter-spacing:-.01em;border-radius:12px;background:#5F7A61;border-color:#5F7A61;color:#fff}
+#sec-docs .docs-dhead .acts.cl-acts > details.cl-more{flex:0 0 auto;position:relative}
+#sec-docs .docs-dhead .acts.cl-acts > details.cl-more > summary{min-height:44px;min-width:44px;padding:0 14px;justify-content:center;font-size:18px;font-weight:900;line-height:1}
+#sec-docs .docs-dhead .acts.cl-acts > details.cl-more > .head-more-list{display:flex;flex-direction:column;flex-wrap:nowrap;gap:6px;margin:0;padding:8px;min-width:200px;position:absolute;right:0;top:calc(100% + 6px);z-index:70;background:#fff;border:1px solid #D9CFBB;border-radius:14px;box-shadow:0 14px 34px rgba(36,48,60,.2)}
+#sec-docs .docs-dhead .acts.cl-acts details.cl-more > .head-more-list > .btn{width:100%;min-height:42px;justify-content:flex-start;text-align:left;padding:8px 11px;font-size:12.5px;white-space:nowrap}
+.cl-guide{margin:0 0 8px;border-top:1px dashed #E7DFCE;padding-top:6px}
+.cl-guide > summary{list-style:none;appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:4px 11px;border-radius:999px;border:1px solid #DCE7D4;background:#F8FBF5;color:#2F4A32;font:inherit;font-size:11.5px;font-weight:800;cursor:pointer}
 .cl-guide > summary::-webkit-details-marker{display:none}
 .cl-guide > summary::marker{content:""}
 .cl-guide[open] > summary{background:#445C46;border-color:#445C46;color:#fff}
@@ -2703,7 +2719,16 @@ body.print-a4.a4-preview #a4Print{display:block!important}
 .cl-guide .cl-guide-body .meta{margin:0;font-size:11.5px;color:#7C7668;line-height:1.6}
 .cl-guide .cl-notice{font-size:11.5px;line-height:1.6;color:#5C5B52;margin-top:8px}
 .cl-guide .cl-moved-hint{font-size:11.5px;line-height:1.6;color:#5C5B52;margin-top:8px}
-@media print{.cl-daterow,.cl-tabs,.cl-acts,.cl-guide > summary{display:none!important}}
+.cl-guide .cctv-fold{margin:8px 0 0}
+#sec-docs.cl-mode.cctv-mode #ops-cctv .cctv-law-card.cctv-focus{border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;margin:0!important}
+#sec-docs.cl-mode.cctv-mode #ops-cctv > .dl-tools{display:none!important}
+#sec-docs .cctv-switch-row{cursor:default}
+.cctv-switch-btn{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-width:0;min-height:44px;padding:8px 12px;border:1px solid #D9CFBB;border-radius:12px;background:#F8F6F0;color:#2F352C;font:inherit;font-size:13px;font-weight:900;cursor:pointer;text-align:left}
+.cctv-switch-l{flex:none}
+.cctv-switch-cur{flex:1 1 auto;min-width:0;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;font-weight:800;color:#8A8577}
+.rules-pickrow{margin:2px 0 8px}
+.rules-pickbtn{width:100%;min-height:44px;justify-content:center;font-size:13px}
+@media print{.v26-pick,.cl-daterow,.cl-dateedit,.cl-dateblock,.cl-switch,.cl-tabs,.cl-acts,.cl-guide > summary{display:none!important}}
 
 </style>
 <style id="meal26-style">
@@ -4474,6 +4499,16 @@ body.print-a4.a4-preview #a4Print{display:block!important}
     </section>
 
     <!-- ========================================================= TEACHER -->
+    <!-- 2026-12-23 — v28 보완㉒ (클로드 메모 61·62): 선택 메뉴창(바텀시트)
+         view-teacher(.is-active animation transform) 밖에 두어야 position:fixed 가 화면에 고정된다 -->
+    <div class="v26-pick" id="v26Pick" role="dialog" aria-modal="true" aria-labelledby="v26PickTitle" hidden>
+      <div class="v26-pick-card">
+        <b id="v26PickTitle">서식 고르기</b>
+        <div class="v26-pick-list" id="v26PickList"></div>
+        <button type="button" class="v26-pick-x" data-v26-pick-close="1">닫기</button>
+      </div>
+    </div>
+
     <section class="view" id="view-teacher" role="tabpanel" aria-labelledby="tab-teacher">
       <div class="portal-head">
         <div>
@@ -4521,14 +4556,7 @@ body.print-a4.a4-preview #a4Print{display:block!important}
             </div>
           </div>
         </div>
-        <!-- 2026-12-19 — 서식이 둘인 메뉴(급식·보존식 일지 등) 고르기 창 -->
-        <div class="v26-pick" id="v26Pick" role="dialog" aria-modal="true" aria-labelledby="v26PickTitle" hidden>
-          <div class="v26-pick-card">
-            <b id="v26PickTitle">서식 고르기</b>
-            <div class="v26-pick-list" id="v26PickList"></div>
-            <button type="button" class="v26-pick-x" data-v26-pick-close="1">닫기</button>
-          </div>
-        </div>
+        <!-- 2026-12-23 — v28 보완㉒: 선택 메뉴창(#v26Pick)은 view-teacher 의 animation transform 밖(main 바로 아래)으로 옮김 -->
       </div>
 
       <!-- 2026-12-22 — v28 보완⑰: 화면 위에 붙는 뒤로가기 바 (v26 포털 밖 형제 · 포털 data-state로 보임) -->
@@ -10167,14 +10195,24 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
 
   var S = {tab:'oplog', q:'', open:{}, form:{}, editId:null, year:'all', month:'all', day:'all', autoToday:true, histOpen:false,
            commEdit:false, commOpenRules:false, commOpenNotes:false, opsPrevTab:'',
-           rulesEdit:false, rulesClosed:false, wonEdit:false}; /* v28g · v28h */
+           rulesEdit:false, rulesClosed:true, wonEdit:false}; /* v28g · v28h · v28 보완㉒: 규정 전문 기본 접힘 */
   var OPS_SEL = {};   /* v28e — 목록별 선택 인쇄 모드 {oplog:true, staff:..., comm:..., edu:..., cctv:..., 'opx:won':...} */
   window.OPS_API = {S:S, data:D, oplogAll:oplogAll, staffAll:staffAll, commAll:commAll,
     eduAll:function(){ return (U.edu||[]).slice(); }, cctvAll:function(){ return (U.cctv||[]).slice(); }, u:function(){ return U; },
     jg:{norm:jgNorm, totals:jgRowTotals, menu:jgMenuOf, defClasses:jgDefaultClasses},
     rulesCur:function(){ return rulesCur(); }, rulesEdit:function(){ rulesEditStart(); }, rulesHwp:function(){ rulesHwp(); },
+    rulesChapters:function(){ return rulesChapters(); }, rulesPick:function(idx){ rulesPick(idx); }, rulesPickOpen:function(){ return rulesPickOpen(); },
     commEdit:function(){ commEditStart(); }, /* v28i */
     wonCur:function(){ return wonCur(); }, wonEdit:function(){ wonEditStart(); }, wonHwp:function(){ wonHwp(); },
+    /* v28 보완㉒ — CCTV 6종 선택 메뉴창 · 간단 머리(cl-mode) · 한글문서 */
+    cctvForms:function(){ return CCTV_TABS.filter(function(t){ return !!cctvSpec(t.id); }).map(function(t){ return {id:t.id, label:t.label, title:CCTV_TITLE[t.id]||t.label}; }); },
+    cctvCur:function(){ return CCTV_UI.tab; },
+    cctvFocus:function(on, id){ if(id && cctvSpec(id)) CCTV_UI.tab = id; CCTV_UI.focus = (on !== false); },
+    cctvSet:function(id){ if(id && cctvSpec(id)) CCTV_UI.tab = id; render(); },
+    cctvAct:function(act, id){ return cctvAct(act, id); },
+    cctvModel:function(id){ return cctvModelOf(id); },
+    cctvHwp:function(id){ return cctvHwp(id); },
+    cctvGuideHTML:function(){ return cctvPlanFoldHTML(); },
   }; /*docs-patch*/
 
   var tabsEl = document.getElementById('opsTabs');
@@ -10307,7 +10345,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     /* v28g — 사용자가 직접 탭을 바꿀 때만 「직전 탭」으로 기억 (서류 메뉴를 열 때의 자동 전환은 제외) */
     if(e.isTrusted && S.tab && nt !== S.tab) S.opsPrevTab = S.tab;
     if(nt !== S.tab){ S.commEdit = false; S.commOpenRules = false; S.commOpenNotes = false; }
-    if(nt !== S.tab){ S.rulesEdit = false; S.rulesClosed = false; S.wonEdit = false; } /* v28h */
+    if(nt !== S.tab){ S.rulesEdit = false; S.rulesClosed = true; S.wonEdit = false; } /* v28h · v28 보완㉒ */
     S.tab = nt; S.q=''; S.open = {}; S.form = {}; S.editId = null;
     if(S.autoToday){
       /* 운영일지로 시작한 상태 — 다른 관리 탭은 전체 기간으로 보여 준다 */
@@ -11283,6 +11321,48 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       + '</div>'
       + '</div>';
   }
+  /* v28 보완㉒ — 규정 본문을 줄 단위로 그리되 「제N장」 줄에만 표식을 달아 항목 선택으로 바로 찾아간다 */
+  function rulesBodyHTML(text){
+    return String(text == null ? '' : text).split('\n').map(function(ln, i){
+      var e = esc(ln);
+      return /^\s*제\s*\d+\s*장/.test(ln) ? '<span class="rules-ch" data-rules-ch="'+i+'">'+e+'</span>' : e;
+    }).join('<br>');
+  }
+  function rulesChapters(){
+    var r = rulesCur();
+    var lines = String(r.text || '').split('\n');
+    var out = [];
+    lines.forEach(function(ln, i){
+      var m = ln.match(/^\s*(제\s*\d+\s*장[^\n]*)/);
+      if(m){
+        var t = m[1].replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+        out.push({ name:t, label:t, key:String(i), idx:i });
+      }
+    });
+    return out;
+  }
+  function rulesPickOpen(){
+    var chs = rulesChapters();
+    if(!chs.length) return false;
+    try{
+      if(window.V26 && window.V26.rulesPick){
+        return window.V26.rulesPick(chs.map(function(c){ return { name:c.name, label:c.label, key:c.key }; }));
+      }
+    }catch(e){}
+    return false;
+  }
+  function rulesPick(idx){
+    var d = document.getElementById('rulesDetails');
+    if(d) d.open = true;
+    S.rulesClosed = false;
+    var el = document.querySelector('#rulesBody [data-rules-ch="' + String(idx).replace(/[^0-9]/g, '') + '"]');
+    if(el){
+      try{ el.scrollIntoView({ behavior:'smooth', block:'center' }); }catch(e){}
+    } else {
+      var c = document.getElementById('rulesCard');
+      if(c){ try{ c.scrollIntoView({ behavior:'smooth', block:'start' }); }catch(e2){} }
+    }
+  }
   function panelRules(){
     var r = rulesCur(), edited = rulesEdited(), open = !S.rulesClosed;
     var h = '<div class="ops-card comm-rules-card rules-card" id="rulesCard">'
@@ -11296,10 +11376,11 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       + (edited ? '<div class="comm-rules-note" id="rulesNote">✏️ 저장된 <b>직접 수정본</b>이 있습니다'+(r.savedAt ? ' ('+esc(commSavedLabel(r.savedAt))+' 저장)' : '')+'. 화면·인쇄·한글문서 모두 수정본으로 나옵니다.</div>' : '')
       + '<div class="doc-head rules-head"><h4 id="rulesHeadTitle">'+esc(r.title)+'</h4>'
       +   '<div class="meta"><span id="rulesHeadDate">'+esc(r.date)+'</span> 판본'+(r.prev ? '<br><span id="rulesHeadPrev">'+esc(r.prev)+'</span>' : '')+'</div></div>'
+      + '<div class="rules-pickrow"><button class="ops-btn rules-pickbtn" type="button" id="rulesPickBtn" data-rules-pick="1" aria-label="운영규정 항목 선택">📜 규정 항목 선택 ▾</button></div>'
       + '<details class="comm-rules-details rules-details" id="rulesDetails"'+(open ? ' open' : '')+'>'
       +   '<summary style="cursor:pointer;font-size:12.5px;font-weight:700">📜 규정 전문 펼치기 · 접기 (제1장~제5장)</summary>'
       +   '<div class="comm-fold-bar top"><button class="ops-btn ghost comm-fold-btn" type="button" data-rules-fold="1">▴ 규정 접기 (닫기)</button></div>'
-      +   '<div class="doc-body tight comm-rules-body rules-body" id="rulesBody">'+pre(r.text)+'</div>'
+      +   '<div class="doc-body tight comm-rules-body rules-body" id="rulesBody">'+rulesBodyHTML(r.text)+'</div>'
       +   '<div class="comm-fold-bar bottom"><button class="ops-btn ghost comm-fold-btn" type="button" data-rules-fold="1">▴ 규정 접기 (닫기)</button>'
       +     '<button class="ops-btn" type="button" data-rules-edit="1">✏️ 규정 수정</button></div>'
       + '</details>'
@@ -11316,9 +11397,10 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     return h;
   }
   function rulesEditStart(){
-    var d = document.getElementById('rulesDetails'); if(d) S.rulesClosed = !d.open;
-    S.rulesEdit = true;
+    /* v28 보완㉒ — 규정 전문은 기본 접힘이지만, 수정을 시작하면 펼쳐 놓고 편집 폼을 연다 */
+    S.rulesEdit = true; S.rulesClosed = false;
     render();
+    var dd0 = document.getElementById('rulesDetails'); if(dd0) dd0.open = true;
     var f = document.getElementById('rulesEditForm');
     if(f){ try{ f.scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){} }
     var ta = document.getElementById('rulesEditText');
@@ -11747,7 +11829,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     cctv_view:  'CCTV 영상정보 열람대장',
     cctv_plan:  '어린이집 영상정보처리기기(CCTV) 내부 관리계획'
   };
-  var CCTV_UI = {tab:'cctv_check', view:'plan'};
+  var CCTV_UI = {tab:'cctv_check', view:'plan', focus:false}; /* v28 보완㉒: focus = 교사용 메뉴에서 연 간단 머리 */
   var CCTV_ORG_FALLBACK = '○○어린이집';
   function cctvSpec(id){ return (window.LAW && window.LAW.byId) ? window.LAW.byId[id] : null; }
   function cctvG(id, k){ try{ var v = window.LAW.get(id, k); return (v == null) ? '' : String(v); }catch(e){ return ''; } }
@@ -11917,6 +11999,43 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     });
     return { title:title, sub:esc((s.ret||'') + ' · ' + (s.basis||'')), a1:'', a2:'', signCols:['담당','원장'], body:body, foot:cctvOrg('cctv_check') };
   }
+  function cctvLabelOf(id){
+    for(var i = 0; i < CCTV_TABS.length; i++){ if(CCTV_TABS[i].id === id) return CCTV_TABS[i].label; }
+    return id || '';
+  }
+  /* 긴 내부관리계획 전문은 어느 서식에서든 기본 접힘 — 누를 때만 펼침(인쇄 버튼 유지) */
+  function cctvPlanFoldHTML(){
+    var p = D.cctv.plan;
+    return '<details class="cctv-fold"><summary><span class="sdt-closed">📄 내부관리계획 전문 보기 ▾</span><span class="sdt-open">📄 내부관리계획 전문 접기 ▴</span></summary>'
+      + '<div class="cctv-plan-doc"><div class="cctv-plan-h"><b>'+esc(p.title)+'</b><span>'+esc(p.date)+' · '+esc(p.writer||'')+'</span></div>'
+      + '<div class="doc-body tight">'+pre(p.text)+'</div>'
+      + '<div class="cctv-acts" style="margin-top:10px">'+printBtn('cctv','내부관리계획 인쇄')+'</div>'
+      + '<div class="cctv-note">한그루 운영관리 &gt; CCTV 관리에 등록된 내부관리계획 본문입니다(2025년 03월). 처음에는 접혀 있고 필요할 때만 펼칩니다.</div></div>'
+      + '</details>';
+  }
+  function cctvModelOf(id){
+    id = id || CCTV_UI.tab;
+    if(id === 'cctv_check') return cctvCheckModel();
+    return (window.LAW && window.LAW.model) ? window.LAW.model(id) : null;
+  }
+  function cctvHwp(id){
+    var m = cctvModelOf(id);
+    if(!m){ toastMsg('내보낼 서식을 찾지 못했습니다.'); return null; }
+    if(window.DOCS_A4 && window.DOCS_A4.hwp) return window.DOCS_A4.hwp(m);
+    toastMsg('한글문서를 만들지 못했습니다.'); return null;
+  }
+  function cctvAct(act, id){
+    id = id || CCTV_UI.tab;
+    if(act === 'save'){ try{ window.LAW.save(); }catch(e1){} toastMsg('CCTV 법정 서식을 저장했습니다.'); return; }
+    if(act === 'reset'){
+      if(window.confirm('이 서식에 입력한 내용을 모두 지웁니다. 계속할까요?')){
+        try{ window.LAW.clear(id); }catch(e2){}
+        render(); toastMsg('서식을 비웠습니다.');
+      }
+      return;
+    }
+    if(act === 'print'){ cctvPrint(id); return; }
+  }
   function cctvPrint(id){
     var D4 = window.DOCS_A4 || null;
     if(!D4 || !D4.a4){ toastMsg('인쇄 화면을 열 수 없습니다.'); return; }
@@ -11931,19 +12050,14 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(!tabs.length) return '';
     if(!tabs.some(function(t){ return t.id === CCTV_UI.tab; })) CCTV_UI.tab = tabs[0].id;
     var cur = CCTV_UI.tab;
-    var h = '<div class="ops-card cctv-law-card">'
-      + '<h3>📜 CCTV 법정 서식 <span class="ops-tag">'+tabs.length+'종 · 입력·저장·A4 인쇄</span></h3>'
-      + '<div class="cctv-select-row"><label class="cctv-select-l" for="cctvFormSel">서식 선택</label>'
-      + '<span class="cctv-select-wrap"><select id="cctvFormSel" class="cctv-select" data-cctv-select="1" aria-label="CCTV 법정 서식 '+tabs.length+'종 선택">'
-      + tabs.map(function(t){ return '<option value="'+esc(t.id)+'"'+(cur===t.id?' selected':'')+'>'+esc(t.label)+'</option>'; }).join('')
-      + '</select></span></div>';
-    /* 긴 내부관리계획 전문은 어느 탭에서든 기본 접힘 — 탭 바로 아래 '📄 내부관리계획 전문 보기'를 누를 때만 펼침(인쇄 버튼 유지) */
-    h += '<details class="cctv-fold"><summary><span class="sdt-closed">📄 내부관리계획 전문 보기 ▾</span><span class="sdt-open">📄 내부관리계획 전문 접기 ▴</span></summary>'
-      + '<div class="cctv-plan-doc"><div class="cctv-plan-h"><b>'+esc(p.title)+'</b><span>'+esc(p.date)+' · '+esc(p.writer||'')+'</span></div>'
-      + '<div class="doc-body tight">'+pre(p.text)+'</div>'
-      + '<div class="cctv-acts" style="margin-top:10px">'+printBtn('cctv','내부관리계획 인쇄')+'</div>'
-      + '<div class="cctv-note">한그루 운영관리 &gt; CCTV 관리에 등록된 내부관리계획 본문입니다(2025년 03월). 처음에는 접혀 있고 필요할 때만 펼칩니다.</div></div>'
-      + '</details>';
+    var secBox = document.getElementById('sec-docs');
+    var focus = !!(CCTV_UI.focus && secBox && secBox.classList.contains('doc-focus'));
+    var h = '<div class="ops-card cctv-law-card'+(focus ? ' cctv-focus' : '')+'">';
+    if(!focus){
+      h += '<h3>📜 CCTV 법정 서식 <span class="ops-tag">'+tabs.length+'종 · 입력·저장·A4 인쇄</span></h3>'
+        + '<div class="cctv-select-row cctv-switch-row"><button type="button" class="cctv-switch-btn" data-cctv-pick="1" aria-label="CCTV 6종 서식 바꾸기"><span class="cctv-switch-l">서식 바꾸기 ▾</span><span class="cctv-switch-cur">'+esc(cctvLabelOf(cur))+'</span></button></div>';
+      h += cctvPlanFoldHTML();
+    }
     if(cur === 'cctv_check'){
       h += '<div class="cctv-subtabs" role="group" aria-label="점검표 보기">'
         + '<button type="button" class="cctv-subtab" data-cctv-view="plan" aria-pressed="'+(CCTV_UI.view==='install'?'false':'true')+'">내부관리계획 이행 점검</button>'
@@ -11951,13 +12065,15 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         + '</div>';
     }
     h += cctvSheetHTML(cur);
-    h += '<div class="cctv-acts">'
-      + '<button type="button" class="ops-btn primary" data-cctv-act="save" data-cctv-id="'+esc(cur)+'">💾 저장</button>'
-      + '<button type="button" class="ops-btn" data-cctv-act="print" data-cctv-id="'+esc(cur)+'">🖨️ A4 인쇄</button>'
-      + '<button type="button" class="ops-btn ghost" data-cctv-act="reset" data-cctv-id="'+esc(cur)+'">↺ 초기화</button>'
-      + '<button type="button" class="ops-btn ghost" data-ops-law="'+esc(cur)+'">📄 서류 화면에서 열기</button>'
-      + '</div>'
-      + '<div class="cctv-note">어린이집명은 서식 맨 위 칸에서 직접 고칠 수 있고, 고친 이름은 CCTV '+tabs.length+'종 서식에 함께 저장됩니다. 비워 두면 원정보(운영관리 › 원관리)의 어린이집명, 없으면 ○○어린이집이 기본값입니다.</div>';
+    if(!focus){
+      h += '<div class="cctv-acts">'
+        + '<button type="button" class="ops-btn primary" data-cctv-act="save" data-cctv-id="'+esc(cur)+'">💾 저장</button>'
+        + '<button type="button" class="ops-btn" data-cctv-act="print" data-cctv-id="'+esc(cur)+'">🖨️ A4 인쇄</button>'
+        + '<button type="button" class="ops-btn ghost" data-cctv-act="reset" data-cctv-id="'+esc(cur)+'">↺ 초기화</button>'
+        + '<button type="button" class="ops-btn ghost" data-ops-law="'+esc(cur)+'">📄 서류 화면에서 열기</button>'
+        + '</div>'
+        + '<div class="cctv-note">어린이집명은 서식 맨 위 칸에서 직접 고칠 수 있고, 고친 이름은 CCTV '+tabs.length+'종 서식에 함께 저장됩니다. 비워 두면 원정보(운영관리 › 원관리)의 어린이집명, 없으면 ○○어린이집이 기본값입니다.</div>';
+    }
     h += '</div>';
     h += '<details class="ops-details cctv-ref"><summary><span class="sdt-closed">📦 CCTV 관련 서식 '+(D.cctv.forms.length)+'종(한그루 이관 참고) 보기 ▾</span><span class="sdt-open">📦 CCTV 관련 서식 '+(D.cctv.forms.length)+'종 접기 ▴</span></summary>'
       + '<table class="ops-table"><thead><tr><th>서식</th><th>한그루 등록</th><th>확인 내용</th></tr></thead><tbody>'
@@ -12160,19 +12276,21 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       }
       return;
     }
+    if(t.closest && t.closest('[data-cctv-pick]')){
+      try{ if(window.V26 && window.V26.cctvPick) window.V26.cctvPick('switch'); }catch(e0){}
+      return;
+    }
+    if(t.closest && t.closest('[data-cctv-hwp]')){
+      try{ cctvHwp(t.closest('[data-cctv-hwp]').getAttribute('data-cctv-id') || CCTV_UI.tab); }catch(e1){}
+      return;
+    }
     if(t.closest && t.closest('[data-cctv-act]')){
       var cactEl = t.closest('[data-cctv-act]');
-      var cact = cactEl.getAttribute('data-cctv-act');
-      var cid = cactEl.getAttribute('data-cctv-id') || CCTV_UI.tab;
-      if(cact === 'save'){ try{ window.LAW.save(); }catch(e1){} toastMsg('CCTV 법정 서식을 저장했습니다.'); return; }
-      if(cact === 'reset'){
-        if(window.confirm('이 서식에 입력한 내용을 모두 지웁니다. 계속할까요?')){
-          try{ window.LAW.clear(cid); }catch(e2){}
-          render(); toastMsg('서식을 비웠습니다.');
-        }
-        return;
-      }
-      if(cact === 'print'){ cctvPrint(cid); return; }
+      cctvAct(cactEl.getAttribute('data-cctv-act'), cactEl.getAttribute('data-cctv-id') || CCTV_UI.tab);
+      return;
+    }
+    if(t.closest && t.closest('[data-rules-pick]')){
+      rulesPickOpen();
       return;
     }
     /* v28g — 운영위원회 회칙: 이전 화면 · 닫기 · 접기 · 수정·저장·취소·날짜·복원·인쇄·한글문서 */
@@ -12329,11 +12447,6 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   panelsEl.addEventListener('input', cctvBindInput);
   panelsEl.addEventListener('change', function(e){
     if(e.target && e.target.getAttribute && e.target.getAttribute('data-cctv-k')){ cctvBindInput(e); return; }
-    /* v28 보완⑳ — 1줄 선택창(드롭다운)에서 서식을 고르면 그 자리에서 그 서식 1장이 열린다 */
-    if(e.target && e.target.getAttribute && e.target.getAttribute('data-cctv-select')){
-      CCTV_UI.tab = e.target.value;
-      render(); return;
-    }
     var b = e.target;
     if(!b || !b.getAttribute) return;
     var k = b.getAttribute('data-bpick'); if(k == null) return;
@@ -18463,8 +18576,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   function docsTidyActs(){
     var acts = headEl.querySelector('.acts'); if(!acts) return;
     var keep = function(el){
-      /* v28 보완㉑ — 체크리스트 창(cl-mode)의 첫 줄은 저장 · A4 인쇄 · 한글문서만 */
-      if(CL.on) return el.hasAttribute('data-law-save') || el.hasAttribute('data-law-print') || el.hasAttribute('data-hwp-export');
+      /* v28 보완㉒ — 체크리스트 창(cl-mode)의 첫 줄은 「저장」만. A4 인쇄·한글문서는 ⋯ 더보기 안으로 */
+      if(CL.on) return el.hasAttribute('data-law-save');
       return el.hasAttribute('data-write') || el.hasAttribute('data-a4') || el.hasAttribute('data-law-print') || el.hasAttribute('data-att-a4') || el.hasAttribute('data-ledger-open');
     };
     var det = acts.querySelector('details.head-more');
@@ -19606,7 +19719,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
        · 저장 · A4 인쇄 · 한글문서 버튼은 한 줄에 (나머지는 ⋯ 더보기)
        · 기존 저장 키(chogok.law.v1)·기록·다른 화면 동작은 그대로
      ============================================================ */
-  var CL = { on:false, group:null, menu:'' };
+  var CL = { on:false, group:null, menu:'', dateOpen:false }; /* v28 보완㉒: 날짜 ▾ 펼침 상태 */
   /* 여러 장인 메뉴의 위쪽 작은 탭 — 이름이 길면 읽기 쉬운 짧은 이름으로 (title·data-cl-form 은 원래 이름) */
   var CL_SHORT = {
     '통합안전점검표(월별)·놀이시설점검':'통합안전점검표(월별)',
@@ -19617,8 +19730,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   function clShort(nm){ return CL_SHORT[nm] || nm; }
   function clCurName(){ var it = BYID[ST.sel]; return it ? it.name : ''; }
   function clOff(){
-    CL.on = false; CL.group = null; CL.menu = '';
-    var d = document.getElementById('sec-docs'); if(d && d.classList) d.classList.remove('cl-mode');
+    CL.on = false; CL.group = null; CL.menu = ''; CL.dateOpen = false;
+    var d = document.getElementById('sec-docs'); if(d && d.classList) d.classList.remove('cl-mode', 'cctv-mode');
   }
   function clStart(group, menuName){
     var bd = document.getElementById('docsDBody');
@@ -19626,6 +19739,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     CL.on = true;
     CL.group = (group && group.length > 1) ? group.slice() : null;
     CL.menu = menuName || '';
+    CL.dateOpen = false;
     var d = document.getElementById('sec-docs'); if(d && d.classList) d.classList.add('cl-mode');
     renderDetail();
     return true;
@@ -19661,6 +19775,48 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     renderYears(); renderTabs(); renderMenu();
     if(CL.on) renderDetail();
   }
+  function clDateDisp(){
+    try{
+      if(window.CHYMD){
+        if(docsFilterOn()) return CHYMD.effective(docsFilterState());
+        return CHYMD.todayStr ? CHYMD.todayStr() : '';
+      }
+    }catch(e){}
+    return '';
+  }
+  /* v28 보완㉒ — 「날짜 ▾」 한 줄(기본 오늘) · 누르면 기존 연·월·일 선택이 펼쳐진다 */
+  function clDateRow(onChanged){
+    var block = document.createElement('div'); block.className = 'cl-dateblock';
+    var dr = document.createElement('div'); dr.className = 'cl-daterow';
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'cl-datebtn'; btn.id = 'clDateBtn';
+    btn.setAttribute('data-cl-date-toggle', '1');
+    btn.setAttribute('aria-expanded', CL.dateOpen ? 'true' : 'false');
+    btn.setAttribute('aria-label', '날짜 선택');
+    btn.innerHTML = '<span class="cl-date-k">날짜 ▾</span><span class="cl-date-v" data-cl-date-val="1">' + esc(clDateDisp()) + '</span>';
+    dr.appendChild(btn); block.appendChild(dr);
+    var edit = document.createElement('div'); edit.className = 'cl-dateedit'; edit.id = 'clDateEdit';
+    if(!CL.dateOpen) edit.hidden = true;
+    var host = document.createElement('span'); host.className = 'cl-ymdhost'; host.id = 'clYmdHost';
+    if(window.CHYMD){
+      host.innerHTML = CHYMD.html({ idp:'clYmd', st:docsFilterState(), label:false });
+      try{ CHYMD.bind(host, onChanged); }catch(e0){}
+    }
+    var ok = document.createElement('button'); ok.type = 'button'; ok.className = 'cl-date-ok'; ok.setAttribute('data-cl-date-toggle', '1'); ok.textContent = '확인';
+    edit.appendChild(host); edit.appendChild(ok);
+    block.appendChild(edit);
+    return block;
+  }
+  function clDateToggle(){
+    var edit = document.getElementById('clDateEdit');
+    if(!edit) return;
+    CL.dateOpen = !!edit.hidden;
+    edit.hidden = !CL.dateOpen;
+    [].forEach.call(document.querySelectorAll('#docsDHead .cl-datebtn'), function(b){ b.setAttribute('aria-expanded', CL.dateOpen ? 'true' : 'false'); });
+    if(CL.dateOpen){
+      var s = edit.querySelector('select'); if(s){ try{ s.focus(); }catch(e){} }
+    }
+  }
   function clAfterPaint(spec){
     if(!CL.on) return;
     var head = document.getElementById('docsDHead'), body = document.getElementById('docsDBody');
@@ -19677,39 +19833,25 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(h3) row.appendChild(h3);
     top.appendChild(row);
 
-    /* 날짜 선택 — 연·월·일 (고르면 그 날짜로 연도·날짜 칸을 채운다) */
-    var dr = document.createElement('div'); dr.className = 'cl-daterow';
-    var lb = document.createElement('span'); lb.className = 'cl-date-l'; lb.textContent = '날짜 선택';
-    dr.appendChild(lb);
-    var host = document.createElement('span'); host.className = 'cl-ymdhost'; host.id = 'clYmdHost';
-    if(window.CHYMD){
-      host.innerHTML = CHYMD.html({ idp:'clYmd', st:docsFilterState(), label:false });
-      try{ CHYMD.bind(host, clYmdChanged); }catch(e0){}
-    }
-    dr.appendChild(host);
-    top.appendChild(dr);
-
-    /* 여러 장이면 위쪽 작은 서식 탭 — 고르기 창 없이 바로 전환 */
+    /* 여러 장이면 「서식 바꾸기 ▾」 하나 — 누르면 같은 선택 메뉴창이 열린다 */
     if(CL.group && CL.group.length > 1){
-      var tabs = document.createElement('div'); tabs.className = 'cl-tabs'; tabs.setAttribute('role', 'tablist');
-      tabs.setAttribute('aria-label', (CL.menu || '서류') + ' 서식 고르기');
-      tabs.innerHTML = CL.group.map(function(nm){
-        var on = (nm === curName);
-        return '<button type="button" class="cl-tab" role="tab" data-cl-form="' + esc(nm) + '" aria-selected="' + (on ? 'true' : 'false') + '" title="' + esc(nm) + '">' + esc(clShort(nm)) + '</button>';
-      }).join('');
-      top.appendChild(tabs);
+      var sw = document.createElement('button');
+      sw.type = 'button'; sw.className = 'cl-switch'; sw.setAttribute('data-cl-pick', '1');
+      sw.setAttribute('aria-label', '서식 바꾸기 — 현재 ' + curName);
+      sw.innerHTML = '<span class="cl-switch-l">서식 바꾸기 ▾</span><span class="cl-switch-cur">' + esc(curName) + '</span>';
+      top.appendChild(sw);
     }
 
-    /* 버튼 한 줄 — 저장 · A4 인쇄 · 한글문서 + ⋯ 더보기 */
+    /* 날짜 ▾ 한 줄 (기본 오늘) */
+    top.appendChild(clDateRow(clYmdChanged));
+
+    /* 저장만 크게 + ⋯ 더보기 (A4 인쇄 · 한글문서 · 나머지 전부 안으로) */
     var saveB = acts.querySelector('[data-law-save]');
-    var printB = acts.querySelector('[data-law-print]');
     var hwpB = acts.querySelector('[data-hwp-export]');
     if(!hwpB){
-      hwpB = document.createElement('button');
-      hwpB.type = 'button'; hwpB.className = 'btn ghost'; hwpB.setAttribute('data-hwp-export', '1');
-      acts.appendChild(hwpB);
+      hwpB = document.createElement('button'); hwpB.type = 'button'; hwpB.className = 'btn ghost'; hwpB.setAttribute('data-hwp-export', '1');
+      hwpB.textContent = '📝 한글문서';
     }
-    hwpB.textContent = '📝 한글문서';
     var more = acts.querySelector('details.head-more');
     var moreList;
     if(!more){
@@ -19723,14 +19865,24 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       if(!moreList){ moreList = document.createElement('div'); moreList.className = 'head-more-list'; more.appendChild(moreList); }
     }
     [].slice.call(acts.children).forEach(function(el){
-      if(el === saveB || el === printB || el === hwpB || el === more) return;
-      moreList.appendChild(el);
+      if(el === saveB || el === more) return;
+      if(el.parentNode !== moreList) moreList.appendChild(el);
     });
-    if(saveB) saveB.textContent = '저장';
-    if(printB) printB.textContent = '🖨️ A4 인쇄';
-    var keep = [saveB, printB, hwpB, more].filter(Boolean);
+    if(hwpB.parentNode !== moreList) moreList.appendChild(hwpB);
+    var orderAttrs = ['data-law-print','data-hwp-export','data-write','data-law-preview','data-law-reset','data-dl-jump','data-v9-fav','data-docs-del'];
+    var ordered = [].slice.call(moreList.children).map(function(el){
+      var rank = 99;
+      orderAttrs.forEach(function(a, i){ if(el.hasAttribute && el.hasAttribute(a)) rank = i; });
+      return { el:el, rank:rank };
+    });
+    ordered.sort(function(x, y){ return x.rank - y.rank; }).forEach(function(x){ moreList.appendChild(x.el); });
+    var sum = more.querySelector('summary');
+    if(sum){ sum.textContent = '⋯'; sum.setAttribute('aria-label', '더보기 (보조 메뉴)'); }
+    if(saveB){ saveB.textContent = '저장'; saveB.classList.add('btn', 'primary', 'cl-savebig'); }
     acts.classList.add('cl-acts');
-    keep.forEach(function(el){ acts.appendChild(el); });
+    acts.innerHTML = '';
+    if(saveB) acts.appendChild(saveB);
+    acts.appendChild(more);
     top.appendChild(acts);
 
     /* 안내 보기 — 설명 · 법령 근거 · 안내 · 참고(기본 접힘) */
@@ -19749,7 +19901,105 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     head.innerHTML = '';
     head.appendChild(top);
   }
-  window.DOCS_CL = { afterPaint: clAfterPaint };
+
+  /* v28 보완㉒ — CCTV 관리: 서식 고르기 창에서 고르면 A4 공문서가 바로 · 머리는 체크리스트 창과 같은 모양 */
+  function clCctvLabel(id){
+    var forms = (window.OPS_API && OPS_API.cctvForms) ? OPS_API.cctvForms() : [];
+    for(var i = 0; i < forms.length; i++){ if(forms[i].id === id) return forms[i].label; }
+    return id || '';
+  }
+  function clCctvYmdChanged(st){
+    ST.year = st.y; ST.month = st.m; ST.day = st.d;
+    docsSyncYmd(); renderYears(); renderTabs(); renderMenu();
+    var OPS = window.OPS_API;
+    var cur = (OPS && OPS.cctvCur) ? OPS.cctvCur() : '';
+    if(cur && window.LAW && LAW.set && window.CHYMD){
+      var eff = (st.y !== 'all' || st.m !== 'all' || st.d !== 'all') ? CHYMD.effective({ y:st.y, m:st.m, d:st.d }) : CHYMD.todayStr();
+      var sp = (LAW.byId && LAW.byId[cur]) || null;
+      var kv = sp ? (sp.sections || []).filter(function(x){ return x.t === 'kv'; })[0] : null;
+      var flds = (kv && kv.fields) || [];
+      var hasDate = flds.some(function(f){ return f.k === 'date'; });
+      var hasYear = flds.some(function(f){ return f.k === 'year'; });
+      try{
+        if(hasDate){ LAW.set(cur, 'f.date', eff); LAW.save(); }
+        else if(hasYear){ LAW.set(cur, 'f.year', eff.slice(0, 4)); LAW.save(); }
+      }catch(e){}
+    }
+    if(OPS && OPS.cctvSet) OPS.cctvSet(cur);
+    clCctvAfter();
+  }
+  function clCctvAfter(){
+    var sec = document.getElementById('sec-docs');
+    if(!sec || !sec.classList.contains('doc-focus')) return false;
+    var paneOps = document.getElementById('docsPaneOps');
+    if(!paneOps || !paneOps.classList.contains('on')) return false;
+    var OPS = window.OPS_API; if(!OPS || !OPS.cctvCur) return false;
+    var it = BYID[ST.sel];
+    if(!(it && it.kind === 'ops' && it.tab === 'cctv')) return false;
+    try{ OPS.cctvFocus(true); }catch(e){}
+    sec.classList.add('cl-mode', 'cctv-mode');
+    var head = document.getElementById('docsDHead'); if(!head) return false;
+    var cur = OPS.cctvCur();
+    var label = clCctvLabel(cur);
+    var forms = OPS.cctvForms ? OPS.cctvForms() : [];
+    var spec = (window.LAW && LAW.byId) ? LAW.byId[cur] : null;
+
+    var top = document.createElement('div'); top.className = 'cl-top'; top.setAttribute('data-cl-top', '1');
+    var row = document.createElement('div'); row.className = 'cl-headrow';
+    var h3 = document.createElement('h3'); h3.textContent = '🎥 CCTV 관리 · ' + label; h3.title = h3.textContent;
+    row.appendChild(h3); top.appendChild(row);
+
+    var sw = document.createElement('button'); sw.type = 'button'; sw.className = 'cl-switch'; sw.setAttribute('data-cl-cctv-pick', '1');
+    sw.setAttribute('aria-label', 'CCTV 6종 서식 바꾸기');
+    sw.innerHTML = '<span class="cl-switch-l">서식 바꾸기 ▾</span><span class="cl-switch-cur">' + esc(label) + '</span>';
+    top.appendChild(sw);
+
+    var dateRow = clDateRow(clCctvYmdChanged);
+    if(dateRow && dateRow.querySelector) dateRow.setAttribute('data-cl-cctv-date', '1');
+    top.appendChild(dateRow);
+
+    var acts = document.createElement('div'); acts.className = 'acts cl-acts';
+    var save = document.createElement('button'); save.type = 'button'; save.className = 'btn primary cl-savebig';
+    save.setAttribute('data-cctv-act', 'save'); save.setAttribute('data-cctv-id', cur); save.textContent = '저장';
+    var more = document.createElement('details'); more.className = 'head-more cl-more';
+    more.innerHTML = '<summary class="head-more-btn" aria-label="더보기 (보조 메뉴)">⋯</summary>';
+    var list = document.createElement('div'); list.className = 'head-more-list';
+    list.innerHTML =
+      '<button type="button" class="btn" data-cctv-act="print" data-cctv-id="' + esc(cur) + '">🖨️ A4 인쇄</button>'
+      + '<button type="button" class="btn ghost" data-cctv-hwp="1" data-cctv-id="' + esc(cur) + '">📝 한글문서</button>'
+      + '<button type="button" class="btn ghost dl-open-btn" data-dl-jump="cctv_check">📄 한글 양식 열기</button>'
+      + '<button type="button" class="btn ghost" data-ops-law="' + esc(cur) + '">📄 서류 화면에서 열기</button>'
+      + '<button type="button" class="btn ghost" data-cctv-act="reset" data-cctv-id="' + esc(cur) + '">↺ 비우기</button>';
+    more.appendChild(list);
+    acts.appendChild(save); acts.appendChild(more);
+    top.appendChild(acts);
+
+    var guide = document.createElement('details'); guide.className = 'cl-guide';
+    guide.innerHTML = '<summary><span class="sdt-label sdt-closed">📖 안내 보기 ▾</span><span class="sdt-label sdt-open">📖 안내 접기 ▴</span></summary>';
+    var gb = document.createElement('div'); gb.className = 'cl-guide-body';
+    var meta = document.createElement('div'); meta.className = 'meta';
+    meta.innerHTML = (spec && spec.ret ? '<span class="law-ret lg">' + esc(spec.ret) + '</span> ' : '') + esc((spec && spec.basis) || '');
+    gb.appendChild(meta);
+    var note = document.createElement('div'); note.className = 'cl-notice';
+    note.textContent = '어린이집명은 서식 맨 위 칸에서 직접 고칠 수 있고, 고친 이름은 CCTV ' + forms.length + '종 서식에 함께 저장됩니다. 비워 두면 원정보(운영관리 › 원관리)의 어린이집명, 없으면 ○○어린이집이 기본값입니다.';
+    gb.appendChild(note);
+    try{
+      if(OPS.cctvGuideHTML){
+        var tmp = document.createElement('div'); tmp.innerHTML = OPS.cctvGuideHTML();
+        while(tmp.firstChild) gb.appendChild(tmp.firstChild);
+      }
+    }catch(eG){}
+    guide.appendChild(gb);
+    top.appendChild(guide);
+
+    head.innerHTML = '';
+    head.appendChild(top);
+    return true;
+  }
+  window.DOCS_CL = { afterPaint: clAfterPaint, cctvAfter: clCctvAfter, cctvOn: function(){
+    var d = document.getElementById('sec-docs');
+    return !!(d && d.classList.contains('cctv-mode'));
+  } };
 
   /* 2026-12-22 — v28 보완⑰: 서류를 열기 직전 화면을 v26 뒤로가기 스택에 쌓는다 */
   function docsNavPush(){
@@ -19759,6 +20009,12 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   function select(id){
     if(LAWREF){ LAWREF = false; LAWREF_ALL = false; syncLawRefBtn(); }
     if(CL.on) clOff();   /* v28 보완㉑ — 목록에서 다른 서류를 열면 체크리스트 창 배치를 벗어난다 */
+    var it0 = BYID[id];
+    try{
+      if(window.OPS_API && OPS_API.cctvFocus && !(it0 && it0.kind === 'ops' && it0.tab === 'cctv')) OPS_API.cctvFocus(false);
+      /* v28 보완㉒ — 운영규정은 열 때마다 규정 전문이 접힌 채로 시작 */
+      if(it0 && it0.kind === 'ops' && it0.tab === 'rules' && OPS_API && OPS_API.S){ OPS_API.S.rulesClosed = true; OPS_API.S.rulesEdit = false; }
+    }catch(e0){}
     ST.sel = id;
     var it = BYID[id];
     if(it && it.cat !== ST.cat){ ST.cat = it.cat; renderTabs(); }
@@ -19773,7 +20029,35 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var h = document.getElementById('docsDHead');
     if(!h) return;
     h.addEventListener('click', function(e){
-      var t = e.target.closest ? e.target.closest('[data-cl-form]') : null;
+      if(!e.target || !e.target.closest) return;
+      /* v28 보완㉒ — 날짜 ▾ 펼침·접기 */
+      if(e.target.closest('[data-cl-date-toggle]')){ e.preventDefault(); clDateToggle(); return; }
+      /* v28 보완㉒ — 여러 장이면 「서식 바꾸기 ▾」 → 같은 선택 메뉴창 */
+      var sw = e.target.closest('[data-cl-pick]');
+      if(sw){
+        e.preventDefault();
+        try{ if(window.V26 && window.V26.pickForms) window.V26.pickForms(CL.group || [], ST.cat, CL.menu || '', clCurName(), 'switch'); }catch(e0){}
+        return;
+      }
+      /* v28 보완㉒ — CCTV 6종 「서식 바꾸기 ▾」 */
+      if(e.target.closest('[data-cl-cctv-pick]')){
+        e.preventDefault();
+        try{ if(window.V26 && window.V26.cctvPick) window.V26.cctvPick('switch'); }catch(e1){}
+        return;
+      }
+      if(e.target.closest('[data-cctv-act]')){
+        e.preventDefault();
+        var ca = e.target.closest('[data-cctv-act]');
+        try{ if(window.OPS_API && OPS_API.cctvAct) OPS_API.cctvAct(ca.getAttribute('data-cctv-act'), ca.getAttribute('data-cctv-id')); }catch(e2){}
+        return;
+      }
+      if(e.target.closest('[data-cctv-hwp]')){
+        e.preventDefault();
+        var ch = e.target.closest('[data-cctv-hwp]');
+        try{ if(window.OPS_API && OPS_API.cctvHwp) OPS_API.cctvHwp(ch.getAttribute('data-cctv-id')); }catch(e3){}
+        return;
+      }
+      var t = e.target.closest('[data-cl-form]');
       if(!t) return;
       e.preventDefault();
       clSwitchTo(t.getAttribute('data-cl-form'));
@@ -19866,8 +20150,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
 
   /* 미리보기/검증용 공개 API */
   window.DOCS_A4 = {
-    hwpBuild:function(){ return docsHwpDoc(); },
-    hwp:function(){ return docsDownloadHtml(); },
+    hwpBuild:function(m){ return docsHwpDoc(m); },
+    hwp:function(m){ return docsDownloadHtml(m); },
     years:function(){ return DOCS_YEARS.slice(); },
     setYear:function(y){ ST.year = (y==null?'all':String(y)); ST.month='all'; ST.day='all'; docsSyncYmd(); renderYears(); renderTabs(); renderMenu(); },
     setMonth:function(m){ ST.month = (m==null?'all':String(m)); docsSyncYmd(); renderYears(); renderTabs(); renderMenu(); },
@@ -25767,25 +26051,124 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     }
     return true;
   }
-  /* 2026-12-19 — 한 메뉴에 서식이 둘인 경우(예: 급식·보존식 일지 · 교직원 인사·명부) 작은 고르기 창 */
+  /* 2026-12-19 — 서식 고르기 창 → 2026-12-23 v28 보완㉒: 선택 메뉴창(바텀시트)으로 일반화
+     · 메뉴를 누르면 큰 버튼 한 줄씩(≥44px) 보여 주고 고르면 창을 닫고 그 서식을 바로 연다
+     · 작성 화면의 「서식 바꾸기 ▾」도 같은 창을 다시 연다 */
+  var v26PickCtx = null;
   function v26PickClose(){
     var p = document.getElementById('v26Pick');
     if(p){ p.hidden = true; p.classList.remove('show'); }
+    v26PickCtx = null;
   }
-  function v26PickOpen(it, names){
-    var p = document.getElementById('v26Pick'), list = document.getElementById('v26PickList'), title = document.getElementById('v26PickTitle');
+  function v26PickOpenCtx(ctx, title, items){
+    var p = document.getElementById('v26Pick'), list = document.getElementById('v26PickList'), t = document.getElementById('v26PickTitle');
     if(!p || !list) return false;
-    if(title) title.textContent = (it && it.name) || '서식 고르기';
-    list.innerHTML = (names || []).map(function(nm){
-      return '<button type="button" class="v26-pick-btn" data-v26-pick-name="' + esc(nm) + '">' + esc(nm) + '</button>';
+    v26PickCtx = ctx || null;
+    if(t) t.textContent = title || '서식 고르기';
+    list.innerHTML = (items || []).map(function(x){
+      var itm = (typeof x === 'string') ? { name:x, label:x } : x;
+      var nm = itm.name || itm.label || '';
+      var lab = itm.label || itm.name || '';
+      var key = itm.key || nm;
+      var cur = (ctx && ctx.current && (ctx.current === key || ctx.current === nm)) ? ' is-cur' : '';
+      var sub = itm.sub ? '<span class="v26-pick-sub">' + esc(itm.sub) + '</span>' : '';
+      return '<button type="button" class="v26-pick-btn' + cur + '" data-v26-pick-name="' + esc(nm) + '" data-v26-pick-key="' + esc(key) + '">' + esc(lab) + sub + '</button>';
     }).join('');
     p.hidden = false;
     p.classList.add('show');
+    try{ list.scrollTop = 0; }catch(e){}
     var f = list.querySelector('button');
-    if(f){ try{ f.focus(); }catch(e){} }
+    if(f){ try{ f.focus({ preventScroll:true }); }catch(e2){ try{ f.focus(); }catch(e3){} } }
     return true;
   }
-  function v26DocsGo(name, cat, group, menuName){
+  /* 호환용 — 예전 v26PickOpen(it, names) */
+  function v26PickOpen(it, names){
+    return v26PickOpenCtx({ kind:'cl', mode:'open', names:(names || []).slice(), cat:null, menu:(it && it.name) || '' },
+      ((it && it.name) || '서식 고르기'), names || []);
+  }
+  function v26PickForms(names, cat, menu, current, mode){
+    var arr = (names || []).slice();
+    if(!arr.length) return false;
+    return v26PickOpenCtx({ kind:'cl', mode:(mode === 'switch' ? 'switch' : 'open'), names:arr, cat:cat || null, menu:menu || '', current:current || null },
+      (menu || '서식 고르기'), arr.map(function(nm){ return { name:nm, label:nm }; }));
+  }
+  /* 교직원 문서(표준 서식) — 교직원관리(B) 법정 서식 한 줄씩 · 자주 쓰는 서류를 먼저 */
+  function v26StaffForms(){
+    var out = [], seen = {};
+    var cat = null;
+    try{ cat = DOCS_A4.cats.filter(function(c){ return c.id === 'B'; })[0]; }catch(e){}
+    if(cat && cat.menus){
+      cat.menus.forEach(function(m){
+        if(m.kind !== 'law' || !m.name || seen[m.name]) return;
+        if(m.name.indexOf('우리 원 문서') === 0) return;
+        if(m.law && seen['spec:' + m.law]) return; /* v28 보완㉒ — 같은 법정 서식을 가리키는 키즈노트 별칭은 한 번만 */
+        seen[m.name] = 1; if(m.law) seen['spec:' + m.law] = 1;
+        out.push(m.name);
+      });
+    }
+    var TOP = ['보육교직원 인사기록카드','근로자 명부','근로계약서','연차대장(자동 집계)','초과근무요청서','교사업무평가표 및 관찰지원',
+      '교사 건강검진 및 필수서류 총괄표','업무분장','교사교육 보고/평가서','휴게시간관리 및 당직표','복무규정·취업규칙·오리엔테이션',
+      '임금대장','급여명세서','사직서','직무교육 이수증 대장','교직원 오리엔테이션','교직원 복지 제공 기록'];
+    out.sort(function(a, b){
+      var ia = TOP.indexOf(a), ib = TOP.indexOf(b);
+      if(ia < 0) ia = 999; if(ib < 0) ib = 999;
+      return ia - ib;
+    });
+    return out;
+  }
+  function v26StaffPick(){
+    var names = v26StaffForms();
+    if(!names.length) return false;
+    return v26PickOpenCtx({ kind:'cl', mode:'open', names:names, cat:'B', menu:'교직원 문서(표준 서식)', current:null },
+      '교직원 문서 · 표준 서식 고르기', names.map(function(nm){ return { name:nm, label:nm }; }));
+  }
+  /* CCTV 관리 — CCTV 법정 서식 6종 선택 메뉴창 */
+  function v26CctvPick(mode){
+    var forms = (window.OPS_API && OPS_API.cctvForms) ? OPS_API.cctvForms() : [];
+    if(!forms.length) return false;
+    var cur = (window.OPS_API && OPS_API.cctvCur) ? OPS_API.cctvCur() : '';
+    return v26PickOpenCtx({ kind:'cctv', mode:(mode === 'switch' ? 'switch' : 'open'), current:cur },
+      'CCTV 관리 · 서식 고르기', forms.map(function(f){ return { name:f.label, label:f.label, key:f.id, cur:(f.id === cur) }; }));
+  }
+  function v26CctvGo(sid){
+    if(window.OPS_API && OPS_API.cctvFocus) OPS_API.cctvFocus(true, sid);
+    v26DocsGo('CCTV 관리', null, null, '', function(){
+      try{ if(window.OPS_API && OPS_API.cctvFocus) OPS_API.cctvFocus(true, sid); }catch(e0){}
+      try{ if(window.OPS_API && OPS_API.cctvSet) OPS_API.cctvSet(sid); }catch(e1){}
+      try{ if(window.DOCS_CL && DOCS_CL.cctvAfter) DOCS_CL.cctvAfter(); }catch(e2){}
+      try{ if(window.DOCS_A4 && DOCS_A4.clScrollTop) DOCS_A4.clScrollTop(); }catch(e3){}
+    });
+    return true;
+  }
+  function v26RulesPick(items){
+    if(!items || !items.length) return false;
+    return v26PickOpenCtx({ kind:'rules', mode:'open' }, '운영규정 · 항목 선택', items);
+  }
+  function v26PickChoose(b){
+    var ctx = v26PickCtx || {};
+    var nm = b.getAttribute('data-v26-pick-name') || '';
+    var key = b.getAttribute('data-v26-pick-key') || nm;
+    v26PickClose();
+    if(ctx.kind === 'cl'){
+      if(ctx.mode === 'switch'){ try{ if(window.DOCS_A4 && DOCS_A4.clSwitchTo) DOCS_A4.clSwitchTo(nm); }catch(e0){} }
+      else { v26DocsGo(nm, ctx.cat || null, ctx.names || null, ctx.menu || ''); }
+      return;
+    }
+    if(ctx.kind === 'cctv'){
+      if(ctx.mode === 'switch'){
+        try{ if(window.OPS_API && OPS_API.cctvSet) OPS_API.cctvSet(key); }catch(e1){}
+        try{ if(window.DOCS_CL && DOCS_CL.cctvAfter) DOCS_CL.cctvAfter(); }catch(e2){}
+        try{ if(window.DOCS_A4 && DOCS_A4.clScrollTop) DOCS_A4.clScrollTop(); }catch(e3){}
+      } else { v26CctvGo(key); }
+      return;
+    }
+    if(ctx.kind === 'rules'){
+      try{ if(window.OPS_API && OPS_API.rulesPick) OPS_API.rulesPick(key); }catch(e4){}
+      return;
+    }
+    v26DocsGo(nm);
+  }
+  function v26DocsGo(name, cat, group, menuName, after){
     v26NavPush();
     v26Quiet++;
     v26Reveal('sec-docs', {noScroll:true});
@@ -25803,16 +26186,19 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       if(ok && window.DOCS_A4 && window.DOCS_A4.clStart){
         try{ window.DOCS_A4.clStart(group || null, menuName || ''); }catch(eCl){}
       }
+      /* v28 보완㉒ — CCTV 관리 메뉴에서 온 경우 간단 머리로 */
+      if(window.DOCS_CL && window.DOCS_CL.cctvAfter){ try{ window.DOCS_CL.cctvAfter(); }catch(eCv){} }
       if(name && !ok){
         var q = document.getElementById('docsQ');
         if(q){ q.value = name; try{ q.dispatchEvent(new Event('input', { bubbles:true })); }catch(e){} }
       }
       } finally { v26Quiet--; }
+      if(typeof after === 'function'){ try{ after(ok); }catch(eA){} }
       var el = document.getElementById('sec-docs');
       if(el){
         try{
-          /* v28 보완㉑ — 체크리스트 창은 고정 바(← 이전 · 서류 이름) 바로 아래에 제목·날짜 선택이 오도록 */
-          if(window.DOCS_A4 && window.DOCS_A4.clOn && window.DOCS_A4.clOn() && window.DOCS_A4.clScrollTop){
+          /* v28 보완㉑·㉒ — 체크리스트 창/CCTV 간단 머리는 고정 바 바로 아래로 스크롤 */
+          if(el.classList.contains('cl-mode') && window.DOCS_A4 && window.DOCS_A4.clScrollTop){
             window.DOCS_A4.clScrollTop();
           } else {
             el.scrollIntoView({behavior:'smooth', block:'start'});
@@ -25842,19 +26228,19 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       return true;
     }
     if(a.k === 'docs'){
-      /* 2026-12-23 — v28 보완㉑ (클로드 메모 53): 여러 장인 메뉴(월별 안전점검·급식·보존식 등)는
-         고르기 창을 거치지 않고 가장 자주 쓰는 첫 서식을 바로 열고, 나머지는 위쪽 작은 탭으로 */
-      if(a.names && a.names.length > 1){ v26DocsGo(a.names[0], a.cat, a.names, it.name); return true; }
+      /* 2026-12-23 — v28 보완㉒ (클로드 메모 61·62): 여러 장인 메뉴는 선택 메뉴창을 먼저 띄우고
+         고르면 그 작성표가 바로 열린다. 교직원 문서(표준 서식)도 같은 메뉴창, CCTV 관리도 6종 메뉴창 */
+      if(a.names && a.names.length > 1){ v26PickForms(a.names, a.cat, it.name, null, 'open'); return true; }
+      if(!a.name && a.cat === 'B'){ v26StaffPick(); return true; }
+      if(a.name === 'CCTV 관리'){ v26CctvPick('open'); return true; }
       v26DocsGo(a.name, a.cat, null, it.name);
       return true;
     }
     return false;
   }
   function v26Click(e){
-    var t = e.target && e.target.closest ? e.target.closest('[data-v26-fav],[data-v26-item],[data-v26-cat],[data-v26-back],[data-v26-alldocs],[data-v26-pick-name],[data-v26-pick-close]') : null;
+    var t = e.target && e.target.closest ? e.target.closest('[data-v26-fav],[data-v26-item],[data-v26-cat],[data-v26-back],[data-v26-alldocs]') : null;
     if(!t) return;
-    if(t.hasAttribute('data-v26-pick-name')){ e.preventDefault(); var pnm = t.getAttribute('data-v26-pick-name'); v26PickClose(); v26DocsGo(pnm); return; }
-    if(t.hasAttribute('data-v26-pick-close')){ e.preventDefault(); v26PickClose(); return; }
     if(t.hasAttribute('data-v26-fav')){ e.preventDefault(); v26ToggleFav(t.getAttribute('data-v26-fav')); return; }
     if(t.hasAttribute('data-v26-cat')){ e.preventDefault(); v26GoCat(t.getAttribute('data-v26-cat')); return; }
     if(t.hasAttribute('data-v26-item')){ e.preventDefault(); v26Run(t.getAttribute('data-v26-item')); return; }
@@ -25876,6 +26262,15 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(stack) stack.classList.add('v26-single');
     var portal = document.getElementById('v26Portal');
     if(portal) portal.addEventListener('click', v26Click);
+    /* v28 보완㉒ — 선택 메뉴창(바텀시트): 큰 버튼 한 줄씩 · 배경/닫기 누르면 닫힘 */
+    var pk = document.getElementById('v26Pick');
+    if(pk) pk.addEventListener('click', function(e){
+      if(e.target === pk){ e.preventDefault(); v26PickClose(); return; }
+      var cl = (e.target && e.target.closest) ? e.target.closest('[data-v26-pick-close]') : null;
+      if(cl){ e.preventDefault(); v26PickClose(); return; }
+      var ch = (e.target && e.target.closest) ? e.target.closest('[data-v26-pick-name]') : null;
+      if(ch){ e.preventDefault(); v26PickChoose(ch); return; }
+    });
     /* 2026-12-22 — v28 보완⑰: 뒤로가기 바는 포털 밖 형제로 옮겼으므로 두 버튼을 직접 연결 */
     var pvBtn = document.getElementById('v26Prev');
     if(pvBtn) pvBtn.addEventListener('click', function(e){ e.preventDefault(); v26NavBack(); });
@@ -25917,6 +26312,10 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     toggleFav: v26ToggleFav,
     run: v26Run,
     open: function(catId){ if(catId) v26GoCat(catId); },
+    pickForms: v26PickForms,
+    staffPick: v26StaffPick,
+    cctvPick: v26CctvPick,
+    rulesPick: v26RulesPick,
     home: v26Home2,
     backMenu: v26BackMenu,
     goCat: v26GoCat,
