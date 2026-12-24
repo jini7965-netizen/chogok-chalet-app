@@ -4714,8 +4714,9 @@ body.print-a4.a4-preview #a4Print{display:block!important}
       <!-- 2026-12-22 — v28 보완⑰: 화면 위에 붙는 뒤로가기 바 (v26 포털 밖 형제 · 포털 data-state로 보임) -->
       <div class="v26-bar" id="v26Bar">
         <span class="v26-nav">
+          <!-- v28 보완㉙: 「← 이전」 = 정확히 한 단계 이전 화면(분류 칸 → 교사용 첫 화면, 서류 화면 → 직전 화면) · 「← 처음으로」 = 앱의 메인 홈(🏠 홈 탭) -->
           <button class="v26-back v26-prev" type="button" id="v26Prev" data-v26-prev="1" aria-label="한 단계 이전 화면으로" hidden><span aria-hidden="true">←</span> 이전</button>
-          <button class="v26-back" type="button" id="v26Back" data-v26-back="1" aria-label="처음 화면으로"><span aria-hidden="true">←</span> 처음으로</button>
+          <button class="v26-back" type="button" id="v26Back" data-v26-back="1" aria-label="메인 홈(🏠 홈 탭)으로" title="메인 홈(🏠 홈)으로"><span aria-hidden="true">←</span> 처음으로</button>
         </span>
         <span class="v26-bartitle" id="v26BarTitle"></span>
       </div>
@@ -5117,9 +5118,9 @@ body.print-a4.a4-preview #a4Print{display:block!important}
     </div>
   </div>
 
-  <div class="ops-navbar" id="opsNavBar" role="navigation" aria-label="운영관리 화면 이동">
-    <button class="ops-btn ghost" type="button" id="opsBackBtn" data-ops-back="1">← 이전 화면</button>
-    <button class="ops-btn ghost" type="button" id="opsCloseBtn" data-ops-close="1">✕ 닫기</button>
+  <!-- v28 보완㉙: 운영관리 막대는 「✕ 닫기」 하나만 — 한 단계 뒤로 가기는 위쪽 「← 이전」이 맡는다(같은 일을 하는 두 버튼을 나란히 두지 않음) -->
+  <div class="ops-navbar" id="opsNavBar" role="navigation" aria-label="운영관리 닫기">
+    <button class="ops-btn ghost" type="button" id="opsCloseBtn" data-ops-close="1" aria-label="운영관리 닫고 교사용 포털 첫 화면으로">✕ 닫기</button>
   </div>
   <div class="ops-tabs" id="opsTabs" role="tablist" aria-label="운영관리 항목"></div>
   <div class="ops-years" id="opsYears" role="group" aria-label="연도별 보기 (2026~2035) — 운영관리 서류"></div>
@@ -11307,6 +11308,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     rulesChapters:function(){ return rulesChapters(); }, rulesPick:function(idx){ rulesPick(idx); }, rulesPickOpen:function(){ return rulesPickOpen(); },
     commEdit:function(){ commEditStart(); }, /* v28i */
     wonCur:function(){ return wonCur(); }, wonEdit:function(){ wonEditStart(); }, wonHwp:function(){ wonHwp(); },
+    /* v28 보완㉙ — 운영관리 닫기(교사용 포털 첫 화면으로) · 편집 취소 */
+    opsClose:function(){ opsClose(); }, cancelEdits:function(){ return opsCancelEdits(); },
     /* v28 보완㉒ — CCTV 6종 선택 메뉴창 · 간단 머리(cl-mode) · 한글문서 */
     cctvForms:function(){ return CCTV_TABS.filter(function(t){ return !!cctvSpec(t.id); }).map(function(t){ return {id:t.id, label:t.label, title:CCTV_TITLE[t.id]||t.label}; }); },
     cctvCur:function(){ return CCTV_UI.tab; },
@@ -11629,10 +11632,6 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     h += '<div class="ops-card comm-rules-card won-card" id="wonCard">'
       + '<div class="comm-rules-top">'
       +   '<h3>🏫 원 정보 <span class="ops-tag'+(edited ? ' ops-tag-edit' : '')+'" id="wonBadge">'+(edited ? '✏️ 직접 수정본' : '한그루 등록본')+'</span></h3>'
-      +   '<div class="comm-rules-nav">'
-      +     '<button class="ops-btn ghost comm-nav-btn" type="button" id="wonBackBtn" data-won-back="1">← 이전 화면</button>'
-      +     '<button class="ops-btn ghost comm-nav-btn" type="button" id="wonCloseBtn" data-won-close="1">✕ 닫기</button>'
-      +   '</div>'
       + '</div>'
       + (edited ? '<div class="comm-rules-note" id="wonNote">✏️ 저장된 <b>직접 수정본</b>이 있습니다'+(wonOver().savedAt ? ' ('+esc(commSavedLabel(wonOver().savedAt))+' 저장)' : '')+'. 화면·인쇄·한글문서 모두 수정본으로 나옵니다.</div>' : '')
       + '<div class="kv">'
@@ -12471,10 +12470,6 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var h = '<div class="ops-card comm-rules-card rules-card" id="rulesCard">'
       + '<div class="comm-rules-top rules-top">'
       +   '<h3>📜 운영규정 <span class="ops-tag'+(edited ? ' ops-tag-edit' : '')+'" id="rulesBadge">'+(edited ? '✏️ 직접 수정본' : '한그루 등록본')+'</span></h3>'
-      +   '<div class="comm-rules-nav rules-nav">'
-      +     '<button class="ops-btn ghost comm-nav-btn" type="button" id="rulesBackBtn" data-rules-back="1">← 이전 화면</button>'
-      +     '<button class="ops-btn ghost comm-nav-btn" type="button" id="rulesCloseBtn" data-rules-close="1">✕ 닫기</button>'
-      +   '</div>'
       + '</div>'
       + (edited ? '<div class="comm-rules-note" id="rulesNote">✏️ 저장된 <b>직접 수정본</b>이 있습니다'+(r.savedAt ? ' ('+esc(commSavedLabel(r.savedAt))+' 저장)' : '')+'. 화면·인쇄·한글문서 모두 수정본으로 나옵니다.</div>' : '')
       + '<div class="doc-head rules-head"><h4 id="rulesHeadTitle">'+esc(r.title)+'</h4>'
@@ -12648,10 +12643,6 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var h = '<div class="ops-card comm-rules-card" id="commRulesCard">'
       + '<div class="comm-rules-top">'
       +   '<h3>📜 운영위원회 회칙 <span class="ops-tag'+(edited ? ' ops-tag-edit' : '')+'" id="commRulesBadge">'+(edited ? '✏️ 직접 수정본' : '한그루 등록본')+'</span></h3>'
-      +   '<div class="comm-rules-nav">'
-      +     '<button class="ops-btn ghost comm-nav-btn" type="button" data-comm-back="1">← 이전 화면</button>'
-      +     '<button class="ops-btn ghost comm-nav-btn" type="button" data-comm-close="1">✕ 닫기</button>'
-      +   '</div>'
       + '</div>'
       + (edited ? '<div class="comm-rules-note">✏️ 저장된 <b>직접 수정본</b>이 있습니다'+(cr.edited && cr.savedAt ? ' ('+esc(commSavedLabel(cr.savedAt))+' 저장)' : '')+'. 화면·인쇄·한글문서 모두 수정본으로 나옵니다.</div>' : '')
       + '<details class="comm-rules-details" id="commRulesDetails"'+(S.commOpenRules ? ' open' : '')+'>'
@@ -12809,7 +12800,28 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     }
     if(S.open && S.open[S.tab] != null){ S.open[S.tab] = null; render(); toastMsg('열어 둔 문서를 닫았습니다'); return; }
     if(S.form && S.form[S.tab]){ S.form[S.tab] = false; render(); return; }
+    /* v28 보완㉙: 닫을 것이 더 없으면 — 직전에 보던 운영관리 탭이 있으면 그 탭으로,
+       없으면 운영관리 화면을 닫고 교사용 포털 첫 화면(업무 분류)으로 돌아간다.
+       (한 단계 뒤로 가기는 위쪽 고정 바의 「← 이전」이 맡는다 — 같은 일을 하는 두 버튼을 두지 않음) */
+    if(S.opsPrevTab && S.opsPrevTab !== S.tab){ opsBack(); return; }
+    opsCloseToPortal();
+  }
+  function opsCloseToPortal(){
+    S.commEdit = false; S.rulesEdit = false; S.wonEdit = false;
+    S.commOpenRules = false; S.commOpenNotes = false; S.rulesClosed = false;
+    S.open = {}; S.form = {}; S.opsPrevTab = '';
+    if(window.V26 && typeof window.V26.home === 'function'){
+      window.V26.home();
+      toastMsg('운영관리를 닫고 교사용 포털 첫 화면으로 돌아왔습니다');
+      return;
+    }
     opsBack();
+  }
+  /* v28 보완㉙: 운영관리 편집(원정보·규정·회칙)을 취소한다 — 「← 이전」·「← 처음으로」로 나갈 때 */
+  function opsCancelEdits(){
+    if(!(S.commEdit || S.rulesEdit || S.wonEdit)) return false;
+    S.commEdit = false; S.rulesEdit = false; S.wonEdit = false;
+    return true;
   }
   function opsBack(){
     var didEd = false;
@@ -27012,9 +27024,9 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(view) view.classList.toggle('v26-inner', state !== 'home');
     var t = document.getElementById('v26BarTitle');
     if(t && state !== 'panel'){ t.textContent = ''; t.removeAttribute('title'); }
-    /* 2026-12-22 — v28 보완⑰: 「← 이전」은 서류를 연 화면(panel)에서만 보인다 */
+    /* 2026-12-22 — v28 보완⑰ · 2026-12-25 v28 보완㉙: 「← 이전」은 분류 칸(cat: → 교사용 첫 화면)과 연 화면(panel: → 직전 화면)에서 보이고, 교사용 첫 화면(home)에서는 숨긴다 */
     var pb = document.getElementById('v26Prev');
-    if(pb) pb.hidden = (state !== 'panel');
+    if(pb) pb.hidden = (state === 'home');
   }
   function v26GoCat(catId){
     v26NavReset();
@@ -27033,6 +27045,19 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     }
     v26PaintStars();
     try{ window.scrollTo({top:0, behavior:'auto'}); }catch(e){ window.scrollTo(0,0); }
+  }
+  /* 2026-12-25 — v28 보완㉙: 「← 처음으로」는 앱의 메인 홈(🏠 홈 탭 = 원 홈)으로 간다.
+     · 교사용 포털 안쪽 상태(연 서류·운영관리·이전 스택)는 v26Home2()로 깔끔히 접고
+     · 메인 홈 탭(#tab-home)으로 전환해 맨 위로 올린다.
+     · 한 단계만 뒤로 가는 일은 「← 이전」(#v26Prev → v26NavBack)이 맡는다. */
+  function v26GoMainHome(){
+    try{ if(window.OPS_API && typeof OPS_API.cancelEdits === 'function') OPS_API.cancelEdits(); }catch(e0){}
+    v26Home2();
+    var th = document.getElementById('tab-home');
+    if(th){ try{ th.click(); }catch(e1){} }
+    else { try{ if(typeof setView === 'function') setView('home'); }catch(e2){} }
+    try{ window.scrollTo({top:0, behavior:'auto'}); }catch(e3){ window.scrollTo(0,0); }
+    return true;
   }
   /* v28g — 「← 이전 화면」: 연 서류 화면을 닫고 직전 분류의 메뉴 칸으로 돌아간다 */
   function v26BackMenu(){
@@ -27118,10 +27143,12 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   }
   function v26NavPaint(){
     var pb = document.getElementById('v26Prev');
-    if(pb) pb.hidden = (v26State !== 'panel');
+    if(pb) pb.hidden = (v26State === 'home');
   }
   function v26NavApply(sn){
     if(!sn) return false;
+    /* v28 보완㉙: 운영관리 편집(원정보·규정·회칙) 중에 「← 이전」·「← 처음으로」로 나가면 편집은 취소한다(저장되지 않은 입력을 남기지 않음) */
+    try{ if(window.OPS_API && typeof OPS_API.cancelEdits === 'function') OPS_API.cancelEdits(); }catch(e0){}
     var stack = document.getElementById('teacherStack');
     var sd = document.getElementById('sec-docs');
     if(sn.fromSeq != null) v26NavSeq = sn.fromSeq;
@@ -27436,7 +27463,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(t.hasAttribute('data-v26-fav')){ e.preventDefault(); v26ToggleFav(t.getAttribute('data-v26-fav')); return; }
     if(t.hasAttribute('data-v26-cat')){ e.preventDefault(); v26GoCat(t.getAttribute('data-v26-cat')); return; }
     if(t.hasAttribute('data-v26-item')){ e.preventDefault(); v26Run(t.getAttribute('data-v26-item')); return; }
-    if(t.hasAttribute('data-v26-back')){ e.preventDefault(); v26Home2(); return; }
+    if(t.hasAttribute('data-v26-back')){ e.preventDefault(); v26GoMainHome(); return; }
     if(t.hasAttribute('data-v26-alldocs')){ e.preventDefault(); v26NavPush(); v26Reveal('sec-docs'); return; }
   }
   function v26Init(){
@@ -27467,7 +27494,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var pvBtn = document.getElementById('v26Prev');
     if(pvBtn) pvBtn.addEventListener('click', function(e){ e.preventDefault(); v26NavBack(); });
     var bkBtn = document.getElementById('v26Back');
-    if(bkBtn) bkBtn.addEventListener('click', function(e){ e.preventDefault(); v26Home2(); });
+    if(bkBtn) bkBtn.addEventListener('click', function(e){ e.preventDefault(); v26GoMainHome(); });
     /* http(s) 배포본에서만 브라우저 뒤로가기(popstate)와 연결한다 */
     try{
       v26HistOn = /^https?:$/.test(String(location.protocol || ''));
@@ -27511,6 +27538,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     cctvPick: v26CctvPick,
     rulesPick: v26RulesPick,
     home: v26Home2,
+    mainHome: v26GoMainHome,
     backMenu: v26BackMenu,
     goCat: v26GoCat,
     reveal: v26Reveal,
