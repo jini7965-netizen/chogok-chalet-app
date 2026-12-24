@@ -7012,7 +7012,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         isSeed = !!(epd && epd.events && epd.events.some(function(x){ return x.id === 'ep-seed-1'; }));
       }catch(e){ isSeed = false; }
       etCache = isSeed ? etSeed() : etNorm(null);
-      try{ Store.save(ET_KEY, etCache); }catch(e){}
+      /* v28 보완㉕ — 처음 열기만 해서는 저장하지 않는다. 빈 키가 기기마다 구글로 올라가
+         다른 기기의 교구 기록을 덮지 않도록, 실제로 물품을 저장할 때(etSave)만 chogok.eventTools.v1 을 만든다. */
       return etCache;
     }
     etCache = etNorm(raw);
