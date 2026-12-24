@@ -588,6 +588,8 @@ a{color:inherit}
   font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.02em;color:#3F4A3C;cursor:pointer;
   -webkit-tap-highlight-color:transparent;
 }
+/* v28 보완㉘ — 「← 돌아가기」는 되돌아갈 바깥 창(중첩 창)이 있을 때만 보인다 (포털에서 바로 연 첫 창에서는 닫기·✕만) */
+.modal-nav.mn-back[hidden]{display:none!important}
 .modal-nav.mn-back{background:#F4EEE2}
 .modal-nav.mn-close{background:var(--navy);border-color:var(--navy);color:#fff}
 .modal-nav:hover{border-color:#C9BBA4}
@@ -10922,6 +10924,15 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(el && (!document.body.contains(el) || (el.closest && el.closest(MB_SKIP)))) el = null;
     return { y: y, el: el };
   }
+  /* v28 보완㉘ — 「← 돌아가기」 버튼은 되돌아갈 바깥 창이 있을 때(mbStack.length > 0)만 보인다.
+     포털에서 바로 연 첫 창(스택 0)에서는 「← 돌아가기」를 숨기고 「닫기」·✕ 만 보인다(둘 다 창을 닫는 일은 같으므로).
+     중첩 창(예: 행사 운영표 → 월별 행사 사진 모음집)에서는 보이고, 누르면 바깥 창으로 한 단계 돌아간다. */
+  function mbSyncBackBtns(){
+    var has = mbStack.length > 0;
+    $$('#modal [data-modal-back]').forEach(function(b){
+      try{ b.hidden = !has; if(has) b.removeAttribute('aria-hidden'); else b.setAttribute('aria-hidden', 'true'); }catch(e){}
+    });
+  }
   function modalBack(){
     /* v28 보완 — 창 안에서 다른 창을 열었으면(행사 운영표 → 월별 행사 사진 모음집) 먼저 바깥 창으로 한 단계 돌아간다 */
     if(mbStack.length){
@@ -10929,6 +10940,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       mbRestoring = true;
       try{ openModal(p.key, p.arg); }catch(e){}
       mbRestoring = false;
+      mbSyncBackBtns();
       var pc = $('#modalCard');
       if(pc) pc.scrollTop = p.scroll || 0;
       toast('직전 화면으로 돌아왔습니다');
@@ -10969,6 +10981,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(!nested && !mbRestoring) mbBack = mbSnapshot();
     if(!nested && !mbRestoring) lastFocus = document.activeElement;
     mbCur = { key: key, arg: arg };
+    mbSyncBackBtns();   /* v28 보완㉘ — 스택이 비면(root) 돌아가기 숨김 · 중첩이면 보임 */
     var card = $('#modalCard');
     if(card) card.setAttribute('data-size', data.size || '');
     $('#modalTitle').textContent = data.title || '안내';
@@ -11008,6 +11021,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   }
   function closeModal(){
     mbStack = []; mbCur = null; mbRestoring = false;
+    mbSyncBackBtns();
     $('#modal').classList.remove('show');
     document.body.style.overflow = '';
     if(lastFocus && lastFocus.focus) lastFocus.focus();
@@ -11038,7 +11052,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   /* v28 보완㉖ — 저장 공간 다이어트가 사진을 다시 쓴 뒤 캐시를 비운다 */
   window.__EP_INVALIDATE = function(){ epCache = null; };
   window.__ET_INVALIDATE = function(){ etCache = null; };
-  window.__closeModal = closeModal; window.__modalBack = modalBack;
+  window.__closeModal = closeModal; window.__modalBack = modalBack; window.__mbSyncBackBtns = mbSyncBackBtns;
   window.__seedLedger = function(){ try{ MODALS.ledger(); }catch(e){} }; /*docs-patch*/
   buildDock();
   var orgBtn = $('#orgInfoBtn');
