@@ -1605,6 +1605,16 @@ a{color:inherit}
 .v25-diet-msg[hidden]{display:none}
 .v25-diet-msg[data-tone="ok"]{color:#3F6B45}
 .v25-diet-msg[data-tone="bad"]{color:#B4442D}
+/* ==========================================================================
+   v28 보완㉗ — ☁️ 사진도 구글 드라이브로 옮기기 (사진은 드라이브 · 앱에는 주소만)
+   ========================================================================== */
+.v25-usage-act{flex-wrap:wrap}
+.v25-move-btn{border-color:#B9C9D8;background:#EEF4F9;color:#2E5A7A}
+.v25-move-btn:active{background:#DFEAF3}
+.v28-photo-acts{margin-top:8px}
+.v28-photo-acts .btn{flex:1 1 100%;justify-content:center}
+.v28-photo-note{font-size:11.3px;line-height:1.62;color:var(--muted);font-weight:600;margin-top:7px}
+.v28-photo-note b{color:var(--navy)}
 .v25-usage.compact{padding:8px 10px;margin:8px 0 0}
 .v25-usage.compact .v25-usage-h b{font-size:11.2px}
 .v25-usage.compact .v25-usage-n{font-size:9.8px}
@@ -3904,6 +3914,8 @@ body.print-a4.a4-preview #a4Print{display:block!important}
   function badUrlScheme(s){
     var probe = String(s == null ? '' : s).replace(/[\u0000-\u0020\u007f\u00a0]+/g, '');
     if(!probe) return '';
+    /* v28 보완㉗ — 구글 드라이브 사진 참조(gd:<파일 id>)는 주소 위험이 아니다 */
+    if(/^gd:[A-Za-z0-9_-]{10,80}$/.test(probe)) return '';
     var m = /^([a-z][a-z0-9+.\-]*):/i.exec(probe);
     if(!m) return '';                      /* 스킴 없는 값(파일 이름·상대경로)은 주소 위험이 아니다 */
     return safeUrl(probe) === '' ? m[1].toLowerCase() : '';
@@ -3952,6 +3964,44 @@ body.print-a4.a4-preview #a4Print{display:block!important}
   window.urlBadFields = urlBadFields;
   window.urlKeyRe = URL_KEY_RE;
   window.urlBadHtml = urlBadHtml;
+})();
+</script>
+
+<script id="v28-photo-ref">
+/* v28 보완㉗ — 구글 드라이브 사진 참조(gd:<파일 id>) → 화면에 보여 줄 주소(photoSrc)
+   · 사진은 원장님 구글 드라이브의 사진 폴더(파일마다 「링크 가진 사람 보기」)에 있고,
+     앱에는 작은 글자 gd:<파일 id> 만 저장한다(기기 저장 공간 5MB 절약 + 선생님 기기와 사진 공유).
+   · photoSrc(v) 는 gd:<id> 이면 구글 이미지 주소(https://lh3.googleusercontent.com/d/<id>=w1200)를,
+     그 밖에는 safeUrl(v)(data:image/... 포함)를 돌려준다. 로그인 없이도 열린다. */
+(function(){
+  'use strict';
+  var PREFIX = 'gd:';
+  var ID_RE = /^[A-Za-z0-9_-]{10,80}$/;
+  var CDN = 'https://lh3.googleusercontent.com/d/';
+  function idOf(v){
+    if(typeof v !== 'string') return '';
+    var s = v.replace(/^\s+|\s+$/g, '');
+    if(s.indexOf(PREFIX) !== 0) return '';
+    var id = s.slice(PREFIX.length);
+    return ID_RE.test(id) ? id : '';
+  }
+  function isRef(v){ return !!idOf(v); }
+  function isData(v){ return typeof v === 'string' && /^data:image\/(jpeg|jpg|png|webp|gif)[;,]/.test(v); }
+  function src(v, size){
+    var id = idOf(v);
+    if(id){
+      var w = size === 'thumb' ? 'w400' : (size === 'mid' ? 'w800' : 'w1200');
+      return CDN + id + '=' + w;
+    }
+    try{ return (window.safeUrl ? window.safeUrl(v) : '') || ''; }catch(e){ return ''; }
+  }
+  window.photoRef = { prefix:PREFIX, cdn:CDN, idOf:idOf, isRef:isRef, isData:isData, src:src };
+  window.photoSrc = src;
+  /* 앱에서 사진을 뺄 때 구글 드라이브 휴지통으로 (실패해도 기록 삭제는 그대로 진행) */
+  window.isGdRef = isRef;
+  window.V28PhotoDel = function(v){
+    try{ if(window.V28Photo && window.V28Photo.del) window.V28Photo.del(v); }catch(e){}
+  };
 })();
 </script>
 
@@ -6651,7 +6701,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   var EP_MONTHS = [3,4,5,6,7,8,9,10,11,12,1,2];
   var EP_MAXP = 30, EP_LONG = 520, EP_Q = 0.55;   /* v28 보완㉖ — 720/0.62 → 520/0.55 */
   /* 화면 상태 — 창을 닫았다 열어도 고른 달·편집 중인 행사를 기억한다 */
-  var EP = { month:null, editing:null, pending:[], shot:null, focusId:'' };
+  var EP = { month:null, editing:null, pending:[], shot:null, focusId:'', busy:0 };
   var epCache = null, epLb = null;
 
   function epNowMonth(){
@@ -6695,7 +6745,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(Array.isArray(ph)){
       ph.slice(0, EP_MAXP).forEach(function(p){
         var s = '';
-        try{ s = safeUrl(p) || ''; }catch(e){ s = ''; }
+        try{ s = photoSrc(p) ? String(p) : ''; }catch(e){ s = ''; }
         if(s) ev.photos.push(s);
       });
     }
@@ -6788,6 +6838,21 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       });
     })();
   }
+  /* v28 보완㉗ — 고른 사진들을 차례로 구글 드라이브로 올려 gd:<파일 id> 로 돌려준다.
+     구글 연동이 없거나 실패·예전 스크립트면 기기에 520px · 0.55 로 저장(지금과 같은 방식).
+     cb(outs, warn) — warn 이 true 면 「구글 사진 업로드가 안 돼 기기에 저장했어요」를 알린다. */
+  function photoAddAll(files, max, onProgress, cb, opt){
+    var P = window.V28Photo;
+    if(P && P.addAll){
+      P.addAll(files, max, onProgress, opt).then(function(list){
+        var outs = [], warn = false;
+        (list || []).forEach(function(r){ if(r && r.src){ outs.push(r.src); if(!r.drive) warn = true; } });
+        cb(outs, warn);
+      }, function(){ cb([], false); });
+      return;
+    }
+    epShrinkAll(files, max, function(outs){ cb(outs, false); });
+  }
   function epSignTable(){
     return '<table class="a4-sign"><tbody>'
       + '<tr><th rowspan="2" class="v">결<br>재</th><th>담당</th><th>원장</th></tr>'
@@ -6799,7 +6864,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var list = d.events.filter(function(e){ return month == null || e.m === month; }).sort(epOrder);
     var rows = list.length ? list.map(function(e){
       var pics = e.photos.slice(0, 3).map(function(p){
-        var s = safeUrl(p);
+        var s = photoSrc(p, 'mid');
         return s ? '<img src="'+esc(s)+'" alt="">' : '';
       }).join('');
       /* v28 보완㉕ — 사용 교구·보관 위치 칸이 비어 있으면 교구 기록(물품 여러 건)을 요약해 채운다 */
@@ -6896,7 +6961,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(!ev || !ev.photos.length){ epLbClose(); return; }
     if(epLbState.i < 0) epLbState.i = ev.photos.length - 1;
     if(epLbState.i >= ev.photos.length) epLbState.i = 0;
-    var src = safeUrl(ev.photos[epLbState.i]);
+    var src = photoSrc(ev.photos[epLbState.i]);
     if(!src){ epLbClose(); return; }
     var img = epLb.querySelector('img');
     img.src = src;
@@ -6936,7 +7001,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   var ET_MAXP = 8, ET_LONG = 520, ET_Q = 0.55;   /* v28 보완㉖ — 720/0.62 → 520/0.55 */
   var ET_LOCS = ['교무실', '자료실', '주방 안쪽 자료실', '잎새반', '새싹반', '풀잎반'];
   var ET = { q:'', open:{}, edit:{ key:'', itemId:'' }, pending:[], shot:null,
-             newEv:false, newM:null, newName:'', evEdit:'', focus:'' };
+             newEv:false, newM:null, newName:'', evEdit:'', focus:'', busy:0 };
   var etCache = null, etLb = null, etLbState = { itemId:'', i:0 };
   var etRepaintHook = null;
 
@@ -6969,7 +7034,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var ph = x.photos || x.images || [];
     if(Array.isArray(ph)){
       ph.slice(0, ET_MAXP).forEach(function(p){
-        var s = ''; try{ s = safeUrl(p) || ''; }catch(e){ s = ''; }
+        var s = ''; try{ s = photoSrc(p) ? String(p) : ''; }catch(e){ s = ''; }
         if(s) it.photos.push(s);
       });
     }
@@ -7138,13 +7203,13 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   }
   function etPendHTML(){
     return ET.pending.map(function(src, i){
-      var s = safeUrl(src);
+      var s = photoSrc(src, 'thumb');
       return '<span class="ep-pend"><img src="'+esc(s)+'" alt=""><button type="button" data-et-pxform="'+i+'" aria-label="이 사진 빼기">×</button></span>';
     }).join('') + '<span class="ep-pendhint">' + (ET.pending.length ? ET.pending.length + ' / ' + ET_MAXP + '장' : '사진 없음') + '</span>';
   }
   function etItemHTML(key, it, ro){
     var pics = (it.photos || []).map(function(src, i){
-      var s = safeUrl(src);
+      var s = photoSrc(src, 'thumb');
       if(!s) return '';
       return '<span class="et-thumbwrap">'
         + '<button type="button" class="et-thumb" data-et-viewkey="'+esc(key)+'" data-et-vitem="'+esc(it.id)+'" data-et-vi="'+i+'" aria-label="'+esc(it.name)+' 사진 크게 보기"><img src="'+esc(s)+'" alt="" loading="lazy"></button>'
@@ -7183,7 +7248,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       +     '<input id="etLoc" type="text" maxlength="40" placeholder="빠른 선택을 누르거나 직접 입력" autocomplete="off" value="'+esc(locVal)+'" style="margin-top:6px">'
       +   '</div>'
       +   '<div class="field" style="grid-column:1/-1"><label for="etMemo">비고 (선택)</label><input id="etMemo" type="text" maxlength="80" placeholder="예: 12월 김장에 사용" autocomplete="off" value="'+esc(cur.memo)+'"></div>'
-      +   '<div class="field" style="grid-column:1/-1"><label for="etFiles">사진 <span class="ep-hint">여러 장 선택 · 최대 '+ET_MAXP+'장 · 긴 변 520px로 자동 압축</span></label><input id="etFiles" type="file" accept="image/*" multiple></div>'
+      +   '<div class="field" style="grid-column:1/-1"><label for="etFiles">사진 <span class="ep-hint">여러 장 선택 · 최대 '+ET_MAXP+'장 · 긴 변 520px로 자동 압축 · 구글 연동 시 드라이브로</span></label><input id="etFiles" type="file" accept="image/*" multiple></div>'
       + '</div>'
       + '<div class="et-photos" id="etPending">' + etPendHTML() + '</div>'
       + '<div class="f-actions"><button type="button" class="btn primary" id="etSaveItem">💾 저장</button><button type="button" class="btn ghost" id="etCancelItem">취소</button></div>'
@@ -7339,13 +7404,14 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   function etSaveItemForm(root){
     var key = ET.edit.key;
     if(!key){ return; }
+    if(ET.busy){ toast('사진을 올리는 중입니다 · 잠시만 기다려 주세요'); return; }
     var nameEl = $('#etName', root);
     var name = nameEl ? nameEl.value.trim() : '';
     if(!name){ toast('물품명을 입력해 주세요'); if(nameEl) nameEl.focus(); return; }
     var qty = (($('#etQty', root) || {}).value || '').trim();
     var loc = (($('#etLoc', root) || {}).value || '').trim();
     var memo = (($('#etMemo', root) || {}).value || '').trim();
-    var data = etLoad(), rec = null;
+    var data = etLoad(), rec = null, removedPhotos = [];
     if(key.indexOf('rec:') === 0){
       rec = etFind(key.slice(4));
     } else if(key.indexOf('ep:') === 0){
@@ -7363,10 +7429,13 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     } else {
       var old = null; rec.items.forEach(function(x){ if(x.id === iid) old = x; });
       if(!old){ toast('수정할 물품을 찾지 못했습니다'); ET.edit = { key:'', itemId:'' }; ET.pending = []; etPaint(root); return; }
+      var beforePhotos = (old.photos || []).slice();
       old.name = name.slice(0, 60); old.qty = qty.slice(0, 20); old.loc = loc.slice(0, 40);
       old.memo = memo.slice(0, 80); old.photos = ET.pending.slice(0, ET_MAXP);
+      removedPhotos = beforePhotos.filter(function(p){ return old.photos.indexOf(p) < 0; });
     }
     if(!etSave(data)) return;
+    removedPhotos.forEach(function(p){ if(isGdRef(p)) V28PhotoDel(p); });
     var newKey = 'rec:' + rec.id;
     ET.open[newKey] = true;
     ET.open[key] = true;
@@ -7406,7 +7475,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var it = found.item, len = it.photos.length;
     if(etLbState.i < 0) etLbState.i = len - 1;
     if(etLbState.i >= len) etLbState.i = 0;
-    var src = safeUrl(it.photos[etLbState.i]);
+    var src = photoSrc(it.photos[etLbState.i]);
     if(!src){ etLbClose(); return; }
     var img = etLb.querySelector('img');
     img.src = src;
@@ -7481,7 +7550,9 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         var wasEmpty = !target.items.length;
         if(wasEmpty) data.events = data.events.filter(function(x){ return x.id !== target.id; });
         var ep = wasEmpty ? etEpOfRec(target) : null;
+        var gonePhotos = (item.photos || []).slice();
         if(etSave(data)){
+          gonePhotos.forEach(function(p){ if(isGdRef(p)) V28PhotoDel(p); });
           if(ET.edit.key === key || (wasEmpty && ET.edit.key === 'rec:' + target.id)){ ET.edit = { key:'', itemId:'' }; ET.pending = []; }
           if(wasEmpty){
             delete ET.open['rec:' + target.id];
@@ -7515,8 +7586,9 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         data.events.forEach(function(x){ if(x.id === rec.id) target = x; });
         if(target) target.items.forEach(function(x){ if(x.id === iid) item = x; });
         if(!item || !item.photos[pi]) return;
+        var removedPhoto = item.photos[pi];
         item.photos.splice(pi, 1);
-        if(etSave(data)){ ET.open[key] = true; etPaint(root); toast('사진 1장을 뺐습니다'); }
+        if(etSave(data)){ if(isGdRef(removedPhoto)) V28PhotoDel(removedPhoto); ET.open[key] = true; etPaint(root); toast('사진 1장을 뺐습니다'); }
       });
     });
     $$('[data-et-delrec]', root).forEach(function(b){
@@ -7526,8 +7598,11 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         var c = etCount(rec.items);
         if(!window.confirm('「' + rec.name + '」 교구 기록을 지울까요? 물품 ' + c.n + '건 · 사진 ' + c.p + '장이 함께 지워지고 되돌릴 수 없습니다.')) return;
         var data = etLoad(), ep = etEpOfRec(rec);
+        var gonePhotos = [];
+        (rec.items || []).forEach(function(it){ (it.photos || []).forEach(function(p){ gonePhotos.push(p); }); });
         data.events = data.events.filter(function(x){ return x.id !== rid; });
         if(etSave(data)){
+          gonePhotos.forEach(function(p){ if(isGdRef(p)) V28PhotoDel(p); });
           delete ET.open['rec:' + rid];
           if(ET.edit.key === 'rec:' + rid){ ET.edit = { key:'', itemId:'' }; ET.pending = []; }
           if(ET.evEdit === rid) ET.evEdit = '';
@@ -7577,13 +7652,20 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       var room = ET_MAXP - ET.pending.length;
       if(room <= 0){ toast('사진은 한 물품에 ' + ET_MAXP + '장까지 붙일 수 있습니다'); this.value = ''; return; }
       var fi = this;
-      etShrinkAll(files, room, function(outs){
+      ET.busy = (ET.busy || 0) + 1;
+      var ph0 = $('#etPending', root);
+      if(ph0) ph0.innerHTML = '<span class="ep-pendhint">☁️ 사진을 올리는 중…</span>';
+      photoAddAll(files, room, function(done, total){
+        var ph = $('#etPending', root);
+        if(ph) ph.innerHTML = '<span class="ep-pendhint">☁️ 사진을 올리는 중… (' + done + '/' + total + ')</span>';
+      }, function(outs, warn){
+        ET.busy = Math.max(0, (ET.busy || 1) - 1);
         outs.forEach(function(src){ if(ET.pending.length < ET_MAXP) ET.pending.push(src); });
         var ph = $('#etPending', root);
         if(ph){ ph.innerHTML = etPendHTML(); bindPend(ph); }
-        toast(outs.length + '장을 더했습니다 · 저장을 눌러 주세요');
+        toast(outs.length + '장을 더했습니다 · 저장을 눌러 주세요' + (warn ? ' · 구글 사진 업로드가 안 돼 기기에 저장했어요' : ''));
         fi.value = '';
-      });
+      }, { name:'행사교구' });
     });
     var locIn = $('#etLoc', root);
     var chips = $$('[data-et-locpick]', root);
@@ -7646,7 +7728,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       var room = ET_MAXP - item.photos.length;
       if(room <= 0){ toast('사진은 한 물품에 ' + ET_MAXP + '장까지 붙일 수 있습니다'); this.value = ''; return; }
       var fiEl = this;
-      etShrinkAll(files, room, function(outs){
+      photoAddAll(files, room, null, function(outs, warn){
         if(!outs.length){ fiEl.value = ''; return; }
         var data = etLoad(), target = null, tItem = null;
         data.events.forEach(function(x){ if(x.id === shot.recId) target = x; });
@@ -7656,10 +7738,10 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         if(etSave(data)){
           ET.open['rec:' + shot.recId] = true;
           etPaint(root);
-          toast('「' + tItem.name + '」에 사진 ' + outs.length + '장을 붙였습니다');
+          toast('「' + tItem.name + '」에 사진 ' + outs.length + '장을 붙였습니다' + (warn ? ' · 구글 사진 업로드가 안 돼 기기에 저장했어요' : ''));
         }
         fiEl.value = '';
-      });
+      }, { name:'행사교구' });
     });
   }
   function etPaint(root){
@@ -7757,7 +7839,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
           +     '<span class="et-search"><span class="et-search-ico" aria-hidden="true">🔍</span><input id="etQ" type="search" placeholder="물품명 / 보관위치 검색" autocomplete="off" enterkeyhint="search" aria-label="물품명 또는 보관위치 검색"><button type="button" class="et-qclear" id="etQClear" aria-label="검색어 지우기" hidden>✕</button></span>'
           +     '<button type="button" class="et-addbtn" id="etAddEvent">＋ 다른 행사 기록</button>'
           +   '</div>'
-          +   '<details class="et-help"><summary>안내 보기 ▾</summary><div class="et-help-body">행사 카드마다 <b>🧰 교구·사진 기록</b>이 접혀 있습니다. 펼쳐서 <b>＋ 물품 추가</b>로 사용한 물품을 여러 건 적고 <b>보관위치</b>와 <b>사진</b>을 붙입니다(물품당 최대 8장 · 긴 변 520px JPEG). 사진 모음집에 없는 행사는 <b>＋ 다른 행사 기록</b>에서 달(1~12월)과 행사명을 고르거나 직접 적어 만듭니다. 공개 화면에는 실제 원아 사진이 들어 있지 않습니다.</div></details>'
+          +   '<details class="et-help"><summary>안내 보기 ▾</summary><div class="et-help-body">행사 카드마다 <b>🧰 교구·사진 기록</b>이 접혀 있습니다. 펼쳐서 <b>＋ 물품 추가</b>로 사용한 물품을 여러 건 적고 <b>보관위치</b>와 <b>사진</b>을 붙입니다(물품당 최대 8장 · 긴 변 520px JPEG · 구글 연동 시 드라이브로). 사진 모음집에 없는 행사는 <b>＋ 다른 행사 기록</b>에서 달(1~12월)과 행사명을 고르거나 직접 적어 만듭니다. 공개 화면에는 실제 원아 사진이 들어 있지 않습니다.</div></details>'
           + '</div>'
           + '<div id="etFormHost"></div>'
           + '<div id="epFormHost"></div>'
@@ -7765,11 +7847,11 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
           + '<div class="et-list" id="etList"></div>'
           + '<input type="file" id="epFile" class="lg-shotin" accept="image/*" multiple aria-hidden="true" tabindex="-1">'
           + '<input type="file" id="etFile" class="lg-shotin" accept="image/*" multiple aria-hidden="true" tabindex="-1">'
-          + '<div class="modal-note" id="epNote">3월~2월 행사마다 <b>사진 · 사용 교구 · 보관 위치</b>를 적어 두면 행사 사진 모음집이 됩니다. 사진은 긴 변 520px JPEG로 줄여 이 브라우저에 저장되고(한 행사 30장까지), 공개 화면에는 실제 원아 사진이 들어 있지 않습니다.</div>',
+          + '<div class="modal-note" id="epNote">3월~2월 행사마다 <b>사진 · 사용 교구 · 보관 위치</b>를 적어 두면 행사 사진 모음집이 됩니다. 사진은 긴 변 520px JPEG로 줄여 이 브라우저에 저장되고(한 행사 30장까지 · 구글 연동 시 드라이브에 저장), 공개 화면에는 실제 원아 사진이 들어 있지 않습니다.</div>',
         after:function(root){
           function pendingHTML(){
             return EP.pending.map(function(src, i){
-              return '<span class="ep-pend"><img src="'+esc(safeUrl(src))+'" alt=""><button type="button" data-ep-drop="'+i+'" aria-label="이 사진 빼기">×</button></span>';
+              return '<span class="ep-pend"><img src="'+esc(photoSrc(src, 'thumb'))+'" alt=""><button type="button" data-ep-drop="'+i+'" aria-label="이 사진 빼기">×</button></span>';
             }).join('');
           }
           function bindDrop(host){
@@ -7823,14 +7905,24 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
               if(!files || !files.length) return;
               var room = EP_MAXP - EP.pending.length;
               if(room <= 0){ toast('사진은 한 행사에 ' + EP_MAXP + '장까지 붙일 수 있습니다'); return; }
-              epShrinkAll(files, room, function(outs){
+              var fiEl = this;
+              EP.busy = (EP.busy || 0) + 1;
+              var pendHost = $('#epPending', root);
+              if(pendHost) pendHost.innerHTML = '<span class="ep-pendhint">☁️ 사진을 올리는 중…</span>';
+              photoAddAll(files, room, function(done, total){
+                var ph = $('#epPending', root);
+                if(ph) ph.innerHTML = '<span class="ep-pendhint">☁️ 사진을 올리는 중… (' + done + '/' + total + ')</span>';
+              }, function(outs, warn){
+                EP.busy = Math.max(0, (EP.busy || 1) - 1);
                 outs.forEach(function(src){ if(EP.pending.length < EP_MAXP) EP.pending.push(src); });
                 renderPending();
-                toast(outs.length + '장을 더했습니다 · 저장을 눌러 주세요');
-              });
+                toast(outs.length + '장을 더했습니다 · 저장을 눌러 주세요' + (warn ? ' · 구글 사진 업로드가 안 돼 기기에 저장했어요' : ''));
+                try{ fiEl.value = ''; }catch(e){}
+              }, { name:'행사사진' });
             });
             var sv = $('#epSave', root);
             if(sv) sv.addEventListener('click', function(){
+              if(EP.busy){ toast('사진을 올리는 중입니다 · 잠시만 기다려 주세요'); return; }
               var name = $('#epName', root).value.trim();
               if(!name){ toast('행사명을 입력해 주세요'); $('#epName', root).focus(); return; }
               var data = epLoad();
@@ -7848,6 +7940,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
                 loc: $('#epLoc', root).value.trim(), memo: $('#epMemo', root).value.trim(),
                 photos: EP.pending.slice(0, EP_MAXP)
               };
+              var removedPhotos = [];
               if(EP.editing === 'new'){
                 obj.id = 'ep' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
                 data.events.push(obj);
@@ -7856,9 +7949,12 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
                 data.events.forEach(function(x){ if(x.id === EP.editing) old = x; });
                 if(!old){ toast('수정할 행사를 찾지 못했습니다'); EP.editing = null; paintForm(); return; }
                 obj.id = old.id;
+                var beforePhotos = (old.photos || []).slice();
                 for(var k in obj){ old[k] = obj[k]; }
+                removedPhotos = beforePhotos.filter(function(p){ return obj.photos.indexOf(p) < 0; });
               }
               if(!epSave(data)) return;
+              removedPhotos.forEach(function(p){ if(isGdRef(p)) V28PhotoDel(p); });
               EP.month = m; EP.editing = null; EP.pending = [];
               paint();
               toast('「' + name + '」 행사를 저장했습니다');
@@ -7868,7 +7964,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
           }
           function epCardHTML(e){
             var pics = e.photos.map(function(src, i){
-              var s = safeUrl(src);
+              var s = photoSrc(src, 'thumb');
               if(!s) return '';
               return '<span class="ep-thumbwrap">'
                 + '<button type="button" class="ep-thumb" data-ep-view="'+esc(e.id)+'" data-ep-i="'+i+'" aria-label="'+esc(e.name)+' 사진 크게 보기"><img src="'+esc(s)+'" alt="" loading="lazy"></button>'
@@ -7940,8 +8036,9 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
                 var target = null;
                 data.events.forEach(function(x){ if(x.id === id) target = x; });
                 if(!target) return;
+                var removedPhoto = target.photos[idx];
                 target.photos.splice(idx, 1);
-                if(epSave(data)){ paint(); toast('사진 1장을 뺐습니다'); }
+                if(epSave(data)){ if(isGdRef(removedPhoto)) V28PhotoDel(removedPhoto); paint(); toast('사진 1장을 뺐습니다'); }
               });
             });
             $$('#epList [data-ep-shot]', root).forEach(function(b){
@@ -7970,8 +8067,10 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
                 if(!ev) return;
                 if(!window.confirm('「' + ev.name + '」 행사를 지울까요? 사진 ' + ev.photos.length + '장도 함께 지워지고 되돌릴 수 없습니다.')) return;
                 var data = epLoad();
+                var gonePhotos = (ev.photos || []).slice();
                 data.events = data.events.filter(function(x){ return x.id !== id; });
                 if(epSave(data)){
+                  gonePhotos.forEach(function(p){ if(isGdRef(p)) V28PhotoDel(p); });
                   if(EP.editing === id){ EP.editing = null; EP.pending = []; }
                   paint();
                   toast('「' + ev.name + '」 행사를 지웠습니다');
@@ -8003,14 +8102,17 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
             var room = EP_MAXP - ev.photos.length;
             if(room <= 0){ toast('사진은 한 행사에 ' + EP_MAXP + '장까지 붙일 수 있습니다'); return; }
             var id = EP.shot;
-            epShrinkAll(files, room, function(outs){
+            photoAddAll(files, room, null, function(outs, warn){
               if(!outs.length) return;
               var data = epLoad(), target = null;
               data.events.forEach(function(x){ if(x.id === id) target = x; });
               if(!target) return;
               outs.forEach(function(src){ if(target.photos.length < EP_MAXP) target.photos.push(src); });
-              if(epSave(data)){ paint(); toast('「' + target.name + '」에 사진 ' + outs.length + '장을 붙였습니다'); }
-            });
+              if(epSave(data)){
+                paint();
+                toast('「' + target.name + '」에 사진 ' + outs.length + '장을 붙였습니다' + (warn ? ' · 구글 사진 업로드가 안 돼 기기에 저장했어요' : ''));
+              }
+            }, { name:'행사사진' });
           });
 
           /* v28 보완㉕ — 🧰 교구·사진 기록 검색·추가 버튼·물품 사진 연결 */
@@ -8079,7 +8181,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         hit.forEach(function(x){
           (x.photos || []).forEach(function(p){
             if(tn >= 3) return;
-            var s = safeUrl(p);
+            var s = photoSrc(p, 'thumb');
             if(!s) return;
             thumbs += '<img src="'+esc(s)+'" alt="" loading="lazy">';
             tn++;
@@ -10034,7 +10136,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       }
       function openPhoto(id){
         var it = load().filter(function(x){ return x.id === id; })[0];
-        var src = it ? safeUrl(photoOf(it)) : '';
+        var src = it ? photoSrc(photoOf(it)) : '';
         if(!it || !src) return;
         var el = ensureLightbox();
         $('img', el).src = src;
@@ -10150,7 +10252,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
           +   '<button class="btn ghost" type="button" id="lgDisposed" aria-pressed="false">🗂 폐기 항목 보기</button>'
           + '</div>'
           + '<div id="lgFormWrap" style="display:none;margin-top:12px">'
-          +   '<div class="subtitle" style="margin:0 0 8px"><span id="lgFormTitle">새 물품 등록</span><span>사진은 긴 변 520px로 줄여 저장</span></div>'
+          +   '<div class="subtitle" style="margin:0 0 8px"><span id="lgFormTitle">새 물품 등록</span><span>사진은 긴 변 520px로 줄여 저장 · 구글 연동 시 드라이브로</span></div>'
           +   '<div class="form-grid">'
           +     '<div class="field"><label for="lgName">품명</label><input id="lgName" type="text" placeholder="예: 공기청정기" autocomplete="off"></div>'
           +     '<div class="field"><label for="lgCat">분류</label><select id="lgCat">'+LEDGERS.map(function(l){ return '<option>'+l+'</option>'; }).join('')+'</select></div>'
@@ -10189,10 +10291,32 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
           function setPreview(src, emptyText){
             var prev = $('#lgPhotoPrev', root);
             if(!prev) return;
-            if(src){ var np = safeUrl(src); prev.innerHTML = np ? '<img src="'+esc(np)+'" alt="선택한 물품 사진 미리보기">' : urlBadHtml('사진 주소 차단'); prev.classList.add('has'); }
+            if(src){ var np = photoSrc(src); prev.innerHTML = np ? '<img src="'+esc(np)+'" alt="선택한 물품 사진 미리보기">' : urlBadHtml('사진 주소 차단'); prev.classList.add('has'); }
             else { prev.textContent = emptyText || '사진 없음'; prev.classList.remove('has'); }
           }
+          function setPreviewBusy(text){
+            var prev = $('#lgPhotoPrev', root);
+            if(!prev) return;
+            prev.textContent = text || '☁️ 사진을 올리는 중…';
+            prev.classList.remove('has');
+          }
+          var photoBusy = 0;
           function readPhoto(f){
+            var P = window.V28Photo;
+            if(P && P.add){
+              photoBusy++;
+              setPreviewBusy('☁️ 구글 드라이브로 올리는 중…');
+              var nm = ($('#lgName', root).value || '').trim() || '교구대장';
+              P.add(f, { name: nm }).then(function(r){
+                photoBusy = Math.max(0, photoBusy - 1);
+                if(!r || !r.src){ setPreview('', '사진 없음'); return; }
+                newPhoto = r.src; photoCleared = false;
+                $('#lgPhotoDel', root).style.display = '';
+                setPreview(newPhoto);
+                if(!r.drive) toast('구글 사진 업로드가 안 돼 기기에 저장했어요');
+              });
+              return;
+            }
             shrinkPhoto(f, function(src){
               if(!src) return;
               newPhoto = src; photoCleared = false;
@@ -10325,7 +10449,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
               return searchHit(x, toks);
             });
             /* 📷 사진으로 찾기 — 고른 분류·영역·검색 조건 안에서 사진이 있는 교구만 */
-            var photoList = list.filter(function(x){ return !!safeUrl(photoOf(x)); });
+            var photoList = list.filter(function(x){ return !!photoSrc(photoOf(x)); });
             var shownList = photoView ? photoList : list;
             var pages = Math.max(1, Math.ceil(shownList.length / PER));
             if(page > pages) page = pages;
@@ -10354,7 +10478,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
                 : '이 브라우저에 저장된 <b>chogok.ledger.v2</b>를 그대로 읽습니다. 원내 교구대장(539건)은 <b>💾 백업 · 복원</b>으로 복원하면 이 화면에 나타나고, 여기서 고친 내용·붙인 사진·대여 체크는 이 브라우저에 자동 저장됩니다(한그루 원본은 바뀌지 않음). 공개 화면에는 예시 3건만 들어 있습니다.');
 
             var rowsHtml = slice.length ? slice.map(function(x){
-              var ph = safeUrl(photoOf(x));
+              var ph = photoSrc(photoOf(x), 'thumb');
               var left = leftOf(x);
               return '<tr'+(x.s === '점검필요' ? ' class="is-check"' : '')+'>'
                 + '<td class="col-photo">'+photoCellHTML(x, ph)+'</td>'
@@ -10374,7 +10498,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
             }).join('') : '';
 
             var cardsHtml = slice.length ? slice.map(function(x){
-              var ph = safeUrl(photoOf(x));
+              var ph = photoSrc(photoOf(x), 'thumb');
               var left = leftOf(x);
               return '<article class="lg-card'+(x.s === '점검필요' ? ' is-check' : '')+'" data-card="'+esc(x.id)+'">'
                 + '<div class="lg-card-top">'
@@ -10404,7 +10528,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
             $('#lgCards', root).innerHTML = cardsHtml;
             /* 📷 사진으로 찾기 — 큰 썸네일 + 교구명 + 보관위치·영역, 누르면 그 교구의 상세·편집 */
             $('#lgPhotoGrid', root).innerHTML = (photoView && slice.length) ? slice.map(function(x){
-              var ph = safeUrl(photoOf(x));
+              var ph = photoSrc(photoOf(x), 'thumb');
               var rc = rentOf(x);
               var left = leftOf(x);
               return '<article class="lg-pcard'+(x.s === '점검필요' ? ' is-check' : '')+'" data-pcard="'+esc(x.id)+'">'
@@ -10548,7 +10672,10 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
                 var it = load().filter(function(x){ return x.id === b.dataset.purge; })[0];
                 if(!it) return;
                 if(!window.confirm('폐기 처리한 이 물품을 대장에서 완전히 지울까요? 되돌릴 수 없습니다.\n\n' + it.n + ' · ' + it.l + ' · 폐기 ' + fmtDate(it.disposed && it.disposed.date))) return;
-                if(saveAll(load().filter(function(x){ return x.id !== it.id; }))){ paint(); toast('「' + it.n + '」을(를) 대장에서 완전히 지웠습니다'); }
+                if(saveAll(load().filter(function(x){ return x.id !== it.id; }))){
+                  if(isGdRef(it.p)) V28PhotoDel(it.p);
+                  paint(); toast('「' + it.n + '」을(를) 대장에서 완전히 지웠습니다');
+                }
                 else saveFailToast();
               });
             });
@@ -10559,15 +10686,32 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
           shotEl.addEventListener('change', function(){
             var f = this.files && this.files[0];
             if(!f || !shotId){ return; }
-            var target = shotId;
-            shrinkPhoto(f, function(src){
+            var target = shotId, fiEl = this;
+            var cur = load(), curItem = null;
+            cur.forEach(function(x){ if(x.id === target) curItem = x; });
+            if(!curItem){ toast('사진을 붙일 물품을 찾지 못했습니다'); return; }
+            var prevRef = curItem.p || photoOf(curItem) || '';
+            function apply(src, warn){
               if(!src) return;
               var all = load(), hit = null;
               all.forEach(function(x){ if(x.id === target){ x.p = src; x.updatedAt = todayK(); hit = x; } });
               if(!hit){ toast('사진을 붙일 물품을 찾지 못했습니다'); return; }
-              if(saveAll(all)){ paint(); toast('「' + hit.n + '」에 사진을 붙였습니다'); }
-              else saveFailToast();
-            });
+              if(saveAll(all)){
+                if(prevRef && prevRef !== src && isGdRef(prevRef)) V28PhotoDel(prevRef);
+                paint();
+                toast('「' + hit.n + '」에 사진을 붙였습니다' + (warn ? ' · 구글 사진 업로드가 안 돼 기기에 저장했어요' : ''));
+              } else saveFailToast();
+            }
+            var P = window.V28Photo;
+            if(P && P.add){
+              toast('☁️ 「' + curItem.n + '」 사진을 올리는 중…');
+              P.add(f, { name: curItem.n || '교구대장' }).then(function(r){
+                if(r && r.src) apply(r.src, !r.drive);
+              });
+              try{ fiEl.value = ''; }catch(e){}
+              return;
+            }
+            shrinkPhoto(f, function(src){ apply(src, false); });
           });
 
           var searchEl = $('#lgSearch', root);
@@ -10652,6 +10796,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
             resetForm();
           });
           $('#lgAdd', root).addEventListener('click', function(){
+            if(photoBusy){ toast('사진을 올리는 중입니다 · 잠시만 기다려 주세요'); return; }
             var name = $('#lgName', root).value.trim();
             if(!name){ toast('품명을 입력해 주세요'); $('#lgName', root).focus(); return; }
             /* 메모 33-3 — 구입 수량과 남은 수량을 따로, 0도 그대로 */
@@ -10674,9 +10819,11 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
               it.q = qNum; it.left = leftNum; it.s = $('#lgState', root).value;
               it.area = areaVal;
               it.memo = $('#lgMemo', root).value.trim();
-              it.p = photoValue(it.p || photoOf(it));
+              var prevP = it.p || photoOf(it);
+              it.p = photoValue(prevP);
               it.updatedAt = todayK();
               if(!saveAll(all)){ saveFailToast(); return; }
+              if(isGdRef(prevP) && it.p !== prevP) V28PhotoDel(prevP);
               filter = '전체'; areaFilter = '전체'; q = ''; page = 1;
               $('#lgSearch', root).value = '';
               syncClear();
@@ -22943,6 +23090,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   function badUrlScheme(s){
     var probe = String(s == null ? '' : s).replace(/[\u0000-\u0020\u007f\u00a0]+/g, '');
     if(!probe) return '';
+    /* v28 보완㉗ — 구글 드라이브 사진 참조(gd:<파일 id>)는 주소 위험이 아니다 */
+    if(/^gd:[A-Za-z0-9_-]{10,80}$/.test(probe)) return '';
     var m = /^([a-z][a-z0-9+.\-]*):/i.exec(probe);
     if(!m) return '';                      /* 스킴 없는 값(파일 이름·상대경로)은 주소 위험이 아니다 */
     return safeUrl(probe) === '' ? m[1].toLowerCase() : '';
@@ -23532,16 +23681,21 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var url = info.base + '?' + syncQs(params);
     var init = { method:'GET', cache:'no-store', redirect:'follow' };
     /* 올리기는 본문이 필요하다 — 앱스 스크립트가 사전 확인(OPTIONS)을 요구하지 않도록 text/plain 으로 보낸다 */
-    if(o.keys || typeof o.value === 'string'){
+    if(o.keys || typeof o.value === 'string' || o.extra){
+      var payload = {
+        token: conn.token, action: action,
+        key: o.key || '', value: typeof o.value === 'string' ? o.value : '',
+        keys: o.keys || null, device: conn.deviceName || 'app'
+      };
+      /* v28 보완㉗ — 사진 올리기(photo · photoDel)는 data · mime · name · id 를 함께 보낸다 */
+      if(o.extra && typeof o.extra === 'object'){
+        Object.keys(o.extra).forEach(function(ek){ payload[ek] = o.extra[ek]; });
+      }
       url = info.base;
       init = {
         method:'POST', cache:'no-store', redirect:'follow',
         headers:{ 'Content-Type':'text/plain;charset=utf-8' },
-        body: JSON.stringify({
-          token: conn.token, action: action,
-          key: o.key || '', value: typeof o.value === 'string' ? o.value : '',
-          keys: o.keys || null, device: conn.deviceName || 'app'
-        })
+        body: JSON.stringify(payload)
       };
     }
     var ctl = null;
@@ -23577,6 +23731,20 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   function syncPing(conn){ return syncFetch({ action:'ping', conn: conn }); }
   function syncPull(conn){ return syncFetch({ action:'pull', conn: conn }); }
   function syncPush(key, value, conn){ return syncFetch({ action:'push', key:key, value:value, conn: conn }); }
+  /* v28 보완㉗ — 사진은 구글 드라이브(초곡샬레_앱_사진)로 올리고 gd:<파일 id> 만 저장한다.
+     선생님 기기도 같은 웹 앱 주소·원내 비밀키(연결 파일)를 그대로 써서 함께 보고 올린다. */
+  function syncPhotoReady(){
+    var c = syncCfg();
+    return !!(c.token && syncUrlInfo(c.url).ok);
+  }
+  function syncPhotoUpload(dataUrl, name){
+    return syncFetch({ action:'photo', conn: syncCfg(),
+      extra: { data: String(dataUrl || ''), mime: 'image/jpeg', name: String(name || '앱') } });
+  }
+  function syncPhotoDel(id){
+    var pid = String(id || '').replace(/^gd:/, '');
+    return syncFetch({ action:'photoDel', conn: syncCfg(), extra: { id: pid } });
+  }
 
   /* ---------- 받은 기록을 이 기기에 반영 ---------- */
   function syncValueOk(key, txt){
@@ -23876,6 +24044,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       +   '<button class="btn" type="button" id="v28PushAll">⬆️ 지금 이 기기 기록 구글로 올리기</button>'
       + '</div>'
       + '<div id="v28SyncLog" class="v28-log" aria-live="polite"></div>'
+      + (window.V28Photo && window.V28Photo.syncBoxHTML ? window.V28Photo.syncBoxHTML() : '')
       + '<h4>선생님 기기에 연결하기</h4>'
       + '<div class="v28-acts">'
       +   '<button class="btn" type="button" id="v28Export">🔗 선생님용 연결 파일 내보내기</button>'
@@ -27899,6 +28068,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     open: openSync, close: closeSync,
     cfg: syncCfg, saveCfg: syncSaveCfg, urlInfo: syncUrlInfo, ready: syncReady,
     ping: syncPing, pull: syncPull, apply: syncApply, push: syncPush,
+    photoReady: syncPhotoReady, photoUpload: syncPhotoUpload, photoDel: syncPhotoDel,
     flush: csFlush, pushAll: function(){ return csPushAll(syncCfg()); },
     autoPull: function(f){ csAutoPull(f !== false); },
     state: function(){ return { state: CS.state, ready: syncReady(), lastAt: CS.lastAt, lastErr: CS.lastErr,
@@ -29665,7 +29835,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var u = storageUsage();
     var lg = keyChars('chogok.ledger.v2'), ep = keyChars('chogok.v27.eventphotos.v1'), et = keyChars('chogok.eventTools.v1');
     var other = Math.max(0, u.used - lg - ep - et);
-    var parts = ['교구대장 <b>' + fmtBytes(lg) + '</b>', '행사 사진 <b>' + fmtBytes(ep) + '</b>', '교구 기록 <b>' + fmtBytes(et) + '</b>'];
+    var parts = ['교구대장 <b>' + fmtBytes(lg) + '</b>', '행사 사진 <b>' + fmtBytes(ep) + '</b>', '교구 기록 <b>' + fmtBytes(et) + '</b>', '드라이브 사진 <b>' + photoDriveRefCount() + '장</b>'];
     if(other >= 50 * 1024) parts.push('기타 <b>' + fmtBytes(other) + '</b>');
     var h = '<div class="v25-usage' + (compact ? ' compact' : '') + '" data-store-usage="' + u.used + '"' + (compact ? ' data-compact="1"' : '') + '>';
     h += '<div class="v25-usage-h"><b>저장공간 사용량</b><span>' + fmtBytes(u.used) + ' / 5MB · ' + u.pct + '%</span></div>';
@@ -29675,12 +29845,303 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       h += '<div class="v25-usage-warn" data-diet-warn="1">⚠ 저장 공간이 거의 찼어요(' + u.pct + '%) · 🧹 사진 용량 줄이기를 눌러 주세요.</div>';
     }
     if(!compact){
-      h += '<div class="v25-usage-n" style="margin-top:4px">사진은 긴 변 520px로 자동으로 줄여 저장하고, 입소서류 사진·문서(PDF·HWP)는 파일당 1MB 이하로 올려 주세요.</div>';
+      h += '<div class="v25-usage-n" style="margin-top:4px">사진은 이제 구글 드라이브로도 옮길 수 있어요(☁️ 사진도 구글 드라이브로 옮기기). 기기에 남은 사진은 긴 변 520px로 자동으로 줄여 저장하고, 입소서류 사진·문서(PDF·HWP)는 파일당 1MB 이하로 올려 주세요.</div>';
     }
-    h += '<div class="v25-usage-act"><button type="button" class="v25-diet-btn" data-diet-run="1" aria-label="저장된 사진 용량 줄이기">🧹 사진 용량 줄이기</button></div>';
+    h += '<div class="v25-usage-act">'
+      +   '<button type="button" class="v25-diet-btn" data-diet-run="1" aria-label="저장된 사진 용량 줄이기">🧹 사진 용량 줄이기</button>'
+      +   '<button type="button" class="v25-diet-btn v25-move-btn" data-photo-move="1" aria-label="기기에 저장된 사진을 구글 드라이브로 옮기기">☁️ 사진도 구글 드라이브로 옮기기</button>'
+      + '</div>';
     h += '<div class="v25-diet-msg" data-diet-status="1" hidden></div>';
+    h += photoMigStatusHTML();
     h += '</div>';
     return h;
+  }
+
+  /* ============================================================
+     v28 보완㉗ — ☁️ 사진을 구글 드라이브로 (앱에는 주소 gd:<파일id> 만)
+       · 새 사진: 긴 변 1000px · JPEG 0.72 로 줄여 미리보기 → 구글 드라이브(초곡샬레_앱_사진)로 올림
+         → 앱에는 gd:<파일id> 만 저장. 구글 연동이 없거나 실패·예전 스크립트면
+           지금처럼 520px · JPEG 0.55 로 줄여 기기에 저장(폴백).
+       · 사진 파일은 파일마다 「링크 가진 사람 보기」라서 선생님 7명 기기(아이폰·안드로이드)에서도
+         같은 웹 앱 주소·원내 비밀키(연결 파일)를 그대로 쓰고 ⬇️ 불러오기만 하면 같은 사진이 보인다.
+       · ☁️ 사진도 구글 드라이브로 옮기기: 기기에 이미 저장된 base64 사진(교구대장 p ·
+         행사 사진 photos[] · 행사 교구 기록 photos[])을 하나씩 올려 gd:<id> 로 교체·저장.
+       · 저장공간 카드에 「드라이브 사진 ○장」 표시.
+     ============================================================ */
+  var PHOTO_ADD_LONG = 1000, PHOTO_ADD_Q = 0.72, PHOTO_DEV_LONG = 520, PHOTO_DEV_Q = 0.55;
+  var PHOTO_MIG_KEYS = ['chogok.ledger.v2', 'chogok.v27.eventphotos.v1', 'chogok.eventTools.v1'];
+  var PHOTO_MIG = { busy:false, last:null, msg:'', tone:'' };
+  var photoMigToastTimer = null;
+
+  function photoFileOk(f){ return !!(f && /^image\//.test(String(f.type || '')) && String(f.type || '') !== 'image/svg+xml'); }
+  /* 파일 → 긴 변 long · JPEG q 데이터 주소 (캔버스) */
+  function photoDrawFile(f, long, q){
+    return new Promise(function(resolve){
+      if(!f){ resolve(''); return; }
+      var done = false;
+      function fin(v){ if(!done){ done = true; resolve(v || ''); } }
+      var rd = new FileReader();
+      rd.onload = function(){
+        var img = new Image();
+        img.onload = function(){
+          try{
+            var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+            if(!w || !h){ fin(''); return; }
+            var r = Math.min(1, long / Math.max(w, h));
+            var cw = Math.max(1, Math.round(w * r)), ch = Math.max(1, Math.round(h * r));
+            var cv = document.createElement('canvas');
+            cv.width = cw; cv.height = ch;
+            var cx = cv.getContext('2d');
+            cx.fillStyle = '#FFFFFF'; cx.fillRect(0, 0, cw, ch);
+            cx.drawImage(img, 0, 0, cw, ch);
+            var out = '';
+            try{ out = cv.toDataURL('image/jpeg', q); }catch(e){ out = ''; }
+            fin(out && out.indexOf('data:image/jpeg') === 0 ? out : '');
+          }catch(e){ fin(''); }
+        };
+        img.onerror = function(){ fin(''); };
+        img.src = String(rd.result || '');
+      };
+      rd.onerror = function(){ fin(''); };
+      try{ rd.readAsDataURL(f); }catch(e){ fin(''); return; }
+      setTimeout(function(){ fin(''); }, 15000);
+    });
+  }
+  function photoDriveReady(){
+    try{ return !!(window.V28 && window.V28.photoReady && window.V28.photoReady()); }catch(e){ return false; }
+  }
+  function photoGdOk(id){ return typeof id === 'string' && /^[A-Za-z0-9_-]{10,80}$/.test(id); }
+  /* 파일 1장 → { src:'gd:<id>' | 'data:image/...' , drive:true|false, warn:'' } */
+  function photoAddOne(f, opt){
+    var o = opt || {};
+    if(!photoFileOk(f)) return Promise.resolve({ src:'', drive:false, warn:'이미지 파일만 넣을 수 있습니다' });
+    if(photoDriveReady()){
+      return photoDrawFile(f, PHOTO_ADD_LONG, PHOTO_ADD_Q).then(function(hi){
+        if(!hi) return { src:'', drive:false, warn:'이미지를 읽지 못했습니다' };
+        if(o.onPreview){ try{ o.onPreview(hi); }catch(e){} }
+        return window.V28.photoUpload(hi, o.name || '앱').then(function(j){
+          var id = j && j.id ? String(j.id) : '';
+          if(photoGdOk(id)) return { src:'gd:' + id, drive:true, warn:'' };
+          throw new Error('bad_id');
+        }).catch(function(){
+          /* 실패 · 예전 스크립트(unknown_action) · too_big → 지금처럼 기기에 저장 */
+          return photoDrawFile(f, PHOTO_DEV_LONG, PHOTO_DEV_Q).then(function(lo){
+            return { src: lo || '', drive:false, warn:'구글 사진 업로드가 안 돼 기기에 저장했어요' };
+          });
+        });
+      });
+    }
+    /* 구글 연동이 없는 기기 — 지금처럼 기기에 저장(520px · 0.55) */
+    return photoDrawFile(f, PHOTO_DEV_LONG, PHOTO_DEV_Q).then(function(lo){
+      return { src: lo || '', drive:false, warn:'구글 사진 업로드가 안 돼 기기에 저장했어요' };
+    });
+  }
+  /* 여러 장을 순서대로 — onProgress(끝난 수, 전체 수) */
+  function photoAddMany(files, max, onProgress, opt){
+    var list = Array.prototype.slice.call(files || []);
+    var lim = Math.max(0, Number(max) || 0);
+    if(lim > 0 && list.length > lim) list = list.slice(0, lim);
+    var out = [], i = 0;
+    return new Promise(function(resolve){
+      if(!list.length){ resolve(out); return; }
+      function next(){
+        if(i >= list.length){ resolve(out); return; }
+        if(onProgress){ try{ onProgress(i, list.length); }catch(e){} }
+        photoAddOne(list[i], opt).then(function(r){
+          if(r && r.src) out.push(r);
+          i++;
+          if(onProgress){ try{ onProgress(i, list.length); }catch(e){} }
+          next();
+        });
+      }
+      next();
+    });
+  }
+  function photoDelOne(v){
+    var id = '';
+    try{ id = window.photoRef && window.photoRef.idOf ? window.photoRef.idOf(v) : ''; }catch(e){ id = ''; }
+    if(!id || !photoDriveReady()) return Promise.resolve(false);
+    return window.V28.photoDel(id).then(function(){ return true; }, function(){ return false; });
+  }
+  /* 구글 드라이브 사진 참조(gd:<id>) 장수 — 저장공간 카드에 표시 */
+  function photoDriveRefCount(){
+    var n = 0;
+    try{
+      Store.keys().forEach(function(k){
+        if(k.indexOf('chogok.sync.') === 0) return;
+        var raw = Store.raw(k);
+        if(typeof raw !== 'string' || raw.indexOf('gd:') < 0) return;
+        var m = raw.match(/"gd:[A-Za-z0-9_-]{10,80}"/g);
+        if(m) n += m.length;
+      });
+    }catch(e){}
+    return n;
+  }
+  /* 사진 옮기기 — 기기의 base64 사진을 하나씩 구글 드라이브로 올려 gd:<id> 로 교체 */
+  function photoMigImgUrl(s){ return typeof s === 'string' && /^data:image\/(jpeg|jpg|png|webp);base64,/i.test(s); }
+  function photoCollectDataUrls(node, out){
+    if(!node || typeof node !== 'object') return;
+    if(Array.isArray(node)){
+      for(var i = 0; i < node.length; i++){
+        var a = node[i];
+        if(typeof a === 'string'){ if(photoMigImgUrl(a)) out.push({ h:node, k:i, s:a }); }
+        else if(a && typeof a === 'object') photoCollectDataUrls(a, out);
+      }
+      return;
+    }
+    Object.keys(node).forEach(function(k){
+      if(k === '__proto__' || k === 'constructor' || k === 'prototype') return;
+      var v = node[k];
+      if(typeof v === 'string'){ if(photoMigImgUrl(v)) out.push({ h:node, k:k, s:v }); }
+      else if(v && typeof v === 'object') photoCollectDataUrls(v, out);
+    });
+  }
+  var PHOTO_KEY_LABELS = { 'chogok.ledger.v2':'교구대장', 'chogok.v27.eventphotos.v1':'행사사진', 'chogok.eventTools.v1':'행사교구' };
+  function photoMigToast(m){
+    var t = document.getElementById('toast');
+    if(!t) return;
+    t.textContent = m; t.classList.add('show');
+    if(photoMigToastTimer) clearInterval(photoMigToastTimer);
+    var until = Date.now() + 2600;
+    photoMigToastTimer = setInterval(function(){
+      if(Date.now() >= until){
+        clearInterval(photoMigToastTimer); photoMigToastTimer = null;
+        if(t.textContent === m) t.classList.remove('show');
+        return;
+      }
+      if(t.textContent === m && !t.classList.contains('show')) t.classList.add('show');
+    }, 120);
+  }
+  function photoMigStatusHTML(){
+    var msg = PHOTO_MIG.msg || '';
+    return '<div class="v25-diet-msg" data-photo-status="1"' + (msg ? (' data-tone="' + (PHOTO_MIG.tone || '') + '"') : ' hidden') + '>' + esc(msg) + '</div>';
+  }
+  function photoMigStatus(text, tone){
+    PHOTO_MIG.msg = text || '';
+    PHOTO_MIG.tone = tone || '';
+    var els = document.querySelectorAll('[data-photo-status]');
+    for(var i = 0; i < els.length; i++){
+      els[i].textContent = PHOTO_MIG.msg;
+      if(PHOTO_MIG.tone) els[i].setAttribute('data-tone', PHOTO_MIG.tone); else els[i].removeAttribute('data-tone');
+      els[i].hidden = !PHOTO_MIG.msg;
+    }
+  }
+  function paintPhotoMoveButtons(busy){
+    var btns = document.querySelectorAll('[data-photo-move]');
+    for(var i = 0; i < btns.length; i++){
+      btns[i].disabled = !!busy;
+      btns[i].textContent = busy ? '☁️ 옮기는 중…' : '☁️ 사진도 구글 드라이브로 옮기기';
+    }
+  }
+  function runPhotoMigrate(){
+    if(PHOTO_MIG.busy) return Promise.resolve({ busy:true });
+    if(!photoDriveReady()){
+      photoMigToast('☁️ 구글 실시간 연동을 먼저 연결해 주세요');
+      photoMigStatus('☁️ 구글 실시간 연동을 먼저 연결해 주세요 — 웹 앱 주소와 원내 비밀키를 넣고 저장하면 사진을 옮길 수 있습니다.', 'bad');
+      return Promise.resolve({ ready:false });
+    }
+    var beforeUsed = storageUsage().used;
+    var targets = [];
+    try{
+      PHOTO_MIG_KEYS.forEach(function(k){
+        var raw = Store.raw(k);
+        if(typeof raw === 'string' && raw.indexOf('data:image/') >= 0) targets.push(k);
+      });
+    }catch(e){ targets = []; }
+    if(!targets.length){
+      var msg0 = '옮길 사진이 없습니다 — 기기에 남은 사진이 없습니다';
+      photoMigToast(msg0);
+      photoMigStatus(msg0, 'ok');
+      return Promise.resolve({ moved:0, failed:0, keys:0 });
+    }
+    PHOTO_MIG.busy = true;
+    paintPhotoMoveButtons(true);
+    photoMigStatus('사진을 구글 드라이브로 옮기는 중… 잠시만 기다려 주세요', '');
+    var results = [], totalMoved = 0, totalFailed = 0, totalPhotos = 0, doneAll = 0, idx = 0;
+    return new Promise(function(resolve){
+      function next(){
+        if(idx >= targets.length){ finish(); return; }
+        var k = targets[idx++];
+        var raw = '';
+        try{ raw = Store.raw(k) || ''; }catch(e){ raw = ''; }
+        var data = null;
+        try{ data = JSON.parse(raw); }catch(e){ data = null; }
+        var refs = [];
+        if(data) photoCollectDataUrls(data, refs);
+        if(!refs.length){ next(); return; }
+        var before = raw.length;
+        totalPhotos += refs.length;
+        var i = 0, moved = 0, failed = 0;
+        (function step(){
+          if(i >= refs.length){ afterKey(); return; }
+          var r = refs[i++];
+          photoMigStatus('사진을 구글 드라이브로 옮기는 중… (' + (doneAll + i) + '/' + totalPhotos + ')', '');
+          window.V28.photoUpload(r.s, PHOTO_KEY_LABELS[k] || '앱사진').then(function(j){
+            var id = j && j.id ? String(j.id) : '';
+            if(photoGdOk(id)){ r.h[r.k] = 'gd:' + id; moved++; }
+            else failed++;
+            step();
+          }, function(){ failed++; step(); });
+        })();
+        function afterKey(){
+          doneAll += refs.length;
+          var after = before;
+          var saved = false;
+          if(moved){
+            var outStr = '';
+            try{ outStr = JSON.stringify(data); }catch(e){ outStr = ''; }
+            if(outStr && outStr.length < before){
+              try{ saved = !!Store.setRaw(k, outStr); }catch(e){ saved = false; }
+            }
+            if(saved) after = outStr.length;
+            else { failed += moved; moved = 0; }
+          }
+          totalMoved += moved; totalFailed += failed;
+          results.push({ key:k, total:refs.length, moved:moved, failed:failed, before:before, after:after });
+          next();
+        }
+      }
+      function finish(){
+        PHOTO_MIG.busy = false;
+        paintPhotoMoveButtons(false);
+        dietInvalidate();
+        try{ if(window.V9 && window.V9.refresh) window.V9.refresh(); }catch(e){}
+        refreshStorageCards();
+        paintHomeUsage();
+        var afterUsed = storageUsage().used;
+        var res = { before:beforeUsed, after:afterUsed, photos:totalMoved, failed:totalFailed, keys:results.length };
+        PHOTO_MIG.last = res;
+        if(totalMoved > 0){
+          var msg = '사진 ' + totalMoved + '장을 구글 드라이브로 옮겼습니다 — ' + fmtBytes(beforeUsed) + ' → ' + fmtBytes(afterUsed);
+          if(totalFailed) msg += ' · ' + totalFailed + '장은 기기에 그대로';
+          photoMigToast(msg);
+          photoMigStatus(msg, 'ok');
+        }else if(totalFailed){
+          var msg1 = '사진을 옮기지 못했습니다 · 구글 연결을 확인한 뒤 다시 시도해 주세요 (' + totalFailed + '장)';
+          photoMigToast(msg1);
+          photoMigStatus(msg1, 'bad');
+        }else{
+          var msg2 = '옮길 사진이 없습니다 — 기기에 남은 사진이 없습니다';
+          photoMigToast(msg2);
+          photoMigStatus(msg2, 'ok');
+        }
+        resolve(res);
+      }
+      next();
+    });
+  }
+  /* 구글 연동 창 안의 사진 보관 칸 (v13-app syncModalHTML 에서 부른다) */
+  function syncPhotoBoxHTML(){
+    var msg = PHOTO_MIG.msg || '';
+    var toneAttr = msg && PHOTO_MIG.tone ? (' data-tone="' + PHOTO_MIG.tone + '"') : '';
+    var busy = PHOTO_MIG.busy ? ' disabled' : '';
+    return '<h4>☁️ 사진 보관 <span class="v28-hint">구글 드라이브 사진 폴더 · 선생님 기기와 함께 봄</span></h4>'
+      + '<div class="v28-acts v28-photo-acts">'
+      +   '<button class="btn" type="button" data-photo-move="1" id="v28PhotoMove"' + busy + '>' + (PHOTO_MIG.busy ? '☁️ 옮기는 중…' : '☁️ 사진도 구글 드라이브로 옮기기') + '</button>'
+      + '</div>'
+      + '<div class="v28-photo-note">새 사진은 저장할 때 구글 드라이브의 <b>초곡샬레_앱_사진</b> 폴더로 올라가고, 앱에는 주소만 남습니다. '
+      +   '<b>선생님 기기</b>도 같은 웹 앱 주소·원내 비밀키를 쓰므로 <b>⬇️ 구글에서 최신 불러오기</b>만 하면 같은 사진이 보입니다.</div>'
+      + '<div class="v25-diet-msg" data-photo-status="1"' + toneAttr + (msg ? '' : ' hidden') + '>' + esc(msg) + '</div>';
   }
 
   /* ---------------- 첨부 파일 — 사진 자동 압축 · 문서 1MB ---------------- */
@@ -32599,6 +33060,25 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(!b) return;
     e.preventDefault();
     runStorageDiet();
+  });
+  /* v28 보완㉗ — ☁️ 사진도 구글 드라이브로 옮기기 창구 (저장공간 카드 · 구글 연동 창) */
+  window.V28Photo = {
+    add: photoAddOne,
+    addAll: photoAddMany,
+    del: photoDelOne,
+    migrate: runPhotoMigrate,
+    busy: function(){ return PHOTO_MIG.busy; },
+    last: function(){ return PHOTO_MIG.last; },
+    refCount: photoDriveRefCount,
+    driveReady: photoDriveReady,
+    syncBoxHTML: syncPhotoBoxHTML,
+    long: PHOTO_ADD_LONG, q: PHOTO_ADD_Q, devLong: PHOTO_DEV_LONG, devQ: PHOTO_DEV_Q
+  };
+  document.addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('[data-photo-move]') : null;
+    if(!b) return;
+    e.preventDefault();
+    runPhotoMigrate();
   });
   if(document.readyState === 'complete'){ bootShortcut(); lateParent(); bootLink(); paintHomeUsage(); }
   else window.addEventListener('load', function(){ bootShortcut(); lateParent(); bootLink(); paintHomeUsage(); });
