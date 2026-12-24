@@ -998,6 +998,84 @@ a{color:inherit}
   .lg-cards{display:flex}
   .ep-acts .ep-btn{flex:1 1 30%}
 }
+/* ==========================================================================
+   v28 보완㉕ — 🧰 행사 모음 「교구·사진 기록」 (행사마다 물품 여러 건 · 사진 · 보관위치)
+   ========================================================================== */
+.et-top{margin:0 0 12px;padding:11px 12px;border:1px solid #DCE7D4;border-radius:16px;background:#F7FBF4}
+.et-top-h{display:flex;align-items:baseline;gap:6px 9px;flex-wrap:wrap}
+.et-top-h b{font-size:13px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+.et-top-h span{font-size:11px;font-weight:700;color:#7C7668}
+.et-top-h span b{font-size:11.5px;color:var(--sage-deep)}
+.et-searchrow{display:flex;gap:6px;align-items:center;margin-top:8px}
+.et-search{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:4px;background:#fff;border:1px solid #E4DBC9;border-radius:12px;padding:0 4px 0 9px}
+.et-search-ico{flex:none;font-size:13px;line-height:1;color:#8A8577}
+.et-search input{flex:1 1 auto;min-width:0;min-height:42px;border:0;outline:0;background:transparent;font:inherit;font-size:13px;font-weight:700;color:var(--navy)}
+.et-search input::placeholder{color:#A49C8B;font-weight:600}
+.et-qclear{flex:none;width:34px;height:34px;border:0;border-radius:50%;background:transparent;color:#8A8577;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.et-qclear[hidden]{display:none}
+.et-addbtn{flex:none;min-height:42px;padding:0 12px;border:1px solid var(--sage);border-radius:12px;background:var(--sage);color:#fff;font:inherit;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+.et-help{margin-top:6px;font-size:11px;font-weight:700;color:#6E6A5D}
+.et-help summary{cursor:pointer;min-height:28px;display:flex;align-items:center;gap:4px;list-style:none;font-weight:800;color:#5C6F58}
+.et-help summary::-webkit-details-marker{display:none}
+.et-help summary::marker{content:''}
+.et-help-body{margin-top:3px;line-height:1.6;font-weight:600;color:#6E6A5D}
+.et-help-body b{color:var(--navy);font-weight:800}
+.et-box{margin-top:10px;padding-top:6px;border-top:1px dashed #E9E0D0}
+.et-box > summary.et-sum{list-style:none;display:flex;align-items:center;gap:6px;min-height:44px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.et-sum::-webkit-details-marker{display:none}
+.et-sum::marker{content:''}
+.et-box-t{flex:none;font-size:12px;font-weight:800;color:var(--sage-deep);letter-spacing:-.01em}
+.et-badge{flex:none;margin-left:auto;font-size:10.5px;font-weight:800;color:#3F6240;background:var(--sage-soft);border:1px solid #D3E1CE;border-radius:999px;padding:4px 8px;white-space:nowrap}
+.et-badge.zero{color:#8A8577;background:#F8F5ED;border-color:#E7E0D0}
+.et-caret{flex:none;font-size:11px;color:#8A8577;transition:transform .18s ease}
+.et-box[open] > summary .et-caret{transform:rotate(180deg)}
+.et-body{padding:2px 0 4px}
+.et-items{display:flex;flex-direction:column;gap:8px}
+.et-item{border:1px solid #EDE4D4;border-radius:12px;background:#FCFAF5;padding:9px 10px;min-width:0}
+.et-item-h{display:flex;align-items:center;gap:5px 6px;flex-wrap:wrap}
+.et-item-h b{font-size:13px;font-weight:800;color:var(--navy);letter-spacing:-.02em;word-break:break-word}
+.et-qty{font-size:11px;font-weight:800;color:#5A564D;background:#F2ECDF;border:1px solid #E7DEC9;border-radius:7px;padding:2px 7px;white-space:nowrap}
+.et-loc{font-size:11px;font-weight:800;color:#3F6240;background:#EEF4E9;border:1px solid #D6E2CF;border-radius:7px;padding:2px 7px;word-break:break-word}
+.et-memo{margin-top:4px;font-size:11.5px;font-weight:600;color:#6E6A5D;line-height:1.5;word-break:break-word}
+.et-photos{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:7px}
+.et-thumbwrap{position:relative;display:inline-block}
+.et-thumb{display:block;width:56px;height:56px;padding:0;border:1px solid #E7DDCB;border-radius:10px;overflow:hidden;background:#FBF6EC;cursor:zoom-in}
+.et-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.et-thumbx{position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:50%;border:1px solid #E9D3C6;background:#fff;color:#B4693A;font:inherit;font-size:13px;font-weight:800;line-height:1;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 6px -3px rgba(0,0,0,.4)}
+.et-nophoto{font-size:11px;font-weight:700;color:#A49C8B}
+.et-addpic{min-height:56px;padding:0 10px;border:1px dashed #D7E2D0;border-radius:10px;background:#F7FBF4;color:#3F6240;font:inherit;font-size:11px;font-weight:800;cursor:pointer}
+.et-item-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.et-mini{min-height:38px;padding:6px 11px;border:1px solid #E4DBC9;border-radius:9px;background:#fff;font:inherit;font-size:11.5px;font-weight:800;color:#5C5B52;cursor:pointer}
+.et-mini.danger{color:#B4693A;border-color:#EBD3C5}
+.et-additem{width:100%;min-height:46px;margin-top:9px;border:1px dashed var(--sage);border-radius:12px;background:#fff;color:var(--sage-deep);font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+.et-empty{margin-top:7px;font-size:11.5px;font-weight:700;color:#8A8577;line-height:1.55}
+.et-form{border:1px solid #DCE7D4;border-radius:12px;background:#fff;padding:11px 11px 10px;margin-top:9px;min-width:0}
+.et-form-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.et-form-h b{font-size:12.5px;font-weight:800;color:var(--navy)}
+.et-form-h span{font-size:10.5px;font-weight:700;color:#7C7668}
+.et-form .form-grid{gap:9px}
+.et-locchips{display:flex;gap:5px;flex-wrap:wrap}
+.et-locchip{min-height:38px;padding:6px 10px;border:1px solid #E4DBC9;border-radius:999px;background:#fff;font:inherit;font-size:11.5px;font-weight:800;color:#5C5B52;cursor:pointer}
+.et-locchip[aria-pressed="true"]{background:var(--sage);border-color:var(--sage);color:#fff}
+.et-list{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.et-list:empty{margin-top:0}
+.et-card{border:1px solid #DCE7D4;border-radius:14px;background:#fff;padding:4px 12px 8px}
+.et-card .et-only-box{margin-top:0;padding-top:0;border-top:0}
+.et-card-name{min-width:0;flex:0 1 auto;font-size:13px;font-weight:800;color:var(--navy);letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.et-eyebrow{flex:none;font-size:10.5px;font-weight:800;color:var(--sage-deep);background:var(--sage-soft);border:1px solid #D3E1CE;border-radius:7px;padding:2px 7px;white-space:nowrap}
+.et-result-h{margin:2px 0 8px;font-size:11.5px;font-weight:800;color:#5A564D}
+.et-result-h b{color:var(--navy)}
+.et-searchcard{padding:9px 11px;border-color:#EDE4D4;background:#FCFAF5}
+.et-search-ev{display:flex;align-items:center;gap:6px;margin-bottom:7px;min-width:0}
+.et-searchcard .et-items{margin-top:0}
+@media (max-width:480px){
+  .et-top{padding:10px 10px}
+  .et-addbtn{padding:0 10px;font-size:11px}
+  .et-box-t{font-size:11.5px}
+  .et-badge{font-size:10px;padding:3px 7px}
+  .et-item-acts .et-mini{flex:1 1 40%}
+  .et-locchip{min-height:40px;padding:6px 9px;font-size:11px}
+}
 .gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
 .gal-item{
   position:relative;padding:0;border:1px solid #EDE4D4;border-radius:14px;overflow:hidden;cursor:pointer;
@@ -3894,7 +3972,7 @@ body.print-a4.a4-preview #a4Print{display:block!important}
   /* ---------- v15 ②: 저장 실패 원인 코드와 안내 문구 ---------- */
   /* getStatus().lastError 에는 코드만, 화면 문구는 errorText()로 만든다. */
   var ERR_TEXT = {
-    quota: '기기 저장 공간이 가득 찼습니다(사진 N장). 백업한 뒤 사진이 많은 기록을 정리해 주세요.',
+    quota: '기기 저장 공간이 가득 찼습니다. 사진이 많은 기록을 줄이거나 전체 백업 뒤 정리해 주세요.',
     blocked: '이 브라우저가 저장을 막고 있습니다. 일반 창에서 다시 열어 주세요.',
     network: '서버에 저장하지 못했습니다. 연결을 확인하면 다시 보냅니다.',
     format: '이 기록의 형식이 맞지 않아 저장하지 못했습니다.',
@@ -4155,6 +4233,7 @@ body.print-a4.a4-preview #a4Print{display:block!important}
     'chogok.v26.menu.fav.v1': 'normal',
     'chogok.v27.doclinks.v1': 'normal',
     'chogok.v27.eventphotos.v1': 'normal',
+    'chogok.eventTools.v1': 'normal',
     'chogok.v28.archive.added.v1': 'normal',
     'chogok.v28.archive.hidden.v1': 'normal'
   };
@@ -6543,12 +6622,13 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   /* ============================================================
      v27b — ⑤ 월별 행사 사진 모음집 (3월~2월) — 앱 안에서 바로 쓰기
        · 저장 키 chogok.v27.eventphotos.v1 (Store.load / Store.save)
-       · 사진은 브라우저 Canvas 로 긴 변 720px · JPEG 0.78 로 줄여 저장
+       · 사진은 브라우저 Canvas 로 긴 변 720px · JPEG 0.62 로 줄여 저장 (한 행사 30장까지)
        · A4 공문서(담당 · 원장 결재란) 미리보기 · 인쇄
+       · v28 보완㉕ — 행사 사진 8장 → 30장 · 저장 공간 가득 찼을 때 안내 보강
      ============================================================ */
   var EP_KEY = 'chogok.v27.eventphotos.v1';
   var EP_MONTHS = [3,4,5,6,7,8,9,10,11,12,1,2];
-  var EP_MAXP = 8, EP_LONG = 720, EP_Q = 0.78;
+  var EP_MAXP = 30, EP_LONG = 720, EP_Q = 0.62;
   /* 화면 상태 — 창을 닫았다 열어도 고른 달·편집 중인 행사를 기억한다 */
   var EP = { month:null, editing:null, pending:[], shot:null, focusId:'' };
   var epCache = null, epLb = null;
@@ -6630,7 +6710,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var code = 'unknown';
     try{ var st = window.Store && Store.getStatus ? Store.getStatus() : null; if(st && st.lastError) code = st.lastError; }catch(e){}
     var msg = (window.Store && Store.errorText) ? Store.errorText(code) : '잠시 뒤 다시 시도해 주세요.';
-    toast('저장하지 못했습니다 · ' + msg);
+    if(code === 'quota') toast('저장하지 못했습니다 · ' + msg + ' 사진을 몇 장 빼거나 오래된 행사를 정리해 주세요.');
+    else toast('저장하지 못했습니다 · ' + msg);
   }
   function epSave(d){
     try{
@@ -6700,12 +6781,24 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         var s = safeUrl(p);
         return s ? '<img src="'+esc(s)+'" alt="">' : '';
       }).join('');
+      /* v28 보완㉕ — 사용 교구·보관 위치 칸이 비어 있으면 교구 기록(물품 여러 건)을 요약해 채운다 */
+      var recE = null; try{ recE = etFindForEp(e); }catch(err){ recE = null; }
+      var tItems = (recE && recE.items) ? recE.items : [];
+      var tTxt = e.tools || '', lTxt = e.loc || '';
+      if(tItems.length){
+        if(!tTxt) tTxt = tItems.map(function(it){ return it.name + (it.qty ? ' ' + it.qty : ''); }).join(' · ');
+        if(!lTxt){
+          var locs = [];
+          tItems.forEach(function(it){ if(it.loc && locs.indexOf(it.loc) < 0) locs.push(it.loc); });
+          lTxt = locs.join(' · ');
+        }
+      }
       return '<tr>'
         + '<td class="c">'+e.m+'월</td>'
         + '<td class="c">'+esc(e.d || '—')+'</td>'
         + '<td><b>'+esc(e.name)+'</b>'+(e.body ? '<div class="ep-a4-txt">'+esc(e.body)+'</div>' : '')+'</td>'
-        + '<td>'+esc(e.tools || '—')+'</td>'
-        + '<td>'+esc(e.loc || '—')+'</td>'
+        + '<td>'+esc(tTxt || '—')+'</td>'
+        + '<td>'+esc(lTxt || '—')+'</td>'
         + '<td class="ep-a4-pic">'+(pics || '<span class="ep-a4-none">사진 없음</span>')
         +   (e.photos.length > 3 ? '<span class="ep-a4-none">외 '+(e.photos.length - 3)+'장</span>' : '')+'</td>'
         + '</tr>';
@@ -6805,14 +6898,819 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   function epOpenFrom(month, eventId){
     EP.month = epMonthOf(month);
     EP.editing = null; EP.pending = [];
+    ET.q = ''; ET.open = {}; ET.edit = { key:'', itemId:'' }; ET.pending = []; ET.shot = null; ET.newEv = false; ET.newName = ''; ET.evEdit = '';
     EP.focusId = eventId || '';
     openModal('eventphotos');
+  }
+
+  /* ============================================================
+     v28 보완㉕ — 🧰 행사 모음 「교구·사진 기록」 (행사마다 물품 여러 건)
+       · 저장 키 chogok.eventTools.v1 (Store.load / Store.save)
+       · 행사(월·행사명) 하나에 물품을 여러 건 — 물품명 · 수량 · 보관위치 · 비고 · 사진 여러 장
+       · 사진은 브라우저 Canvas 로 긴 변 720px · JPEG 0.62 로 줄여 저장 (물품당 8장)
+       · 기존 행사 사진 모음집(chogok.v27.eventphotos.v1)은 그대로 두고 이 새 키에만 적는다
+       · ☁️ 구글 실시간 연동은 chogok.* 키를 그대로 동기화한다
+     ============================================================ */
+  var ET_KEY = 'chogok.eventTools.v1';
+  var ET_MAXP = 8, ET_LONG = 720, ET_Q = 0.62;
+  var ET_LOCS = ['교무실', '자료실', '주방 안쪽 자료실', '잎새반', '새싹반', '풀잎반'];
+  var ET = { q:'', open:{}, edit:{ key:'', itemId:'' }, pending:[], shot:null,
+             newEv:false, newM:null, newName:'', evEdit:'', focus:'' };
+  var etCache = null, etLb = null, etLbState = { itemId:'', i:0 };
+  var etRepaintHook = null;
+
+  function etTxt(v, max){ return epTxt(v, max); }
+  function etMonthNum(v){
+    var n = Number(v);
+    if(n >= 1 && n <= 12 && Math.floor(n) === n) return n;
+    var s = String(v == null ? '' : v).replace(/[^0-9]/g, '');
+    n = Number(s);
+    return (n >= 1 && n <= 12) ? n : (new Date().getMonth() + 1);
+  }
+  function etNormName(s){ return String(s == null ? '' : s).replace(/\s+/g, '').toLowerCase(); }
+  function etNewId(prefix){
+    return (prefix || 'et') + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  }
+  function etCleanId(v, prefix, fallback){
+    var s = String(v == null ? '' : v).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40);
+    return s || (fallback || ((prefix || 'et') + Date.now().toString(36) + Math.random().toString(36).slice(2, 5)));
+  }
+  function etNormItem(x, i){
+    if(!x || typeof x !== 'object') return null;
+    var it = {
+      id: etCleanId(x.id, 'eti', 'eti' + (i + 1)),
+      name: etTxt(x.name != null ? x.name : x.title, 60),
+      qty: etTxt(x.qty != null ? x.qty : x.quantity, 20),
+      loc: etTxt(x.loc != null ? x.loc : x.place, 40),
+      memo: etTxt(x.memo, 80),
+      photos: []
+    };
+    var ph = x.photos || x.images || [];
+    if(Array.isArray(ph)){
+      ph.slice(0, ET_MAXP).forEach(function(p){
+        var s = ''; try{ s = safeUrl(p) || ''; }catch(e){ s = ''; }
+        if(s) it.photos.push(s);
+      });
+    }
+    if(!it.name && !it.photos.length) return null;
+    return it;
+  }
+  function etNormEvent(x, i){
+    if(!x || typeof x !== 'object') return null;
+    var ev = {
+      id: etCleanId(x.id, 'et', 'et' + (i + 1)),
+      eid: String(x.eid == null ? '' : x.eid).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40),
+      m: etMonthNum(x.m != null ? x.m : x.month),
+      name: etTxt(x.name != null ? x.name : x.title, 60) || '행사',
+      items: []
+    };
+    (Array.isArray(x.items) ? x.items : []).forEach(function(it, j){
+      var o = etNormItem(it, j);
+      if(o) ev.items.push(o);
+    });
+    return ev;
+  }
+  function etNorm(raw){
+    var src = raw && typeof raw === 'object' ? raw : null;
+    var arr = null;
+    if(Array.isArray(src)) arr = src;
+    else if(src && Array.isArray(src.events)) arr = src.events;
+    else if(src && Array.isArray(src.rows)) arr = src.rows;
+    var out = { v:1, savedAt:(src && src.savedAt) || '', events:[] };
+    if(!arr) return out;
+    var seenEv = {}, seenIt = {};
+    arr.forEach(function(x, i){
+      var ev = etNormEvent(x, i);
+      if(!ev) return;
+      if(seenEv[ev.id]){ var b = ev.id, n = 2; while(seenEv[b + '_' + n]) n++; ev.id = b + '_' + n; }
+      seenEv[ev.id] = 1;
+      ev.items.forEach(function(it){
+        if(seenIt[it.id]){ var b2 = it.id, n2 = 2; while(seenIt[b2 + '_' + n2]) n2++; it.id = b2 + '_' + n2; }
+        seenIt[it.id] = 1;
+      });
+      out.events.push(ev);
+    });
+    return out;
+  }
+  /* 공개용 예시 — 사진 모음집이 공개 예시(ep-seed-1)일 때만 넣는다. 실제 기기에서는 빈 상태로 시작. */
+  function etSeed(){
+    return { v:1, savedAt:'', events:[
+      { id:'et-seed-1', eid:'ep-seed-1', m:3, name:'봄맞이 산책 (예시)', items:[
+        { id:'eti-seed-1', name:'돋보기', qty:'4개', loc:'교무실', memo:'공개용 예시', photos:[] },
+        { id:'eti-seed-2', name:'돗자리', qty:'1개', loc:'자료실', memo:'공개용 예시', photos:[] }
+      ]}
+    ]};
+  }
+  function etLoad(){
+    if(etCache) return etCache;
+    var raw = null;
+    try{ raw = Store.load(ET_KEY, null); }catch(e){ raw = null; }
+    if(raw == null){
+      var isSeed = false;
+      try{
+        var epd = epLoad();
+        isSeed = !!(epd && epd.events && epd.events.some(function(x){ return x.id === 'ep-seed-1'; }));
+      }catch(e){ isSeed = false; }
+      etCache = isSeed ? etSeed() : etNorm(null);
+      try{ Store.save(ET_KEY, etCache); }catch(e){}
+      return etCache;
+    }
+    etCache = etNorm(raw);
+    return etCache;
+  }
+  function etFailToast(){
+    var code = 'unknown';
+    try{ var st = window.Store && Store.getStatus ? Store.getStatus() : null; if(st && st.lastError) code = st.lastError; }catch(e){}
+    var msg = (window.Store && Store.errorText) ? Store.errorText(code) : '잠시 뒤 다시 시도해 주세요.';
+    if(code === 'quota') toast('저장하지 못했습니다 · ' + msg + ' 사진을 몇 장 빼거나 오래된 기록을 정리해 주세요.');
+    else toast('저장하지 못했습니다 · ' + msg);
+  }
+  function etSave(d){
+    try{
+      var ok = Store.save(ET_KEY, { v:1, savedAt:new Date().toISOString(), events: d.events });
+      if(!ok){ etFailToast(); return false; }
+      etCache = d;
+      return true;
+    }catch(e){ etFailToast(); return false; }
+  }
+  function etFind(id){
+    var d = etLoad();
+    for(var i = 0; i < d.events.length; i++){ if(d.events[i].id === id) return d.events[i]; }
+    return null;
+  }
+  function etFindForEp(ep){
+    if(!ep) return null;
+    var d = etLoad(), n = etNormName(ep.name), i;
+    for(i = 0; i < d.events.length; i++){
+      if(d.events[i].eid && d.events[i].eid === ep.id) return d.events[i];
+    }
+    for(i = 0; i < d.events.length; i++){
+      if(d.events[i].m === ep.m && etNormName(d.events[i].name) === n) return d.events[i];
+    }
+    return null;
+  }
+  function etEpOfRec(rec){
+    if(!rec) return null;
+    var d = epLoad(), i;
+    if(rec.eid){
+      for(i = 0; i < d.events.length; i++){ if(d.events[i].id === rec.eid) return d.events[i]; }
+    }
+    var n = etNormName(rec.name);
+    for(i = 0; i < d.events.length; i++){
+      if(d.events[i].m === rec.m && etNormName(d.events[i].name) === n) return d.events[i];
+    }
+    return null;
+  }
+  function etFindItem(itemId){
+    var d = etLoad();
+    for(var i = 0; i < d.events.length; i++){
+      var items = d.events[i].items;
+      for(var j = 0; j < items.length; j++){ if(items[j].id === itemId) return { rec: d.events[i], item: items[j] }; }
+    }
+    return null;
+  }
+  function etCount(items){
+    var n = 0, p = 0;
+    (items || []).forEach(function(it){ n++; p += ((it.photos && it.photos.length) || 0); });
+    return { n:n, p:p };
+  }
+  function etBadge(c){ return '물품 ' + c.n + '건 · 사진 ' + c.p + '장'; }
+  function etQTokens(q){
+    return String(q || '').toLowerCase().split(/\s+/).filter(function(s){ return !!s; });
+  }
+  function etItemMatch(it, tokens){
+    if(!tokens.length) return true;
+    var hay = String((it.name || '') + ' ' + (it.loc || '') + ' ' + (it.qty || '') + ' ' + (it.memo || '')).toLowerCase();
+    for(var i = 0; i < tokens.length; i++){ if(hay.indexOf(tokens[i]) < 0) return false; }
+    return true;
+  }
+  /* 사진 줄이기 — 긴 변 720px · JPEG 0.62 */
+  function etShrink(f, cb){
+    if(!f) return;
+    if(!/^image\//.test(f.type || '')){ toast('이미지 파일만 넣을 수 있습니다'); cb(''); return; }
+    var rd = new FileReader();
+    rd.onload = function(){
+      var img = new Image();
+      img.onload = function(){
+        var w = img.width, h = img.height;
+        if(w > ET_LONG || h > ET_LONG){ var r = Math.min(ET_LONG / w, ET_LONG / h); w = Math.round(w * r); h = Math.round(h * r); }
+        var cv = document.createElement('canvas');
+        cv.width = Math.max(1, w || 1); cv.height = Math.max(1, h || 1);
+        cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+        var out = '';
+        try{ out = cv.toDataURL('image/jpeg', ET_Q); }catch(e){ out = ''; }
+        cb(out);
+      };
+      img.onerror = function(){ toast('이미지를 읽지 못했습니다'); cb(''); };
+      img.src = rd.result;
+    };
+    rd.onerror = function(){ toast('이미지를 읽지 못했습니다'); cb(''); };
+    rd.readAsDataURL(f);
+  }
+  function etShrinkAll(files, max, cb){
+    var outs = [], list = Array.prototype.slice.call(files || []), i = 0;
+    (function next(){
+      if(i >= list.length || outs.length >= max){ cb(outs); return; }
+      etShrink(list[i++], function(src){ if(src) outs.push(src); next(); });
+    })();
+  }
+  function etPendHTML(){
+    return ET.pending.map(function(src, i){
+      var s = safeUrl(src);
+      return '<span class="ep-pend"><img src="'+esc(s)+'" alt=""><button type="button" data-et-pxform="'+i+'" aria-label="이 사진 빼기">×</button></span>';
+    }).join('') + '<span class="ep-pendhint">' + (ET.pending.length ? ET.pending.length + ' / ' + ET_MAXP + '장' : '사진 없음') + '</span>';
+  }
+  function etItemHTML(key, it, ro){
+    var pics = (it.photos || []).map(function(src, i){
+      var s = safeUrl(src);
+      if(!s) return '';
+      return '<span class="et-thumbwrap">'
+        + '<button type="button" class="et-thumb" data-et-viewkey="'+esc(key)+'" data-et-vitem="'+esc(it.id)+'" data-et-vi="'+i+'" aria-label="'+esc(it.name)+' 사진 크게 보기"><img src="'+esc(s)+'" alt="" loading="lazy"></button>'
+        + (ro ? '' : '<button type="button" class="et-thumbx" data-et-px="'+esc(key)+'" data-et-pitem="'+esc(it.id)+'" data-et-pi="'+i+'" aria-label="이 사진 빼기">×</button>')
+        + '</span>';
+    }).join('');
+    return '<div class="et-item" data-et-item="'+esc(it.id)+'">'
+      + '<div class="et-item-h"><b>'+esc(it.name || '(이름 없음)')+'</b>'
+      +   (it.qty ? '<span class="et-qty">'+esc(it.qty)+'</span>' : '')
+      +   (it.loc ? '<span class="et-loc">'+esc(it.loc)+'</span>' : '')
+      + '</div>'
+      + (it.memo ? '<div class="et-memo">'+esc(it.memo)+'</div>' : '')
+      + '<div class="et-photos">' + (pics || '<span class="et-nophoto">사진 없음</span>')
+      +   (ro ? '' : '<button type="button" class="et-addpic" data-et-shotitem="'+esc(key)+'" data-et-itemid="'+esc(it.id)+'">📷 사진 추가</button>')
+      + '</div>'
+      + (ro ? '' : '<div class="et-item-acts">'
+      +   '<button type="button" class="et-mini" data-et-edititem="'+esc(key)+'" data-et-itemid="'+esc(it.id)+'">✏️ 수정</button>'
+      +   '<button type="button" class="et-mini danger" data-et-delitem="'+esc(key)+'" data-et-itemid="'+esc(it.id)+'">🗑️ 삭제</button>'
+      + '</div>')
+      + '</div>';
+  }
+  function etItemFormHTML(key, it){
+    var isNew = !it || ET.edit.itemId === 'new';
+    var cur = it || { name:'', qty:'', loc:'', memo:'' };
+    var locVal = cur.loc || '';
+    return '<div class="et-form" data-et-form="'+esc(key)+'">'
+      + '<div class="et-form-h"><b>'+(isNew ? '물품 추가' : '물품 수정')+'</b><span>한 행사에 물품을 여러 건 적을 수 있습니다</span></div>'
+      + '<div class="form-grid">'
+      +   '<div class="field"><label for="etName">물품명</label><input id="etName" type="text" maxlength="60" placeholder="예: 산타 풍선" autocomplete="off" value="'+esc(cur.name)+'"></div>'
+      +   '<div class="field"><label for="etQty">수량 (선택)</label><input id="etQty" type="text" maxlength="20" placeholder="예: 2개, 1세트" autocomplete="off" value="'+esc(cur.qty)+'"></div>'
+      +   '<div class="field" style="grid-column:1/-1"><label for="etLoc">보관위치</label>'
+      +     '<div class="et-locchips">'
+      +       ET_LOCS.map(function(l){ return '<button type="button" class="et-locchip" data-et-locpick="'+esc(l)+'" aria-pressed="'+(locVal === l ? 'true' : 'false')+'">'+esc(l)+'</button>'; }).join('')
+      +       '<button type="button" class="et-locchip" data-et-locpick="__custom" aria-pressed="'+(locVal && ET_LOCS.indexOf(locVal) < 0 ? 'true' : 'false')+'">직접 입력</button>'
+      +     '</div>'
+      +     '<input id="etLoc" type="text" maxlength="40" placeholder="빠른 선택을 누르거나 직접 입력" autocomplete="off" value="'+esc(locVal)+'" style="margin-top:6px">'
+      +   '</div>'
+      +   '<div class="field" style="grid-column:1/-1"><label for="etMemo">비고 (선택)</label><input id="etMemo" type="text" maxlength="80" placeholder="예: 12월 김장에 사용" autocomplete="off" value="'+esc(cur.memo)+'"></div>'
+      +   '<div class="field" style="grid-column:1/-1"><label for="etFiles">사진 <span class="ep-hint">여러 장 선택 · 최대 '+ET_MAXP+'장 · 긴 변 720px로 자동 압축</span></label><input id="etFiles" type="file" accept="image/*" multiple></div>'
+      + '</div>'
+      + '<div class="et-photos" id="etPending">' + etPendHTML() + '</div>'
+      + '<div class="f-actions"><button type="button" class="btn primary" id="etSaveItem">💾 저장</button><button type="button" class="btn ghost" id="etCancelItem">취소</button></div>'
+      + '</div>';
+  }
+  function etBlockBodyHTML(key, rec, items, opts){
+    var ro = !!(opts && opts.ro);
+    var editing = !ro && ET.edit.key === key && ET.edit.itemId;
+    var editIt = null;
+    if(editing && ET.edit.itemId !== 'new' && rec){
+      rec.items.forEach(function(x){ if(x.id === ET.edit.itemId) editIt = x; });
+    }
+    var h = '';
+    if(!items.length) h += '<div class="et-empty">아직 적은 물품이 없습니다. 「＋ 물품 추가」로 사용한 교구·물품을 여러 건 적어 보세요.</div>';
+    else h += '<div class="et-items">' + items.map(function(it){ return etItemHTML(key, it, ro); }).join('') + '</div>';
+    if(editing) h += etItemFormHTML(key, editIt);
+    else if(!ro) h += '<button type="button" class="et-additem" data-et-additem="'+esc(key)+'">＋ 물품 추가</button>';
+    if(!ro && rec){
+      h += '<div class="et-item-acts">'
+        + (rec.eid ? '' : '<button type="button" class="et-mini" data-et-evedit="'+esc(rec.id)+'">✏️ 행사 수정</button>')
+        + '<button type="button" class="et-mini danger" data-et-delrec="'+esc(rec.id)+'">🗑️ '+(rec.eid ? '교구 기록 비우기' : '행사 기록 삭제')+'</button>'
+        + '</div>';
+    }
+    if(!ro && rec && ET.evEdit === rec.id){
+      h += '<div class="et-form" data-et-evform="'+esc(rec.id)+'">'
+        + '<div class="et-form-h"><b>행사 수정</b><span>월과 행사명을 고칩니다</span></div>'
+        + '<div class="form-grid">'
+        +   '<div class="field"><label for="etEvM">월</label><select id="etEvM">'
+        +     [1,2,3,4,5,6,7,8,9,10,11,12].map(function(x){ return '<option value="'+x+'"'+(x === rec.m ? ' selected' : '')+'>'+x+'월</option>'; }).join('')
+        +   '</select></div>'
+        +   '<div class="field"><label for="etEvName">행사명</label><input id="etEvName" type="text" maxlength="60" autocomplete="off" value="'+esc(rec.name)+'"></div>'
+        + '</div>'
+        + '<div class="f-actions"><button type="button" class="btn primary" id="etEvSave">💾 저장</button><button type="button" class="btn ghost" id="etEvCancel">취소</button></div>'
+        + '</div>';
+    }
+    return h;
+  }
+  function etBlockHTML(key, rec, ep, items, opts){
+    var c = etCount(items);
+    var open = !!ET.open[key] || (ET.edit.key === key && !!ET.edit.itemId) || !!(ET.evEdit && rec && ET.evEdit === rec.id) || !!(opts && opts.forceOpen);
+    return '<details class="et-box" data-et-key="'+esc(key)+'"'+(open ? ' open' : '')+'>'
+      + '<summary class="et-sum">'
+      +   '<span class="et-box-t">🧰 교구·사진 기록</span>'
+      +   '<span class="et-badge'+(c.n ? '' : ' zero')+'">'+esc(etBadge(c))+'</span>'
+      +   '<span class="et-caret" aria-hidden="true">▾</span>'
+      + '</summary>'
+      + '<div class="et-body">' + etBlockBodyHTML(key, rec, items, opts) + '</div>'
+      + '</details>';
+  }
+  function etCardHTML(rec, opts){
+    var ro = !!(opts && opts.ro);
+    var items = (opts && opts.items) || rec.items;
+    var c = etCount(rec.items);
+    var key = 'rec:' + rec.id;
+    var open = ro || !!ET.open[key] || (ET.edit.key === key && !!ET.edit.itemId) || ET.evEdit === rec.id;
+    return '<article class="et-card" data-et-card="'+esc(rec.id)+'">'
+      + '<details class="et-box et-only-box" data-et-key="'+esc(key)+'"'+(open ? ' open' : '')+'>'
+      +   '<summary class="et-sum">'
+      +     '<span class="et-eyebrow">'+rec.m+'월</span>'
+      +     '<b class="et-card-name">'+esc(rec.name)+'</b>'
+      +     '<span class="et-badge'+(c.n ? '' : ' zero')+'">'+esc(etBadge(c))+'</span>'
+      +     '<span class="et-caret" aria-hidden="true">▾</span>'
+      +   '</summary>'
+      +   '<div class="et-body">' + etBlockBodyHTML(key, rec, items, opts) + '</div>'
+      + '</details>'
+      + '</article>';
+  }
+  function etNewFormHTML(){
+    var m = etMonthNum(ET.newM != null ? ET.newM : (EP.month || epNowMonth()));
+    var eps = epLoad().events.filter(function(e){ return e.m === m; }).sort(epOrder);
+    return '<div class="et-form et-newform">'
+      + '<div class="et-form-h"><b>행사 교구 기록 추가</b><span>월을 고르고 행사를 고르거나 직접 적습니다</span></div>'
+      + '<div class="form-grid">'
+      +   '<div class="field"><label for="etNewMonth">월</label><select id="etNewMonth">'
+      +     [1,2,3,4,5,6,7,8,9,10,11,12].map(function(x){ return '<option value="'+x+'"'+(x === m ? ' selected' : '')+'>'+x+'월</option>'; }).join('')
+      +   '</select></div>'
+      +   '<div class="field"><label for="etNewPick">기존 행사</label><select id="etNewPick"><option value="">— 직접 입력 —</option>'
+      +     eps.map(function(e){ return '<option value="'+esc(e.name)+'"'+(ET.newName && etNormName(ET.newName) === etNormName(e.name) ? ' selected' : '')+'>'+esc(e.name)+'</option>'; }).join('')
+      +   '</select></div>'
+      +   '<div class="field" style="grid-column:1/-1"><label for="etNewName">행사명</label><input id="etNewName" type="text" maxlength="60" placeholder="예: 크리스마스 행사" autocomplete="off" value="'+esc(ET.newName || '')+'"></div>'
+      + '</div>'
+      + '<div class="f-actions"><button type="button" class="btn primary" id="etNewSave">만들기</button><button type="button" class="btn ghost" id="etNewCancel">취소</button></div>'
+      + '</div>';
+  }
+  function etRenderNewForm(root){
+    var host = $('#etFormHost', root);
+    if(!host) return;
+    if(!ET.newEv){ host.innerHTML = ''; return; }
+    host.innerHTML = etNewFormHTML();
+    var mSel = $('#etNewMonth', root);
+    if(mSel) mSel.addEventListener('change', function(){
+      ET.newM = Number(mSel.value) || EP.month;
+      var nm = $('#etNewName', root); ET.newName = nm ? nm.value : '';
+      etRenderNewForm(root);
+    });
+    var pSel = $('#etNewPick', root);
+    if(pSel) pSel.addEventListener('change', function(){
+      var nm = $('#etNewName', root);
+      if(pSel.value && nm){ nm.value = pSel.value; ET.newName = pSel.value; }
+    });
+    var nm = $('#etNewName', root);
+    if(nm) nm.addEventListener('input', function(){ ET.newName = nm.value; });
+    var sv = $('#etNewSave', root);
+    if(sv) sv.addEventListener('click', function(){ etNewSave(root); });
+    var cc = $('#etNewCancel', root);
+    if(cc) cc.addEventListener('click', function(){ ET.newEv = false; ET.newName = ''; etRenderNewForm(root); });
+  }
+  function etNewSave(root){
+    var mSel = $('#etNewMonth', root), pSel = $('#etNewPick', root), nEl = $('#etNewName', root);
+    var m = Number(mSel ? mSel.value : ET.newM) || EP.month || epNowMonth();
+    var typed = nEl ? nEl.value.trim() : '';
+    var picked = pSel ? pSel.value : '';
+    var name = typed || picked;
+    if(!name){ toast('행사명을 입력해 주세요'); if(nEl) nEl.focus(); return; }
+    name = name.slice(0, 60);
+    var data = etLoad();
+    var eps = epLoad().events, ep = null, i;
+    for(i = 0; i < eps.length; i++){ if(eps[i].m === m && etNormName(eps[i].name) === etNormName(name)) ep = eps[i]; }
+    var rec = ep ? etFindForEp(ep) : null;
+    if(!rec){
+      for(i = 0; i < data.events.length; i++){
+        var x = data.events[i];
+        if(x.m === m && etNormName(x.name) === etNormName(name)){ rec = x; break; }
+      }
+    }
+    var created = false;
+    if(!rec){
+      rec = { id: etNewId('et'), eid: ep ? ep.id : '', m: m, name: ep ? ep.name : name, items: [] };
+      data.events.push(rec);
+      if(!etSave(data)) return;
+      created = true;
+      toast('「' + rec.name + '」 행사 교구 기록을 만들었습니다');
+    } else {
+      toast('이미 기록이 있는 행사입니다 · 기록을 펼쳤습니다');
+    }
+    ET.newEv = false; ET.newName = '';
+    ET.q = '';
+    var qEl = $('#etQ', root); if(qEl) qEl.value = '';
+    var qc = $('#etQClear', root); if(qc) qc.hidden = true;
+    var fh = $('#etFormHost', root); if(fh) fh.innerHTML = '';
+    EP.month = m;
+    var newKey = 'rec:' + rec.id;
+    ET.open[newKey] = true;
+    ET.edit = created ? { key: newKey, itemId: 'new' } : { key:'', itemId:'' };
+    ET.pending = [];
+    if(typeof etRepaintHook === 'function') etRepaintHook(); else etPaint(root);
+    setTimeout(function(){
+      var blk = root.querySelector('[data-et-key="' + newKey + '"]');
+      if(blk){ try{ blk.scrollIntoView({ block:'center' }); }catch(e){} }
+      if(created){ var nm = $('#etName', root); if(nm) nm.focus(); }
+    }, 60);
+  }
+  function etSaveItemForm(root){
+    var key = ET.edit.key;
+    if(!key){ return; }
+    var nameEl = $('#etName', root);
+    var name = nameEl ? nameEl.value.trim() : '';
+    if(!name){ toast('물품명을 입력해 주세요'); if(nameEl) nameEl.focus(); return; }
+    var qty = (($('#etQty', root) || {}).value || '').trim();
+    var loc = (($('#etLoc', root) || {}).value || '').trim();
+    var memo = (($('#etMemo', root) || {}).value || '').trim();
+    var data = etLoad(), rec = null;
+    if(key.indexOf('rec:') === 0){
+      rec = etFind(key.slice(4));
+    } else if(key.indexOf('ep:') === 0){
+      var eid = key.slice(3), ep = null, eps = epLoad().events;
+      for(var i = 0; i < eps.length; i++){ if(eps[i].id === eid) ep = eps[i]; }
+      if(!ep){ toast('행사를 찾지 못했습니다'); return; }
+      rec = etFindForEp(ep);
+      if(!rec){ rec = { id: etNewId('et'), eid: ep.id, m: ep.m, name: ep.name, items: [] }; data.events.push(rec); }
+    }
+    if(!rec){ toast('행사를 찾지 못했습니다'); return; }
+    var iid = ET.edit.itemId;
+    if(iid === 'new'){
+      rec.items.push({ id: etNewId('eti'), name: name.slice(0, 60), qty: qty.slice(0, 20), loc: loc.slice(0, 40),
+        memo: memo.slice(0, 80), photos: ET.pending.slice(0, ET_MAXP) });
+    } else {
+      var old = null; rec.items.forEach(function(x){ if(x.id === iid) old = x; });
+      if(!old){ toast('수정할 물품을 찾지 못했습니다'); ET.edit = { key:'', itemId:'' }; ET.pending = []; etPaint(root); return; }
+      old.name = name.slice(0, 60); old.qty = qty.slice(0, 20); old.loc = loc.slice(0, 40);
+      old.memo = memo.slice(0, 80); old.photos = ET.pending.slice(0, ET_MAXP);
+    }
+    if(!etSave(data)) return;
+    var newKey = 'rec:' + rec.id;
+    ET.open[newKey] = true;
+    ET.open[key] = true;
+    ET.edit = { key:'', itemId:'' }; ET.pending = [];
+    etPaint(root);
+    toast('「' + name + '」 물품을 저장했습니다');
+  }
+  function etLbEnsure(){
+    if(etLb) return etLb;
+    etLb = document.createElement('div');
+    etLb.className = 'ep-lb et-lb';
+    etLb.setAttribute('role', 'dialog');
+    etLb.setAttribute('aria-modal', 'true');
+    etLb.setAttribute('aria-label', '물품 사진 크게 보기');
+    etLb.innerHTML = '<div class="ep-lb-card">'
+      + '<div class="ep-lb-img"><img alt=""></div>'
+      + '<div class="ep-lb-bar"><button type="button" class="et-lb-prev" aria-label="이전 사진">‹</button>'
+      + '<span class="ep-lb-cap et-lb-cap"></span>'
+      + '<button type="button" class="et-lb-next" aria-label="다음 사진">›</button></div>'
+      + '<button type="button" class="ep-lb-close et-lb-close">닫기</button></div>';
+    etLb.addEventListener('click', function(e){ if(e.target === etLb) etLbClose(); });
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape' && etLb.classList.contains('show')){ e.stopPropagation(); etLbClose(); }
+    }, true);
+    document.body.appendChild(etLb);
+    return etLb;
+  }
+  function etLbClose(){
+    if(!etLb) return;
+    etLb.classList.remove('show');
+    document.body.style.overflow = document.getElementById('modal').classList.contains('show') ? 'hidden' : '';
+  }
+  function etLbRender(){
+    if(!etLb) return;
+    var found = etFindItem(etLbState.itemId);
+    if(!found || !found.item.photos.length){ etLbClose(); return; }
+    var it = found.item, len = it.photos.length;
+    if(etLbState.i < 0) etLbState.i = len - 1;
+    if(etLbState.i >= len) etLbState.i = 0;
+    var src = safeUrl(it.photos[etLbState.i]);
+    if(!src){ etLbClose(); return; }
+    var img = etLb.querySelector('img');
+    img.src = src;
+    img.alt = (it.name || '물품') + ' 사진';
+    etLb.querySelector('.et-lb-cap').textContent = (it.name || '물품') + ' · ' + (etLbState.i + 1) + ' / ' + len;
+    etLb.querySelector('.et-lb-prev').style.visibility = len > 1 ? 'visible' : 'hidden';
+    etLb.querySelector('.et-lb-next').style.visibility = len > 1 ? 'visible' : 'hidden';
+  }
+  function etLbOpen(itemId, i){
+    var found = etFindItem(itemId);
+    if(!found || !found.item.photos.length) return;
+    var el = etLbEnsure();
+    etLbState.itemId = itemId; etLbState.i = Number(i) || 0;
+    etLbRender();
+    el.querySelector('.et-lb-prev').onclick = function(){ etLbState.i--; etLbRender(); };
+    el.querySelector('.et-lb-next').onclick = function(){ etLbState.i++; etLbRender(); };
+    el.querySelector('.et-lb-close').onclick = etLbClose;
+    document.body.style.overflow = 'hidden';
+    el.classList.add('show');
+  }
+  function etBind(root){
+    $$('details[data-et-key]', root).forEach(function(d){
+      if(d.getAttribute('data-et-bound')) return;
+      d.setAttribute('data-et-bound', '1');
+      d.addEventListener('toggle', function(){
+        var k = d.getAttribute('data-et-key');
+        if(k) ET.open[k] = d.open;
+      });
+    });
+    function keyRec(key){
+      if(String(key).indexOf('rec:') !== 0) return null;
+      return etFind(String(key).slice(4));
+    }
+    $$('[data-et-additem]', root).forEach(function(b){
+      b.addEventListener('click', function(){
+        var key = b.getAttribute('data-et-additem');
+        ET.edit = { key: key, itemId: 'new' };
+        ET.pending = [];
+        ET.evEdit = '';
+        ET.open[key] = true;
+        etPaint(root);
+        var f = root.querySelector('[data-et-form]');
+        if(f){ try{ f.scrollIntoView({ block:'nearest' }); }catch(e){} }
+        var nm = $('#etName', root); if(nm) nm.focus();
+      });
+    });
+    $$('[data-et-edititem]', root).forEach(function(b){
+      b.addEventListener('click', function(){
+        var key = b.getAttribute('data-et-edititem'), iid = b.getAttribute('data-et-itemid');
+        var rec = keyRec(key); if(!rec) return;
+        var item = null; rec.items.forEach(function(x){ if(x.id === iid) item = x; });
+        if(!item) return;
+        ET.edit = { key: key, itemId: iid };
+        ET.pending = item.photos.slice(0, ET_MAXP);
+        ET.evEdit = '';
+        ET.open[key] = true;
+        etPaint(root);
+        var nm = $('#etName', root); if(nm) nm.focus();
+      });
+    });
+    $$('[data-et-delitem]', root).forEach(function(b){
+      b.addEventListener('click', function(){
+        var key = b.getAttribute('data-et-delitem'), iid = b.getAttribute('data-et-itemid');
+        var rec = keyRec(key); if(!rec) return;
+        var item = null; rec.items.forEach(function(x){ if(x.id === iid) item = x; });
+        if(!item) return;
+        if(!window.confirm('「' + item.name + '」 물품을 지울까요? 사진 ' + item.photos.length + '장도 함께 지워지고 되돌릴 수 없습니다.')) return;
+        var data = etLoad();
+        var target = null; data.events.forEach(function(x){ if(x.id === rec.id) target = x; });
+        if(!target) return;
+        target.items = target.items.filter(function(x){ return x.id !== iid; });
+        var wasEmpty = !target.items.length;
+        if(wasEmpty) data.events = data.events.filter(function(x){ return x.id !== target.id; });
+        var ep = wasEmpty ? etEpOfRec(target) : null;
+        if(etSave(data)){
+          if(ET.edit.key === key || (wasEmpty && ET.edit.key === 'rec:' + target.id)){ ET.edit = { key:'', itemId:'' }; ET.pending = []; }
+          if(wasEmpty){
+            delete ET.open['rec:' + target.id];
+            if(ep) ET.open['ep:' + ep.id] = true;
+          }
+          etPaint(root);
+          toast('「' + item.name + '」 물품을 지웠습니다');
+        }
+      });
+    });
+    $$('[data-et-shotitem]', root).forEach(function(b){
+      b.addEventListener('click', function(){
+        var key = b.getAttribute('data-et-shotitem'), iid = b.getAttribute('data-et-itemid');
+        if(String(key).indexOf('rec:') !== 0) return;
+        ET.shot = { recId: String(key).slice(4), itemId: iid };
+        var fi = $('#etFile', root);
+        try{ fi.value = ''; fi.click(); }catch(e){ toast('이 기기에서는 사진 넣기를 열 수 없습니다'); }
+      });
+    });
+    $$('[data-et-viewkey]', root).forEach(function(b){
+      b.addEventListener('click', function(){
+        etLbOpen(b.getAttribute('data-et-vitem'), Number(b.getAttribute('data-et-vi')) || 0);
+      });
+    });
+    $$('[data-et-px]', root).forEach(function(b){
+      b.addEventListener('click', function(){
+        var key = b.getAttribute('data-et-px'), iid = b.getAttribute('data-et-pitem'), pi = Number(b.getAttribute('data-et-pi')) || 0;
+        var rec = keyRec(key); if(!rec) return;
+        if(!window.confirm('이 사진을 뺄까요?')) return;
+        var data = etLoad(), target = null, item = null;
+        data.events.forEach(function(x){ if(x.id === rec.id) target = x; });
+        if(target) target.items.forEach(function(x){ if(x.id === iid) item = x; });
+        if(!item || !item.photos[pi]) return;
+        item.photos.splice(pi, 1);
+        if(etSave(data)){ ET.open[key] = true; etPaint(root); toast('사진 1장을 뺐습니다'); }
+      });
+    });
+    $$('[data-et-delrec]', root).forEach(function(b){
+      b.addEventListener('click', function(){
+        var rid = b.getAttribute('data-et-delrec');
+        var rec = etFind(rid); if(!rec) return;
+        var c = etCount(rec.items);
+        if(!window.confirm('「' + rec.name + '」 교구 기록을 지울까요? 물품 ' + c.n + '건 · 사진 ' + c.p + '장이 함께 지워지고 되돌릴 수 없습니다.')) return;
+        var data = etLoad(), ep = etEpOfRec(rec);
+        data.events = data.events.filter(function(x){ return x.id !== rid; });
+        if(etSave(data)){
+          delete ET.open['rec:' + rid];
+          if(ET.edit.key === 'rec:' + rid){ ET.edit = { key:'', itemId:'' }; ET.pending = []; }
+          if(ET.evEdit === rid) ET.evEdit = '';
+          if(ep) ET.open['ep:' + ep.id] = true;
+          etPaint(root);
+          toast('「' + rec.name + '」 교구 기록을 지웠습니다');
+        }
+      });
+    });
+    $$('[data-et-evedit]', root).forEach(function(b){
+      b.addEventListener('click', function(){
+        var rid = b.getAttribute('data-et-evedit');
+        ET.evEdit = rid; ET.edit = { key:'', itemId:'' }; ET.pending = [];
+        ET.open['rec:' + rid] = true;
+        etPaint(root);
+        var nm = $('#etEvName', root); if(nm) nm.focus();
+      });
+    });
+    var evSave = $('#etEvSave', root);
+    if(evSave) evSave.addEventListener('click', function(){
+      var rid = ET.evEdit; var rec = etFind(rid); if(!rec) return;
+      var m = Number(($('#etEvM', root) || {}).value) || rec.m;
+      var nm = (($('#etEvName', root) || {}).value || '').trim();
+      if(!nm){ toast('행사명을 입력해 주세요'); return; }
+      rec.m = m; rec.name = nm.slice(0, 60);
+      if(etSave(etLoad())){ ET.evEdit = ''; ET.open['rec:' + rec.id] = true; etPaint(root); toast('행사를 수정했습니다'); }
+    });
+    var evCancel = $('#etEvCancel', root);
+    if(evCancel) evCancel.addEventListener('click', function(){ ET.evEdit = ''; etPaint(root); });
+
+    /* 물품 입력 창 */
+    var itemSave = $('#etSaveItem', root);
+    if(itemSave) itemSave.addEventListener('click', function(){ etSaveItemForm(root); });
+    var itemCancel = $('#etCancelItem', root);
+    if(itemCancel) itemCancel.addEventListener('click', function(){ ET.edit = { key:'', itemId:'' }; ET.pending = []; etPaint(root); });
+    var pendingHost = $('#etPending', root);
+    function bindPend(host){
+      $$('[data-et-pxform]', host).forEach(function(x){
+        x.onclick = function(){ ET.pending.splice(Number(x.getAttribute('data-et-pxform')) || 0, 1); host.innerHTML = etPendHTML(); bindPend(host); };
+      });
+    }
+    if(pendingHost) bindPend(pendingHost);
+    var etFiles = $('#etFiles', root);
+    if(etFiles) etFiles.addEventListener('change', function(){
+      var files = this.files;
+      if(!files || !files.length) return;
+      var room = ET_MAXP - ET.pending.length;
+      if(room <= 0){ toast('사진은 한 물품에 ' + ET_MAXP + '장까지 붙일 수 있습니다'); this.value = ''; return; }
+      var fi = this;
+      etShrinkAll(files, room, function(outs){
+        outs.forEach(function(src){ if(ET.pending.length < ET_MAXP) ET.pending.push(src); });
+        var ph = $('#etPending', root);
+        if(ph){ ph.innerHTML = etPendHTML(); bindPend(ph); }
+        toast(outs.length + '장을 더했습니다 · 저장을 눌러 주세요');
+        fi.value = '';
+      });
+    });
+    var locIn = $('#etLoc', root);
+    var chips = $$('[data-et-locpick]', root);
+    function syncChips(){
+      var v = locIn ? locIn.value.trim() : '';
+      chips.forEach(function(c){
+        var lp = c.getAttribute('data-et-locpick');
+        var on = lp === '__custom' ? (!!v && ET_LOCS.indexOf(v) < 0) : (v === lp);
+        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+    if(locIn) locIn.addEventListener('input', syncChips);
+    chips.forEach(function(c){
+      c.addEventListener('click', function(){
+        var lp = c.getAttribute('data-et-locpick');
+        if(!locIn) return;
+        if(lp === '__custom'){ locIn.value = ''; try{ locIn.focus(); }catch(e){} }
+        else locIn.value = lp;
+        syncChips();
+      });
+    });
+  }
+  function etBindTop(root){
+    var q = $('#etQ', root);
+    if(q){
+      q.addEventListener('input', function(){
+        ET.q = q.value || '';
+        var c = $('#etQClear', root); if(c) c.hidden = !ET.q;
+        etPaint(root);
+      });
+      q.addEventListener('keydown', function(e){
+        if(e.key === 'Enter' || e.keyCode === 13){ e.preventDefault(); try{ q.blur(); }catch(_e){} }
+      });
+    }
+    var qc = $('#etQClear', root);
+    if(qc) qc.addEventListener('click', function(){
+      ET.q = '';
+      if(q){ q.value = ''; q.focus(); }
+      qc.hidden = true;
+      etPaint(root);
+    });
+    var ab = $('#etAddEvent', root);
+    if(ab) ab.addEventListener('click', function(){
+      ET.newEv = !ET.newEv;
+      ET.newM = EP.month || epNowMonth();
+      if(!ET.newEv) ET.newName = '';
+      etRenderNewForm(root);
+      var nm = $('#etNewName', root);
+      if(ET.newEv && nm){ try{ nm.focus(); }catch(e){} }
+    });
+    var fi = $('#etFile', root);
+    if(fi) fi.addEventListener('change', function(){
+      var files = this.files;
+      if(!files || !files.length || !ET.shot){ this.value = ''; return; }
+      var shot = ET.shot; ET.shot = null;
+      var rec = etFind(shot.recId);
+      if(!rec){ toast('사진을 붙일 물품을 찾지 못했습니다'); this.value = ''; return; }
+      var item = null; rec.items.forEach(function(x){ if(x.id === shot.itemId) item = x; });
+      if(!item){ toast('사진을 붙일 물품을 찾지 못했습니다'); this.value = ''; return; }
+      var room = ET_MAXP - item.photos.length;
+      if(room <= 0){ toast('사진은 한 물품에 ' + ET_MAXP + '장까지 붙일 수 있습니다'); this.value = ''; return; }
+      var fiEl = this;
+      etShrinkAll(files, room, function(outs){
+        if(!outs.length){ fiEl.value = ''; return; }
+        var data = etLoad(), target = null, tItem = null;
+        data.events.forEach(function(x){ if(x.id === shot.recId) target = x; });
+        if(target) target.items.forEach(function(x){ if(x.id === shot.itemId) tItem = x; });
+        if(!tItem){ fiEl.value = ''; return; }
+        outs.forEach(function(src){ if(tItem.photos.length < ET_MAXP) tItem.photos.push(src); });
+        if(etSave(data)){
+          ET.open['rec:' + shot.recId] = true;
+          etPaint(root);
+          toast('「' + tItem.name + '」에 사진 ' + outs.length + '장을 붙였습니다');
+        }
+        fiEl.value = '';
+      });
+    });
+  }
+  function etPaint(root){
+    if(!root) return;
+    var d = etLoad();
+    var q = String(ET.q || '').trim();
+    var tokens = etQTokens(q);
+    var month = EP.month;
+    /* ① 행사 카드 안 「🧰 교구·사진 기록」 자리 */
+    $$('#epList .ep-card', root).forEach(function(card){
+      var slot = card.querySelector('.et-slot');
+      if(!slot) return;
+      var ep = epFind(card.getAttribute('data-ep'));
+      if(!ep){ slot.innerHTML = ''; return; }
+      var rec = etFindForEp(ep);
+      var key = rec ? ('rec:' + rec.id) : ('ep:' + ep.id);
+      slot.innerHTML = etBlockHTML(key, rec, ep, rec ? rec.items : []);
+    });
+    /* ② 행사 카드가 없는(교구 기록만 있는) 행사 · 검색 결과 */
+    var host = $('#etList', root);
+    var epList = $('#epList', root);
+    if(!host) return;
+    if(q){
+      if(epList) epList.style.display = 'none';
+      var res = [], tot = 0;
+      d.events.forEach(function(rec){
+        var hits = rec.items.filter(function(it){ return etItemMatch(it, tokens); });
+        tot += hits.length;
+        if(hits.length) res.push({ rec:rec, items:hits });
+      });
+      host.innerHTML = '<div class="et-result-h">🔍 「' + esc(q) + '」 검색 결과 · 물품 <b>' + tot + '</b>건 · 행사 <b>' + res.length + '</b>건</div>'
+        + (res.length ? res.map(function(r){
+            return '<article class="et-card et-searchcard" data-et-card="' + esc(r.rec.id) + '">'
+              + '<div class="et-search-ev"><span class="et-eyebrow">' + r.rec.m + '월</span><b class="et-card-name">' + esc(r.rec.name) + '</b></div>'
+              + '<div class="et-items">' + r.items.map(function(it){ return etItemHTML('rec:' + r.rec.id, it, true); }).join('') + '</div>'
+              + '</article>';
+          }).join('')
+          : '<div class="kw-empty et-empty">「' + esc(q) + '」에 맞는 물품이 없습니다.</div>');
+    } else {
+      if(epList) epList.style.display = '';
+      var only = d.events.filter(function(rec){ return rec.m === month && !etEpOfRec(rec); });
+      host.innerHTML = only.map(function(rec){ return etCardHTML(rec); }).join('');
+    }
+    /* ③ 상단 요약 */
+    var sum = $('#etSum', root);
+    if(sum){
+      if(q){
+        var totQ = 0;
+        d.events.forEach(function(rec){ rec.items.forEach(function(it){ if(etItemMatch(it, tokens)) totQ++; }); });
+        sum.innerHTML = '검색 결과 <b>' + totQ + '건</b>';
+      } else {
+        var mItems = [], eps = epLoad().events.filter(function(e){ return e.m === month; }), recSeen = {};
+        eps.forEach(function(e){
+          var r = etFindForEp(e);
+          if(r && !recSeen[r.id]){ recSeen[r.id] = 1; mItems = mItems.concat(r.items); }
+        });
+        var onlyN = 0;
+        d.events.forEach(function(rec){
+          if(rec.m === month && !recSeen[rec.id] && !etEpOfRec(rec)){ onlyN++; mItems = mItems.concat(rec.items); }
+        });
+        var sc = etCount(mItems);
+        sum.innerHTML = month + '월 물품 <b>' + sc.n + '건</b> · 사진 <b>' + sc.p + '장</b> · 행사 <b>' + (eps.length + onlyN) + '건</b>';
+      }
+    }
+    etBind(root);
   }
 
   var MODALS = {
     /* ⑤ 월별 행사 사진 모음집 (3월~2월) — 행사 · 사진 · 교구 · 보관 위치를 앱 안에서 바로 */
     eventphotos: function(){
       var d0 = epLoad();
+      /* v28 보완㉕ — 창을 열 때마다 검색·편집 상태를 비우고 교구 기록 칸은 접힌 상태로 시작 */
+      ET.q = ''; ET.open = {}; ET.edit = { key:'', itemId:'' }; ET.pending = []; ET.shot = null; ET.newEv = false; ET.newName = ''; ET.evEdit = '';
       /* 처음 열 때 — 이번 달에 기록이 있으면 이번 달, 없으면 기록이 있는 첫 달 */
       if(EP.month == null){
         var curM = epNowMonth();
@@ -6831,10 +7729,21 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
           +     '<button type="button" class="btn ghost" id="epPrintAll">🖨️ 전체 A4</button>'
           +   '</div>'
           + '</div>'
+          + '<div class="et-top" id="etTop">'
+          +   '<div class="et-top-h"><b>🧰 교구·사진 기록</b><span id="etSum"></span></div>'
+          +   '<div class="et-searchrow">'
+          +     '<span class="et-search"><span class="et-search-ico" aria-hidden="true">🔍</span><input id="etQ" type="search" placeholder="물품명 / 보관위치 검색" autocomplete="off" enterkeyhint="search" aria-label="물품명 또는 보관위치 검색"><button type="button" class="et-qclear" id="etQClear" aria-label="검색어 지우기" hidden>✕</button></span>'
+          +     '<button type="button" class="et-addbtn" id="etAddEvent">＋ 다른 행사 기록</button>'
+          +   '</div>'
+          +   '<details class="et-help"><summary>안내 보기 ▾</summary><div class="et-help-body">행사 카드마다 <b>🧰 교구·사진 기록</b>이 접혀 있습니다. 펼쳐서 <b>＋ 물품 추가</b>로 사용한 물품을 여러 건 적고 <b>보관위치</b>와 <b>사진</b>을 붙입니다(물품당 최대 8장 · 긴 변 720px JPEG). 사진 모음집에 없는 행사는 <b>＋ 다른 행사 기록</b>에서 달(1~12월)과 행사명을 고르거나 직접 적어 만듭니다. 공개 화면에는 실제 원아 사진이 들어 있지 않습니다.</div></details>'
+          + '</div>'
+          + '<div id="etFormHost"></div>'
           + '<div id="epFormHost"></div>'
           + '<div class="ep-list" id="epList"></div>'
+          + '<div class="et-list" id="etList"></div>'
           + '<input type="file" id="epFile" class="lg-shotin" accept="image/*" multiple aria-hidden="true" tabindex="-1">'
-          + '<div class="modal-note" id="epNote">3월~2월 행사마다 <b>사진 · 사용 교구 · 보관 위치</b>를 적어 두면 행사 사진 모음집이 됩니다. 사진은 긴 변 720px JPEG로 줄여 이 브라우저에 저장되고, 공개 화면에는 실제 원아 사진이 들어 있지 않습니다.</div>',
+          + '<input type="file" id="etFile" class="lg-shotin" accept="image/*" multiple aria-hidden="true" tabindex="-1">'
+          + '<div class="modal-note" id="epNote">3월~2월 행사마다 <b>사진 · 사용 교구 · 보관 위치</b>를 적어 두면 행사 사진 모음집이 됩니다. 사진은 긴 변 720px JPEG로 줄여 이 브라우저에 저장되고(한 행사 30장까지), 공개 화면에는 실제 원아 사진이 들어 있지 않습니다.</div>',
         after:function(root){
           function pendingHTML(){
             return EP.pending.map(function(src, i){
@@ -6960,6 +7869,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
               +   '<button type="button" class="ep-btn" data-ep-edit="'+esc(e.id)+'">✏️ 수정</button>'
               +   '<button type="button" class="ep-btn danger" data-ep-del="'+esc(e.id)+'">🗑️ 삭제</button>'
               + '</div>'
+              + '<div class="et-slot" data-et-slot="'+esc(e.id)+'"></div>'
               + '</article>';
           }
           function paint(){
@@ -6973,6 +7883,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
               b.addEventListener('click', function(){
                 EP.month = Number(b.getAttribute('data-epm'));
                 EP.editing = null; EP.pending = [];
+                ET.edit = { key:'', itemId:'' }; ET.pending = [];
                 paint();
               });
             });
@@ -7045,6 +7956,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
                 }
               });
             });
+            /* v28 보완㉕ — 행사 카드마다 🧰 교구·사진 기록 칸을 채운다 */
+            etPaint(root);
           }
           function openNew(){
             EP.editing = 'new'; EP.pending = [];
@@ -7078,6 +7991,9 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
             });
           });
 
+          /* v28 보완㉕ — 🧰 교구·사진 기록 검색·추가 버튼·물품 사진 연결 */
+          etRepaintHook = function(){ paint(); };
+          etBindTop(root);
           paint();
           /* 모달이 화면에 붙은 뒤 — 고른 달 탭을 가운데로, 행사 운영표에서 누른 행사 카드로 내려가 반짝 표시 */
           var fid = EP.focusId || '';
@@ -21962,6 +22878,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     'chogok.v26.menu.fav.v1': 'array',
     'chogok.v27.doclinks.v1': 'object',
     'chogok.v27.eventphotos.v1': 'object',
+    'chogok.eventTools.v1': 'object',
     'chogok.v28.archive.added.v1': 'object',
     'chogok.v28.archive.hidden.v1': 'object'
   };
