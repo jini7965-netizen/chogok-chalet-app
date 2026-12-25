@@ -33736,13 +33736,15 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   function repaint(top){
     var root = document.getElementById('modalBody');
     if(!root) return;
-    var sc = root.scrollTop;
+    /* 실제로 스크롤되는 것은 #modalCard — 목록↔등록 화면을 바꿀 때는 맨 위부터 */
+    var card = document.getElementById('modalCard');
+    var sc = card ? card.scrollTop : 0;
     root.innerHTML = (ST.view === 'edit') ? editHTML() : listHTML();
     try{
       var tt = document.getElementById('modalTitle');
       if(tt) tt.textContent = (ST.view === 'edit') ? (ST.curId ? '✏️ 교직원 수정' : '👩‍🏫 교직원 등록') : '👩‍🏫 교직원 등록·관리';
     }catch(e){}
-    root.scrollTop = top ? 0 : sc;
+    if(card) card.scrollTop = top ? 0 : sc;
   }
 
   /* ---------------- 동작 ---------------- */
