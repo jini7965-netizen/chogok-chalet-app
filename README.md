@@ -31,7 +31,7 @@
   저장·삭제 즉시 `ATT.refreshStaff()` · `DOCS_A4.reloadStaff()` 로 관련 화면을 다시 그립니다.
 - **검증** — 신규 **v28ab 56/56** (`work/_v28ab_staff_mgmt_test.py` · Playwright 아이폰 390×844 · 안드로이드 360×800 · `file://` · `http://` · 모의 구글 연동에서 `gd:` 첨부와 `chogok.staff.v1` push 확인) · 회귀 v28aa 51/51 · v28z 70/70 · v28y 32/32 · v28x 35/35 · v28l 42/42 · v28m 24/24 · v28v 41/41 · v28u 67/67 · v28w 71/71 · v28_sync 83/83 · v28q 35/35 · v28s 26/26 · v28r 37/37 · v28d 46/46 · v28f 24/24 · docs_fill 30/30 · menu6 34/34
 - **스크린샷** — `work/chogok_staff_v28ab_list_mobile.png`(목록 · 📎 서류 2건 · 📄 첨부 1건) · `work/chogok_staff_v28ab_edit_mobile.png`(연락처 · 생년월일 · 필수교육 서류) · `work/chogok_staff_v28ab_edit_doc_mobile.png`(교육명 · 구분 칩 · 날짜 · 썸네일) · `work/chogok_staff_v28ab_list_android.png`
-- **배포** — `main` 확인 중 · `gh-pages` 확인 중 · `index.html` **2,258,277 bytes** · MD5 `297263a5a670fcb42f29af3aa2ae9551` · 드라이브 공개용 HTML(`159E30tN51LAq0MugmMtfhgYtpvTFOb_p`, 소유자 단독 유지 · 버전 확인 중) 교체 확인 중 · 실서비스 GitHub Pages 내려받기 MD5 확인 중
+- **배포** — `main` `a408a52` · `gh-pages` `c1c777d` · `index.html` **2,258,277 bytes** · MD5 `297263a5a670fcb42f29af3aa2ae9551` · 드라이브 공개용 HTML(`159E30tN51LAq0MugmMtfhgYtpvTFOb_p`, 소유자 단독 유지(권한 1개) · 버전 185 · 다시 내려받아 MD5 일치) 교체 완료 · 실서비스 GitHub Pages 내려받기 바이트·MD5 일치 · 실서비스에서 v28ab 58/58
 - **안내** — 아이폰·안드로이드 홈 화면 앱은 **앱을 완전히 닫았다 다시 열면**(또는 아래로 당겨 새로고침) 새 화면이 반영됩니다. 등록한 교직원은 이 기기와 원장님 구글 드라이브에 저장되므로, 선생님 기기에서는 `☁️ 구글 실시간 연동 → ⬇️ 불러오기` 뒤에 보입니다.
 
 ## v28 보완㉛ — ✅ 일일점검 「점검하기」 → 해당 법정 서식 연결 · 체크리스트 창 「← 이전」 (2026-12-25)
