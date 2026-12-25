@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FAF7F0">
 <title>초곡샬레어린이집 · 원 운영 플랫폼 (공개 샘플)</title>
+<!-- v28 보완㉚ (2026-12-25): 실사용 모드 자동 전환(v28RealModeSync — 구글 실시간 연동된 기기만) · 홈 「원내 일정」 샘플 행사 삭제 · 홈 아이콘 9개(보육일지·교육계획안·식단표·운영일지·아동출석체크·교사출퇴근부·교구대장·월행사·일일통합안전) 3열×3행 -->
 <style>
 /* ============ tokens ============ */
 :root{
@@ -687,7 +688,7 @@ a{color:inherit}
 .dock-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:2px 8px 6px;flex-wrap:wrap}
 .dock-head h2{font-size:16px;display:flex;align-items:center;gap:8px}
 .dock-head .hint{font-size:11.5px;color:var(--muted-2);font-weight:600}
-.dock{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;margin:2px auto 0;max-width:880px}
+.dock{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin:2px auto 0;max-width:620px}
 .dock-item{
   position:relative;border:0;background:transparent;cursor:pointer;font:inherit;
   display:flex;flex-direction:column;align-items:center;gap:8px;padding:11px 3px 10px;border-radius:18px;
@@ -1198,7 +1199,7 @@ a{color:inherit}
   .dock-head{padding:0 8px 4px}
   .dock-head h2{font-size:15px}
   .dock-head .hint{font-size:10.5px}
-  .dock{grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+  .dock{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;max-width:520px}
   .dock-item{padding:9px 2px 8px;gap:7px;border-radius:15px}
   .dock-ico{width:55px;height:55px}
   .dock-ico svg{width:25px;height:25px}
@@ -2917,6 +2918,9 @@ body.print-a4.a4-preview #a4Print{display:block!important}
 .v9-mode .v9-mode-short{display:none}
 @media (max-width:700px){.v9-mode{margin-left:0}}
 .v9-mode + .modes{margin-left:10px}
+/* v28 보완㉚ — 실사용 모드(구글 연동된 기기)에서는 샘플 배지·샘플 표시를 숨긴다 */
+.v9-mode[hidden],.org-badge.soft[hidden]{display:none!important}
+html[data-mode="real"] .v9-mode,html[data-mode="real"] .org-badge.soft{display:none!important}
 
 .v9-veil-note{
   max-width:310px;margin:9px auto 0;font-size:11.5px;line-height:1.6;color:var(--terra-deep);
@@ -4487,7 +4491,7 @@ body.print-a4.a4-preview #a4Print{display:block!important}
         </span>
         <span class="brand-text">
           <b>초곡샬레어린이집</b>
-          <span>○○ · 8학급 · 샘플 화면 · 원 운영 플랫폼</span>
+          <span id="brandSub">○○ · 8학급 · 샘플 화면</span>
         </span>
       </a>
       <span class="v9-mode" title="이 화면은 개인정보가 없는 공개 샘플입니다"><i aria-hidden="true"></i><b class="v9-mode-full">샘플 데이터 모드</b><b class="v9-mode-short">샘플</b></span>
@@ -4514,7 +4518,7 @@ body.print-a4.a4-preview #a4Print{display:block!important}
       <div class="dock-card">
         <div class="dock-head">
           <h2><span class="emo" aria-hidden="true">⚡</span> 자주 쓰는 문서 · 업무</h2>
-          <span class="hint">18개 · 눌러서 바로 열기</span>
+          <span class="hint">9개 · 눌러서 바로 열기</span>
         </div>
 
       <!-- v27 — 「서류 바로 열기」(클로드 메모 42·43) : 세 묶음 서류 목록으로 바로 -->
@@ -4551,19 +4555,17 @@ body.print-a4.a4-preview #a4Print{display:block!important}
         </div>
         <div class="org-copy">
           <div class="org-name">
-            <b>예시 원장님</b>
+            <b id="orgNameB">예시 원장님</b>
             <span class="chev" aria-hidden="true">›</span>
           </div>
           <div class="org-sub">
             <span class="bico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9.6L12 4l8 5.6V20"/><path d="M9.6 20v-5.2h4.8V20"/></svg></span>
             <span>초곡샬레어린이집</span>
             <span class="org-badge">원장</span>
-            <span class="org-badge soft">샘플 데이터</span>
+            <span class="org-badge soft" id="orgSampleBadge">샘플 데이터</span>
           </div>
           <div class="org-today">
             <span class="k" id="homeTodayChip">오늘 11/26</span>
-            <span class="e">김장담그기</span>
-            <span class="e">꿀잼키즈카페(새싹반)</span>
           </div>
         </div>
         <div class="org-actions">
@@ -4578,75 +4580,6 @@ body.print-a4.a4-preview #a4Print{display:block!important}
 
       <div id="v9HomeTop"></div>
 
-      <section class="section">
-        <div class="section-head">
-          <h2><span class="emo" aria-hidden="true">📅</span> 원내 일정</h2>
-          <span class="hint" id="homeWeekHint">11/26 목 · 이번 주 남은 일정 3건</span>
-        </div>
-        <div class="home-grid">
-        <div class="card panel">
-          <div class="panel-head">
-            <h3 id="homeTodayH3">📅 오늘 (11월 26일 목)</h3>
-            <span class="sub" id="homeTodaySub">11월 26일 · 목</span>
-          </div>
-          <ul class="timeline">
-            <li>
-              <span class="tl-time">종일</span>
-              <div class="tl-body">
-                <b>김장담그기<span class="tl-tag">전 연령</span></b>
-                <span>깍두기 · 배추김치 담그기 (11/25~27 3일간 진행)</span>
-              </div>
-            </li>
-            <li>
-              <span class="tl-time terra">오전</span>
-              <div class="tl-body">
-                <b>꿀잼키즈카페<span class="tl-tag">새싹반</span></b>
-                <span>새싹반 또래와 함께하는 실내 놀이 나들이</span>
-              </div>
-            </li>
-          </ul>
-          <div class="note-strip">
-            <b>준비 안내</b> · 김장 활동은 옷이 젖거나 묻을 수 있어 여벌옷과 손수건을 가방에 넣어 주세요.
-          </div>
-          <div class="day-flow">
-            <span class="df-label">오늘의 하루</span>
-            <span>07:30 등원</span><span>09:00 오전 활동</span><span>16:00 하원 권장</span><span>19:30 연장 종료</span>
-          </div>
-        </div>
-
-        <div class="card panel">
-          <div class="panel-head">
-            <h3>🗓️ 이번 주 예정</h3>
-            <span class="sub">앞으로 5일</span>
-          </div>
-          <ul class="upcoming">
-            <li>
-              <span class="up-date"><b>27</b><span>금</span></span>
-              <div class="up-body"><b>김장담그기</b><span>깍두기 · 배추김치 · 3일차</span></div>
-            </li>
-            <li>
-              <span class="up-date"><b>30</b><span>월</span></span>
-              <div class="up-body"><b>자존감대회</b><span>양말 빨리 신고 벗기 대회</span></div>
-            </li>
-            <li>
-              <span class="up-date"><b>30</b><span>월</span></span>
-              <div class="up-body"><b>씽씽놀이터</b><span>3세 · 4세</span></div>
-            </li>
-          </ul>
-          <div class="note-strip">
-            <b>한 달 마무리</b> · 11월 행사는 11/30 자존감대회로 마무리됩니다. 12월 일정은 확정되는 대로 학부모용 화면에 올립니다.
-          </div>
-        </div>
-      </div>
-
-      <div class="stats">
-        <div class="stat"><span>학급</span><b>8학급</b></div>
-        <div class="stat"><span>재원 원아</span><b>3명</b></div>
-        <div class="stat"><span>교직원</span><b>4명</b></div>
-        <div class="stat"><span>보육시간</span><b>07:30 – 19:30</b></div>
-        <div class="stat"><span>특별활동</span><b>음악 · 체육 · 영어</b></div>
-      </div>
-      </section>
 
     </section>
 
@@ -5530,15 +5463,15 @@ body.print-a4.a4-preview #a4Print{display:block!important}
 })();
 </script>
 
-  <footer class="site-footer">
+  <footer class="site-footer" id="siteFooter">
     <div class="footer-inner">
-      <div>
+      <div id="footLeft">
         <b>초곡샬레어린이집</b><br>
         ○○ · 8학급 · 샘플 화면 · 000-000-0000
       </div>
-      <div class="right">
+      <div class="right" id="footRight">
         원 운영 플랫폼 <b>공개 샘플</b> · 샘플 데이터<br>
-        일정과 서류는 실제 원 자료를 바탕으로 구성했습니다.
+        서류는 실제 원 자료를 바탕으로 구성했습니다.
       </div>
     </div>
   </footer>
@@ -5933,26 +5866,26 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     eduplan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.2C10.4 4.9 8.2 4 5.4 4c-.8 0-1.4.6-1.4 1.4v11.4c0 .8.6 1.4 1.4 1.4 2.8 0 5 .9 6.6 2.2 1.6-1.3 3.8-2.2 6.6-2.2.8 0 1.4-.6 1.4-1.4V5.4c0-.8-.6-1.4-1.4-1.4-2.8 0-5 .9-6.6 2.2Z"/><path d="M12 6.2v12.8"/><path d="M7.6 8.4h2"/><path d="M7.6 11.4h2"/><circle cx="18" cy="18" r="3.6" fill="#fff"/><path d="M18 16.4v3.2"/><path d="M16.4 18h3.2"/></svg>'
   };
 
+  /* 2026-12-25 — v28 보완㉚: 홈 화면 「⚡ 자주 쓰는 문서 · 업무」에 남기는 아이콘은 원장님이 고른 9개뿐입니다
+     (보육일지 · 교육계획안 · 식단표 · 운영일지 · 아동출석체크 · 교사출퇴근부 · 교구대장 · 월행사 · 일일통합안전)
+     · 홈에서 뺀 아이콘(알림장·사진앨범·공지사항·투약의뢰서·귀가동의서·학부모 상담예약·차량 탑승체크·식자재 검수일지·
+       교직원 문서·평가제 참고자료)도 기능은 그대로다 — 교사용 포털 6개 분류·서류 바로 열기·통합 검색에서 종전처럼 열린다.
+       포털 메뉴·분류 아이콘 그림은 window.V9_DOCK_ICONS 에 남겨 그대로 쓴다(공개 샘플 그림 · 개인정보 0건). */
   var FEATURES = [
-    {id:'notebook', label:'알림장',        tone:'sage',  ico:ICONS.notebook},
-    {id:'album',    label:'사진앨범',      tone:'sage',  ico:ICONS.album},
-    {id:'notice',   label:'공지사항',      tone:'sage',  ico:ICONS.notice},
+    {id:'daylog',   label:'보육일지',      tone:'navy',  ico:ICONS.daylog},
     {id:'eduplan',  label:'교육계획안',    tone:'sage',  ico:ICONS.eduplan, act:'eduplan'},
     {id:'menu',     label:'식단표',        tone:'terra', ico:ICONS.menu},
-    {id:'med',      label:'투약의뢰서',    tone:'terra', ico:ICONS.med},
-    {id:'attend',   label:'아동 출석체크', tone:'sage',  ico:ICONS.attend},
-    {id:'pickup',   label:'귀가동의서',    tone:'sage',  ico:ICONS.pickup},
-    {id:'journal',  label:'일지기록',      tone:'navy',  ico:ICONS.journal},
-    {id:'daylog',   label:'보육일지',      tone:'navy',  ico:ICONS.daylog},
-    {id:'consult',  label:'학부모 상담예약', tone:'terra', ico:ICONS.consult},
-    {id:'bus',      label:'차량 탑승체크', tone:'sage',  ico:ICONS.bus},
-    {id:'food',     label:'식자재 검수일지', tone:'sage', ico:ICONS.food},
-    {id:'docs',     label:'교직원 문서',   tone:'navy',  ico:ICONS.docs},
-    {id:'ledger',   label:'물품대장',      tone:'navy',  ico:ICONS.ledger},
-    {id:'safety',   label:'통합안전점검표', tone:'terra', ico:ICONS.safety, act:'v25', v:'checklist'},
-    {id:'attstaff', label:'교사출퇴근부',   tone:'sage',  ico:ICONS.attstaff, act:'goto', target:'teacher:sec-att'},
-    {id:'evalref', label:'평가제 참고자료', tone:'navy', ico:ICONS.evalref, act:'evalref'}
+    {id:'opslog',   label:'운영일지',      tone:'navy',  ico:ICONS.journal},
+    {id:'attend',   label:'아동출석체크',  tone:'sage',  ico:ICONS.attend},
+    {id:'attstaff', label:'교사출퇴근부',  tone:'sage',  ico:ICONS.attstaff, act:'goto', target:'teacher:sec-att'},
+    {id:'ledger',   label:'교구대장',      tone:'navy',  ico:ICONS.ledger},
+    {id:'eventphotos', label:'월행사',     tone:'terra', ico:ICONS.album},
+    {id:'safety',   label:'일일통합안전',  tone:'terra', ico:ICONS.safety, act:'v25', v:'checklist'}
   ];
+  window.V9_DOCK_ICONS = { notebook:ICONS.notebook, album:ICONS.album, notice:ICONS.notice, eduplan:ICONS.eduplan,
+    menu:ICONS.menu, med:ICONS.med, attend:ICONS.attend, pickup:ICONS.pickup, journal:ICONS.journal,
+    daylog:ICONS.daylog, consult:ICONS.consult, bus:ICONS.bus, food:ICONS.food, docs:ICONS.docs,
+    ledger:ICONS.ledger, safety:ICONS.safety, attstaff:ICONS.attstaff, evalref:ICONS.evalref };
   function buildDock(){
     var wrap = $('#homeDock');
     if(!wrap) return;
@@ -5972,10 +5905,47 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         else if(b.dataset.evalref){ if(typeof window.__openEvalRef === 'function') window.__openEvalRef(); }
         else if(b.dataset.eduplan){ if(typeof window.__openEduPlan === 'function') window.__openEduPlan(); }
         else if(b.dataset.v25open){ if(window.V25) window.V25.open(b.dataset.v25open); }
+        else if(b.dataset.feature === 'opslog'){ openOplogToday(); }
+        else if(b.dataset.feature === 'eventphotos'){ openModal('eventphotos'); }
         else openModal(b.dataset.feature);
       });
     });
   }
+  /* v28 보완㉚ — 홈 「운영일지」: 오늘 날짜 운영일지 작성 화면을 바로 연다
+     (교사용 포털 → 운영관리 › 운영일지 탭 · v28 보완⑧ 「열자마자 오늘 운영일지 작성 폼」) */
+  function openOplogToday(){
+    try{ var tt = document.getElementById('tab-teacher'); if(tt && tt.getAttribute('aria-selected') !== 'true') tt.click(); }catch(e){}
+    if(window.V26 && window.V26.reveal){
+      try{ if(window.V26.nav && window.V26.nav.push) window.V26.nav.push(); }catch(e){}
+      try{ window.V26.reveal('sec-ops', { noScroll:true }); }catch(e){}
+    }
+    setTimeout(function(){
+      try{
+        var tb = document.querySelector('#opsTabs [data-tab="oplog"]');
+        if(tb) tb.click();
+      }catch(e){}
+      var el = document.getElementById('sec-ops');
+      if(el){ try{ el.scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){} }
+    }, 70);
+  }
+  window.__openOplogToday = openOplogToday;
+  /* v28 보완㉚ — 홈 도크에서만 뺀 아이콘 10개 (기능 삭제 아님)
+     · 통합 검색 결과에서 찾아 누르면 홈 도크에 있던 때와 똑같은 화면이 열린다 */
+  var DOCK_OFF_HOME = [
+    {id:'notebook', label:'알림장'}, {id:'album', label:'사진앨범'}, {id:'notice', label:'공지사항'},
+    {id:'med', label:'투약의뢰서'}, {id:'pickup', label:'귀가동의서'}, {id:'consult', label:'학부모 상담예약'},
+    {id:'bus', label:'차량 탑승체크'}, {id:'food', label:'식자재 검수일지'}, {id:'docs', label:'교직원 문서'},
+    {id:'evalref', label:'평가제 참고자료'}
+  ];
+  window.V9_OFFHOME = DOCK_OFF_HOME;
+  window.v9OffHome = function(id){
+    if(id === 'evalref'){ if(typeof window.__openEvalRef === 'function') window.__openEvalRef(); return true; }
+    if(id === 'eduplan'){ if(typeof window.__openEduPlan === 'function') window.__openEduPlan(); return true; }
+    if(id === 'attstaff'){ goto('teacher:sec-att'); return true; }
+    if(id === 'safety'){ if(window.V25) window.V25.open('checklist'); return true; }
+    openModal(id);
+    return true;
+  };
 
   /* ---------- 공통 데이터 ---------- */
   /* 2026년 키즈노트(초곡샬레어린이집) 원생 관리 · 반 정보 관리 기준 실제 반·원아 명단 */
@@ -22654,9 +22624,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   var DOW=['일','월','화','수','목','금','토'];
   var d=new Date(), m=d.getMonth()+1, dd=d.getDate(), w=DOW[d.getDay()];
   function set(id, txt){ var e=document.getElementById(id); if(e) e.textContent=txt; }
-  set('homeTodayH3','📅 오늘 ('+m+'월 '+dd+'일 '+w+')');
-  set('homeTodaySub',m+'월 '+dd+'일 · '+w);
-  set('homeWeekHint',m+'/'+dd+' '+w+' · 이번 주 남은 일정 3건');
+  /* v28 보완㉚ — 홈 「📅 원내 일정」 섹션 삭제로 homeTodayH3·homeTodaySub·homeWeekHint 요소 없음 */
   set('parentToday',m+'월 '+dd+'일 '+w+'요일');
   set('homeTodayChip','오늘 '+m+'/'+dd);
 })();
@@ -23642,7 +23610,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       at: typeof c.at === 'string' ? c.at : ''
     };
   }
-  function syncSaveCfg(c){ return Store.save('chogok.sync.cfg.v1', c) === true; }
+  function syncSaveCfg(c){ var ok = Store.save('chogok.sync.cfg.v1', c) === true; if(ok){ try{ v28RealModeSync(); }catch(e){} } return ok; }
   function syncDirtyMap(){
     var d = null;
     try{ d = Store.load('chogok.sync.dirty.v1', null); }catch(e){ d = null; }
@@ -23850,7 +23818,93 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       +   (c.deviceName ? ' · 기기 이름 <b>' + esc(c.deviceName) + '</b>' : '')
       +   (c.at ? ' · 연결 ' + esc(String(c.at).slice(0, 10)) : '') + '</div>';
   }
+  /* ============================================================
+     v28 보완㉚ — 실사용 모드 자동 전환 (2026-12-25)
+     · 구글 실시간 연동(☁️)이 연결된 기기(원장님·선생님 7명 폰 = 이 기기에 url·token 저장)에서만 실사용 화면
+     · 연동 안 된 공개 화면은 2026-11-29 보안 원칙대로 개인정보 0건 샘플 상태 유지
+     · 공개 index.html 코드에는 실제 주소·전화번호·이름을 하나도 넣지 않는다 —
+       원정보(전화·주소·원명)는 이 기기에 저장된 운영관리 원정보 직접 수정본(chogok.ops.v1.won)만 읽는다
+     ============================================================ */
+  function v28RealModeOn(){
+    var c = syncCfg();
+    return !!(c && c.url && c.token);
+  }
+  function v28RmEsc(s){
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function v28RmWon(){
+    var o = null;
+    try{ o = Store.load('chogok.ops.v1', null); }catch(e){ o = null; }
+    var w = (o && typeof o === 'object' && o.won && typeof o.won === 'object') ? o.won : null;
+    return (w && w.basic && typeof w.basic === 'object') ? w : null;
+  }
+  function v28RmClassCount(w){
+    try{
+      var c = (w && w.classes) || {};
+      var n = (Array.isArray(c.base) ? c.base.length : 0) + (Array.isArray(c.extended) ? c.extended.length : 0);
+      return n > 0 ? n : 0;
+    }catch(e){ return 0; }
+  }
+  function v28RealModeSync(){
+    var on = v28RealModeOn();
+    var mode = on ? 'real' : 'sample';
+    try{ if(document.body) document.body.setAttribute('data-mode', mode); }catch(e){}
+    try{ document.documentElement.setAttribute('data-mode', mode); }catch(e){}
+    try{ document.title = on ? '초곡샬레어린이집 · 원 운영 플랫폼' : '초곡샬레어린이집 · 원 운영 플랫폼 (공개 샘플)'; }catch(e){}
+    var w = on ? v28RmWon() : null;
+    var b = (w && w.basic) || {};
+    var name = String(b.name || '').trim();
+    var tel = String(b.tel || '').trim();
+    var addr = String(b.address || '').trim();
+    var dir = String(b.director || '').trim();
+    var nc = v28RmClassCount(w);
+
+    /* 헤더 부제 — 실사용: 「(N학급 · )원 운영 플랫폼」 · 샘플: 「○○ · 8학급 · 샘플 화면」 */
+    var sub = document.getElementById('brandSub');
+    if(sub){
+      sub.textContent = on
+        ? ((nc ? (nc + '학급 · ') : '') + '원 운영 플랫폼')
+        : '○○ · 8학급 · 샘플 화면';
+    }
+    /* 상단 주황색 「샘플 데이터 모드」 배지 — 실사용 모드에서는 숨김 */
+    var badge = document.querySelector('.v9-mode');
+    if(badge){
+      if(on){ badge.hidden = true; badge.setAttribute('aria-hidden', 'true'); }
+      else { badge.hidden = false; badge.removeAttribute('aria-hidden'); }
+    }
+    /* 홈 원 카드 — 「샘플 데이터」 배지·「예시 원장님」 */
+    var sb = document.getElementById('orgSampleBadge');
+    if(sb){
+      if(on){ sb.hidden = true; sb.setAttribute('aria-hidden', 'true'); }
+      else { sb.hidden = false; sb.removeAttribute('aria-hidden'); }
+    }
+    var nm = document.getElementById('orgNameB');
+    if(nm){
+      nm.textContent = on
+        ? (dir ? (/(원장|교사|님)$/.test(dir) ? dir : dir + ' 원장님') : '원장님')
+        : '예시 원장님';
+    }
+    /* 바닥글 — 실사용: 원명 · 원 운영 플랫폼 (+ 이 기기에 저장된 원정보의 전화·주소) */
+    var fl = document.getElementById('footLeft'), fr = document.getElementById('footRight');
+    if(fl){
+      if(on){
+        var l = '<b>' + v28RmEsc(name || '초곡샬레어린이집') + '</b><br>원 운영 플랫폼';
+        if(tel) l += ' · ' + v28RmEsc(tel);
+        if(addr) l += '<br>' + v28RmEsc(addr);
+        fl.innerHTML = l;
+      }else{
+        fl.innerHTML = '<b>초곡샬레어린이집</b><br>○○ · 8학급 · 샘플 화면 · 000-000-0000';
+      }
+    }
+    if(fr){
+      fr.innerHTML = on
+        ? '원 운영 플랫폼 · 구글 연동<br>기록은 이 기기와 원장님 구글 드라이브에 함께 저장됩니다.'
+        : '원 운영 플랫폼 <b>공개 샘플</b> · 샘플 데이터<br>서류는 실제 원 자료를 바탕으로 구성했습니다.';
+    }
+    return on;
+  }
   function csPaint(){
+    try{ v28RealModeSync(); }catch(e){}
     var line = syncStatusLine();
     var card = document.getElementById('v28SyncCard');
     if(card) card.setAttribute('data-state', line.tone);
@@ -26297,6 +26351,11 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       items.push(v20Item({ name: nm, sub: '자주 쓰는 문서 · 업무', ico: '⚡', badge: '바로가기', group: 'menu', pri: 70,
         act: { k: 'dock', i: i } }));
     });
+    /* 4a) v28 보완㉚ — 홈 도크에서만 뺀 아이콘 10개: 검색에서는 종전처럼 찾고 열린다(기능 삭제 아님) */
+    (window.V9_OFFHOME || []).forEach(function(f){
+      items.push(v20Item({ name: f.label, sub: '자주 쓰는 문서 · 업무', ico: '⚡', badge: '바로가기', group: 'menu', pri: 68,
+        act: { k: 'off', id: f.id } }));
+    });
     /* 4b) v25 새 업무 — 신청·동의서 · 입소서류 · 통합 점검표 */
     [{ name:'신청·동의서', sub:'추천 서식 · 요청 현황 · 제출률', ico:'📝', v:'consent',
        aliases:['신청서','동의서','부모참여','수요조사','만족도','사전질문지','김장'] },
@@ -26576,6 +26635,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(a.k === 'cat'){ v20GoCat(a.c); return; }
     if(a.k === 'doc'){ v20GoDoc(a.name); return; }
     if(a.k === 'dock'){ v20GoDock(a.i); return; }
+    if(a.k === 'off'){ if(typeof window.v9OffHome === 'function') window.v9OffHome(a.id); return; }
     if(a.k === 'eval'){ v20GoEval(a.id); return; }
     if(a.k === 'goto'){ if(window.__goto) window.__goto(a.v); return; }
     if(a.k === 'v25'){ if(window.V25) window.V25.open(a.v); return; }
@@ -26890,7 +26950,9 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     '식단표':'menu', '투약의뢰서':'med', '아동 출석체크':'attend', '귀가동의서':'pickup',
     '일지기록':'journal', '보육일지':'daylog', '학부모 상담예약':'consult', '차량 탑승체크':'bus',
     '식자재 검수일지':'food', '교직원 문서':'docs', '물품대장':'ledger', '통합안전점검표':'safety',
-    '교사출퇴근부':'attstaff', '평가제 참고자료':'evalref'
+    '교사출퇴근부':'attstaff', '평가제 참고자료':'evalref',
+    /* v28 보완㉚ — 홈 도크 9개 라벨 */
+    '아동출석체크':'attend', '교구대장':'ledger', '운영일지':'journal', '월행사':'album', '일일통합안전':'safety'
   };
   function v26CollectIcons(){
     V26_SVG = {};
@@ -26902,6 +26964,9 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       }
       if(id && box) V26_SVG[id] = box.innerHTML;
     });
+    /* v28 보완㉚ — 홈 도크에 남긴 9개 외의 아이콘 그림도 포털 분류·메뉴가 계속 쓴다 */
+    var lib = window.V9_DOCK_ICONS || {};
+    Object.keys(lib).forEach(function(k){ if(!V26_SVG[k] && lib[k]) V26_SVG[k] = lib[k]; });
   }
   function v26Ico(it){
     if(it && V26_SVG[it.ico]) return '<span class="v26-ico" aria-hidden="true">' + V26_SVG[it.ico] + '</span>';
@@ -28125,6 +28190,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         enabled: enabled !== false, at: new Date().toISOString() });
     },
     off: syncDoOff,
+    realMode: v28RealModeSync, isRealMode: v28RealModeOn,
     store: Store, platformKeys: platformKeys
   };
 })();
