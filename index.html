@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FAF7F0">
 <title>초곡샬레어린이집 · 원 운영 플랫폼 (공개 샘플)</title>
+<!-- v28 보완㉜ (2026-12-25): 👩‍🏫 교직원 등록·관리 — 연락처·생년월일·필수교육 서류(여러 건 추가) · 저장 키 chogok.staff.v1(구글 실시간 연동 push·pull 대상) · 첨부는 gd:<id> 드라이브 · 교사출퇴근부·교직원 명부·연차대장·인솔교사 자동 연동 -->
 <!-- v28 보완㉛ (2026-12-25): 일일점검(체크리스트) 「점검하기」 → 해당 법정 서식 연결(메인 홈에서도 교사용 탭 전환·doc-focus · 이전 스택에 체크리스트 표시) · 열린 서식 화면 「← 이전」 → 체크리스트 창 복귀 · 체크리스트 첫 화면 「← 이전」 단추 · 홈 도크 9개·홈 검색 최근 서식·자료실 바로가기 전수 점검 -->
 <!-- v28 보완㉚ (2026-12-25): 실사용 모드 자동 전환(v28RealModeSync — 구글 실시간 연동된 기기만) · 홈 「원내 일정」 샘플 행사 삭제 · 홈 아이콘 9개(보육일지·교육계획안·식단표·운영일지·아동출석체크·교사출퇴근부·교구대장·월행사·일일통합안전) 3열×3행 -->
 <style>
@@ -3830,6 +3831,94 @@ html[data-mode="real"] .v9-mode,html[data-mode="real"] .org-badge.soft{display:n
   .med-row{grid-template-columns:80px minmax(0,1fr)}
 }
 .edp-edit{border:0;background:none;color:var(--sage-deep);font:inherit;font-size:10.8px;font-weight:800;cursor:pointer;padding:5px 6px}
+
+/* ================= v28 보완㉜ — 👩‍🏫 교직원 등록·관리 (연락처 · 생년월일 · 필수교육 서류) ================= */
+.stf-openbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding:11px 13px;border:1px solid #CFE0C6;border-radius:14px;background:linear-gradient(180deg,#F5FAF1,#EAF3E3)}
+.stf-openbar-ic{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#fff;border:1px solid #D3E2C9;font-size:19px;line-height:1}
+.stf-openbar-t{flex:1 1 150px;min-width:0;display:block}
+.stf-openbar-t b{display:block;font-size:14px;font-weight:800;color:#2F4A32;letter-spacing:-.03em;line-height:1.3}
+.stf-openbar-t span{display:block;margin-top:2px;font-size:11.2px;color:#5C6B57;font-weight:600;line-height:1.5;word-break:keep-all}
+.stf-openbar .btn{flex:none}
+.stf-note{font-size:11.4px;line-height:1.65;color:#5A6155;font-weight:700;background:#FBF7EE;border:1px dashed #E3D9C4;border-radius:12px;padding:9px 12px;margin:0 0 12px}
+.stf-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 11px}
+.stf-top b{font-size:14.5px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+.stf-top b em{font-style:normal;color:var(--sage-deep);font-weight:800}
+.stf-top .stf-add{margin-left:auto}
+.stf-add{font:inherit;font-size:12.5px;font-weight:800;color:#fff;background:var(--sage);border:1px solid var(--sage);border-radius:11px;padding:10px 14px;cursor:pointer;box-shadow:0 8px 18px -14px rgba(68,92,70,.95)}
+.stf-add:hover{background:var(--sage-deep)}
+.stf-add.wide{display:block;width:100%;min-height:46px;margin-top:11px}
+.stf-empty{border:1px dashed #D9CFBB;border-radius:15px;background:#fff;padding:18px 15px;text-align:center}
+.stf-empty b{display:block;font-size:14.5px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+.stf-empty span{display:block;margin-top:6px;font-size:11.8px;line-height:1.65;color:var(--muted-2);font-weight:600}
+.stf-card{border:1px solid var(--line);border-radius:15px;background:#fff;padding:12px 13px 11px;margin:0 0 10px;box-shadow:0 8px 18px -20px rgba(36,48,60,.8)}
+.stf-card-h{display:flex;align-items:center;gap:10px}
+.stf-av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--sage-soft);color:var(--sage-deep);font-size:16px;font-weight:800}
+.stf-card-t{flex:1;min-width:0}
+.stf-card-t b{font-size:15.5px;font-weight:800;color:var(--navy);letter-spacing:-.02em;line-height:1.35;word-break:keep-all}
+.stf-role{display:inline-block;margin-left:5px;font-size:10.8px;font-weight:800;color:#2F4A32;background:#EAF3E3;border:1px solid #D3E2C9;border-radius:999px;padding:2px 8px;vertical-align:2px;white-space:nowrap}
+.stf-cls{display:inline-block;margin-left:4px;font-size:10.8px;font-weight:800;color:#5A4A2A;background:#FBF3E4;border:1px solid #EBDCC0;border-radius:999px;padding:2px 8px;vertical-align:2px;white-space:nowrap}
+.stf-editbtn{flex:none;font:inherit;font-size:11.8px;font-weight:800;color:#33465A;background:#E9EEF2;border:1px solid #D5DFE6;border-radius:10px;padding:7px 10px;cursor:pointer;white-space:nowrap}
+.stf-meta{display:flex;flex-wrap:wrap;gap:5px 12px;margin:9px 0 0;font-size:11.8px;color:#53504A;font-weight:700;line-height:1.5}
+.stf-meta span{overflow-wrap:anywhere}
+.stf-meta .k{color:#8A8577;font-weight:800;margin-right:4px}
+.stf-badges{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 0}
+.stf-b{display:inline-flex;align-items:center;gap:3px;font:inherit;font-size:10.8px;font-weight:800;border-radius:999px;padding:3px 9px;background:#F2EDE2;color:#6E6858;border:1px solid #E7DFCF;white-space:nowrap}
+.stf-b.docs{background:#EAF3E3;color:#2F4A32;border-color:#D3E2C9}
+.stf-b.file{background:#E9EEF2;color:#33465A;border-color:#D5DFE6}
+.stf-b.warn{background:#FDF1EC;color:#9A4B38;border-color:#F0D4C9}
+.stf-docnames{margin:7px 0 0;font-size:11.2px;color:#7C7668;font-weight:600;line-height:1.55;word-break:keep-all}
+.stf-listfoot{margin:6px 0 0;font-size:11px;color:#8A8577;line-height:1.65;font-weight:600}
+.stf-backbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 11px}
+.stf-backlist{font:inherit;font-size:12px;font-weight:800;color:#2F4A32;background:#EDF3E8;border:1px solid #D3E0CB;border-radius:999px;padding:8px 12px;cursor:pointer;white-space:nowrap}
+.stf-backnote{font-size:11.5px;color:#8A8577;font-weight:700}
+.stf-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px 10px}
+.stf-form .field{min-width:0}
+.stf-form .field.wide{grid-column:1/-1}
+.stf-form label,.stf-doc label{display:block;font-size:11px;font-weight:800;color:#7C7668;margin-bottom:3px}
+.stf-form label em{font-style:normal;color:#A2564A}
+.stf-opt{font-weight:700;color:#B3AB9A}
+.stf-form input,.stf-form select,.stf-doc input{width:100%;box-sizing:border-box;border:1px solid #DED5C2;border-radius:10px;padding:9px 10px;font:inherit;font-size:13px;background:#fff;color:#2F352C;min-height:42px}
+.stf-form input::placeholder,.stf-doc input::placeholder{color:#B3AB9A}
+@media(max-width:440px){.stf-form{grid-template-columns:minmax(0,1fr)}}
+.stf-sec-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:16px 2px 8px}
+.stf-sec-h b{font-size:14px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+.stf-sec-h span{font-size:11px;color:#8A8577;font-weight:700}
+.stf-doc{border:1px solid #E1D7C4;border-radius:14px;background:#FFFDF8;padding:11px 12px 12px;margin:0 0 9px}
+.stf-doc-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.stf-doc-h b{font-size:12.5px;font-weight:800;color:var(--navy)}
+.stf-doc-x{margin-left:auto;font:inherit;font-size:11px;font-weight:800;color:#A2564A;background:#FDF6F4;border:1px solid #EBD3CD;border-radius:8px;padding:5px 9px;cursor:pointer;white-space:nowrap}
+.stf-chips{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 8px}
+.stf-chip{font:inherit;font-size:11px;font-weight:800;color:#5A6155;background:#fff;border:1px solid #E1D7C4;border-radius:999px;padding:6px 10px;cursor:pointer;white-space:nowrap}
+.stf-chip[aria-pressed="true"]{background:#2F4A32;border-color:#2F4A32;color:#fff}
+.stf-doc .field{margin:0 0 8px}
+.stf-2col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+@media(max-width:440px){.stf-2col{grid-template-columns:minmax(0,1fr)}}
+.stf-quick{display:flex;flex-wrap:wrap;gap:4px;margin:-3px 0 8px}
+.stf-quick button{font:inherit;font-size:10.6px;font-weight:700;color:#4B6A44;background:#EDF3E8;border:1px solid #D9E4D2;border-radius:8px;padding:4px 8px;cursor:pointer}
+.stf-file{position:relative;margin:0 0 8px}
+.stf-file-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.stf-thumb{flex:none;width:56px;height:56px;border-radius:10px;border:1px solid #DED5C2;background:#F4F1E8;object-fit:cover;cursor:pointer;display:block}
+.stf-file-nm{flex:1 1 110px;min-width:0;font-size:11.5px;font-weight:700;color:#53504A;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stf-fbtn{font:inherit;font-size:11.3px;font-weight:800;border-radius:9px;padding:8px 11px;cursor:pointer;border:1px solid #D5DFE6;background:#E9EEF2;color:#33465A;white-space:nowrap}
+.stf-fbtn.del{border-color:#EBD3CD;background:#FDF6F4;color:#A2564A}
+.stf-fbtn.busy{opacity:.6}
+.stf-file-hint{font-size:10.6px;color:#8A8577;font-weight:600;margin-top:4px;line-height:1.55}
+.stf-file-warn{font-size:11.2px;color:#9A4B38;font-weight:800;background:#FDF1EC;border:1px solid #F0D4C9;border-radius:9px;padding:7px 9px;margin-top:5px;line-height:1.5}
+.stf-filein{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;opacity:0}
+.stf-actions{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:14px 0 0}
+.stf-actions .btn{flex:1 1 auto;justify-content:center;min-height:44px}
+.stf-del{font:inherit;font-size:12px;font-weight:800;color:#fff;background:#A2564A;border:1px solid #A2564A;border-radius:11px;padding:10px 14px;cursor:pointer;min-height:44px;width:100%;margin-top:12px}
+.stf-del:hover{background:#8C4A3E}
+.stf-inline-note{font-size:11px;color:#8A8577;font-weight:600;line-height:1.55;margin:8px 0 0}
+.stf-lb{position:fixed;inset:0;z-index:320;display:none;background:rgba(20,26,30,.86);padding:16px}
+.stf-lb.show{display:flex;align-items:center;justify-content:center}
+.stf-lb-in{width:min(720px,100%);max-height:100%;display:flex;flex-direction:column;gap:9px;min-height:0}
+.stf-lb-h{display:flex;align-items:center;gap:8px;color:#fff}
+.stf-lb-h b{flex:1;min-width:0;font-size:13px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stf-lb-h button{flex:none;font:inherit;font-size:12px;font-weight:800;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:8px 12px;cursor:pointer}
+.stf-lb-img{flex:1 1 auto;min-height:0;overflow:auto;display:flex;align-items:center;justify-content:center;background:#11161a;border-radius:12px;padding:6px}
+.stf-lb-img img{max-width:100%;max-height:76vh;height:auto;display:block;border-radius:8px}
+.stf-lb-sub{color:#D9D5CC;font-size:11.5px;font-weight:600;text-align:center;overflow-wrap:anywhere}
 </style>
 <body>
 <script id="v16-kw">
@@ -4316,6 +4405,7 @@ html[data-mode="real"] .v9-mode,html[data-mode="real"] .org-badge.soft{display:n
     'chogok.v27.doclinks.v1': 'normal',
     'chogok.v27.eventphotos.v1': 'normal',
     'chogok.eventTools.v1': 'normal',
+    'chogok.staff.v1': 'personal',
     'chogok.v28.archive.added.v1': 'normal',
     'chogok.v28.archive.hidden.v1': 'normal'
   };
@@ -4834,6 +4924,13 @@ html[data-mode="real"] .v9-mode,html[data-mode="real"] .org-badge.soft{display:n
                 <button class="ops-btn primary" type="button" id="attPinSave">저장</button>
                 <button class="ops-btn ghost" type="button" id="attPinChangeCancel">취소</button>
                 <span class="msg" id="attPinChangeMsg"></span>
+              </div>
+
+              <!-- v28 보완㉜ — 👩‍🏫 교직원 등록·관리 입구 -->
+              <div class="stf-openbar" id="attStaffBar">
+                <span class="stf-openbar-ic" aria-hidden="true">👩‍🏫</span>
+                <div class="stf-openbar-t"><b>교직원 등록·관리</b><span>연락처 · 생년월일 · 필수교육 서류를 등록하면 아래 출퇴근부 · 명부에 자동으로 반영됩니다.</span></div>
+                <button type="button" class="btn primary" id="attStaffBtn" data-staff-open="1">👩‍🏫 교직원 등록·관리</button>
               </div>
 
               <div class="att-tabs" id="attTabs" role="tablist" aria-label="교직원 근무 기록">
@@ -7813,6 +7910,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   }
 
   var MODALS = {
+    /* v28 보완㉜ — 👩‍🏫 교직원 등록·관리 (내용은 staff-app 스크립트의 window.__STAFF_MODAL 이 그린다) */
+    staff: function(arg){ return (window.__STAFF_MODAL ? window.__STAFF_MODAL(arg) : { title:'교직원 등록·관리', html:'<div class="modal-note">불러오는 중입니다…</div>' }); },
     /* ⑤ 월별 행사 사진 모음집 (3월~2월) — 행사 · 사진 · 교구 · 보관 위치를 앱 안에서 바로 */
     eventphotos: function(){
       var d0 = epLoad();
@@ -18105,6 +18204,27 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
 
   /* ---------------- 원아·교직원 명부 (이관 데이터에서 이름만 읽어 자동 채움) ---------------- */
   var CHILDREN = [], STAFF = [];
+  /* v28 보완㉜ — 👩‍🏫 교직원 등록·관리(chogok.staff.v1)에 등록한 이름이 있으면 그 목록을 먼저 읽는다(0명이면 이관 샘플) */
+  var STAFF_REG_KEY = 'chogok.staff.v1';
+  function regStaffList(){
+    var d = null;
+    try{ d = Store.load(STAFF_REG_KEY, null); }catch(e){ d = null; }
+    var arr = (d && Array.isArray(d.list)) ? d.list : [];
+    var out = [];
+    arr.forEach(function(x){
+      if(!x || typeof x !== 'object') return;
+      var nm = String(x.name == null ? '' : x.name).replace(/\s+/g, ' ').trim();
+      if(!nm) return;
+      out.push({ name:nm, role:String(x.role == null ? '' : x.role), cls:String(x.cls == null ? '' : x.cls),
+        hired:String(x.hired == null ? '' : x.hired), phone:String(x.phone == null ? '' : x.phone), birth:String(x.birth == null ? '' : x.birth) });
+    });
+    return out;
+  }
+  function rosterStaff(){
+    var r = [];
+    try{ r = regStaffList(); }catch(e){ r = []; }
+    return r.length ? r : STAFF;
+  }
   function rowsOfTable(html){
     var wrap = document.createElement('div'); wrap.innerHTML = html||'';
     return $$('tr', wrap).map(function(tr){ return $$('td,th', tr).map(function(td){ return td.textContent.replace(/\s+/g,' ').trim(); }); });
@@ -18144,7 +18264,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   function rowsOf(sec, v){
     if(typeof sec.dyn==='function') return sec.dyn(v);
     if(sec.prefill==='children') return CHILDREN.map(function(c,i){ return {id:'c'+i, l:c.name, sub:c.cls}; });
-    if(sec.prefill==='staff') return STAFF.map(function(c,i){ return {id:'s'+i, l:c.name, sub:c.role}; });
+    if(sec.prefill==='staff') return rosterStaff().map(function(c,i){ return {id:'s'+i, l:c.name, sub:c.role}; });
     if(sec.rows) return sec.rows;
     var n = Math.max(sec.n||6, parseInt(v['_n.'+sec.id],10)||0);
     var out=[]; for(var i=0;i<n;i++) out.push({id:'r'+i, l:String(i+1)});
@@ -18152,7 +18272,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   }
   function optsOf(o){
     if(o==='children') return CHILDREN.map(function(c){ return c.name; });
-    if(o==='staff') return STAFF.map(function(c){ return c.name; });
+    if(o==='staff') return rosterStaff().map(function(c){ return c.name; });
     return o||[];
   }
   function keyOf(sec, rid, ck){
@@ -18354,7 +18474,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   function fmtDays(n){ return n ? (n % 1 ? n.toFixed(1) : String(n)) : ''; }
   function secLeavebookhtml(sec, v){
     var L = leaveData();
-    var names = STAFF.map(function(s){ return s.name; });
+    var names = rosterStaff().map(function(s){ return s.name; });
     Object.keys(L).forEach(function(n){ if(names.indexOf(n) < 0) names.push(n); });
     var h = '<div class="law-scroll"><table class="law-tbl lb-tbl"><thead><tr>'
       + '<th class="rh" style="width:6%">연번</th><th class="rh" style="width:11%">성명</th><th class="rh" style="width:11%">직책</th>'
@@ -18363,7 +18483,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var tot = {g:0, imp:0, app:0, half:0, use:0, rem:0};
     names.forEach(function(nm, i){
       var r = L[nm] || {imp:[], app:[], impDays:0, appDays:0, half:0, halfApp:0};
-      var st = STAFF.filter(function(x){ return x.name===nm; })[0] || {role:''};
+      var st = rosterStaff().filter(function(x){ return x.name===nm; })[0] || {role:''};
       var grant = parseFloat(v['b.grant.'+nm]) || 0;
       var use = (r.impDays||0) + (r.appDays||0);
       var fullApp = (r.appDays||0) - (r.halfApp||0);
@@ -18393,12 +18513,12 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   }
   function leavebookPrint(sec, v){
     var L = leaveData();
-    var names = STAFF.map(function(s){ return s.name; });
+    var names = rosterStaff().map(function(s){ return s.name; });
     Object.keys(L).forEach(function(n){ if(names.indexOf(n) < 0) names.push(n); });
     var rows = [], tot = {g:0, use:0, rem:0};
     names.forEach(function(nm){
       var r = L[nm] || {imp:[], app:[], impDays:0, appDays:0, half:0, halfApp:0};
-      var st = STAFF.filter(function(x){ return x.name===nm; })[0] || {role:''};
+      var st = rosterStaff().filter(function(x){ return x.name===nm; })[0] || {role:''};
       var grant = parseFloat(v['b.grant.'+nm]) || 0;
       var use = (r.impDays||0)+(r.appDays||0), rem = grant? Math.max(0, grant-use):0;
       tot.g += grant; tot.use += use; tot.rem += rem;
@@ -18496,6 +18616,12 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     (s.sections||[]).forEach(function(sec){ h += sectionHtml(sec, v); });
     h += '<div class="law-status" id="lawStatus"></div></div>';
     bodyEl.innerHTML = h;
+    /* v28 보완㉜ — 「교직원 명부」 서류 화면 맨 위에 「👩‍🏫 교직원 등록·관리 열기」 */
+    try{
+      if(s.id === 'staffroster' || s.name === '교직원 명부'){
+        bodyEl.insertAdjacentHTML('afterbegin', '<div class="stf-openbar"><span class="stf-openbar-ic" aria-hidden="true">👩‍🏫</span><div class="stf-openbar-t"><b>교직원 등록·관리</b><span>연락처 · 생년월일 · 필수교육 서류를 등록하면 이 명부의 성명 · 직위 · 담당반이 자동으로 채워집니다.</span></div><button type="button" class="btn primary" data-staff-open="1">👩‍🏫 교직원 등록·관리 열기</button></div>');
+      }
+    }catch(eStf){}
     bind(bodyEl);
     status('');
     try{ if(window.DOCS_ARCH_APPEND) window.DOCS_ARCH_APPEND(s.id, bodyEl); }catch(e0){} /* v28i */
@@ -21394,6 +21520,12 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       }).map(function(s){ return {id:s.id, name:s.name, ret:s.ret||'', basis:s.basis||'', cat:lawRefCat(s)}; });
     },
     write:function(){ return openWrite(); },
+    /* v28 보완㉜ — 교직원 등록·관리를 저장하면 명부 · 연차대장 등 staff 목록을 쓰는 서류를 다시 그린다 */
+    reloadStaff:function(){
+      var it = BYID[ST.sel];
+      if(it && it.kind !== 'ops' && it.kind !== 'ledger' && it.kind !== 'custom'){ try{ renderDetail(); }catch(e){} }
+      return true;
+    },
     state:ST, cats:CATS, syncCrumb:docsSyncCrumb,
     /* 2026-12-23 — v28 보완㉑: 교사용 체크리스트 창(cl-mode) */
     clStart:clStart, clOff:clOff, clSwitchTo:clSwitchTo, clScrollTop:clScrollTop, clOn:function(){ return CL.on; }, clGroup:function(){ return CL.group ? CL.group.slice() : null; },
@@ -21476,7 +21608,46 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     {name:'예시 교사 B', role:'담임교사', cls:'잎새1', hired:'2025-03-01'},
     {name:'예시 교사 C', role:'연장반교사', cls:'', hired:'2023-03-01'}
   ];
+  /* v28 보완㉜ — 👩‍🏫 교직원 등록·관리(chogok.staff.v1)에 등록한 교직원이 있으면 그 목록을 읽는다(0명이면 종전 샘플) */
+  var STAFF_SAMPLE = STAFF.slice();
+  var STAFF_REG_KEY = 'chogok.staff.v1';
+  function attStaffReg(){
+    var d = null;
+    try{ d = Store.load(STAFF_REG_KEY, null); }catch(e){ d = null; }
+    var arr = (d && Array.isArray(d.list)) ? d.list : [];
+    var out = [];
+    arr.forEach(function(x){
+      if(!x || typeof x !== 'object') return;
+      var nm = String(x.name == null ? '' : x.name).replace(/\s+/g, ' ').trim();
+      if(!nm) return;
+      out.push({ name:nm, role:String(x.role == null ? '' : x.role), cls:String(x.cls == null ? '' : x.cls), hired:String(x.hired == null ? '' : x.hired) });
+    });
+    return out;
+  }
+  function applyStaffReg(){
+    var reg = attStaffReg();
+    var src = reg.length ? reg : STAFF_SAMPLE;
+    STAFF.length = 0;
+    src.forEach(function(x){ STAFF.push(x); });
+    NAMES = STAFF.map(function(s){ return s.name; });
+  }
+  function refreshStaff(){
+    applyStaffReg();
+    if(NAMES.indexOf(st.me) < 0) st.me = '';
+    if(st.workStaff !== '전체' && NAMES.indexOf(st.workStaff) < 0) st.workStaff = '전체';
+    var sSel = document.getElementById('attWorkStaff');
+    if(sSel) sSel.innerHTML = '<option value="전체">전체</option>' + STAFF.map(function(s){ return '<option value="' + esc(s.name) + '">' + esc(s.name) + '</option>'; }).join('');
+    if(sSel) sSel.value = st.workStaff;
+    var nSel = document.getElementById('lvName');
+    if(nSel){
+      nSel.innerHTML = STAFF.map(function(s){ return '<option value="' + esc(s.name) + '">' + esc(s.name) + ' · ' + esc(s.role) + (s.cls ? (' · ' + esc(s.cls)) : '') + '</option>'; }).join('');
+      nSel.value = (st.me && NAMES.indexOf(st.me) >= 0) ? st.me : (NAMES[0] || '');
+    }
+    renderTime(); renderWork(); renderLeave(); updateTabCounts();
+  }
+  window.ATT_REFRESH_STAFF = refreshStaff;
   var NAMES = STAFF.map(function(s){ return s.name; });
+  applyStaffReg();
   function staffOf(n){ for(var i=0;i<STAFF.length;i++){ if(STAFF[i].name===n) return STAFF[i]; } return null; }
   function roleOf(n){ var s = staffOf(n); return s ? s.role : ''; }
   function clsOf(n){ var s = staffOf(n); return s && s.cls ? s.cls : ''; }
@@ -22393,6 +22564,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     leave:leaveAll,
     ledger:function(){ return LEDGER_LEAVE; },
     staff:function(){ return STAFF; },
+    refreshStaff:refreshStaff,
     counts:counts,
     sheet:{
       time:function(ym){ return a4TimeMonth(ym||st.month); },
@@ -23083,6 +23255,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     'chogok.v27.doclinks.v1': 'object',
     'chogok.v27.eventphotos.v1': 'object',
     'chogok.eventTools.v1': 'object',
+    'chogok.staff.v1': 'object',
     'chogok.v28.archive.added.v1': 'object',
     'chogok.v28.archive.hidden.v1': 'object'
   };
@@ -26410,6 +26583,10 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       items.push(v20Item({ name:x.name, sub:x.sub, ico:x.ico, badge:'새 업무', group:'menu', pri:75,
         aliases:x.aliases, act:{ k:'v25', v:x.v } }));
     });
+    /* 4c) v28 보완㉜ — 👩‍🏫 교직원 등록·관리 (연락처 · 생년월일 · 필수교육 서류) */
+    items.push(v20Item({ name:'교직원 등록·관리', sub:'교직원 · 교사 등록 · 연락처 · 생년월일 · 필수교육 서류', ico:'👩‍🏫', badge:'교직원', group:'menu', pri:76,
+      aliases:['교사 등록','교사등록','교직원 등록','교직원등록','교직원 관리','교직원관리','필수교육','필수교육 서류','필수교육서류','교육 수료증','수료증','이수증','보수교육','보건증','자격증','교직원 명부','교사 명부','선생님 등록','교사 연락처','교사 생년월일','교직원 추가','교육 추가'],
+      act:{ k:'staff' } }));
     /* 5) 평가제 참고자료 — 제목·영역·본문 질문 */
     var recs = [];
     try{ recs = (window.V19 && window.V19.records) ? window.V19.records() : []; }catch(e){ recs = []; }
@@ -26682,6 +26859,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(a.k === 'eval'){ v20GoEval(a.id); return; }
     if(a.k === 'goto'){ if(window.__goto) window.__goto(a.v); return; }
     if(a.k === 'v25'){ if(window.V25) window.V25.open(a.v); return; }
+    if(a.k === 'staff'){ if(window.__openModal) window.__openModal('staff'); return; }
   }
 
   /* ---------- 화면 ---------- */
@@ -31427,6 +31605,16 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   }
 
   var TEACHERS = ['예시 원장','예시 교사 A','예시 교사 B','예시 교사 C'];
+  /* v28 보완㉜ — 👩‍🏫 교직원 등록·관리(chogok.staff.v1)에 등록한 교직원이 있으면 그 이름들(없으면 종전 샘플) */
+  function teacherNames(){
+    var out = [];
+    try{
+      var d = Store.load('chogok.staff.v1', null);
+      var arr = (d && Array.isArray(d.list)) ? d.list : [];
+      arr.forEach(function(x){ var nm = String(x && x.name != null ? x.name : '').replace(/\s+/g, ' ').trim(); if(nm && out.indexOf(nm) < 0) out.push(nm); });
+    }catch(e){}
+    return out.length ? out : TEACHERS;
+  }
   function viewBusTeacher(arg){
     var v = vehById(arg.vid), r = runById(arg.vid, arg.rid);
     if(!v || !r) return { title:'인솔교사', emo:'🚌', html:'' };
@@ -31434,7 +31622,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var sel = rec.teacher ? [rec.teacher] : [];
     var h = '<div style="font-size:16px;font-weight:800;color:var(--navy);line-height:1.5;letter-spacing:-.03em;margin:4px 0 12px">'
       + esc(runName(r)) + '의 인솔교사를 등록해 주세요.</div>';
-    h += TEACHERS.map(function(t){
+    h += teacherNames().map(function(t){
       var on = sel.indexOf(t) !== -1;
       var role = t.indexOf('원장') !== -1 ? '원장' : '선생님';
       return '<label class="v25-pick"' + (on ? ' style="background:#F2F7EF"' : '') + '>'
@@ -32415,7 +32603,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
             if(!x) return;
             x.origin = x.origin || {};
             if(x.origin[key]) delete x.origin[key];
-            else x.origin[key] = { at:nowIso(), by:'예시 교사 A' };
+            else x.origin[key] = { at:nowIso(), by:(window.__staffDefaultName ? window.__staffDefaultName() : '예시 교사 A') };
             if(!admSave(dd)) return;
             toast(x.origin[key] ? '원본 확인함으로 기록했습니다' : '원본 확인을 취소했습니다');
             renderTop();
@@ -32501,7 +32689,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
           if(!req) return;
           var en = ((req.replies || {})[arg.name] || {})[arg.doc];
           if(!en) return;
-          en.review = { status:status, at:nowIso(), by:'예시 교사 A', reason:reason || '' };
+          en.review = { status:status, at:nowIso(), by:(window.__staffDefaultName ? window.__staffDefaultName() : '예시 교사 A'), reason:reason || '' };
           if(!admSave(dd)) return;
           toast(status === '확인 완료' ? '확인 완료로 표시했습니다' : '보완 요청을 남겼습니다');
           renderTop();
@@ -32672,7 +32860,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
           b.addEventListener('click', function(){
             var id = b.getAttribute('data-ck-go');
             var dd = chkDB();
-            dd.checks[ckDate() + '|' + id] = { at:nowIso(), cls:id === 'meal' || id === 'month' || id === 'cctv' ? '원 공통' : cls, by:'예시 교사 A' };
+            dd.checks[ckDate() + '|' + id] = { at:nowIso(), cls:id === 'meal' || id === 'month' || id === 'cctv' ? '원 공통' : cls, by:(window.__staffDefaultName ? window.__staffDefaultName() : '예시 교사 A') };
             if(!chkSave(dd)) return;
             closeAll();
             if(checkOpenLaw(id)) return;
@@ -33301,6 +33489,542 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     }, 320);
   });
 
+})();
+
+</script>
+<script id="staff-app">
+/* ============================================================
+   v28 보완㉜ — 👩‍🏫 교직원 등록·관리 (연락처 · 생년월일 · 필수교육 서류)  (2026-12-25)
+     · 저장 키: chogok.staff.v1
+       { v:1, savedAt, list:[ { id, name, role, cls, hired, phone, birth, memo,
+             docs:[ { id, kind, eduName, doneDate, expDate, fileName, mime, ref, memo } ] } ] }
+     · 공개 index.html 코드에는 실명·연락처·생년월일 0건 — 입력한 내용은 이 기기의 저장소(Store 어댑터)와
+       연결된 구글 드라이브(☁️ 구글 실시간 연동 · push/pull 대상)에만 저장된다.
+     · 필수교육 서류 파일은 기존 사진 업로드(V28Photo.add → Apps Script photo · 초곡샬레_앱_사진)를
+       그대로 써서 구글 드라이브에 올리고 앱에는 gd:<파일 id> 만 저장한다.
+       (Apps Script v2.1 photo 는 JPEG·PNG·WEBP 이미지만 받는다 → PDF 등은 안내 문구)
+     · 등록한 교직원이 1명 이상이면 교사출퇴근부(ATT) · 서류의 staff prefill/options(DOCS_A4) ·
+       안심승하차 인솔교사(V25) · 체크리스트 작성자 이름이 자동으로 이 목록을 읽는다.
+   ============================================================ */
+(function(){
+  'use strict';
+  var KEY = 'chogok.staff.v1';
+  var ROLE_LIST = ['원장','담임교사','연장반교사','누리보조','보육도우미','조리사','대체교사','기타'];
+  var KIND_LIST = ['필수교육','보수·직무교육','자격증','보건증','기타'];
+  var EDU_PRESET = ['성폭력 예방교육','아동학대 예방교육','긴급복지 신고의무자 교육','장애인학대 신고의무자 교육','개인정보보호교육','소방·안전교육','응급처치','심폐소생술','보건증','보수교육','자격증'];
+  var PDF_MSG = '이수증은 사진(JPG/PNG)으로 올려 주세요. PDF는 캡처해서 올리시면 됩니다';
+
+  /* 편집 중인 초안 — 저장을 눌러야 chogok.staff.v1 에 반영된다 */
+  var ST = { view:'list', curId:'', draft:null, upBusy:{}, warn:{}, pendDel:[] };
+  var tT = null;
+
+  function esc(s){
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function trim(s){ return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
+  function p2(n){ return (n < 10 ? '0' : '') + n; }
+  function todayStr(){ var d = new Date(); return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()); }
+  function uid(p){
+    return (p || 'st') + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  }
+  function toast(m){
+    var t = document.getElementById('toast');
+    if(!t) return;
+    t.textContent = m; t.classList.add('show');
+    if(tT) clearTimeout(tT);
+    tT = setTimeout(function(){ t.classList.remove('show'); }, 2600);
+  }
+  function isGdRef(v){ try{ return !!(window.isGdRef && window.isGdRef(v)); }catch(e){ return false; } }
+  function photoDelRef(v){ try{ if(window.V28PhotoDel) window.V28PhotoDel(v); }catch(e){} }
+  function regReady(){
+    try{ return !!(window.V28 && window.V28.photoReady && window.V28.photoReady()); }catch(e){ return false; }
+  }
+
+  /* ---------------- 저장소 ---------------- */
+  function normDoc(x){
+    x = (x && typeof x === 'object') ? x : {};
+    return {
+      id: String(x.id || ''),
+      kind: (KIND_LIST.indexOf(String(x.kind || '')) >= 0 ? String(x.kind) : (x.kind ? String(x.kind) : '필수교육')),
+      eduName: String(x.eduName || ''),
+      doneDate: String(x.doneDate || ''),
+      expDate: String(x.expDate || ''),
+      fileName: String(x.fileName || ''),
+      mime: String(x.mime || ''),
+      ref: String(x.ref || ''),
+      memo: String(x.memo || '')
+    };
+  }
+  function normStaff(x){
+    x = (x && typeof x === 'object') ? x : {};
+    var docs = Array.isArray(x.docs) ? x.docs.map(normDoc) : [];
+    return {
+      id: String(x.id || ''), name: String(x.name || ''), role: String(x.role || ''), cls: String(x.cls || ''),
+      hired: String(x.hired || ''), phone: String(x.phone || ''), birth: String(x.birth || ''), memo: String(x.memo || ''),
+      docs: docs
+    };
+  }
+  function blankStaff(){
+    return { id:'', name:'', role:'담임교사', cls:'', hired:'', phone:'', birth:'', memo:'', docs:[] };
+  }
+  function blankDoc(){
+    return { id:'', kind:'필수교육', eduName:'', doneDate:'', expDate:'', fileName:'', mime:'', ref:'', memo:'' };
+  }
+  function loadData(){
+    var d = null;
+    try{ d = Store.load(KEY, null); }catch(e){ d = null; }
+    var list = (d && Array.isArray(d.list)) ? d.list.map(normStaff).filter(function(x){ return !!trim(x.name); }) : [];
+    return { v:1, savedAt:(d && d.savedAt) ? String(d.savedAt) : '', list:list };
+  }
+  function saveData(d){
+    d.v = 1;
+    d.savedAt = new Date().toISOString();
+    try{ return Store.save(KEY, d) === true; }catch(e){ return false; }
+  }
+
+  function initialOf(nm){
+    var s = trim(nm);
+    return s ? s.slice(0, 1) : '👩‍🏫';
+  }
+  function classNamesForStaff(){
+    var out = [];
+    try{
+      if(window.V24 && typeof window.V24.classNames === 'function'){
+        var a = window.V24.classNames();
+        (a || []).forEach(function(x){ if(x && out.indexOf(x) < 0) out.push(String(x)); });
+      }
+    }catch(e){}
+    if(!out.length){
+      try{
+        var o = Store.load('chogok.ops.v1', null), c = o && o.won && o.won.classes;
+        ['base','extended'].forEach(function(k){
+          (c && Array.isArray(c[k]) ? c[k] : []).forEach(function(x){ if(x && x.name && out.indexOf(x.name) < 0) out.push(String(x.name)); });
+        });
+      }catch(e2){}
+    }
+    return out.slice(0, 16);
+  }
+
+  /* ---------------- 목록 화면 ---------------- */
+  function listHTML(){
+    var d = loadData(), list = d.list, total = list.length;
+    var h = '<div class="stf-note">등록한 정보는 공개 주소가 아닌 연결된 구글 드라이브에만 저장됩니다.</div>';
+    h += '<div class="stf-top"><b>👩‍🏫 재직 교직원 <em>총 ' + total + '명</em></b>'
+      + '<button type="button" class="stf-add" data-stf-add="1">+ 교직원 추가</button></div>';
+    if(!total){
+      h += '<div class="stf-empty"><b>아직 등록한 교직원이 없습니다</b>'
+        + '<span>선생님의 <b>연락처 · 생년월일 · 필수교육 서류(수료증 사진)</b>를 여기서 등록해 두세요. '
+        + '등록한 이름은 교사출퇴근부 · 연차대장 · 교직원 명부에 자동으로 반영됩니다.</span>'
+        + '<button type="button" class="stf-add wide" data-stf-add="1">+ 교직원 추가</button></div>';
+      h += '<div class="stf-listfoot">공개 주소(인터넷 링크)에는 아무 내용도 올라가지 않습니다. 이 기기에 입력한 뒤 <b>☁️ 구글 실시간 연동</b>으로 원장님 구글 드라이브에만 올립니다.</div>';
+      return h;
+    }
+    var today = todayStr();
+    h += list.map(function(s){
+      var nDocs = s.docs.length;
+      var nFiles = s.docs.filter(function(x){ return !!x.ref; }).length;
+      var names = s.docs.map(function(x){ return trim(x.eduName); }).filter(Boolean);
+      var soon = s.docs.filter(function(x){ return x.expDate && x.expDate < today; }).length;
+      var hh = '<article class="stf-card" data-stf-card="' + esc(s.id) + '">'
+        + '<div class="stf-card-h"><span class="stf-av" aria-hidden="true">' + esc(initialOf(s.name)) + '</span>'
+        + '<div class="stf-card-t"><b>' + esc(s.name) + '</b>'
+        + (s.role ? '<span class="stf-role">' + esc(s.role) + '</span>' : '')
+        + (s.cls ? '<span class="stf-cls">' + esc(s.cls) + '</span>' : '')
+        + '</div>'
+        + '<button type="button" class="stf-editbtn" data-stf-edit="' + esc(s.id) + '">✏️ 수정</button></div>';
+      hh += '<div class="stf-meta">';
+      if(s.phone) hh += '<span><span class="k">연락처</span>' + esc(s.phone) + '</span>';
+      if(s.birth) hh += '<span><span class="k">생년월일</span>' + esc(s.birth) + '</span>';
+      if(s.hired) hh += '<span><span class="k">입사일</span>' + esc(s.hired) + '</span>';
+      if(!s.phone && !s.birth && !s.hired) hh += '<span style="color:#A09888">연락처 · 생년월일은 ✏️ 수정에서 넣을 수 있습니다</span>';
+      hh += '</div>';
+      hh += '<div class="stf-badges"><span class="stf-b docs">📎 서류 ' + nDocs + '건</span>'
+        + '<span class="stf-b file">📄 첨부 ' + nFiles + '건</span>'
+        + (soon ? '<span class="stf-b warn">⚠ 재이수 확인 ' + soon + '건</span>' : '') + '</div>';
+      if(names.length) hh += '<div class="stf-docnames">🎓 ' + esc(names.slice(0, 3).join(' · ')) + (names.length > 3 ? ' 외 ' + (names.length - 3) + '건' : '') + '</div>';
+      hh += '</article>';
+      return hh;
+    }).join('');
+    h += '<div class="stf-listfoot">교직원마다 <b>✏️ 수정</b>에서 연락처 · 생년월일 · 필수교육 서류를 고치거나 <b>퇴사 / 완전 삭제</b>할 수 있습니다.</div>';
+    return h;
+  }
+
+  /* ---------------- 등록·수정 화면 ---------------- */
+  function docHTML(dc, i){
+    var name = trim(dc.eduName);
+    var h = '<div class="stf-doc" data-stf-doc="' + i + '">'
+      + '<div class="stf-doc-h"><b>서류 ' + (i + 1) + '</b>'
+      +   (name ? '<span class="stf-b docs">' + esc(name) + '</span>' : '')
+      +   '<button type="button" class="stf-doc-x" data-stf-docdel="' + i + '">이 항목 빼기</button></div>';
+    h += '<div class="stf-chips" role="group" aria-label="구분">' + KIND_LIST.map(function(k){
+      return '<button type="button" class="stf-chip" data-stf-kind="' + i + '" data-val="' + esc(k) + '" aria-pressed="' + (dc.kind === k ? 'true' : 'false') + '">' + esc(k) + '</button>';
+    }).join('') + '</div>';
+    h += '<div class="field"><label for="stfEduName' + i + '">교육명 · 서류명 <span class="stf-opt">(직접 입력)</span></label>'
+      + '<input id="stfEduName' + i + '" type="text" maxlength="40" autocomplete="off" list="stfEduList" data-stf-docf="eduName" data-i="' + i + '" value="' + esc(dc.eduName) + '" placeholder="예: 성폭력 예방교육 · 보건증"></div>';
+    h += '<div class="stf-quick" aria-label="자주 쓰는 교육 · 서류">' + EDU_PRESET.map(function(p){
+      return '<button type="button" data-stf-quick="' + i + '" data-val="' + esc(p) + '">' + esc(p) + '</button>';
+    }).join('') + '</div>';
+    h += '<div class="stf-2col">'
+      + '<div class="field"><label for="stfDone' + i + '">수료일 · 발급일</label><input id="stfDone' + i + '" type="date" data-stf-docf="doneDate" data-i="' + i + '" value="' + esc(dc.doneDate) + '"></div>'
+      + '<div class="field"><label for="stfExp' + i + '">유효기간 · 재이수일 <span class="stf-opt">(선택)</span></label><input id="stfExp' + i + '" type="date" data-stf-docf="expDate" data-i="' + i + '" value="' + esc(dc.expDate) + '"></div>'
+      + '</div>';
+    /* 첨부 파일 */
+    h += '<div class="stf-file">';
+    if(dc.ref){
+      var src = '';
+      try{ src = photoSrc(dc.ref, 'thumb'); }catch(e){ src = ''; }
+      h += '<div class="stf-file-row">'
+        + (src ? '<img class="stf-thumb" src="' + esc(src) + '" alt="' + esc((name || '교육 수료증') + ' 첨부 사진') + '" data-stf-preview="' + i + '" role="button" tabindex="0">' : '')
+        + '<span class="stf-file-nm">' + esc(dc.fileName || '첨부 사진') + '</span>'
+        + '<button type="button" class="stf-fbtn" data-stf-filepick="' + i + '">바꾸기</button>'
+        + '<button type="button" class="stf-fbtn del" data-stf-filedel="' + i + '">빼기</button>'
+        + '</div>';
+    }else{
+      h += '<div class="stf-file-row"><span class="stf-file-nm">첨부 없음</span>'
+        + '<button type="button" class="stf-fbtn' + (ST.upBusy[i] ? ' busy' : '') + '" data-stf-filepick="' + i + '"' + (ST.upBusy[i] ? ' disabled' : '') + '>' + (ST.upBusy[i] ? '☁️ 올리는 중…' : '📷 사진 첨부') + '</button></div>';
+    }
+    if(ST.warn[i]) h += '<div class="stf-file-warn">' + esc(ST.warn[i]) + '</div>';
+    h += '<div class="stf-file-hint">이수증은 사진(JPG/PNG)으로 올려 주세요 · PDF는 캡처해서 올리시면 됩니다 · 사진을 누르면 크게 보입니다<br>'
+      + (regReady() ? '☁️ 연결된 구글 드라이브(초곡샬레_앱_사진)에 저장합니다' : '지금은 이 기기에만 저장합니다(구글 연동을 하면 드라이브로 올라갑니다)') + '</div>';
+    h += '<input type="file" accept="image/*" class="stf-filein" data-stf-filein="' + i + '" tabindex="-1" aria-label="교육 수료증 사진 선택">';
+    h += '</div>';
+    h += '<div class="field"><label for="stfDmemo' + i + '">메모 <span class="stf-opt">(선택)</span></label><input id="stfDmemo' + i + '" type="text" maxlength="60" autocomplete="off" data-stf-docf="memo" data-i="' + i + '" value="' + esc(dc.memo) + '" placeholder="예: 2027년 3월 재이수 예정"></div>';
+    h += '</div>';
+    return h;
+  }
+
+  function editHTML(){
+    var s = ST.draft, isNew = !ST.curId;
+    var clsOpts = classNamesForStaff();
+    var h = '<div class="stf-backbar"><button type="button" class="stf-backlist" data-stf-list="1">← 교직원 목록으로</button>'
+      + '<span class="stf-backnote">' + (isNew ? '새 교직원을 등록합니다' : '교직원 정보를 수정합니다') + '</span></div>';
+    h += '<div class="stf-form">'
+      + '<div class="field"><label for="stfName">성명 <em>*</em></label><input id="stfName" type="text" maxlength="20" autocomplete="off" data-stf="name" value="' + esc(s.name) + '" placeholder="성명을 입력해 주세요"></div>'
+      + '<div class="field"><label for="stfRole">직위</label><select id="stfRole" data-stf="role">'
+      +   ROLE_LIST.map(function(r){ return '<option' + (r === s.role ? ' selected' : '') + '>' + esc(r) + '</option>'; }).join('')
+      +   (s.role && ROLE_LIST.indexOf(s.role) < 0 ? '<option selected>' + esc(s.role) + '</option>' : '')
+      + '</select></div>'
+      + '<div class="field"><label for="stfCls">담당반</label><input id="stfCls" type="text" maxlength="20" autocomplete="off" data-stf="cls" list="stfClsList" value="' + esc(s.cls) + '" placeholder="예: 새싹1 (직접 입력)">'
+      +   '<datalist id="stfClsList">' + clsOpts.map(function(c){ return '<option value="' + esc(c) + '"></option>'; }).join('') + '</datalist></div>'
+      + '<div class="field"><label for="stfHired">입사일</label><input id="stfHired" type="date" data-stf="hired" value="' + esc(s.hired) + '"></div>'
+      + '<div class="field"><label for="stfPhone">연락처</label><input id="stfPhone" type="tel" inputmode="tel" maxlength="20" autocomplete="off" data-stf="phone" value="' + esc(s.phone) + '" placeholder="010-0000-0000"></div>'
+      + '<div class="field"><label for="stfBirth">생년월일</label><input id="stfBirth" type="date" data-stf="birth" value="' + esc(s.birth) + '"></div>'
+      + '<div class="field wide"><label for="stfMemo">메모 <span class="stf-opt">(선택 · 자격증 · 보건증 유효일 등)</span></label><input id="stfMemo" type="text" maxlength="80" autocomplete="off" data-stf="memo" value="' + esc(s.memo) + '"></div>'
+      + '</div>';
+    h += '<div class="stf-sec-h"><b>🎓 필수교육 · 교육 수료 서류</b><span>원하는 만큼 계속 추가</span></div>';
+    if(!s.docs.length){
+      h += '<div class="stf-inline-note" style="margin:0 0 9px">아직 교육·서류가 없습니다. 아래 <b>+ 교육·서류 추가</b>로 성폭력 예방교육 · 아동학대 예방교육 · 보건증 등 원하는 항목을 원하는 만큼 더해 주세요.</div>';
+    }
+    s.docs.forEach(function(dc, i){ h += docHTML(dc, i); });
+    h += '<button type="button" class="stf-add wide" data-stf-adddoc="1">+ 교육·서류 추가</button>';
+    h += '<datalist id="stfEduList">' + EDU_PRESET.map(function(p){ return '<option value="' + esc(p) + '"></option>'; }).join('') + '</datalist>';
+    h += '<div class="stf-actions">'
+      + '<button type="button" class="btn primary" data-stf-save="1">💾 저장</button>'
+      + '<button type="button" class="btn ghost" data-stf-list="1">취소</button>'
+      + '</div>';
+    if(!isNew){
+      h += '<button type="button" class="stf-del" data-stf-del="1">퇴사 / 완전 삭제</button>'
+        + '<div class="stf-inline-note">퇴사한 선생님의 정보와 첨부한 필수교육 서류 기록을 모두 지웁니다(퇴사 시 전체 삭제 원칙).</div>';
+    }
+    h += '<div class="stf-inline-note">📎 첨부한 이수증 사진은 연결된 구글 드라이브에 올라가고 앱에는 주소(gd:…)만 작게 저장됩니다. 첨부가 없는 항목은 교육명과 날짜만 기록합니다.</div>';
+    return h;
+  }
+
+  /* ---------------- 다시 그리기 ---------------- */
+  function repaint(top){
+    var root = document.getElementById('modalBody');
+    if(!root) return;
+    var sc = root.scrollTop;
+    root.innerHTML = (ST.view === 'edit') ? editHTML() : listHTML();
+    try{
+      var tt = document.getElementById('modalTitle');
+      if(tt) tt.textContent = (ST.view === 'edit') ? (ST.curId ? '✏️ 교직원 수정' : '👩‍🏫 교직원 등록') : '👩‍🏫 교직원 등록·관리';
+    }catch(e){}
+    root.scrollTop = top ? 0 : sc;
+  }
+
+  /* ---------------- 동작 ---------------- */
+  function openEdit(id){
+    var d = loadData(), s = null;
+    if(id) d.list.forEach(function(x){ if(x.id === id) s = x; });
+    if(id && !s){ toast('교직원 기록을 찾지 못했습니다'); return; }
+    ST.curId = id || '';
+    ST.draft = s ? JSON.parse(JSON.stringify(s)) : blankStaff();
+    ST.pendDel = []; ST.upBusy = {}; ST.warn = {};
+    ST.view = 'edit';
+    repaint(true);
+    if(!id){
+      var nm = document.getElementById('stfName');
+      if(nm){ try{ nm.focus(); }catch(e){} }
+    }
+  }
+  function backToList(toTop){
+    ST.view = 'list'; ST.curId = ''; ST.draft = null; ST.upBusy = {}; ST.warn = {}; ST.pendDel = [];
+    repaint(toTop !== false);
+  }
+  function addDoc(){
+    if(!ST.draft) return;
+    ST.draft.docs.push(blankDoc());
+    ST.warn = {}; ST.upBusy = {};
+    repaint(false);
+    var host = document.querySelectorAll('#modalBody .stf-doc');
+    var last = host && host.length ? host[host.length - 1] : null;
+    if(last && last.scrollIntoView){ try{ last.scrollIntoView({ block:'center' }); }catch(e){} }
+    var inp = document.getElementById('stfEduName' + (ST.draft.docs.length - 1));
+    if(inp){ try{ inp.focus({ preventScroll:true }); }catch(e){ try{ inp.focus(); }catch(e2){} } }
+  }
+  function delDoc(i){
+    if(!ST.draft || !ST.draft.docs[i]) return;
+    var dc = ST.draft.docs[i];
+    if(dc.ref){ if(isGdRef(dc.ref)) ST.pendDel.push(dc.ref); }
+    ST.draft.docs.splice(i, 1);
+    ST.warn = {}; ST.upBusy = {};
+    repaint(false);
+  }
+  function setKind(i, val){
+    if(!ST.draft || !ST.draft.docs[i]) return;
+    ST.draft.docs[i].kind = val;
+    repaint(false);
+  }
+  function setEduName(i, val){
+    if(!ST.draft || !ST.draft.docs[i]) return;
+    ST.draft.docs[i].eduName = val;
+    ST.warn[i] = '';
+    repaint(false);
+    var inp = document.getElementById('stfEduName' + i);
+    if(inp){ try{ inp.focus({ preventScroll:true }); }catch(e){ try{ inp.focus(); }catch(e2){} } }
+  }
+  function pickFile(i){
+    var inp = document.querySelector('#modalBody .stf-filein[data-stf-filein="' + i + '"]');
+    if(inp){ try{ inp.click(); }catch(e){} }
+  }
+  function delFile(i){
+    if(!ST.draft || !ST.draft.docs[i]) return;
+    var dc = ST.draft.docs[i];
+    if(dc.ref){ if(isGdRef(dc.ref)) ST.pendDel.push(dc.ref); }
+    dc.ref = ''; dc.fileName = ''; dc.mime = '';
+    ST.warn[i] = '';
+    repaint(false);
+  }
+  function uploadPhoto(f){
+    try{
+      if(window.V28Photo && typeof window.V28Photo.add === 'function'){
+        return Promise.resolve(window.V28Photo.add(f, { name:'필수교육' })).then(function(r){
+          return r || { src:'', drive:false, warn:'사진을 읽지 못했습니다' };
+        }, function(){ return { src:'', drive:false, warn:'사진을 올리지 못했습니다' }; });
+      }
+    }catch(e){}
+    return Promise.resolve({ src:'', drive:false, warn:'사진을 올리지 못했습니다' });
+  }
+  function onFile(input){
+    var i = Number(input.getAttribute('data-stf-filein'));
+    var f = input.files && input.files[0];
+    try{ input.value = ''; }catch(e){}
+    if(!f || !ST.draft || !ST.draft.docs[i]) return;
+    var ty = String(f.type || '');
+    if(!/^image\//.test(ty) || ty === 'image/svg+xml'){
+      ST.warn[i] = PDF_MSG;
+      toast(PDF_MSG);
+      repaint(false);
+      return;
+    }
+    ST.warn[i] = '';
+    ST.upBusy[i] = true;
+    repaint(false);
+    uploadPhoto(f).then(function(r){
+      ST.upBusy[i] = false;
+      if(r && r.src && ST.draft && ST.draft.docs[i]){
+        ST.draft.docs[i].ref = r.src;
+        ST.draft.docs[i].fileName = String(f.name || '교육수료증.jpg');
+        ST.draft.docs[i].mime = 'image/jpeg';
+        ST.warn[i] = (r.warn && !r.drive) ? r.warn : '';
+        repaint(false);
+        toast(r.drive ? '수료증 사진을 구글 드라이브에 올렸습니다 · 저장을 눌러 주세요' : '수료증 사진을 이 기기에 붙였습니다 · 저장을 눌러 주세요');
+      }else{
+        ST.warn[i] = (r && r.warn) ? r.warn : '사진을 읽지 못했습니다';
+        repaint(false);
+      }
+    });
+  }
+  function syncField(t){
+    if(!t || !t.getAttribute || !ST.draft) return;
+    var k = t.getAttribute('data-stf');
+    if(k){ ST.draft[k] = String(t.value == null ? '' : t.value); return; }
+    var df = t.getAttribute('data-stf-docf');
+    if(df){
+      var i = Number(t.getAttribute('data-i'));
+      if(ST.draft.docs[i]) ST.draft.docs[i][df] = String(t.value == null ? '' : t.value);
+    }
+  }
+  function save(){
+    var s = ST.draft;
+    if(!s) return;
+    var nm = trim(s.name);
+    if(!nm){
+      toast('성명을 입력해 주세요');
+      var el = document.getElementById('stfName');
+      if(el){ try{ el.focus(); }catch(e){} }
+      return;
+    }
+    s.name = nm;
+    s.role = trim(s.role); s.cls = trim(s.cls); s.phone = trim(s.phone);
+    s.birth = trim(s.birth); s.hired = trim(s.hired); s.memo = trim(s.memo);
+    /* 이름·날짜·첨부·메모가 모두 빈 서류 항목은 저장하지 않는다 */
+    s.docs = (s.docs || []).filter(function(x){ return trim(x.eduName) || x.doneDate || x.expDate || x.ref || trim(x.memo); });
+    s.docs.forEach(function(x){
+      x.eduName = trim(x.eduName); x.memo = trim(x.memo);
+      if(!x.id) x.id = uid('sd');
+    });
+    var d = loadData();
+    var rec = normStaff(s);
+    if(!rec.id) rec.id = uid('st');
+    var found = -1;
+    d.list.forEach(function(x, i){ if(x.id === rec.id) found = i; });
+    if(found >= 0) d.list[found] = rec; else d.list.push(rec);
+    if(!saveData(d)){ toast('저장하지 못했습니다 — 저장 공간을 확인해 주세요'); return; }
+    /* 저장된 뒤에야 뺀 사진을 구글 드라이브 휴지통으로 보낸다(취소하면 원래 파일 그대로) */
+    (ST.pendDel || []).forEach(function(r){ if(isGdRef(r)) photoDelRef(r); });
+    ST.pendDel = [];
+    ST.view = 'list'; ST.curId = ''; ST.draft = null; ST.upBusy = {}; ST.warn = {};
+    repaint(true);
+    toast((found >= 0 ? '교직원 정보를 수정했습니다' : '교직원을 등록했습니다') + ' · 출퇴근부 · 명부에 반영됩니다');
+    notifyStaffChanged();
+  }
+  function deleteStaff(){
+    if(!ST.curId) return;
+    var s = ST.draft || {};
+    var nm = trim(s.name) || '교직원';
+    if(!window.confirm('[' + nm + '] 선생님의 정보와 첨부한 필수교육 서류 기록을 모두 삭제할까요? (퇴사 시 전체 삭제 원칙)')) return;
+    var d = loadData(), gone = null;
+    d.list = d.list.filter(function(x){ if(x.id === ST.curId){ gone = x; return false; } return true; });
+    if(!saveData(d)){ toast('삭제하지 못했습니다 — 잠시 뒤 다시 시도해 주세요'); return; }
+    var refs = [];
+    if(gone) gone.docs.forEach(function(x){ if(x.ref) refs.push(x.ref); });
+    ((ST.draft && ST.draft.docs) || []).forEach(function(x){ if(x.ref) refs.push(x.ref); });
+    (ST.pendDel || []).forEach(function(r){ refs.push(r); });
+    refs.forEach(function(r){ if(isGdRef(r)) photoDelRef(r); });
+    ST.pendDel = [];
+    ST.view = 'list'; ST.curId = ''; ST.draft = null; ST.upBusy = {}; ST.warn = {};
+    repaint(true);
+    toast('[' + nm + '] 선생님의 정보를 모두 삭제했습니다');
+    notifyStaffChanged();
+  }
+  function notifyStaffChanged(){
+    try{ if(window.ATT && typeof window.ATT.refreshStaff === 'function') window.ATT.refreshStaff(); }catch(e){}
+    try{ if(window.DOCS_A4 && typeof window.DOCS_A4.reloadStaff === 'function') window.DOCS_A4.reloadStaff(); }catch(e){}
+    try{ document.dispatchEvent(new CustomEvent('chogok:staffchange')); }catch(e){}
+  }
+
+  /* ---------------- 첨부 사진 크게 보기 ---------------- */
+  function preview(i){
+    var dc = ST.draft && ST.draft.docs ? ST.draft.docs[i] : null;
+    if(!dc || !dc.ref) return;
+    var src = '';
+    try{ src = photoSrc(dc.ref); }catch(e){ src = ''; }
+    if(!src){ toast('사진 주소를 읽지 못했습니다'); return; }
+    var el = document.getElementById('stfLb');
+    if(!el){
+      el = document.createElement('div');
+      el.id = 'stfLb'; el.className = 'stf-lb';
+      el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', '첨부한 교육 수료증 크게 보기');
+      document.body.appendChild(el);
+      el.addEventListener('click', function(e){
+        if(e.target === el || (e.target.closest && e.target.closest('[data-stf-lbclose]'))) closeLb();
+      });
+    }
+    el.innerHTML = '<div class="stf-lb-in">'
+      + '<div class="stf-lb-h"><b>' + esc(dc.eduName || dc.fileName || '첨부 사진') + '</b><button type="button" data-stf-lbclose="1">✕ 닫기</button></div>'
+      + '<div class="stf-lb-img"><img src="' + esc(src) + '" alt="' + esc(dc.eduName || '교육 수료증') + '"></div>'
+      + '<div class="stf-lb-sub">' + esc([dc.kind, dc.doneDate ? ('수료 ' + dc.doneDate) : '', dc.expDate ? ('재이수 ' + dc.expDate) : '', dc.fileName || ''].filter(Boolean).join(' · ')) + '</div>'
+      + '</div>';
+    el.classList.add('show');
+  }
+  function closeLb(){
+    var el = document.getElementById('stfLb');
+    if(el){ el.classList.remove('show'); el.innerHTML = ''; }
+  }
+  /* ESC — 첨부 사진 크게 보기만 먼저 닫는다(그 다음 ESC 는 기존 모달 닫기) */
+  document.addEventListener('keydown', function(e){
+    if(e.key !== 'Escape') return;
+    var lb = document.getElementById('stfLb');
+    if(lb && lb.classList.contains('show')){
+      e.preventDefault(); e.stopPropagation();
+      closeLb();
+    }
+  }, true);
+
+  /* ---------------- 모달 안 이벤트(위임 · #modalBody 는 한 번만 묶는다) ---------------- */
+  function bind(root){
+    if(root.__stfBound) return;
+    root.__stfBound = true;
+    root.addEventListener('click', function(e){
+      var t = e.target;
+      if(!t || !t.closest) return;
+      var b;
+      if((b = t.closest('[data-stf-add]'))){ e.preventDefault(); openEdit(''); return; }
+      if((b = t.closest('[data-stf-edit]'))){ e.preventDefault(); openEdit(b.getAttribute('data-stf-edit')); return; }
+      if((b = t.closest('[data-stf-list]'))){ e.preventDefault(); backToList(true); return; }
+      if((b = t.closest('[data-stf-adddoc]'))){ e.preventDefault(); addDoc(); return; }
+      if((b = t.closest('[data-stf-docdel]'))){ e.preventDefault(); delDoc(Number(b.getAttribute('data-stf-docdel'))); return; }
+      if((b = t.closest('[data-stf-kind]'))){ e.preventDefault(); setKind(Number(b.getAttribute('data-stf-kind')), b.getAttribute('data-val')); return; }
+      if((b = t.closest('[data-stf-quick]'))){ e.preventDefault(); setEduName(Number(b.getAttribute('data-stf-quick')), b.getAttribute('data-val')); return; }
+      if((b = t.closest('[data-stf-filepick]'))){ e.preventDefault(); pickFile(Number(b.getAttribute('data-stf-filepick'))); return; }
+      if((b = t.closest('[data-stf-filedel]'))){ e.preventDefault(); delFile(Number(b.getAttribute('data-stf-filedel'))); return; }
+      if((b = t.closest('[data-stf-preview]'))){ e.preventDefault(); preview(Number(b.getAttribute('data-stf-preview'))); return; }
+      if((b = t.closest('[data-stf-save]'))){ e.preventDefault(); save(); return; }
+      if((b = t.closest('[data-stf-del]'))){ e.preventDefault(); deleteStaff(); return; }
+    });
+    root.addEventListener('input', function(e){ syncField(e.target); });
+    root.addEventListener('change', function(e){
+      var t = e.target;
+      if(t && t.getAttribute && t.getAttribute('data-stf-filein') != null){ onFile(t); return; }
+      syncField(t);
+    });
+    root.addEventListener('keydown', function(e){
+      if(e.key !== 'Enter') return;
+      var t = e.target;
+      if(t && t.tagName === 'INPUT' && t.type !== 'file'){ e.preventDefault(); }
+    });
+  }
+
+  /* ---------------- 모달 내용 (main 스크립트의 MODALS.staff 가 부른다) ---------------- */
+  window.__STAFF_MODAL = function(arg){
+    ST.view = 'list'; ST.curId = ''; ST.draft = null; ST.upBusy = {}; ST.warn = {}; ST.pendDel = [];
+    return {
+      title:'👩‍🏫 교직원 등록·관리',
+      size:'wide',
+      html: listHTML(),
+      after: function(r){ bind(r); }
+    };
+  };
+
+  /* 다른 화면에서 읽는 기본 이름 — 등록된 교직원이 있으면 그 이름, 없으면 종전 샘플 */
+  window.__staffDefaultName = function(){
+    var l = loadData().list;
+    if(!l.length) return '예시 교사 A';
+    for(var i = 0; i < l.length; i++){ if(/교사|보육|교직/.test(l[i].role || '')) return l[i].name; }
+    return l[0].name;
+  };
+
+  /* 검증·외부 호출용 */
+  window.STAFF_API = {
+    key: KEY,
+    open: function(){ try{ if(window.__openModal) window.__openModal('staff'); }catch(e){} },
+    list: function(){ return loadData().list; },
+    names: function(){ return loadData().list.map(function(x){ return x.name; }); },
+    roles: ROLE_LIST.slice(), kinds: KIND_LIST.slice(), presets: EDU_PRESET.slice(),
+    state: function(){ return { view:ST.view, curId:ST.curId, draft:ST.draft }; }
+  };
+
+  /* 어떤 버튼에서든 [data-staff-open] → 교직원 등록·관리 창 */
+  document.addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('[data-staff-open]') : null;
+    if(!b) return;
+    e.preventDefault();
+    try{ if(window.__openModal) window.__openModal('staff'); }catch(err){}
+  });
 })();
 
 </script>
