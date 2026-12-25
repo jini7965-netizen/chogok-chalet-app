@@ -28,7 +28,7 @@
   - **홈에서만 뺀 10개**(알림장 · 사진앨범 · 공지사항 · 투약의뢰서 · 귀가동의서 · 학부모 상담예약 · 차량 탑승체크 · 식자재 검수일지 · 교직원 문서 · 평가제 참고자료) — 기능은 그대로입니다. 교사용 포털 6개 분류 · 서류 바로 열기 · **통합 검색**(`window.V9_OFFHOME` → `v9OffHome()`)에서 종전처럼 찾아 열립니다. 포털 분류·메뉴 아이콘 그림도 `window.V9_DOCK_ICONS`(18종) 로 그대로 유지.
 - **검증** — 신규 **v28z 70/70** (`work/_v28z_realmode_test.py`, Playwright 아이폰 390×844 + 안드로이드 360×800: 샘플·실사용·로컬 원정보·`V28.off`/`connect` 즉시 전환·도크 9개 클릭·뺀 10개 검색/포털·가로 넘침 0·콘솔 오류 0) · 회귀 v28y 32/32 · v28x 35/35 · v27c 44/44 · v27b 96/96 · v28_events_archive 60/60 · v28_sync 83/83 · v28_menu6 34/34 · v28_ledger_photo 23/23 · v28_docs_fill 30/30 · v28m 24/24 · v28g 42/42 · v28h 77/77 · v28w_gdrive_photos 71/71 · v28u 67/67 · v28v 41/41 · v28w_gas_mock 17/17
 - **스크린샷** — `work/chogok_realmode_v28z_mobile.png`(실사용 아이폰 상단) · `work/chogok_realmode_v28z_footer.png`(실사용 바닥글) · `work/chogok_realmode_v28z_sample.png`(비연동 샘플) · `work/chogok_realmode_v28z_android.png`(실사용 안드로이드)
-- **배포** — `main (PENDING_MAIN)` · `gh-pages (PENDING_GH)` · `index.html` **PENDING_BYTES bytes** · MD5 `PENDING_MD5` · 드라이브 공개용 HTML(`159E30tN51LAq0MugmMtfhgYtpvTFOb_p`) 교체 · 실서비스 GitHub Pages MD5 일치
+- **배포** — `main 3503e0e` · `gh-pages 0d8d993` · `index.html` **2,203,576 bytes** · MD5 `e714fdb1834b6507bf050d35adf22769` · 드라이브 공개용 HTML(`159E30tN51LAq0MugmMtfhgYtpvTFOb_p`, 소유자 단독 유지 · 버전 179 · 다시 내려받아 MD5 일치) 교체 완료 · 실서비스 GitHub Pages 내려받기 MD5 일치(v28z 70/70 실서비스 재확인)
 - **안내** — 아이폰·안드로이드 홈 화면 앱은 **앱을 완전히 닫았다 다시 열면**(또는 아래로 당겨 새로고침) 새 화면이 반영됩니다. 구글 연동이 연결된 기기만 실사용 화면이고, 연동 안 된 공개 주소는 샘플 화면 그대로입니다.
 
 ## v28 보완㉙ — 🧭 「← 처음으로」는 메인 홈으로 · 탐색 버튼 역할 구분 (한 단계 이전 · 닫기 · 처음으로가 서로 다른 곳으로) (2026-12-25)
