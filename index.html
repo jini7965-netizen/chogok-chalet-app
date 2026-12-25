@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FAF7F0">
 <title>초곡샬레어린이집 · 원 운영 플랫폼 (공개 샘플)</title>
+<!-- v28 보완㉛ (2026-12-25): 일일점검(체크리스트) 「점검하기」 → 해당 법정 서식 연결(메인 홈에서도 교사용 탭 전환·doc-focus · 이전 스택에 체크리스트 표시) · 열린 서식 화면 「← 이전」 → 체크리스트 창 복귀 · 체크리스트 첫 화면 「← 이전」 단추 · 홈 도크 9개·홈 검색 최근 서식·자료실 바로가기 전수 점검 -->
 <!-- v28 보완㉚ (2026-12-25): 실사용 모드 자동 전환(v28RealModeSync — 구글 실시간 연동된 기기만) · 홈 「원내 일정」 샘플 행사 삭제 · 홈 아이콘 9개(보육일지·교육계획안·식단표·운영일지·아동출석체크·교사출퇴근부·교구대장·월행사·일일통합안전) 3열×3행 -->
 <style>
 /* ============ tokens ============ */
@@ -3221,6 +3222,10 @@ html[data-mode="real"] .v9-mode,html[data-mode="real"] .org-badge.soft{display:n
 .v19-head b{display:block;font-size:15px;font-weight:800;color:var(--navy);letter-spacing:-.03em}
 .v19-sub{display:block;font-size:10.8px;font-weight:600;color:var(--muted-2);margin-top:1px}
 .v19-x{border:1px solid #E6DDCB;background:#fff;color:#6E6A5D;width:34px;height:34px;border-radius:11px;font-size:17px;line-height:1;cursor:pointer;flex:none}
+/* 2026-12-25 — v28 보완㉛: 체크리스트 창 첫 화면의 「← 이전」(v26 「← 이전」과 같은 연초록 단추) */
+.v25-backbtn{display:inline-flex;align-items:center;gap:3px;flex:none;height:34px;padding:0 11px;border-radius:999px;border:1px solid #D3E0CB;background:#EDF3E8;color:#2F4A32;font:inherit;font-size:12px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;cursor:pointer}
+.v25-backbtn:hover{background:#E5EFDE;border-color:#C6D7BC}
+.v25-backbtn:active{transform:translateY(1px)}
 .v19-body{padding:14px 16px 20px;overflow:auto;-webkit-overflow-scrolling:touch;flex:1}
 .v19-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .v19-field{position:relative;display:flex;align-items:center;flex:1 1 auto;min-width:0}
@@ -5812,10 +5817,22 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(!(opts && opts.keepScroll)) window.scrollTo({top:0,behavior:'instant' in document.documentElement.style ? 'instant' : 'auto'});
     if(name === 'teacher' && window.V26 && window.V26.home && !(opts && opts.keepV26)){ try{ window.V26.home(); }catch(e){} }
   }
+  function activeViewName(){
+    var vs = ['home','teacher','parent'];
+    for(var i = 0; i < vs.length; i++){
+      var v = document.getElementById('view-' + vs[i]);
+      if(v && v.classList.contains('is-active')) return vs[i];
+    }
+    return 'home';
+  }
   function goto(target){
     var parts = String(target).split(':');
     var view = parts[0], id = parts[1];
-    setView(view);
+    /* 2026-12-25 — v28 보완㉛: 다른 탭(메인 홈 등)에서 교사용 화면으로 넘어가면
+       「← 이전」으로 되돌아올 수 있게 지금 화면(탭·스크롤)을 스택에 쌓는다 */
+    var cross = (view === 'teacher' && activeViewName() !== 'teacher');
+    if(cross && window.V26 && window.V26.nav && window.V26.nav.pushView){ try{ window.V26.nav.pushView(); }catch(eNav){} }
+    setView(view, cross ? { keepV26:true } : null);
     if(view === 'teacher' && id && window.V26 && window.V26.reveal){ try{ window.V26.reveal(id); }catch(e){} }
     /* 2026-12-22 — sec-check는 법정 서식(통합안전점검표 일별)으로 이어지므로 숨은 옛 섹션으로 스크롤하지 않는다 */
     if(view === 'teacher' && id === 'sec-check') return;
@@ -5914,12 +5931,25 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   /* v28 보완㉚ — 홈 「운영일지」: 오늘 날짜 운영일지 작성 화면을 바로 연다
      (교사용 포털 → 운영관리 › 운영일지 탭 · v28 보완⑧ 「열자마자 오늘 운영일지 작성 폼」) */
   function openOplogToday(){
-    try{ var tt = document.getElementById('tab-teacher'); if(tt && tt.getAttribute('aria-selected') !== 'true') tt.click(); }catch(e){}
+    /* v28 보완㉛ — 메인 홈에서 누른 경우 「← 이전」으로 메인 홈에 돌아올 수 있게 지금 화면을 스택에 쌓는다 */
+    var inTeacher = false;
+    try{ var vt0 = document.getElementById('view-teacher'); inTeacher = !!(vt0 && vt0.classList.contains('is-active')); }catch(e0){}
+    if(!inTeacher && window.V26 && window.V26.nav && window.V26.nav.pushView){
+      try{ window.V26.nav.pushView(); }catch(eP){}
+      try{ if(typeof window.__setView === 'function') window.__setView('teacher', { keepV26:true, keepScroll:true }); }catch(eS){}
+    } else {
+      try{ var tt = document.getElementById('tab-teacher'); if(tt && tt.getAttribute('aria-selected') !== 'true') tt.click(); }catch(e){}
+    }
     if(window.V26 && window.V26.reveal){
-      try{ if(window.V26.nav && window.V26.nav.push) window.V26.nav.push(); }catch(e){}
+      if(inTeacher){ try{ if(window.V26.nav && window.V26.nav.push) window.V26.nav.push(); }catch(e){} }
       try{ window.V26.reveal('sec-ops', { noScroll:true }); }catch(e){}
     }
     setTimeout(function(){
+      try{
+        /* v28 보완㉛ — 앞서 다른 서류(법정 서식 등)를 보고 있었다면 운영관리 칸이 숨겨져 있으므로
+           「운영일지」 항목을 골라 운영관리 칸을 실제로 보이게 한다 */
+        if(window.DOCS_A4 && window.DOCS_A4.openName) window.DOCS_A4.openName('운영일지', true);
+      }catch(eO){}
       try{
         var tb = document.querySelector('#opsTabs [data-tab="oplog"]');
         if(tb) tb.click();
@@ -11020,6 +11050,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
 
   /* ---------- init ---------- */
   window.__openModal = openModal; window.__goto = goto;
+  /* v28 보완㉛ — 탭 전환을 V26(점검하기·뒤로가기)에서 부를 수 있게 공개 (keepV26: V26 홈 상태를 되돌리지 않음) */
+  window.__setView = setView; window.__activeView = activeViewName;
   /* v28 보완㉖ — 저장 공간 다이어트가 사진을 다시 쓴 뒤 캐시를 비운다 */
   window.__EP_INVALIDATE = function(){ epCache = null; };
   window.__ET_INVALIDATE = function(){ etCache = null; };
@@ -21221,7 +21253,11 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     e.preventDefault(); e.stopPropagation();
     var bg = document.querySelector('.modal-bg');
     if(bg) bg.click();
+    /* v28 보완㉛ — 자료실 창처럼 교사용 포털 위에서 누른 바로가기도 서류 화면이 실제로 보이게 */
+    try{ if(window.V26 && window.V26.nav && window.V26.nav.push) window.V26.nav.push(); }catch(e0){}
+    try{ if(typeof window.__setView === 'function') window.__setView('teacher', { keepV26:true, keepScroll:true }); }catch(e1){}
     select(it.id);
+    try{ if(window.V26 && window.V26.reveal) window.V26.reveal('sec-docs', { noScroll:true }); }catch(e2){}
     sec.scrollIntoView({behavior:'smooth', block:'start'});
   }, true);
   if(qEl){
@@ -21338,6 +21374,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       if(!noNav) docsNavPush();
       select(it.id); return true;
     },
+    /* 2026-12-25 — v28 보완㉛: 탭을 옮기기 전에 그 이름의 서식이 있는지 먼저 확인한다 */
+    hasName:function(nm){ return ALL.some(function(m){ return m.name === nm; }); },
     lawRefOn:function(){ return LAWREF; },
     lawRefAll:function(){ return LAWREF_ALL; },
     lawRefToggle:function(v){
@@ -24574,7 +24612,12 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   }
   function openDocName(n){
     if(!n) return;
+    /* v28 보완㉛ — 메인 홈 검색의 「최근 연 서식」에서도 교사용 서류 화면이 실제로 열리게
+       (탭 전환 + 서류 화면 보이기 + 「← 이전」으로 직전 화면에 돌아오기) */
+    try{ if(window.V26 && window.V26.nav && window.V26.nav.push) window.V26.nav.push(); }catch(e0){}
+    try{ if(typeof window.__setView === 'function') window.__setView('teacher', { keepV26:true, keepScroll:true }); }catch(e1){}
     if(window.DOCS_A4 && window.DOCS_A4.openName){ window.DOCS_A4.openName(n); }
+    try{ if(window.V26 && window.V26.reveal) window.V26.reveal('sec-docs', { noScroll:true }); }catch(e2){}
     var sec = document.getElementById('sec-docs');
     if(sec) sec.scrollIntoView({ behavior:'smooth', block:'start' });
   }
@@ -27156,9 +27199,18 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     }
     return '';
   }
+  function v26ActiveViewName(){
+    var vs = ['home','teacher','parent'];
+    for(var i = 0; i < vs.length; i++){
+      var el = document.getElementById('view-' + vs[i]);
+      if(el && el.classList.contains('is-active')) return vs[i];
+    }
+    return 'home';
+  }
   function v26NavSnap(){
     var sd = document.getElementById('sec-docs');
     var sn = {
+      view: v26ActiveViewName(),
       state: v26State,
       sel: v26Sel,
       section: v26SectionOn(),
@@ -27180,6 +27232,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   function v26NavSame(a, b){
     if(!a || !b) return false;
     if(a.state !== b.state || a.sel !== b.sel || a.section !== b.section) return false;
+    if((a.view || '') !== (b.view || '')) return false;
+    if(!!a.v25check !== !!b.v25check) return false;
     var da = a.docs, db = b.docs;
     if(!da && !db) return true;
     if(!da || !db) return false;
@@ -27189,11 +27243,16 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       && da.year === db.year && da.month === db.month && da.day === db.day;
   }
   function v26NavReset(){ v26NavStack = []; v26PopPending = false; }
-  function v26NavPush(){
+  /* 2026-12-25 — v28 보완㉛: pushView = 다른 탭에서 넘어오기 전 화면(탭·스크롤)을 쌓음
+     · pushCheck = 체크리스트 창 「점검하기」 → 법정 서식: 「← 이전」을 누르면 체크리스트 창으로 돌아오게 표시 */
+  function v26NavPushView(){ return v26NavPushCore(false); }
+  function v26NavPushCheck(){ return v26NavPushCore(true); }
+  function v26NavPushCore(asCheck){
     if(v26Quiet > 0) return false;
     var sn = v26NavSnap();
+    if(asCheck) sn.v25check = true;
     var top = v26NavStack[v26NavStack.length - 1];
-    if(top && v26NavSame(top, sn)) return false;
+    if(!asCheck && top && v26NavSame(top, sn)) return false;
     if(v26NavStack.length >= 28) v26NavStack.shift();
     sn.fromSeq = v26NavSeq;
     v26NavStack.push(sn);
@@ -27206,6 +27265,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     }
     return true;
   }
+  function v26NavPush(){ return v26NavPushCore(false); }
   function v26NavPaint(){
     var pb = document.getElementById('v26Prev');
     if(pb) pb.hidden = (v26State === 'home');
@@ -27214,6 +27274,10 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(!sn) return false;
     /* v28 보완㉙: 운영관리 편집(원정보·규정·회칙) 중에 「← 이전」·「← 처음으로」로 나가면 편집은 취소한다(저장되지 않은 입력을 남기지 않음) */
     try{ if(window.OPS_API && typeof OPS_API.cancelEdits === 'function') OPS_API.cancelEdits(); }catch(e0){}
+    /* v28 보완㉛ — 다른 탭(메인 홈 등)에서 넘어온 화면이면 먼저 그 탭으로 되돌린다 */
+    if(sn.view && v26ActiveViewName() !== sn.view){
+      try{ if(typeof window.__setView === 'function') window.__setView(sn.view, { keepV26:true, keepScroll:true }); }catch(eV){}
+    }
     var stack = document.getElementById('teacherStack');
     var sd = document.getElementById('sec-docs');
     if(sn.fromSeq != null) v26NavSeq = sn.fromSeq;
@@ -27253,6 +27317,10 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       v26PaintStars();
     }
     v26NavPaint();
+    /* v28 보완㉛ — 체크리스트 창에서 「점검하기」로 온 화면이면, 「← 이전」으로 그 체크리스트 창을 다시 연다 */
+    if(sn.v25check){
+      try{ if(window.V25 && window.V25.open) window.V25.open('check'); }catch(eC){}
+    }
     var y = sn.scrollY || 0;
     var doScroll = function(){ try{ window.scrollTo({ top: y, behavior: 'auto' }); }catch(e){ window.scrollTo(0, y); } };
     doScroll();
@@ -27612,6 +27680,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     /* 2026-12-22 — v28 보완⑰: 한 단계 뒤로 가기 스택 */
     nav: {
       push: v26NavPush,
+      pushView: v26NavPushView,
+      pushCheck: v26NavPushCheck,
       back: v26NavBack,
       reset: v26NavReset,
       count: function(){ return v26NavStack.length; },
@@ -30398,6 +30468,12 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   function push(name, arg){ stack.push({ name:name, arg:arg }); renderTop(); }
   function back(){ if(stack.length > 1){ stack.pop(); renderTop(); } else { closeAll(); } }
   function top(){ return stack[stack.length - 1] || { name:'', arg:null }; }
+  /* 2026-12-25 — v28 보완㉛: 체크리스트 창(v25 루트)에서도 「← 이전」으로 직전 화면(메인 홈 등)으로 돌아간다.
+     · 안쪽 창이 쌓였을 때는 종전처럼 「‹」가 한 단계 뒤로
+     · 체크리스트 계열(check·checkSet·checkDocs·checkPreview)의 첫 창에는 「← 이전」 단추를 보여 준다 */
+  function v25RootBackOn(name){
+    return name === 'check' || name === 'checkSet' || name === 'checkDocs' || name === 'checkPreview';
+  }
 
   function renderTop(){
     var t = top();
@@ -30409,7 +30485,9 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       + '<div class="v19-head">'
       +   (stack.length > 1
             ? '<button class="v19-x" type="button" data-v25-back="1" aria-label="뒤로">‹</button>'
-            : '')
+            : (v25RootBackOn(t.name)
+                ? '<button class="v25-backbtn" type="button" data-v25-back="1" data-v25-rootback="1" aria-label="이전 화면으로"><span aria-hidden="true">←</span> 이전</button>'
+                : ''))
       +   '<div class="v19-htxt"><span class="v19-emo" aria-hidden="true">' + (v.emo || '📄') + '</span>'
       +     '<div><b id="v25Title">' + esc(v.title || '') + '</b>'
       +     '<span class="v19-sub" data-sub="1">' + esc(v.sub || '') + '</span></div></div>'
@@ -32446,14 +32524,33 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     meal:'급식일지 및 식자재 검수일지', safety:'통합안전점검표(일별)', self:'통합안전점검표(일별)',
     month:'통합안전점검표(월별)·놀이시설점검', cctv:'CCTV 점검 체크리스트'
   };
-  function checkOpenLaw(id){
+  function checkLawOK(id){
     var nm = CHECK_LAW[id] || '';
     if(!nm) return false;
+    try{ return !!(window.DOCS_A4 && window.DOCS_A4.hasName && window.DOCS_A4.hasName(nm)); }catch(e){ return false; }
+  }
+  function checkOpenLaw(id){
+    var nm = CHECK_LAW[id] || '';
+    if(!checkLawOK(id)) return false;
+    /* 2026-12-25 — v28 보완㉛: 메인 홈(🏠 홈 탭)에서 체크리스트를 열었을 때도
+       점검하기 → 교사용 탭의 해당 법정 서식으로 연결된다(종전에는 홈 탭에 그대로 머물러 화면이 바뀌지 않음).
+       · 지금 화면(체크리스트 창)으로 「← 이전」이 돌아올 수 있게 스택에 표시해 쌓는다
+       · V26 홈 상태를 되돌리지 않고(keepV26) 교사용 탭으로 전환한 뒤 서류를 연다 */
+    try{ if(window.V26 && window.V26.nav && window.V26.nav.pushCheck) window.V26.nav.pushCheck(); }catch(e0){}
+    try{ if(typeof window.__setView === 'function') window.__setView('teacher', { keepV26:true, keepScroll:true }); }catch(e1){}
     var ok = false;
-    try{ ok = !!(window.DOCS_A4 && window.DOCS_A4.openName && window.DOCS_A4.openName(nm)); }catch(e){ ok = false; }
+    try{ ok = !!(window.DOCS_A4 && window.DOCS_A4.openName && window.DOCS_A4.openName(nm, true)); }catch(e2){ ok = false; }
     if(!ok) return false;
-    try{ if(window.V26 && window.V26.reveal) window.V26.reveal('sec-docs'); }catch(e){}
-    try{ var sEl = document.getElementById('sec-docs'); if(sEl){ sEl.classList.add('doc-focus'); sEl.scrollIntoView({behavior:'smooth', block:'start'}); } }catch(e){}
+    try{ if(window.V26 && window.V26.reveal) window.V26.reveal('sec-docs', { noScroll:true }); }catch(e3){}
+    try{
+      var sEl = document.getElementById('sec-docs');
+      if(sEl){
+        sEl.classList.add('doc-focus');
+        /* v28 보완㉛ — 위에 붙는 「← 이전」 바에 제목이 가리지 않게 바 높이만큼 빼고 스크롤 */
+        if(window.DOCS_A4 && window.DOCS_A4.clScrollTop) window.DOCS_A4.clScrollTop();
+        else sEl.scrollIntoView({behavior:'smooth', block:'start'});
+      }
+    }catch(e4){}
     return true;
   }
   function DEF_CHK_DOCS(){
@@ -32635,7 +32732,12 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         qa('[data-ck-doc]', body).forEach(function(b){
           b.addEventListener('click', function(){
             var did = b.getAttribute('data-ck-doc');
-            if(CHECK_LAW[did] && checkOpenLaw(did)){ closeAll(); return; }
+            if(checkLawOK(did)){
+              closeAll();
+              if(checkOpenLaw(did)) return;
+              if(window.__goto) window.__goto('teacher:sec-check');
+              return;
+            }
             push('checkPreview', { id:did });
           });
         });
