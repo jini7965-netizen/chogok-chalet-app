@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FAF7F0">
 <title>초곡샬레어린이집 · 원 운영 플랫폼 (공개 샘플)</title>
+<!-- v28 보완㉝ (2026-12-25): 🕗 교사출퇴근부 — 「오늘 현황」 3칸 한 줄 고정 · 안내 3줄 기본 접힘(ℹ️ 안내 보기) · 선생님 이름 버튼 바로 보임 → 클릭하면 큰 출근/퇴근 찍기 버튼 · 이름 버튼마다 오늘 상태 배지(기록 없음/출근 시각/완료/연차) · #attMeSel 숨김 호환 유지 -->
 <!-- v28 보완㉜ (2026-12-25): 👩‍🏫 교직원 등록·관리 — 연락처·생년월일·필수교육 서류(여러 건 추가) · 저장 키 chogok.staff.v1(구글 실시간 연동 push·pull 대상) · 첨부는 gd:<id> 드라이브 · 교사출퇴근부·교직원 명부·연차대장·인솔교사 자동 연동 -->
 <!-- v28 보완㉛ (2026-12-25): 일일점검(체크리스트) 「점검하기」 → 해당 법정 서식 연결(메인 홈에서도 교사용 탭 전환·doc-focus · 이전 스택에 체크리스트 표시) · 열린 서식 화면 「← 이전」 → 체크리스트 창 복귀 · 체크리스트 첫 화면 「← 이전」 단추 · 홈 도크 9개·홈 검색 최근 서식·자료실 바로가기 전수 점검 -->
 <!-- v28 보완㉚ (2026-12-25): 실사용 모드 자동 전환(v28RealModeSync — 구글 실시간 연동된 기기만) · 홈 「원내 일정」 샘플 행사 삭제 · 홈 아이콘 9개(보육일지·교육계획안·식단표·운영일지·아동출석체크·교사출퇴근부·교구대장·월행사·일일통합안전) 3열×3행 -->
@@ -2598,6 +2599,56 @@ body.print-a4.a4-preview #a4Print{display:block!important}
 #sec-att .att-item .m{display:block;font-size:11px;color:#8A8577;margin-top:2px;line-height:1.45}
 @media(max-width:640px){#sec-att{padding:18px 14px 20px}#sec-att .att-item{grid-template-columns:1fr}#sec-att .att-times{grid-template-columns:1fr}}
 
+/* ================= v28 보완㉝ — 「오늘 현황」 3칸 한 줄 · 이름 버튼 바로 출퇴근 ================= */
+#sec-att .att-kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+#sec-att .att-kpi-i{min-width:0;background:#F6F2E8;border:1px solid #E7DECB;border-radius:12px;padding:8px 10px}
+#sec-att .att-kpi-i b{display:block;font-size:17px;line-height:1.2;color:#3F4A3C;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sec-att .att-kpi-i b small{font-size:10.5px;font-weight:800;color:#8A8577;letter-spacing:0}
+#sec-att .att-kpi-i span{display:block;font-size:10.5px;font-weight:700;color:#7C7668;white-space:nowrap;letter-spacing:-.01em}
+#sec-att .att-me-hint{margin-top:5px;font-size:11.5px;color:#8A8577;line-height:1.55}
+#sec-att .att-me-hint b{color:#3F4A3C}
+#sec-att .att-me-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:9px}
+#sec-att .att-me-btn{
+  appearance:none;border:1px solid #E1D7C4;background:#fff;border-radius:12px;padding:7px 6px;min-height:54px;min-width:0;
+  cursor:pointer;font-family:inherit;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  -webkit-tap-highlight-color:transparent;
+}
+#sec-att .att-me-btn:hover{border-color:#CFC3AC;background:#FDFCF8}
+#sec-att .att-me-btn[aria-pressed="true"]{border-color:#5F7A61;background:#F4F9F1;box-shadow:0 0 0 2px rgba(95,122,97,.18)}
+#sec-att .att-me-nm{display:block;max-width:100%;font-size:13.5px;font-weight:800;color:#2F352C;letter-spacing:-.03em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sec-att .att-me-st{display:inline-block;max-width:100%;font-size:9.5px;font-weight:800;line-height:1.3;padding:1px 5px;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+#sec-att .att-me-st.none{background:#F1EFE9;color:#8A8577}
+#sec-att .att-me-st.in{background:#E7F0E4;color:#2F6B3A}
+#sec-att .att-me-st.done{background:#E4ECF3;color:#2C4A66}
+#sec-att .att-me-st.leave{background:#EDF0F4;color:#4B5C6E}
+#sec-att .att-me-st.late{background:#FBF0D8;color:#8A6A2F}
+#sec-att .att-me-time{display:block;max-width:100%;font-size:9px;font-weight:800;line-height:1.2;color:#4B5C6E;font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sec-att .att-time b.empty{border:0;border-radius:0;background:none;padding:0;text-align:left}
+#sec-att .att-me-panel{margin-top:12px;padding-top:12px;border-top:1px dashed #E4DCCB}
+#sec-att .att-me-panel .who{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:0}
+#sec-att .att-me-panel .who b{font-size:18px;letter-spacing:-.03em;color:var(--navy)}
+#sec-att .att-me-panel .role{font-size:11.5px;color:#7C7668;font-weight:700}
+#sec-att .att-times{grid-template-columns:1fr 1fr}
+#sec-att .att-punch button{flex:1 1 118px}
+#sec-att .att-punch button.next{box-shadow:0 0 0 3px rgba(95,122,97,.24),0 10px 22px -18px rgba(68,92,70,.95)}
+#sec-att .att-punch .att-btn-out.next{box-shadow:0 0 0 3px rgba(36,48,60,.18),0 10px 22px -18px rgba(36,48,60,.95)}
+#sec-att .att-done-note{margin-top:8px;color:#41603F;font-weight:800}
+#sec-att .att-help{margin-top:9px}
+#sec-att .att-help > summary{
+  list-style:none;appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;gap:5px;min-height:30px;padding:3px 11px;
+  border-radius:999px;border:1px solid #DCE7D4;background:#F8FBF5;color:#2F4A32;font:inherit;font-size:11.5px;font-weight:800;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+#sec-att .att-help > summary::-webkit-details-marker{display:none}
+#sec-att .att-help > summary::marker{content:""}
+#sec-att .att-help[open] > summary{background:#445C46;border-color:#445C46;color:#fff}
+#sec-att .att-help > summary .sdt-open{display:none}
+#sec-att .att-help[open] > summary .sdt-closed{display:none}
+#sec-att .att-help[open] > summary .sdt-open{display:inline}
+#sec-att .att-help > .att-note{margin-top:7px}
+#sec-att .att-me-compat{display:none!important}
+@media(max-width:360px){#sec-att .att-kpi-i{padding:7px 8px}#sec-att .att-kpi-i b{font-size:16px}#sec-att .att-me-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
 /* A4 인쇄용 표(월별 출퇴근부·근무현황부) — 칸을 좁게 */
 .a4-sheet .att-a4-grid th,.a4-sheet .att-a4-grid td{padding:.45mm .25mm;font-size:6.6pt;line-height:1.18;text-align:center;word-break:keep-all}
 .a4-sheet .att-a4-grid th{font-size:6.4pt;padding:.5mm .2mm}
@@ -4948,11 +4999,14 @@ html[data-mode="real"] .v9-mode,html[data-mode="real"] .org-badge.soft{display:n
                   <div class="att-card">
                     <div class="cap" style="font-size:10.5px;font-weight:900;letter-spacing:.06em;color:#8A8577">오늘 현황</div>
                     <div id="attTodaySum" style="margin-top:8px"></div>
-                    <div class="att-note" style="margin-top:10px">
-                      · 출근을 찍으면 <b>현재 시각</b>이 그대로 기록되고, 오늘 출근이 있으면 퇴근 버튼이 열립니다.<br>
-                      · 09:00 이후 출근은 <b>지각</b> 표시가 함께 붙습니다(상태는 원장이 바꿀 수 있음).<br>
-                      · 아직 기록이 없는 날은 비어 있고, 주말·공휴일은 회색으로 표시됩니다.
-                    </div>
+                    <details class="att-help" id="attHelp">
+                      <summary><span class="sdt-closed">ℹ️ 안내 보기 ▾</span><span class="sdt-open">ℹ️ 안내 접기 ▴</span></summary>
+                      <div class="att-note">
+                        · 출근을 찍으면 <b>현재 시각</b>이 그대로 기록되고, 오늘 출근이 있으면 퇴근 버튼이 열립니다.<br>
+                        · 09:00 이후 출근은 <b>지각</b> 표시가 함께 붙습니다(상태는 원장이 바꿀 수 있음).<br>
+                        · 아직 기록이 없는 날은 비어 있고, 주말·공휴일은 회색으로 표시됩니다.
+                      </div>
+                    </details>
                   </div>
                 </div>
 
@@ -21893,31 +21947,68 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(st.tab==='time'){ var mc=$('#attMeCard'); if(mc) mc.classList.add('flash'); }
   }
 
+  /* v28 보완㉝ — 이름 버튼 하나에 오늘 상태를 아주 작게(기록 없음 / 출근 08:52 / 완료 08:52~18:01 / 연차) */
+  function meBadgeOf(s, rec){
+    if(s && s.status && ['연차','반차(오전)','반차(오후)','병가','경조사','공가','교육','출장'].indexOf(s.status)>=0){
+      return {cls:'leave', txt:s.status};
+    }
+    if(rec && rec.out){
+      return {cls:'done', txt:'완료', sub:(rec.in||'')+(rec.in?'~':'')+rec.out};
+    }
+    if(rec && rec.in){
+      if(s && s.status && s.status !== '정상') return {cls:'late', txt:s.status+' '+rec.in};
+      return {cls:'in', txt:'출근 '+rec.in};
+    }
+    if(s && s.status && s.status !== '정상') return {cls:'leave', txt:s.status};
+    return {cls:'none', txt:'기록 없음'};
+  }
   function meCardHTML(){
+    var today = todayStr();
+    var h = '<div class="cap">내 출퇴근 · 오늘</div>'
+      + '<div class="att-me-hint">선생님 <b>이름을 누르면</b> 바로 <b>출근 찍기 · 퇴근 찍기</b> 버튼이 열립니다.</div>'
+      + '<div class="att-me-grid" id="attMeGrid" role="group" aria-label="오늘 출퇴근할 선생님 선택">';
+    NAMES.forEach(function(n){
+      var sc = dayState(today, n);
+      var rc = sc.rec || {};
+      var bd = meBadgeOf(sc, rc);
+      var sel = (st.me === n);
+      var tip = n + ' · ' + (rc.in ? ('출근 '+rc.in) : '기록 없음') + (rc.out ? (' · 퇴근 '+rc.out) : '') + ((sc.status && sc.status!=='정상') ? (' · '+sc.status) : '');
+      h += '<button type="button" class="att-me-btn" data-me-name="'+esc(n)+'" aria-pressed="'+(sel?'true':'false')+'" aria-label="'+esc(tip)+'" title="'+esc(tip)+'">'
+        + '<span class="att-me-nm">'+esc(n)+'</span>'
+        + '<span class="att-me-st '+bd.cls+'">'+esc(bd.txt)+'</span>'
+        + (bd.sub ? '<span class="att-me-time">'+esc(bd.sub)+'</span>' : '')
+        + '</button>';
+    });
+    h += '</div>';
     var name = st.me;
     if(!name){
-      return '<div class="cap">내 출퇴근</div>'
-        + '<div class="who"><b>교사를 선택해 주세요</b></div>'
-        + '<div class="att-note" style="margin-top:6px">아래 목록에서 내 이름을 고르면 원클릭 출근·퇴근 버튼이 나타납니다. 목록의 각 줄에서도 바로 찍을 수 있습니다.</div>'
-        + '<div class="att-form" style="grid-template-columns:1fr;margin-top:12px"><div><label for="attMeSel">내 이름</label><select id="attMeSel">'+meOptions('')+'</select></div></div>';
+      h += '<div class="att-note" style="margin-top:10px">위에서 선생님 <b>이름을 누르면</b> 오늘 출퇴근 버튼이 열립니다. 목록의 각 줄에서도 바로 찍을 수 있습니다.</div>';
+    } else {
+      var s = staffOf(name) || {role:'', cls:''};
+      var rec = recOf(today, name) || {};
+      var lv = approvedLeaveOn(today, name);
+      var disabledIn = !!rec.in;
+      var disabledOut = !rec.in || !!rec.out;
+      var done = !!rec.in && !!rec.out;
+      var state = lv ? lv.kind : (rec.status || (rec.in ? '정상' : ''));
+      h += '<div class="att-me-panel" id="attMePanel">'
+        + '<div class="who"><b>'+esc(name)+'</b><span class="role">'+esc(s.role)+(s.cls?(' · '+esc(s.cls)):'')+'</span>'+stPill(state)+(done?'<span class="att-st ok">완료</span>':'')+'</div>'
+        + '<div class="att-times">'
+        +   '<div class="att-time"><span>출근</span><b class="'+(rec.in?'':'empty')+'">'+(rec.in?esc(rec.in):'— : —')+'</b></div>'
+        +   '<div class="att-time"><span>퇴근</span><b class="'+(rec.out?'':'empty')+'">'+(rec.out?esc(rec.out):'— : —')+'</b></div>'
+        + '</div>'
+        + '<div class="att-punch">'
+        +   '<button type="button" class="att-btn-in'+(disabledIn?'':' next')+'" data-punch="in" data-name="'+esc(name)+'"'+(disabledIn?' disabled':'')+'>'+(disabledIn?'출근 기록됨':'출근 찍기')+'</button>'
+        +   '<button type="button" class="att-btn-out'+(disabledOut?'':' next')+'" data-punch="out" data-name="'+esc(name)+'"'+(disabledOut?' disabled':'')+'>'+(rec.out?'퇴근 기록됨':'퇴근 찍기')+'</button>'
+        + '</div>'
+        + (done
+            ? '<div class="att-note att-done-note">✅ 오늘 출·퇴근을 모두 기록했습니다'+(rec.status && rec.status!=='정상' ? (' · '+esc(rec.status)) : '')+(rec.note ? (' · '+esc(rec.note)) : '')+'</div>'
+            : (disabledIn ? '<div class="att-note" style="margin-top:6px">출근은 기록됐습니다 — 이어서 <b>퇴근 찍기</b>를 누르세요.</div>' : ''))
+        + '</div>';
     }
-    var s = staffOf(name) || {role:'', cls:''};
-    var rec = recOf(todayStr(), name) || {};
-    var lv = approvedLeaveOn(todayStr(), name);
-    var disabledIn = !!rec.in;
-    var disabledOut = !rec.in || !!rec.out;
-    var state = lv ? lv.kind : (rec.status || (rec.in ? '정상' : ''));
-    return '<div class="cap">내 출퇴근 · 오늘</div>'
-      + '<div class="who"><b>'+esc(name)+'</b><span class="role">'+esc(s.role)+(s.cls?(' · '+esc(s.cls)):'')+'</span>'+stPill(state)+'</div>'
-      + '<div class="att-times">'
-      +   '<div class="att-time"><span>출근</span><b class="'+(rec.in?'':'empty')+'">'+(rec.in?esc(rec.in):'— : —')+'</b></div>'
-      +   '<div class="att-time"><span>퇴근</span><b class="'+(rec.out?'':'empty')+'">'+(rec.out?esc(rec.out):'— : —')+'</b></div>'
-      + '</div>'
-      + '<div class="att-punch">'
-      +   '<button type="button" class="att-btn-in" data-punch="in" data-name="'+esc(name)+'"'+(disabledIn?' disabled':'')+'>'+(disabledIn?'출근 기록됨':'출근 찍기')+'</button>'
-      +   '<button type="button" class="att-btn-out" data-punch="out" data-name="'+esc(name)+'"'+(disabledOut?' disabled':'')+'>'+(rec.out?'퇴근 기록됨':'퇴근 찍기')+'</button>'
-      + '</div>'
-      + '<div class="att-form" style="grid-template-columns:1fr;margin-top:12px"><div><label for="attMeSel">내 이름</label><select id="attMeSel">'+meOptions(name)+'</select></div></div>';
+    /* 기존 #attMeSel — 회귀 테스트·외부 참조 호환용으로 숨겨 두고 값만 같이 맞춘다 */
+    h += '<div class="att-me-compat" hidden aria-hidden="true"><label for="attMeSel">내 이름</label><select id="attMeSel" tabindex="-1">'+meOptions(st.me)+'</select></div>';
+    return h;
   }
   function meOptions(sel){
     return '<option value="">— 선택 —</option>' + STAFF.map(function(s){
@@ -21933,10 +22024,10 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       if(stt.out) outN++;
       if(stt.status && ['연차','반차(오전)','반차(오후)','병가','경조사','공가','교육','출장'].indexOf(stt.status)>=0) lvN++;
     });
-    return '<div class="att-sum" style="margin:0">'
-      + '<div><b>'+inN+'<span style="font-size:12px;color:#8A8577"> / '+NAMES.length+'</span></b><span>출근</span></div>'
-      + '<div><b>'+outN+'</b><span>퇴근</span></div>'
-      + '<div><b>'+lvN+'</b><span>휴가·교육</span></div>'
+    return '<div class="att-kpi" id="attKpi">'
+      + '<div class="att-kpi-i" data-att-kpi="in"><b>'+inN+'<small> / '+NAMES.length+'</small></b><span>출근</span></div>'
+      + '<div class="att-kpi-i" data-att-kpi="out"><b>'+outN+'</b><span>퇴근</span></div>'
+      + '<div class="att-kpi-i" data-att-kpi="leave"><b>'+lvN+'</b><span>휴가·교육</span></div>'
       + '</div>';
   }
 
@@ -22437,6 +22528,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   $('#attTodayBtn').addEventListener('click', function(){ st.date=todayStr(); st.month=ymOf(st.date); st.mode='day'; renderTime(); });
 
   sec.addEventListener('click', function(e){
+    var mb=e.target.closest('[data-me-name]');
+    if(mb){ var mn=mb.dataset.meName; if(mn){ st.me=mn; store.set(ME_KEY, st.me); renderTime(); } return; }
     var p=e.target.closest('[data-punch]');
     if(p){ punch(p.dataset.name, p.dataset.punch); return; }
     var sv=e.target.closest('[data-save]');
