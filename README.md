@@ -38,7 +38,7 @@
   - **홈 검색 「최근 연 서식」**(`openDocName`) · **교사교육 자료실/교직원 문서의 `data-doc-name` 바로가기** — 교사용 탭 전환 없이 서류만 선택해 화면이 안 바뀌던 같은 원인을 함께 고쳤습니다(탭 전환 + `sec-docs` 표시 + `← 이전`).
 - **검증** — 신규 **v28aa 51/51** (`work/_v28aa_checklist_nav_test.py` · Playwright 아이폰 390×844 + 안드로이드 360×800 · `file://` 와 `http://`(브라우저 뒤로가기 popstate 포함) 모두 51/51: 홈 → 체크리스트 → 점검하기 4개 → 서식 · `← 이전` → 체크리스트 · 체크리스트 `← 이전` → 홈 · `×` 닫기 · 서류 미리보기 2개 · 교사용 탭 동선 · 홈 도크 9개 전수 · 홈 검색 최근 서식 · 가로 넘침 0 · 콘솔 오류 0) · 회귀 v28z 70/70 · v28y 32/32 · v28x 35/35 · v28l 42/42 · v28m 24/24 · v28q 35/35 · v28r 37/37 · v28s 26/26 · v28d 46/46 · v28u 67/67 · v28v 41/41 · v28_events_archive 60/60 · docs_fill 30/30
 - **스크린샷** — `work/chogok_check_v28aa_list_mobile.png`(체크리스트 창 — ← 이전 · ×) · `work/chogok_check_v28aa_doc_mobile.png`(점검하기로 열린 「급식일지 및 식자재 검수일지」 — ← 이전 · ← 처음으로) · `work/chogok_check_v28aa_list_android.png` · `work/chogok_check_v28aa_doc_android.png`
-- **배포** — `main` `dfcaaad` · `gh-pages` (곧) · `index.html` **2,211,322 bytes** · MD5 `a7b3c7d3f78061e058753a3028066dfc` · 드라이브 공개용 HTML(`159E30tN51LAq0MugmMtfhgYtpvTFOb_p`, 소유자 단독 유지 · 버전 확인 중) 교체 · 실서비스 GitHub Pages 내려받기 MD5 일치(확인 중)
+- **배포** — `main` `dfcaaad` · `gh-pages` `db0c612` · `index.html` **2,211,322 bytes** · MD5 `a7b3c7d3f78061e058753a3028066dfc` · 드라이브 공개용 HTML(`159E30tN51LAq0MugmMtfhgYtpvTFOb_p`, 소유자 단독 유지(권한 1개) · 버전 182 · 다시 내려받아 MD5 일치) 교체 완료 · 실서비스 GitHub Pages 내려받기 MD5 일치 · 실서비스에서 v28aa 51/51
 - **안내** — 아이폰·안드로이드 홈 화면 앱은 **앱을 완전히 닫았다 다시 열면**(또는 아래로 당겨 새로고침) 새 화면이 반영됩니다.
 
 ## v28 보완㉚ — 🏠 실사용 모드 자동 전환 · 홈 「원내 일정」 삭제 · 홈 아이콘 9개 (3열×3행) (2026-12-25)
