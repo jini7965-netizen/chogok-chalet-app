@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FAF7F0">
 <title>초곡샬레어린이집 · 원 운영 플랫폼 (공개 샘플)</title>
+<!-- v28 보완㊴ (2026-12-27): 🧾 교사 임면 서류 — 교직원 · 근태 새 타일(#sec-appoint) · 임면 건(선생님 한 분)별 시청 제출서류 9종 체크리스트(항목별 ✓ · 제출일 · 메모 · 진행률 N/9) · 채용신체검사서 12개월 경과 경고 · 핵심 안내·절차 4단계(접힘) · 🪪 인사기록카드 작성·인쇄(기존 hrcard 서식에 이름·직위·담당반·입사일 빈 칸 채움) · 📮 공문서 도우미(임면사항보고 유형) · 🎓 필수교육 요약 + 필수교육 현황 · 👩‍🏫 교직원 등록·관리 · 📋 서류 현황 복사 · 🖨️ 임면 서류 묶음 인쇄(A4 표지 + 체크리스트 · page-break) · 저장 키 chogok.appoint.v1(구글 실시간 연동 push·pull · 전체 백업) · 공개 코드 실명·실제 기록 0건 -->
 <!-- v28 보완㊳ (2026-12-27): 🎓 필수교육 현황판 + 🗂️ 수료증 묶음 — 교직원 등록(chogok.staff.v1) docs(필수교육 · 보수·직무교육)에서 과목 자동 등장 · 과목별 이수 현황표(행=과목 · 열=선생님 · 이수=초록 / 만료 임박 60일=주황 / 미이수·기한지남=빨강) · 전체·과목별 이수율 · 미이수만 보기 · 칸에서 이수일 저장 · 실적보고용 요약 복사 · 수료증 이름별/과목별 묶음 · A4 인쇄(표지 + 이름별 · page-break) · 수료증 목록 복사 · 저장 키 chogok.edu.v1(구글 실시간 연동 push·pull · 전체 백업) · 공개 코드 실명·실제 이수 기록 0건 -->
 <!-- v28 보완㊲ (2026-12-27): 📮 공문서 도우미 — 포항시청으로 보내는 공문 초안(유형 6종: 임면사항보고 보육교직원 · 임면사항보고 아이행복도우미 등 · 일반 보고·제출 · 협조 요청 · 질의 · 결과보고) · 머리표 포항시 최신 표기(시정비전 All Good POHANG · 시정슬로건 위대한 포항, 더 나은 내일 · 포항시 CI — ref/pohang/ · 포항시 시정자료실 2026-07-01) · 결재란·수신·경유·제목·본문·표·붙임·발신명의[직인]·문서번호·주소/전화/FAX · A4 미리보기·인쇄 · 한글 붙여넣기용 텍스트 복사(탭 구분) · 저장 키 chogok.letter.v1(구글 실시간 연동 push·pull 대상 · 최근 공문 20건) · 주민등록번호는 저장하지 않음(마스킹) · 공개 코드 개인정보 0건 -->
 <!-- v28 보완㊱ (2026-12-27): 📚 참고자료 저장소 — 7번째 분류 「📚 참고자료」(2027 반별 보육계획 만0·1·2세 + 만1 몬테소리 · 달력·연간·월간·주간 · 주간 놀이칸 수정 · 주간 계획안 복사 · 이 주 원래대로) · 🌱 자존감 쑥쑥대회 12개월 계획(칸 수정 · A4 인쇄) · 🦁 입 벌린 동물 도안 4종 + 놀이방법(A4 5장 · 도안은 구글 드라이브 gd:<id>) · 저장 키 chogok.refs.v1(구글 실시간 연동 push·pull 대상) · 공개 코드 개인정보 0건 -->
@@ -4568,6 +4569,140 @@ table.edu-tbl{border-collapse:separate;border-spacing:0;width:100%;min-width:520
   .edu-add{grid-template-columns:minmax(0,1fr) 62px auto}
   .edu-add button{padding:8px 8px;font-size:11.4px}
 }
+/* ================= 2026-12-27 — v28 보완㊴: 🧾 교사 임면 서류 ================= */
+#sec-appoint{padding:24px 26px 26px;scroll-margin-top:150px}
+@media(min-width:760px){#sec-appoint{scroll-margin-top:120px}}
+#sec-appoint [hidden]{display:none!important}
+.apt-bar{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:0 0 6px}
+.apt-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 9px}
+.apt-cnt{font-size:11.8px;font-weight:800;color:#6F7A6C}
+.apt-newbtn{appearance:none;border:1px solid #445C46;background:#445C46;color:#fff;border-radius:12px;min-height:44px;padding:9px 14px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.apt-chips{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:0 0 10px}
+.apt-chips-l{flex:1 1 100%;font-size:10.8px;font-weight:800;color:#7C7668;line-height:1.45}
+.apt-chip{appearance:none;display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:6px 12px;border:1px solid #D3E0CB;border-radius:999px;background:#fff;color:#2F4A32;font:inherit;font-size:12.2px;font-weight:800;cursor:pointer;line-height:1.2;max-width:100%}
+.apt-chip i{font-style:normal;font-size:10.2px;font-weight:700;color:#7C8A76}
+.apt-chips-empty{font-size:11.2px;font-weight:700;color:#8A8577;line-height:1.55}
+.apt-empty{border:1px dashed #D9CFBB;border-radius:12px;background:#FCFAF4;padding:13px;font-size:12px;font-weight:700;color:#5C6157;line-height:1.65;margin:0 0 9px}
+.apt-empty b{color:#2F4A32}
+.apt-cards{display:flex;flex-direction:column;gap:7px}
+.apt-card{border:1px solid #E3DCCB;border-radius:14px;background:#fff;overflow:hidden}
+.apt-card.is-done{border-color:#BFD3B5;background:#F8FBF5}
+.apt-card-b{appearance:none;display:flex;align-items:center;gap:9px;width:100%;border:0;background:transparent;padding:10px 11px;font:inherit;text-align:left;cursor:pointer;min-height:56px}
+.apt-av{flex:none;width:38px;height:38px;border-radius:50%;background:#EAF0E4;color:#2F4A32;display:grid;place-items:center;font-size:16px;font-weight:900}
+.apt-card-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.apt-card-t b{font-size:13.6px;font-weight:900;color:#2F352C;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.apt-card-m{font-size:10.9px;font-weight:700;color:#7C7668;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.apt-card-r{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:3px;min-width:56px}
+.apt-card-r b{font-size:13.5px;font-weight:900;color:#2F5A33;font-variant-numeric:tabular-nums;line-height:1.1}
+.apt-pbar{display:block;width:56px;height:6px;border-radius:999px;background:#EDE6D7;overflow:hidden}
+.apt-pbar i{display:block;height:100%;background:#5E8158;border-radius:999px}
+.apt-pbar.big{width:84px;height:7px}
+.apt-form{border:1px solid #C9D8BF;border-radius:14px;background:#F8FBF5;padding:11px 12px;margin:0 0 10px}
+.apt-form-h{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 0 8px}
+.apt-form-h b{font-size:13px;font-weight:900;color:#2F4A32}
+.apt-x{appearance:none;border:1px solid #D9CFBB;background:#fff;color:#5C5B52;border-radius:9px;min-height:36px;padding:5px 10px;font:inherit;font-size:11.5px;font-weight:800;cursor:pointer}
+.apt-form-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.apt-form-g label,.apt-form-memo{display:flex;flex-direction:column;gap:3px;font-size:10.6px;font-weight:900;color:#5E6B58;min-width:0}
+.apt-form-g label em{font-style:normal;color:#B04A3A}
+.apt-form-g input,.apt-form-g select,.apt-form-memo input{width:100%;border:1px solid #D9CFBB;border-radius:10px;background:#fff;font:inherit;font-size:13px;font-weight:800;color:#2F3A32;padding:7px 8px;min-height:42px;box-sizing:border-box;min-width:0}
+.apt-form-memo{margin:7px 0 0}
+.apt-primary{appearance:none;border:1px solid #445C46;background:#445C46;color:#fff;border-radius:11px;min-height:44px;padding:9px 14px;font:inherit;font-size:12.8px;font-weight:800;cursor:pointer}
+#aptCreateBtn{margin:9px 0 0;width:100%}
+.apt-dhead{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 0 8px}
+.apt-back,.apt-del{appearance:none;border:1px solid #D9CFBB;background:#fff;color:#3F4A3C;border-radius:10px;min-height:40px;padding:7px 11px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+.apt-del{border-color:#EBD3CD;background:#FDF6F4;color:#A2564A}
+.apt-rec{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid #DCE7D4;border-radius:14px;background:#F8FBF5;padding:11px 12px;flex-wrap:wrap}
+.apt-rec-t{flex:1 1 160px;min-width:0}
+.apt-rec-t h3{margin:0;font-size:17px;font-weight:900;color:#24303C;letter-spacing:-.02em;line-height:1.25}
+.apt-rec-meta{display:block;font-size:11.2px;font-weight:700;color:#5E6B58;line-height:1.45;margin-top:2px}
+.apt-rate{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.apt-rate b{font-size:22px;font-weight:900;color:#2F5A33;font-variant-numeric:tabular-nums;line-height:1}
+.apt-rate span{font-size:10px;font-weight:800;color:#6F7A6C}
+.apt-recmemo{margin:6px 0 0;font-size:11.6px;font-weight:700;color:#5C6157;line-height:1.5}
+.apt-fold{margin:9px 0 0;border:1px solid #E3DCCB;border-radius:14px;background:#FCFAF4;overflow:hidden}
+.apt-fold > summary{list-style:none;appearance:none;-webkit-appearance:none;display:flex;align-items:center;flex-wrap:wrap;gap:4px 7px;min-height:48px;padding:10px 12px;font-size:12.2px;font-weight:800;color:#2F4A32;cursor:pointer;line-height:1.4}
+.apt-fold > summary::-webkit-details-marker{display:none}
+.apt-fold > summary::before{content:"▸";font-size:12px;color:#7C9A7E;flex:none}
+.apt-fold[open] > summary::before{content:"▾";color:#fff}
+.apt-fold[open] > summary{background:#445C46;color:#fff}
+.apt-fold > summary .apt-fold-hint{margin-left:auto;font-size:10.4px;font-weight:700;opacity:.75;white-space:nowrap}
+.apt-fold-b{padding:11px 12px 12px;background:#fff;border-top:1px solid #E3DCCB}
+.apt-coreline{margin:0 0 8px;font-size:12px;font-weight:700;color:#3F4A3C;line-height:1.6;word-break:keep-all}
+.apt-coreline b{color:#2F4A32;font-weight:900}
+.apt-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.apt-steps li{border:1px solid #DCE7D4;border-radius:11px;background:#F8FBF5;padding:6px 5px;text-align:center;font-size:10.8px;font-weight:900;color:#2F4A32;line-height:1.3}
+.apt-steps li b{display:block;font-size:13px;color:#445C46}
+.apt-steps li small{display:block;font-size:9.2px;font-weight:700;color:#7C8A76;line-height:1.25;margin-top:1px}
+.apt-note{margin:8px 0 0;font-size:10.8px;font-weight:700;color:#7C7668;line-height:1.55}
+.apt-note b{color:#2F4A32}
+.apt-sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap;margin:13px 0 6px}
+.apt-sec-h b{font-size:13.4px;font-weight:900;color:var(--navy)}
+.apt-sec-hint{font-size:10.4px;font-weight:700;color:#8A8577}
+.apt-docs{display:flex;flex-direction:column;gap:7px}
+.apt-doc{border:1px solid #E3DCCB;border-radius:13px;background:#FCFBF7;padding:9px 10px}
+.apt-doc.is-ok{border-color:#BFD3B5;background:#F6FAF3}
+.apt-doc.is-warn{border-color:#E6B8AE;background:#FDF6F4}
+.apt-doc-top{display:flex;align-items:flex-start;gap:8px}
+.apt-chk-l{flex:none;display:flex;align-items:center;gap:6px;min-height:44px;cursor:pointer}
+.apt-chk-l input.apt-ok{width:22px;height:22px;accent-color:#445C46;margin:0;flex:none}
+.apt-no{display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:#EFEAE0;color:#5C6157;font-size:11.5px;font-weight:900}
+.apt-doc.is-ok .apt-no{background:#445C46;color:#fff}
+.apt-doc-t{flex:1;min-width:0}
+.apt-doc-nm{display:block;font-size:12.6px;font-weight:900;color:#2F352C;line-height:1.35;word-break:keep-all}
+.apt-doc.is-ok .apt-doc-nm{color:#2F5A33}
+.apt-doc-g{display:block;font-size:10.6px;font-weight:700;color:#7C7668;line-height:1.45;margin-top:1px}
+.apt-mini{appearance:none;border:1px solid #DCE3D0;background:#F8FBF5;color:#2F4A32;border-radius:10px;min-height:40px;padding:7px 10px;font:inherit;font-size:11.6px;font-weight:800;cursor:pointer}
+.apt-doc .apt-mini{margin:7px 0 0;display:block;width:100%;text-align:left}
+.apt-doc-f{display:grid;grid-template-columns:minmax(0,128px) minmax(0,1fr);gap:6px;margin:7px 0 0}
+.apt-doc-f label{display:flex;flex-direction:column;gap:2px;font-size:10px;font-weight:900;color:#5E6B58;min-width:0}
+.apt-doc-f input{width:100%;border:1px solid #D9CFBB;border-radius:9px;background:#fff;font:inherit;font-size:12.4px;font-weight:800;color:#2F3A32;padding:6px 7px;min-height:40px;box-sizing:border-box;min-width:0}
+.apt-warn{margin:7px 0 0;border:1px solid #E6B8AE;border-radius:10px;background:#FBE6E2;color:#A23B2A;padding:7px 9px;font-size:11.4px;font-weight:800;line-height:1.5}
+.apt-edu{margin:10px 0 0;border:1px solid #DCE7D4;border-radius:13px;background:#F8FBF5;padding:9px 10px}
+.apt-edu-t{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin:0 0 6px}
+.apt-edu-t b{font-size:12.4px;font-weight:900;color:#2F4A32}
+.apt-edu-t span{font-size:11.6px;font-weight:800;color:#3F4A3C;line-height:1.5}
+.apt-edu[data-apt-edu-state="nostaff"] .apt-edu-t span,.apt-edu[data-apt-edu-state="none"] .apt-edu-t span{font-weight:700;color:#6F7A6C}
+.apt-edu-b{display:flex;flex-wrap:wrap;gap:5px}
+.apt-acts{display:flex;flex-wrap:wrap;gap:6px;margin:11px 0 0}
+.apt-acts .apt-primary{flex:1 1 100%}
+.apt-g{appearance:none;border:1px solid #D9CFBB;background:#fff;color:#3F4A3C;border-radius:11px;min-height:44px;padding:9px 11px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;flex:1 1 140px}
+.apt-edit-memo{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px;margin:7px 0 0}
+.apt-edit-memo label{flex:1 1 150px;display:flex;flex-direction:column;gap:3px;font-size:10.6px;font-weight:900;color:#5E6B58;min-width:0}
+.apt-edit-memo input{width:100%;border:1px solid #D9CFBB;border-radius:10px;background:#fff;font:inherit;font-size:13px;font-weight:800;color:#2F3A32;padding:7px 8px;min-height:42px;box-sizing:border-box}
+.apt-src{margin:12px 0 0;font-size:10.6px;font-weight:600;color:#8A8577;line-height:1.55}
+/* 임면 서류 묶음 A4 (a4-sheet 위) */
+.a4-sheet.apt-sheet{display:flex;flex-direction:column;padding:0 2mm}
+.a4-sheet.apt-sheet + .a4-sheet.apt-sheet{margin-top:10mm}
+.apt-a4-cover{flex:1;display:flex;flex-direction:column;padding:6mm 0 0}
+.apt-a4-kicker{font-size:8pt;font-weight:800;letter-spacing:.18em;color:#5E6B58;text-align:center}
+.apt-a4-cover h1{margin:2.4mm 0 0;text-align:center;font-size:22pt;font-weight:800;letter-spacing:.12em;color:#111;line-height:1.25}
+.apt-a4-lead{margin:2.6mm 0 0;text-align:center;font-size:11pt;font-weight:700;color:#111;line-height:1.5}
+.apt-a4-lead2{margin:1mm 0 4.4mm;text-align:center;font-size:8.8pt;color:#333;line-height:1.5}
+.apt-a4-tbl{width:100%;border-collapse:collapse;table-layout:fixed}
+.apt-a4-tbl th,.apt-a4-tbl td{border:.5pt solid #222;padding:1.3mm 1.4mm;font-size:8.3pt;line-height:1.4;vertical-align:middle;word-break:keep-all;text-align:left;color:#111}
+.apt-a4-tbl th{background:#F4F5F7;font-weight:700;text-align:center}
+.apt-a4-tbl td.c{text-align:center;font-variant-numeric:tabular-nums}
+.apt-a4-steps{margin:4mm 0 0;text-align:center;font-size:9.4pt;font-weight:800;color:#111;border:.5pt solid #999;border-radius:2mm;padding:2.2mm 1mm}
+.apt-a4-note{margin:2.4mm 0 0;font-size:8.2pt;color:#333;line-height:1.55}
+.apt-a4-thead{display:flex;align-items:center;gap:3mm;border-bottom:.7pt solid #222;padding:0 0 2.2mm;margin:0 0 3.2mm}
+.apt-a4-thead h1{margin:0;font-size:15pt;font-weight:800;letter-spacing:.06em;color:#111;line-height:1.2}
+.apt-a4-tag{font-size:8.4pt;font-weight:700;color:#333;margin-left:auto;white-space:nowrap}
+.apt-a4-chk td{font-size:7.8pt;padding:1.2mm 1.1mm}
+.apt-a4-chk td b{font-weight:800}
+.apt-a4-stamp{margin:3.4mm 0 0;font-size:8.6pt;font-weight:700;color:#111;line-height:1.55;border:.5pt solid #222;border-radius:2mm;padding:2mm 2.6mm;background:#FAFAF8}
+.apt-a4-sign{display:flex;justify-content:flex-end;gap:8mm;margin:6mm 2mm 0;font-size:8.8pt;font-weight:700;color:#111}
+.apt-a4-sign span{display:inline-flex;align-items:center;gap:2mm}
+.apt-a4-sign i{display:inline-block;width:11mm;height:11mm;border-radius:50%;border:.8pt dashed #B03A2E}
+@media print{
+  .a4-sheet.apt-sheet{page-break-after:always;break-after:page;margin-top:0!important}
+  .a4-sheet.apt-sheet.apt-last{page-break-after:auto;break-after:auto}
+}
+@media(max-width:520px){
+  #sec-appoint{padding:18px 14px 18px}
+  .apt-form-g{grid-template-columns:1fr}
+  .apt-doc-f{grid-template-columns:minmax(0,118px) minmax(0,1fr)}
+  .apt-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 </style>
 <body>
 <script id="v16-kw">
@@ -5056,7 +5191,7 @@ table.edu-tbl{border-collapse:separate;border-spacing:0;width:100%;min-width:520
     'chogok.eventTools.v1': 'normal',
     'chogok.staff.v1': 'personal', 'chogok.duty.v1': 'personal',
     'chogok.refs.v1': 'normal',
-    'chogok.letter.v1': 'personal', 'chogok.edu.v1': 'normal',
+    'chogok.letter.v1': 'personal', 'chogok.edu.v1': 'normal', 'chogok.appoint.v1': 'normal',
     'chogok.v28.archive.added.v1': 'normal',
     'chogok.v28.archive.hidden.v1': 'normal'
   };
@@ -5848,6 +5983,27 @@ table.edu-tbl{border-collapse:separate;border-spacing:0;width:100%;min-width:520
                 </details>
                 <p class="edu-src" id="eduSrc">교육 기록은 「교직원 등록·관리」에 적은 내용이 기준입니다. 과목 설정(chogok.edu.v1)은 이 기기에 저장되고, 구글 실시간 연동이 된 기기는 선생님 기기와 함께 맞춰집니다. 수료증 사진은 구글 드라이브 사진(gd:…) 또는 이 기기에 붙인 사진을 그대로 씁니다(내려받지 않음).</p>
               </div>
+            </section>
+
+            <!-- ============ v28 보완㊴: 🧾 교사 임면 서류 (임면 건 9종 체크리스트 · 인사기록카드 · 필수교육 · A4 묶음) ============ -->
+            <section class="card tsection scroll-target" id="sec-appoint">
+              <div class="apt-bar" role="navigation" aria-label="교사 임면 서류 닫기">
+                <button type="button" class="refs-close" data-apt-close="1" id="aptCloseBtn" aria-label="교직원 · 근태 목록으로 닫기">✕ 닫기</button>
+              </div>
+              <div class="tsection-head">
+                <div>
+                  <span class="eyebrow">교직원 · 근태 · 임면 서류</span>
+                  <h2>🧾 교사 임면 서류 — 시청 제출서류 9종 · 인사기록카드 · 필수교육</h2>
+                  <details class="sec-desc-toggle"><summary><span class="sdt-label sdt-closed">📖 안내 보기 ▾</span><span class="sdt-label sdt-open">📖 안내 접기 ▴</span></summary>
+                  <p>새 선생님이 오면 <b>임면 건</b>을 하나 만들어 <b>시청 제출서류 9종</b>(임면 공문 · 보육교직원 관리대장 사본 · 인사기록카드 사본 · 자격증 사본 · 채용신체검사서 사본 · 성범죄 경력 및 아동학대 범죄전력 조회 회신서 · 개인정보제공 및 고유식별정보 처리 동의서 원본 · 보수교육 수료증 또는 장기미종사자교육 이수증 사본 · 4대보험 가입 확인서 사본)을 항목마다 <b>✓ 체크 · 제출일 · 메모</b>로 챙깁니다. <b>🪪 인사기록카드 작성·인쇄</b>는 보육교직원 인사기록카드 서식에 이름 · 직위 · 담당반 · 입사일을 채워 열고, <b>🎓 필수교육</b>은 교직원 등록·관리에 있는 그 선생님의 이수증을 한 줄로 요약합니다. <b>🖨️ 임면 서류 묶음 인쇄</b>로 표지 + 9종 체크리스트를 A4로 뽑습니다.</p>
+                  </details>
+                </div>
+              </div>
+              <div id="aptBody">
+                <div id="aptList"></div>
+                <div id="aptDetail" hidden></div>
+              </div>
+              <p class="apt-src" id="aptSrc">임면 건은 이 기기에 저장되고(chogok.appoint.v1), 구글 실시간 연동이 된 기기는 선생님 기기와 함께 맞춰집니다. 공개 주소 코드에는 실명 · 연락처 · 실제 기록이 들어가지 않습니다.</p>
             </section>
 
 
@@ -19305,7 +19461,10 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         var inp;
         if(t==='long') inp='<textarea class="lt" rows="'+(f.rows||2)+'" data-k="'+esc(k)+'">'+esc(val)+'</textarea>';
         else if(t==='sel'){
-          inp='<select class="ls" data-k="'+esc(k)+'"><option value=""></option>'+optsOf(f.options).map(function(o){ return '<option value="'+esc(o)+'"'+(o===val?' selected':'')+'>'+esc(o)+'</option>'; }).join('')+'</select>';
+          var ol0 = optsOf(f.options);
+          /* 2026-12-27 — v28 보완㊴: 지금 값이 선택지에 없으면(임면 건에서 채운 신규 교사 이름 등) 그 값도 선택지에 더해 화면에 보이게 한다 */
+          var ex0 = (val && ol0.indexOf(val) < 0) ? '<option value="'+esc(val)+'" selected>'+esc(val)+'</option>' : '';
+          inp='<select class="ls" data-k="'+esc(k)+'"><option value=""></option>'+ex0+ol0.map(function(o){ return '<option value="'+esc(o)+'"'+(o===val?' selected':'')+'>'+esc(o)+'</option>'; }).join('')+'</select>';
         } else {
           var it = t==='date'?'date':(t==='time'?'time':(t==='num'?'number':'text'));
           inp='<input class="li'+((t==='num'||t==='date'||t==='time')?' ctr':'')+'" type="'+it+'" data-k="'+esc(k)+'" value="'+esc(val)+'" placeholder="'+esc(f.ph||'')+'">';
@@ -24287,7 +24446,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     'chogok.v27.doclinks.v1': 'object',
     'chogok.v27.eventphotos.v1': 'object',
     'chogok.eventTools.v1': 'object',
-    'chogok.staff.v1': 'object', 'chogok.duty.v1': 'object', 'chogok.refs.v1': 'object', 'chogok.letter.v1': 'object', 'chogok.edu.v1': 'object',
+    'chogok.staff.v1': 'object', 'chogok.duty.v1': 'object', 'chogok.refs.v1': 'object', 'chogok.letter.v1': 'object', 'chogok.edu.v1': 'object', 'chogok.appoint.v1': 'object',
     'chogok.v28.archive.added.v1': 'object',
     'chogok.v28.archive.hidden.v1': 'object'
   };
@@ -27641,6 +27800,10 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     items.push(v20Item({ name:'필수교육 현황', sub:'교직원 · 필수교육 이수율 · 수료증 묶음 · 실적보고', ico:'🎓', badge:'교직원', group:'menu', pri:76,
       aliases:['필수교육','이수율','이수 현황','이수현황','보수교육','실적보고','수료증','수료증 묶음','수료증 이름별 묶음','수료증 과목별 묶음','교육 현황','필수교육 현황','이수증','수료증 인쇄','과목 주기'],
       act:{ k:'goto', v:'teacher:sec-edu' } }));
+    /* 4h) v28 보완㊴ — 🧾 교사 임면 서류 (임면 건 9종 체크리스트 · 인사기록카드 · 필수교육) */
+    items.push(v20Item({ name:'교사 임면 서류', sub:'교직원 · 임면 건 · 시청 제출서류 9종 · 인사기록카드 · 4대보험', ico:'🧾', badge:'교직원', group:'menu', pri:76,
+      aliases:['임면','임용','임면 서류','임면서류','인사기록카드','신규 교사','신규교사','채용 서류','채용서류','4대보험','성범죄 경력','성범죄경력','아동학대 범죄전력','채용신체검사서','임면 공문','임면사항보고','보육교직원 관리대장','개인정보 동의서','보수교육 수료증','임용 승인','임면 건','교사 임면'],
+      act:{ k:'goto', v:'teacher:sec-appoint' } }));
     /* 5) 평가제 참고자료 — 제목·영역·본문 질문 */
     var recs = [];
     try{ recs = (window.V19 && window.V19.records) ? window.V19.records() : []; }catch(e){ recs = []; }
@@ -28148,6 +28311,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         { id:'edu',      name:'교직원교육',      ico:'🎓', act:{k:'docs', name:'직무교육 이수증 대장'}, covers:['ops:edu'] },
         /* 2026-12-27 — v28 보완㊳: 🎓 필수교육 현황판 + 🗂️ 수료증 묶음 */
         { id:'edudash',  name:'필수교육 현황', ico:'🎓', act:{k:'goto', sec:'sec-edu'}, covers:[] },
+        /* 2026-12-27 — v28 보완㊴: 🧾 교사 임면 서류 (시청 제출서류 9종 · 인사기록카드 · 필수교육) */
+        { id:'appoint',  name:'교사 임면 서류', ico:'🧾', act:{k:'goto', sec:'sec-appoint'}, covers:[] },
         { id:'orient',   name:'교직원 오리엔테이션', ico:'📋', act:{k:'docs', name:'교직원 오리엔테이션'}, covers:[] },
         { id:'teacheval',name:'교사 평가·관찰지원', ico:'🔍', act:{k:'docs', name:'교사업무평가표 및 관찰지원'}, covers:[] },
         { id:'leavebook',name:'휴가·연차 대장', ico:'📅', act:{k:'docs', name:'연차대장(자동 집계)'}, covers:[] },
@@ -28221,7 +28386,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   var V26_SEC_LABEL = {
     'sec-check':'일일 안전 · 위생 점검', 'sec-log':'운영일지 · 교직원 회의록', 'sec-att':'교사출퇴근부 · 근무현황부',
     'sec-docs':'📚 서류·기록', 'sec-ops':'운영관리 서류',
-    'sec-doclinks':'📂 서류 바로 열기', 'sec-duty':'🗓️ 근무표', 'sec-letter':'📮 공문서 도우미', 'sec-edu':'🎓 필수교육 현황',
+    'sec-doclinks':'📂 서류 바로 열기', 'sec-duty':'🗓️ 근무표', 'sec-letter':'📮 공문서 도우미', 'sec-edu':'🎓 필수교육 현황', 'sec-appoint':'🧾 교사 임면 서류',
     'sec-ref-plan':'📅 2027 반별 보육계획', 'sec-ref-self':'🌱 자존감 쑥쑥대회 12개월 계획', 'sec-ref-animal':'🦁 입 벌린 동물 도안'
   };
   var V26_ALL = {};
@@ -28645,6 +28810,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(secId === 'sec-letter') v26Sel = 'ops';
     /* 2026-12-27 — v28 보완㊳: 필수교육 현황 화면을 열면 「← 이전」이 교직원 · 근태 목록으로 돌아가게 분류를 staffroom 으로 */
     if(secId === 'sec-edu') v26Sel = 'staffroom';
+    /* 2026-12-27 — v28 보완㊴: 교사 임면 서류 화면을 열면 「← 이전」이 교직원 · 근태 목록으로 돌아가게 분류를 staffroom 으로 */
+    if(secId === 'sec-appoint') v26Sel = 'staffroom';
     /* 2026-12-22 — v28 보완⑯: 「일일 안전·위생·미세먼지 점검표」(sec-check)는 임의 체크리스트 대신
        법정 서식 「통합안전점검표(일별)」으로 바로 연다 */
     if(secId === 'sec-check'){ v26DocsGo('통합안전점검표(일별)', 'C'); return true; }
@@ -38356,6 +38523,736 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     save: saveEdu, reload: loadEdu,
     doPrint: doPrint, closeA4: a4Close, render: renderAll,
     close: eduClose
+  };
+})();
+</script>
+
+<script id="appoint-app">
+/* ============================================================
+   v28 보완㊴ — 🧾 교사 임면 서류 (2026-12-27)
+     · 임면 건(선생님 한 분)마다 시청 제출서류 9종 체크리스트 — 항목별 ✓ · 제출일 · 메모 · 진행률 N/9
+       · 채용신체검사서 — 제출일이 입사일보다 12개월 넘게 오래되면 빨간 경고
+     · 🪪 인사기록카드 작성·인쇄 — 기존 보육교직원 인사기록카드(hrcard · chogok.law.v1) 서식을 열고
+       임면 건의 이름 · 직위 · 담당반 · 입사일을 빈 칸에 채운다(이미 적은 칸은 그대로 · 임면 건 값 우선)
+     · 📮 공문서 도우미(임면사항보고 · 보육교직원 유형) · 🎓 필수교육 현황 · 👩‍🏫 교직원 등록·관리 열기
+     · 필수교육 요약 — chogok.staff.v1 의 그 선생님 docs(필수교육 · 보수·직무교육) 이수증 N건 · 보수교육 이수/미이수
+     · 📋 서류 현황 복사 · 🖨️ 임면 서류 묶음 인쇄 — A4 표지 + 9종 체크리스트 1장(page-break · #a4Print)
+     · 저장 키: chogok.appoint.v1
+         { v:1, list:[ { id, name, role, cls, hireDate, memo,
+                         docs:{ code:{ ok, date, memo } }, updatedAt } ] }
+       (META normal · KEY_TYPES object → 구글 실시간 연동 push·pull · 전체 백업·복원 대상)
+     · 공개 index.html 에 실명 · 실제 기록 0건 — 입력은 이 기기 저장소 · 구글 실시간 연동으로만
+   ============================================================ */
+(function(){
+  'use strict';
+  var KEY = 'chogok.appoint.v1';
+  var STAFF_KEY = 'chogok.staff.v1';
+  var ROLE_LIST = ['', '원장', '담임교사', '연장반교사', '누리보조', '보육도우미', '조리사', '대체교사', '기타'];
+  var HR_POS = ['원장','보육교사','연장반교사','조리사','영양사','간호사','사무원','대체교사','기타'];
+  var EDU_KINDS = ['필수교육', '보수·직무교육'];
+  var DOCS = [
+    { code:'gage',    no:1, name:'임면 공문', guide:'공문서 도우미의 임면사항보고(보육교직원) 유형으로 · 임면 후 14일 이내 제출', act:'letter' },
+    { code:'roster',  no:2, name:'보육교직원 관리대장 사본', guide:'사본은 원본대조필 + 직인' },
+    { code:'hrcard',  no:3, name:'인사기록카드 사본', guide:'사본은 원본대조필 + 직인', act:'hrcard' },
+    { code:'license', no:4, name:'자격증 사본', guide:'보육교사 자격증은 전산확인' },
+    { code:'checkup', no:5, name:'채용신체검사서 사본', guide:'공무원 채용 신체검사서 · 12개월 이내', warn:'checkup' },
+    { code:'record',  no:6, name:'성범죄 경력 및 아동학대 범죄전력 조회 회신서', guide:'시(시청) 범죄결격조회 완료 후 임용 승인 — 회신서 사본' },
+    { code:'privacy', no:7, name:'개인정보제공 및 고유식별정보 처리 동의서 원본', guide:'개인정보 책임자: 원장' },
+    { code:'edu',     no:8, name:'보수교육 수료증(전산확인) 또는 장기미종사자교육 이수증 사본', guide:'보수교육은 전산확인 · 장기미종사자교육은 이수증 사본' },
+    { code:'insur',   no:9, name:'4대보험 가입자 명부 또는 4대보험가입확인서 사본', guide:'4대보험 전체 가입일자 필수 표기' }
+  ];
+  var DOCMAP = {};
+  DOCS.forEach(function(d){ DOCMAP[d.code] = d; });
+  var A = { v:1, list:[] };
+  var UI = { sel:'', form:false, draft:null };
+  var bound = false, lastSelf = 0, lastCopy = '', saveT = null;
+
+  /* ---------------- 공통 도우미 ---------------- */
+  function esc(s){
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function trim(s){ return String(s == null ? '' : s).replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function todayDate(){ var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function ymdDash(d){ return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function ymdDot(d){ return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()); }
+  function todayDash(){ return ymdDash(todayDate()); }
+  function todayDot(){ return ymdDot(todayDate()); }
+  function parseYmd(s){
+    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(String(s == null ? '' : s).trim());
+    if(!m) return null;
+    var y = +m[1], mo = +m[2], d = +m[3];
+    if(mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+    var dt = new Date(y, mo - 1, d);
+    if(dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) return null;
+    return dt;
+  }
+  function dotOf(s){ var d = parseYmd(s); return d ? ymdDot(d) : ''; }
+  function isoOf(s){
+    s = String(s == null ? '' : s).trim();
+    if(!s) return '';
+    var m = /^(\d{4})[.\-\/]\s*(\d{1,2})[.\-\/]\s*(\d{1,2})/.exec(s);
+    if(!m) return '';
+    var y = +m[1], mo = +m[2], d = +m[3];
+    var dt = new Date(y, mo - 1, d);
+    if(dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) return '';
+    return ymdDash(dt);
+  }
+  /* 같은 날짜 기준으로 N개월 옮기기(그 달에 없는 날은 말일로) */
+  function addMonthsSameDay(d, months){
+    var t = new Date(d.getFullYear(), d.getMonth() + months, 1);
+    var last = new Date(t.getFullYear(), t.getMonth() + 1, 0).getDate();
+    t.setDate(Math.min(d.getDate(), last));
+    return t;
+  }
+  function toast(m){
+    var t = document.getElementById('toast');
+    if(!t) return;
+    t.textContent = m; t.classList.add('show');
+    if(toast._t) clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ t.classList.remove('show'); }, 2500);
+  }
+  function uid(){ return 'ap_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+
+  /* ---------------- 저장 (chogok.appoint.v1) ---------------- */
+  function normDocs(d){
+    var out = {};
+    DOCS.forEach(function(dd){
+      var x = (d && typeof d === 'object' && d[dd.code] && typeof d[dd.code] === 'object') ? d[dd.code] : {};
+      var dt = String(x.date == null ? '' : x.date).trim();
+      if(!parseYmd(dt)) dt = '';
+      out[dd.code] = { ok: !!x.ok, date: dt, memo: String(x.memo == null ? '' : x.memo).slice(0, 200) };
+    });
+    return out;
+  }
+  function loadA(){
+    var o = null;
+    try{ o = Store.load(KEY, null); }catch(e){ o = null; }
+    o = (o && typeof o === 'object' && !Array.isArray(o)) ? o : {};
+    var list = [];
+    (Array.isArray(o.list) ? o.list : []).forEach(function(x){
+      if(!x || typeof x !== 'object') return;
+      var nm = trim(x.name); if(!nm) return;
+      var hd = String(x.hireDate == null ? '' : x.hireDate).trim();
+      if(!parseYmd(hd)) hd = isoOf(hd);
+      list.push({ id: String(x.id || uid()), name: nm, role: trim(x.role), cls: trim(x.cls), hireDate: hd,
+                  memo: String(x.memo == null ? '' : x.memo).slice(0, 300),
+                  docs: normDocs(x.docs), updatedAt: Number(x.updatedAt) || 0 });
+    });
+    A = { v:1, list: list };
+  }
+  function buildA(){
+    return { v: 1, list: A.list.map(function(r){
+      return { id: r.id, name: trim(r.name), role: trim(r.role), cls: trim(r.cls), hireDate: r.hireDate || '',
+               memo: String(r.memo == null ? '' : r.memo).slice(0, 300),
+               docs: normDocs(r.docs), updatedAt: r.updatedAt || Date.now() };
+    }) };
+  }
+  function saveA(){
+    lastSelf = Date.now();
+    try{ return Store.save(KEY, buildA()) === true; }catch(e){ return false; }
+  }
+  function saveSoon(){
+    if(saveT) clearTimeout(saveT);
+    saveT = setTimeout(function(){ saveT = null; saveA(); }, 350);
+  }
+
+  /* ---------------- 모델 ---------------- */
+  function recById(id){
+    for(var i = 0; i < A.list.length; i++){ if(A.list[i].id === id) return A.list[i]; }
+    return null;
+  }
+  function curRec(){ return recById(UI.sel); }
+  function progOf(r){
+    var n = 0;
+    DOCS.forEach(function(d){ if(r && r.docs && r.docs[d.code] && r.docs[d.code].ok) n++; });
+    return n;
+  }
+  function totalDone(){
+    var n = 0; A.list.forEach(function(r){ n += progOf(r); }); return n;
+  }
+  function hrPos(role){
+    var r = trim(role); if(!r) return '';
+    if(r === '담임교사' || r === '누리보조' || r === '보육도우미') return '보육교사';
+    return HR_POS.indexOf(r) >= 0 ? r : '기타';
+  }
+  /* 채용신체검사서 12개월 경고 — 제출일이 입사일보다 12개월 넘게 오래되면 warn */
+  function checkupState(r){
+    var dc = (r && r.docs && r.docs.checkup) ? r.docs.checkup : null;
+    var d = parseYmd(dc && dc.date), hire = parseYmd(r && r.hireDate);
+    if(!d || !hire) return { warn:false, limit:'' };
+    var limit = addMonthsSameDay(hire, -12);
+    return { warn: d.getTime() < limit.getTime(), limit: ymdDot(limit), date: ymdDot(d) };
+  }
+
+  /* ---------------- 교직원(chogok.staff.v1) 읽기 ---------------- */
+  function loadStaff(){
+    var d = null;
+    try{ d = Store.load(STAFF_KEY, null); }catch(e){ d = null; }
+    var out = [];
+    (d && Array.isArray(d.list) ? d.list : []).forEach(function(x, i){
+      if(!x || typeof x !== 'object') return;
+      var nm = trim(x.name); if(!nm) return;
+      var docs = (Array.isArray(x.docs) ? x.docs : []).map(function(dc){
+        dc = (dc && typeof dc === 'object') ? dc : {};
+        return { kind:trim(dc.kind), eduName:trim(dc.eduName), doneDate:String(dc.doneDate == null ? '' : dc.doneDate).trim(),
+                 expDate:String(dc.expDate == null ? '' : dc.expDate).trim(), ref:String(dc.ref == null ? '' : dc.ref) };
+      });
+      out.push({ id:String(x.id || ('i' + i)), name:nm, role:trim(x.role), cls:trim(x.cls),
+                 hired:String(x.hired == null ? '' : x.hired).trim(), phone:String(x.phone == null ? '' : x.phone).trim(),
+                 birth:String(x.birth == null ? '' : x.birth).trim(), docs:docs });
+    });
+    return out;
+  }
+  function eduInfo(r){
+    var staff = loadStaff(), st = null;
+    staff.forEach(function(x){ if(x.name === r.name) st = x; });
+    if(!st){
+      return { state:'nostaff', html:'교직원 등록·관리에 이 선생님이 아직 없어요 — 등록하면 필수교육 이수증이 여기에 한 줄로 표시됩니다.' };
+    }
+    var docs = st.docs.filter(function(d){ return EDU_KINDS.indexOf(d.kind) >= 0 && d.eduName; });
+    if(!docs.length){
+      return { state:'none', html:'등록된 필수교육 서류가 없어요 — 「교직원 등록·관리」에서 수료증을 넣거나 「🎓 필수교육 현황」에서 이수일을 넣어 주세요.' };
+    }
+    var bosu = false;
+    docs.forEach(function(d){ if(parseYmd(d.doneDate) && (d.kind === '보수·직무교육' || /보수/.test(d.eduName))) bosu = true; });
+    return { state:'ok', html:'이수증 ' + docs.length + '건 · 보수교육 ' + (bosu ? '이수' : '미이수') };
+  }
+
+  /* ---------------- ① 첫 화면: 임면 건 목록 ---------------- */
+  function listHTML(){
+    var staff = loadStaff();
+    var h = '';
+    h += '<div class="apt-top"><button type="button" class="apt-newbtn" data-apt-new="1" id="aptNewBtn">＋ 새 임면 건</button>'
+      + '<span class="apt-cnt" id="aptCount">임면 건 ' + A.list.length + '건' + (A.list.length ? ' · 서류 완료 ' + totalDone() + '/' + (A.list.length * DOCS.length) : '') + '</span></div>';
+    h += '<div class="apt-chips" id="aptStaffChips"><span class="apt-chips-l">👩‍🏫 교직원 등록·관리에 있는 선생님이면 — 이름을 누르면 바로 임면 건이 만들어져요</span>';
+    if(staff.length){
+      staff.forEach(function(st){
+        h += '<button type="button" class="apt-chip" data-apt-pick="' + esc(st.id) + '">' + esc(st.name) + (st.role ? '<i>' + esc(st.role) + '</i>' : '') + '</button>';
+      });
+    } else {
+      h += '<span class="apt-chips-empty">아직 교직원 등록·관리에 등록한 선생님이 없어요 — 「＋ 새 임면 건」으로 이름 · 직위 · 담당반 · 입사일을 직접 넣어 주세요.</span>';
+    }
+    h += '</div>';
+    if(UI.form) h += formHTML();
+    if(!A.list.length && !UI.form){
+      h += '<div class="apt-empty" id="aptEmpty"><b>아직 만든 임면 건이 없어요.</b> 「＋ 새 임면 건」을 누르거나 위 이름 칩을 눌러 시작하세요. 임면 건을 만들면 시청 제출서류 9종 체크리스트가 열립니다.</div>';
+    }
+    h += '<div class="apt-cards" id="aptCards">';
+    A.list.forEach(function(r){
+      var p = progOf(r), pct = Math.round(p / DOCS.length * 100);
+      h += '<article class="apt-card' + (p === DOCS.length ? ' is-done' : '') + '" data-apt-card="' + esc(r.id) + '">'
+        + '<button type="button" class="apt-card-b" data-apt-open="' + esc(r.id) + '" aria-label="' + esc(r.name + ' 임면 건 열기') + '">'
+        + '<span class="apt-av" aria-hidden="true">' + esc(r.name.charAt(0) || '🧾') + '</span>'
+        + '<span class="apt-card-t"><b>' + esc(r.name) + '</b>'
+        + '<span class="apt-card-m">' + esc([r.role || '직위 없음', r.cls || '담당반 없음'].join(' · ')) + (r.hireDate ? ' · 입사일 ' + esc(dotOf(r.hireDate)) : '') + '</span></span>'
+        + '<span class="apt-card-r"><b>' + p + '/' + DOCS.length + '</b><span class="apt-pbar"><i style="width:' + pct + '%"></i></span></span>'
+        + '</button></article>';
+    });
+    h += '</div>';
+    return h;
+  }
+  function formHTML(){
+    var d = UI.draft || { name:'', role:'담임교사', cls:'', hireDate:todayDash(), memo:'' };
+    var h = '<div class="apt-form" id="aptNewForm">'
+      + '<div class="apt-form-h"><b>🧾 새 임면 건</b><button type="button" class="apt-x" data-apt-newcancel="1" id="aptNewCancel">✕ 취소</button></div>'
+      + '<div class="apt-form-g">'
+      + '<label for="aptNewName">이름 <em>*</em><input type="text" id="aptNewName" maxlength="20" autocomplete="off" value="' + esc(d.name) + '" placeholder="예: 새 선생님 이름"></label>'
+      + '<label for="aptNewRole">직위<select id="aptNewRole">' + ROLE_LIST.map(function(x){ return '<option value="' + esc(x) + '"' + (x === d.role ? ' selected' : '') + '>' + esc(x || '선택') + '</option>'; }).join('') + '</select></label>'
+      + '<label for="aptNewCls">담당반<input type="text" id="aptNewCls" maxlength="20" autocomplete="off" value="' + esc(d.cls) + '" placeholder="예: 새싹반"></label>'
+      + '<label for="aptNewHire">입사일(임용일)<input type="date" id="aptNewHire" value="' + esc(d.hireDate || todayDash()) + '"></label>'
+      + '</div>'
+      + '<label class="apt-form-memo" for="aptNewMemo">메모<input type="text" id="aptNewMemo" maxlength="200" autocomplete="off" value="' + esc(d.memo || '') + '" placeholder="예: 2027-03-01 임용 예정"></label>'
+      + '<button type="button" class="apt-primary" data-apt-create="1" id="aptCreateBtn">💾 임면 건 만들기</button>'
+      + '</div>';
+    return h;
+  }
+
+  /* ---------------- ② 임면 건 화면: 9종 체크리스트 ---------------- */
+  function detailHTML(r){
+    var p = progOf(r), pct = Math.round(p / DOCS.length * 100);
+    var cs = checkupState(r);
+    var edu = eduInfo(r);
+    var h = '';
+    h += '<div class="apt-dhead"><button type="button" class="apt-back" data-apt-list="1" id="aptBackList">← 임면 건 목록</button>'
+      + '<button type="button" class="apt-del" data-apt-del="1" id="aptDelBtn">🗑 건 삭제</button></div>';
+    h += '<div class="apt-rec" id="aptRec" data-apt-rec="' + esc(r.id) + '">'
+      + '<div class="apt-rec-t"><h3 id="aptRecName">' + esc(r.name) + '</h3>'
+      + '<span class="apt-rec-meta" id="aptRecMeta">' + esc([r.role || '직위 없음', r.cls || '담당반 없음', '입사일 ' + (dotOf(r.hireDate) || '—')].join(' · ')) + '</span></div>'
+      + '<div class="apt-rate"><b id="aptRate">' + p + '/' + DOCS.length + '</b><span>제출 완료</span><span class="apt-pbar big"><i id="aptBar" style="width:' + pct + '%"></i></span></div>'
+      + '</div>';
+    if(r.memo) h += '<p class="apt-recmemo" id="aptRecMemo">📝 ' + esc(r.memo) + '</p>';
+
+    h += '<details class="apt-fold" id="aptGuideFold"><summary>📌 임용 승인 전 확인 — 전체 임용서류 도착 + 시 범죄결격조회 완료 후 임용 승인 <span class="apt-fold-hint">핵심 안내 · 절차 4단계</span></summary>'
+      + '<div class="apt-fold-b">'
+      + '<p class="apt-coreline" id="aptCoreLine">전체 임용서류 도착 + 시(시청) <b>범죄결격조회 완료 후 임용 승인</b>(미완료 시 사전 승인 불가) · 신규 담임교사는 <b>임용신청 중 반 배정 가능</b>, 연장전담교사는 <b>임용승인 후</b> 배정</p>'
+      + '<ol class="apt-steps" id="aptSteps" aria-label="임면 절차 4단계">'
+      + '<li><b>①</b> 시스템 등록<small>보육통합정보시스템</small></li>'
+      + '<li><b>②</b> 시청 제출<small>9종 서류 한 번에</small></li>'
+      + '<li><b>③</b> 범죄결격 조회<small>시(시청)</small></li>'
+      + '<li><b>④</b> 임용 승인<small>전체 서류 도착 후</small></li></ol>'
+      + '<p class="apt-note">※ 사본 제출 서류는 <b>원본대조필</b> + <b>직인</b> 날인 · 임용·면직 날짜 등 구비서류를 한 번에 갖춰 제출해야 보완 지연이 없습니다.</p>'
+      + '</div></details>';
+
+    h += '<div class="apt-sec-h"><b>📋 시청 제출서류 9종</b><span class="apt-sec-hint">✓ 체크 · 제출일 · 메모는 바로 저장돼요</span></div>';
+    h += '<div class="apt-docs" id="aptDocs">';
+    DOCS.forEach(function(d){
+      var x = (r.docs && r.docs[d.code]) ? r.docs[d.code] : { ok:false, date:'', memo:'' };
+      var warnHtml = '';
+      if(d.code === 'checkup' && cs.warn){
+        warnHtml = '<div class="apt-warn" id="aptWarn-checkup" role="alert">⚠️ 제출일(' + esc(cs.date) + ')이 입사일보다 <b>12개월 넘게 오래된</b> 채용신체검사서예요 — 입사일 기준 12개월 이내(' + esc(cs.limit) + ' 이후)에 발급받은 공무원 채용 신체검사서로 다시 준비해 주세요.</div>';
+      }
+      h += '<div class="apt-doc' + (x.ok ? ' is-ok' : '') + (warnHtml ? ' is-warn' : '') + '" data-apt-doc="' + d.code + '">'
+        + '<div class="apt-doc-top">'
+        + '<label class="apt-chk-l" for="aptOk-' + d.code + '"><input type="checkbox" class="apt-ok" data-apt-ok="' + d.code + '" id="aptOk-' + d.code + '"' + (x.ok ? ' checked' : '') + ' aria-label="' + esc(d.name + ' 제출 확인') + '"><span class="apt-no">' + d.no + '</span></label>'
+        + '<div class="apt-doc-t"><b class="apt-doc-nm">' + esc(d.name) + '</b><span class="apt-doc-g">' + esc(d.guide) + '</span></div>'
+        + '</div>'
+        + (d.act === 'letter' ? '<button type="button" class="apt-mini" data-apt-letter="1" id="aptRowLetterBtn">📮 공문서 도우미 · 임면사항보고 유형으로 열기</button>' : '')
+        + (d.act === 'hrcard' ? '<button type="button" class="apt-mini" data-apt-hrcard="1" id="aptRowCardBtn">🪪 인사기록카드 열기</button>' : '')
+        + '<div class="apt-doc-f">'
+        + '<label for="aptDate-' + d.code + '">제출일<input type="date" data-apt-date="' + d.code + '" id="aptDate-' + d.code + '" value="' + esc(x.date) + '"></label>'
+        + '<label for="aptMemo-' + d.code + '">메모<input type="text" data-apt-memo="' + d.code + '" id="aptMemo-' + d.code + '" maxlength="200" autocomplete="off" value="' + esc(x.memo) + '" placeholder="' + (d.code === 'checkup' ? '예: 2026-12-20 발급' : '예: 12/28 시청 제출') + '"></label>'
+        + '</div>'
+        + warnHtml
+        + '</div>';
+    });
+    h += '</div>';
+
+    h += '<div class="apt-edu" id="aptEduSum" data-apt-edu-state="' + edu.state + '">'
+      + '<div class="apt-edu-t"><b>🎓 필수교육 요약</b><span id="aptEduLine">' + esc(edu.html) + '</span></div>'
+      + '<div class="apt-edu-b"><button type="button" class="apt-mini" data-apt-edu="1" id="aptEduBtn">🎓 필수교육 현황</button>'
+      + '<button type="button" class="apt-mini" data-staff-open="1" id="aptStaffBtn">👩‍🏫 교직원 등록·관리</button></div>'
+      + '</div>';
+
+    h += '<div class="apt-acts" id="aptActs">'
+      + '<button type="button" class="apt-primary" data-apt-hrcard="1" id="aptHrcardBtn">🪪 인사기록카드 작성·인쇄</button>'
+      + '<button type="button" class="apt-g" data-apt-letter="1" id="aptLetterBtn">📮 공문서 도우미 (임면사항보고)</button>'
+      + '<button type="button" class="apt-g" data-apt-bundle="1" id="aptBundleBtn">🖨️ 임면 서류 묶음 인쇄</button>'
+      + '<button type="button" class="apt-g" data-apt-copy="1" id="aptCopyBtn">📋 서류 현황 복사</button>'
+      + '</div>';
+
+    var roleOpts = ROLE_LIST.map(function(x){ return '<option value="' + esc(x) + '"' + (x === r.role ? ' selected' : '') + '>' + esc(x || '선택') + '</option>'; }).join('');
+    if(r.role && ROLE_LIST.indexOf(r.role) < 0) roleOpts += '<option value="' + esc(r.role) + '" selected>' + esc(r.role) + '</option>';
+    h += '<details class="apt-fold" id="aptInfoFold"><summary>✏️ 임면 건 정보 수정 <span class="apt-fold-hint">이름 · 직위 · 담당반 · 입사일 · 메모</span></summary>'
+      + '<div class="apt-fold-b"><div class="apt-form-g">'
+      + '<label for="aptEdName">이름<input type="text" id="aptEdName" maxlength="20" autocomplete="off" value="' + esc(r.name) + '"></label>'
+      + '<label for="aptEdRole">직위<select id="aptEdRole">' + roleOpts + '</select></label>'
+      + '<label for="aptEdCls">담당반<input type="text" id="aptEdCls" maxlength="20" autocomplete="off" value="' + esc(r.cls) + '"></label>'
+      + '<label for="aptEdHire">입사일<input type="date" id="aptEdHire" value="' + esc(r.hireDate) + '"></label>'
+      + '</div>'
+      + '<div class="apt-edit-memo"><label for="aptEdMemo">메모<input type="text" id="aptEdMemo" maxlength="200" autocomplete="off" value="' + esc(r.memo) + '"></label>'
+      + '<button type="button" class="apt-primary" data-apt-editsave="1" id="aptEditSaveBtn">💾 저장</button></div>'
+      + '</div></details>';
+
+    return h;
+  }
+
+  function render(){
+    var listHost = document.getElementById('aptList');
+    var detHost = document.getElementById('aptDetail');
+    if(!listHost || !detHost) return;
+    var rec = curRec();
+    if(rec){
+      listHost.hidden = true; listHost.innerHTML = '';
+      detHost.hidden = false; detHost.innerHTML = detailHTML(rec);
+    } else {
+      UI.sel = '';
+      detHost.hidden = true; detHost.innerHTML = '';
+      listHost.hidden = false; listHost.innerHTML = listHTML();
+    }
+  }
+  function refreshWarn(rec){
+    var row = document.querySelector('#aptDocs [data-apt-doc="checkup"]'); if(!row) return;
+    var cs = checkupState(rec);
+    var w = row.querySelector('#aptWarn-checkup');
+    if(cs.warn && !w){
+      w = document.createElement('div');
+      w.className = 'apt-warn'; w.id = 'aptWarn-checkup'; w.setAttribute('role', 'alert');
+      w.innerHTML = '⚠️ 제출일(' + esc(cs.date) + ')이 입사일보다 <b>12개월 넘게 오래된</b> 채용신체검사서예요 — 입사일 기준 12개월 이내(' + esc(cs.limit) + ' 이후)에 발급받은 공무원 채용 신체검사서로 다시 준비해 주세요.';
+      row.appendChild(w); row.classList.add('is-warn');
+    } else if(!cs.warn && w){
+      w.parentNode.removeChild(w); row.classList.remove('is-warn');
+    } else if(cs.warn && w){
+      w.innerHTML = '⚠️ 제출일(' + esc(cs.date) + ')이 입사일보다 <b>12개월 넘게 오래된</b> 채용신체검사서예요 — 입사일 기준 12개월 이내(' + esc(cs.limit) + ' 이후)에 발급받은 공무원 채용 신체검사서로 다시 준비해 주세요.';
+    }
+  }
+  function scrollSection(){
+    var el = document.getElementById('sec-appoint');
+    if(el && el.scrollIntoView){ try{ el.scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){} }
+  }
+
+  /* ---------------- 만들기 · 고치기 · 삭제 ---------------- */
+  function createRec(data){
+    var nm = trim(data.name);
+    if(!nm){ toast('선생님 이름을 넣어 주세요'); var el = document.getElementById('aptNewName'); if(el){ try{ el.focus(); }catch(e){} } return { rec:null, existed:false }; }
+    for(var i = 0; i < A.list.length; i++){
+      if(A.list[i].name === nm){ UI.form = false; UI.draft = null; UI.sel = A.list[i].id; render(); return { rec:A.list[i], existed:true }; }
+    }
+    var hd = isoOf(data.hireDate) || (parseYmd(data.hireDate) ? data.hireDate : '');
+    var rec = { id: uid(), name: nm, role: trim(data.role), cls: trim(data.cls), hireDate: hd,
+                memo: String(data.memo == null ? '' : data.memo).slice(0, 300),
+                docs: normDocs({}), updatedAt: Date.now() };
+    A.list.unshift(rec);
+    if(!saveA()) toast('저장하지 못했습니다 · 잠시 뒤 다시 시도해 주세요');
+    UI.form = false; UI.draft = null; UI.sel = rec.id;
+    render();
+    return { rec: rec, existed: false };
+  }
+  function createFromForm(){
+    var g = function(id){ var el = document.getElementById(id); return el ? String(el.value || '') : ''; };
+    var out = createRec({ name: g('aptNewName'), role: g('aptNewRole'), cls: g('aptNewCls'),
+                          hireDate: g('aptNewHire') || todayDash(), memo: g('aptNewMemo') });
+    if(out.rec && !out.existed){ toast('임면 건을 만들었어요 — 9종 서류를 체크해 보세요'); scrollSection(); }
+    else if(out.existed) toast('같은 이름의 임면 건이 이미 있어요 — 그 건을 열었습니다');
+  }
+  function pickStaff(sid){
+    var st = null;
+    loadStaff().forEach(function(x){ if(x.id === sid) st = x; });
+    if(!st) return;
+    var out = createRec({ name: st.name, role: st.role, cls: st.cls, hireDate: isoOf(st.hired) || todayDash(), memo: '' });
+    if(out.existed) toast('같은 이름의 임면 건이 이미 있어요 — 그 건을 열었습니다');
+    else if(out.rec){ toast('「' + st.name + '」 임면 건을 만들었어요'); scrollSection(); }
+  }
+  function saveEditInfo(){
+    var rec = curRec(); if(!rec) return;
+    var g = function(id){ var el = document.getElementById(id); return el ? String(el.value || '') : ''; };
+    var nm = trim(g('aptEdName'));
+    if(!nm){ toast('선생님 이름을 넣어 주세요'); return; }
+    var dup = false;
+    A.list.forEach(function(x){ if(x.id !== rec.id && x.name === nm) dup = true; });
+    if(dup){ toast('같은 이름의 임면 건이 이미 있어요'); return; }
+    rec.name = nm; rec.role = trim(g('aptEdRole')); rec.cls = trim(g('aptEdCls'));
+    var hd = g('aptEdHire'); rec.hireDate = parseYmd(hd) ? hd : '';
+    rec.memo = String(g('aptEdMemo') || '').slice(0, 300);
+    rec.updatedAt = Date.now();
+    if(!saveA()) toast('저장하지 못했습니다 · 잠시 뒤 다시 시도해 주세요');
+    render();
+    toast('임면 건 정보를 저장했습니다');
+  }
+  function delRec(){
+    var rec = curRec(); if(!rec) return;
+    var ok = false;
+    try{ ok = window.confirm('「' + rec.name + '」 임면 건을 삭제할까요?\n\n체크한 9종 서류 현황도 함께 지워지고 되돌릴 수 없습니다.'); }catch(e){ ok = false; }
+    if(!ok) return;
+    A.list = A.list.filter(function(x){ return x.id !== rec.id; });
+    UI.sel = ''; UI.form = false; UI.draft = null;
+    if(!saveA()) toast('저장하지 못했습니다 · 잠시 뒤 다시 시도해 주세요');
+    render();
+    toast('임면 건을 삭제했습니다');
+  }
+
+  /* ---------------- 현황 글 ---------------- */
+  function statusText(r){
+    r = r || curRec();
+    if(!r) return '';
+    var L = [];
+    L.push('[초곡샬레어린이집 교사 임면 서류 현황 · ' + todayDot() + ']');
+    L.push('성명: ' + r.name + (r.role ? ' · 직위: ' + r.role : '') + (r.cls ? ' · 담당반: ' + r.cls : '') + (r.hireDate ? ' · 입사일: ' + dotOf(r.hireDate) : ''));
+    L.push('진행: ' + progOf(r) + '/' + DOCS.length);
+    DOCS.forEach(function(d){
+      var x = (r.docs && r.docs[d.code]) ? r.docs[d.code] : {};
+      L.push(d.no + '. ' + d.name + ' — ' + (x.ok ? '✓ 제출' : '미제출') + (x.date ? ' ' + dotOf(x.date) : '') + (x.memo ? ' · ' + x.memo : ''));
+    });
+    var cs = checkupState(r);
+    if(cs.warn) L.push('⚠️ 채용신체검사서 제출일(' + cs.date + ')이 입사일보다 12개월 넘게 오래되었습니다 — 다시 발급받으세요.');
+    return L.join('\n');
+  }
+  function copyText(txt, okMsg){
+    lastCopy = txt;
+    function fallback(){
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = txt; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.left = '0';
+        document.body.appendChild(ta); ta.select();
+        var ok = false; try{ ok = document.execCommand('copy'); }catch(err){ ok = false; }
+        document.body.removeChild(ta);
+        return ok;
+      }catch(e){ return false; }
+    }
+    function done(ok){ toast(ok ? okMsg : '복사하지 못했습니다 — 화면의 글을 길게 눌러 복사해 주세요'); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(txt).then(function(){ done(true); }, function(){ done(fallback()); }); }
+      catch(e){ done(fallback()); }
+    } else { done(fallback()); }
+    return txt;
+  }
+
+  /* ---------------- 다른 화면으로 ---------------- */
+  function openHrcard(){
+    var rec = curRec(); if(!rec) return false;
+    var LW = window.LAW;
+    if(LW && LW.get && LW.set){
+      var curNm = trim(LW.get('hrcard', 'f.nm'));
+      if(curNm && curNm !== rec.name){
+        var ok = false;
+        try{ ok = window.confirm('보육교직원 인사기록카드에 이미 「' + curNm + '」 선생님 정보가 적혀 있어요.\n「' + rec.name + '」 선생님 인사기록카드로 새로 시작할까요?\n(「' + curNm + '」 선생님 칸 내용은 지워집니다)'); }catch(e){ ok = false; }
+        if(ok){ try{ LW.clear('hrcard'); }catch(e2){} curNm = ''; }
+      }
+      if(!curNm || curNm === rec.name){
+        var vals = { 'f.nm': rec.name, 'f.pos': hrPos(rec.role), 'f.cls': rec.cls, 'f.in': rec.hireDate };
+        Object.keys(vals).forEach(function(k){
+          var v = trim(vals[k]); if(!v) return;
+          if(!trim(LW.get('hrcard', k))) LW.set('hrcard', k, v);
+        });
+        try{ LW.save(); }catch(e3){}
+      }
+      if(window.V26 && V26.openDoc){
+        V26.openDoc('보육교직원 인사기록카드', null, null, null, function(){
+          toast('인사기록카드에 이름 · 직위 · 담당반 · 입사일을 채웠어요 — 나머지 칸을 적고 🖨️ A4 인쇄를 누르세요');
+        });
+        return true;
+      }
+    }
+    return false;
+  }
+  function openLetter(){
+    if(!(window.V26 && V26.reveal)) return false;
+    try{ if(V26.nav && V26.nav.push) V26.nav.push(); }catch(e){}
+    V26.reveal('sec-letter');
+    setTimeout(function(){
+      try{ if(window.LETTER_API && LETTER_API.setType) LETTER_API.setType('immun1'); }catch(e2){}
+    }, 120);
+    toast('공문서 도우미 — 임면사항보고(보육교직원) 유형으로 열었어요');
+    return true;
+  }
+  function openEdu(){
+    if(!(window.V26 && V26.reveal)) return false;
+    try{ if(V26.nav && V26.nav.push) V26.nav.push(); }catch(e){}
+    V26.reveal('sec-edu');
+    return true;
+  }
+  function aptClose(){
+    /* ✕ 닫기 — 공문서 도우미·필수교육 현황을 다녀온 뒤에도 항상 「교직원 · 근태」 목록으로 (goCat 은 스택도 비운다)
+       다음에 다시 열면 임면 건 목록부터 보이게 고른 건은 풀어 둔다 */
+    UI.sel = ''; UI.form = false; UI.draft = null;
+    try{ render(); }catch(e0){}
+    try{
+      if(window.V26 && typeof V26.goCat === 'function'){ V26.goCat('staffroom'); return true; }
+      if(window.V26 && typeof V26.backMenu === 'function'){ V26.backMenu(); return true; }
+    }catch(e){}
+    return false;
+  }
+
+  /* ---------------- A4 인쇄 (표지 + 9종 체크리스트 1장) ---------------- */
+  function coverHTML(r){
+    var p = progOf(r);
+    var h = '<div class="a4-sheet apt-sheet" data-apt-sheet="cover">'
+      + '<div class="apt-a4-cover">'
+      + '<div class="apt-a4-kicker">초곡샬레어린이집 · 교사 임면 서류</div>'
+      + '<h1>교사 임면 서류</h1>'
+      + '<p class="apt-a4-lead">' + esc(r.name) + (r.role ? ' · ' + esc(r.role) : '') + (r.cls ? ' · ' + esc(r.cls) : '')
+      +   ' · 입사일 ' + esc(dotOf(r.hireDate) || '—') + '</p>'
+      + '<p class="apt-a4-lead2">시청 제출서류 9종 체크 현황 · 진행 ' + p + '/' + DOCS.length + ' · 인쇄일 ' + todayDot() + '</p>'
+      + '<table class="apt-a4-tbl" id="aptCoverTbl"><colgroup><col style="width:7%"><col style="width:43%"><col style="width:16%"><col style="width:17%"><col style="width:17%"></colgroup>'
+      + '<thead><tr><th>연번</th><th>제출서류</th><th>확인</th><th>제출일</th><th>비고</th></tr></thead><tbody>';
+    DOCS.forEach(function(d){
+      var x = (r.docs && r.docs[d.code]) ? r.docs[d.code] : {};
+      h += '<tr data-apt-row="' + d.code + '"><td class="c">' + d.no + '</td><td><b>' + esc(d.name) + '</b></td>'
+        + '<td class="c">' + (x.ok ? '✓ 제출' : '☐ 미제출') + '</td><td class="c">' + esc(x.date ? dotOf(x.date) : '—') + '</td>'
+        + '<td>' + esc(x.memo || '') + '</td></tr>';
+    });
+    h += '</tbody></table>'
+      + '<div class="apt-a4-steps">① 시스템 등록 → ② 시청 제출 → ③ 범죄결격 조회 → ④ 임용 승인</div>'
+      + '<p class="apt-a4-note">전체 임용서류 도착 + 시(시청) 범죄결격조회 완료 후 임용 승인 · 신규 담임교사는 임용신청 중 반 배정 가능, 연장전담교사는 임용승인 후 배정</p>'
+      + '</div><div class="a4-foot">초곡샬레어린이집</div></div>';
+    return h;
+  }
+  function checkListHTML(r, last){
+    var h = '<div class="a4-sheet apt-sheet' + (last ? ' apt-last' : '') + '" data-apt-sheet="checklist">'
+      + '<div class="apt-a4-thead"><h1>교사 임면 서류 체크리스트</h1><span class="apt-a4-tag">'
+      + esc(r.name) + (r.role ? ' · ' + esc(r.role) : '') + (r.cls ? ' · ' + esc(r.cls) : '') + (r.hireDate ? ' · 입사일 ' + esc(dotOf(r.hireDate)) : '') + '</span></div>'
+      + '<table class="apt-a4-tbl apt-a4-chk" id="aptChkPrint"><colgroup><col style="width:6%"><col style="width:27%"><col style="width:29%"><col style="width:8%"><col style="width:13%"><col style="width:17%"></colgroup>'
+      + '<thead><tr><th>연번</th><th>제출서류</th><th>안내</th><th>확인</th><th>제출일</th><th>메모</th></tr></thead><tbody>';
+    DOCS.forEach(function(d){
+      var x = (r.docs && r.docs[d.code]) ? r.docs[d.code] : {};
+      h += '<tr data-apt-prow="' + d.code + '"><td class="c">' + d.no + '</td><td><b>' + esc(d.name) + '</b></td><td>' + esc(d.guide) + '</td>'
+        + '<td class="c">' + (x.ok ? '✓' : '☐') + '</td><td class="c">' + esc(x.date ? dotOf(x.date) : '') + '</td><td>' + esc(x.memo || '') + '</td></tr>';
+    });
+    h += '</tbody></table>'
+      + '<div class="apt-a4-stamp">※ 사본 제출 서류는 <b>원본대조필</b> + <b>직인</b> 날인 · 임면·면직 날짜 등 구비서류를 한 번에 갖춰 제출해야 보완 지연이 없습니다 · 임면 후 반드시 14일 이내에 제출</div>'
+      + '<div class="apt-a4-sign"><span>확인(원장) <i></i></span><span>직인 <i></i></span></div>'
+      + '<div class="a4-foot">초곡샬레어린이집</div></div>';
+    return h;
+  }
+  function aptA4HTML(r){
+    if(!r) return '';
+    return coverHTML(r) + checkListHTML(r, true);
+  }
+  function a4Open(html){
+    var a = document.getElementById('a4Print');
+    if(!a){ a = document.createElement('div'); a.id = 'a4Print'; document.body.appendChild(a); }
+    a.innerHTML = html + '<div class="a4-prevbar" role="toolbar" aria-label="A4 미리보기 도구줄"><b>A4 미리보기 · 임면 서류 묶음</b>'
+      + '<button type="button" class="primary" data-apt-printnow="1" id="aptA4PrintBtn">🖨️ 인쇄</button>'
+      + '<button type="button" class="ghost" data-apt-a4close="1" id="aptA4CloseBtn">✕ 닫기</button></div>';
+    document.body.classList.add('print-a4');
+    document.body.classList.add('a4-preview');
+    try{ window.scrollTo(0, 0); }catch(e){}
+  }
+  function a4Close(){
+    document.body.classList.remove('print-a4');
+    document.body.classList.remove('a4-preview');
+    var a = document.getElementById('a4Print');
+    if(a) a.innerHTML = '';
+  }
+  function doPrint(){
+    var rec = curRec();
+    if(!rec){ toast('인쇄할 임면 건이 없습니다'); return false; }
+    var html = aptA4HTML(rec);
+    if(!html){ toast('인쇄할 내용이 없습니다'); return false; }
+    a4Open(html);
+    var fired = false;
+    function go(){ if(fired) return; fired = true; setTimeout(function(){ try{ window.print(); }catch(e){} }, 40); }
+    setTimeout(go, 60);
+    return true;
+  }
+
+  /* ---------------- 이벤트 ---------------- */
+  function onClick(e){
+    var t = e.target && e.target.closest ? e.target.closest('[data-apt-new],[data-apt-newcancel],[data-apt-create],[data-apt-pick],[data-apt-open],[data-apt-list],[data-apt-del],[data-apt-hrcard],[data-apt-letter],[data-apt-edu],[data-apt-copy],[data-apt-bundle],[data-apt-editsave],[data-apt-close]') : null;
+    if(!t) return;
+    if(t.hasAttribute('data-apt-close')){ e.preventDefault(); aptClose(); return; }
+    if(t.hasAttribute('data-apt-new')){
+      e.preventDefault();
+      UI.form = true; UI.draft = { name:'', role:'담임교사', cls:'', hireDate:todayDash(), memo:'' };
+      render();
+      var f = document.getElementById('aptNewName');
+      if(f){ try{ f.scrollIntoView({ block:'nearest' }); f.focus({ preventScroll:true }); }catch(e2){} }
+      return;
+    }
+    if(t.hasAttribute('data-apt-newcancel')){ e.preventDefault(); UI.form = false; UI.draft = null; render(); return; }
+    if(t.hasAttribute('data-apt-create')){ e.preventDefault(); createFromForm(); return; }
+    if(t.hasAttribute('data-apt-pick')){ e.preventDefault(); pickStaff(t.getAttribute('data-apt-pick')); return; }
+    if(t.hasAttribute('data-apt-open')){ e.preventDefault(); UI.sel = t.getAttribute('data-apt-open'); UI.form = false; render(); scrollSection(); return; }
+    if(t.hasAttribute('data-apt-list')){ e.preventDefault(); UI.sel = ''; render(); scrollSection(); return; }
+    if(t.hasAttribute('data-apt-del')){ e.preventDefault(); delRec(); return; }
+    if(t.hasAttribute('data-apt-hrcard')){ e.preventDefault(); openHrcard(); return; }
+    if(t.hasAttribute('data-apt-letter')){ e.preventDefault(); openLetter(); return; }
+    if(t.hasAttribute('data-apt-edu')){ e.preventDefault(); openEdu(); return; }
+    if(t.hasAttribute('data-apt-copy')){ e.preventDefault(); var r0 = curRec(); if(r0) copyText(statusText(r0), '임면 서류 현황을 복사했습니다'); return; }
+    if(t.hasAttribute('data-apt-bundle')){ e.preventDefault(); doPrint(); return; }
+    if(t.hasAttribute('data-apt-editsave')){ e.preventDefault(); saveEditInfo(); return; }
+  }
+  function onInput(e){
+    var t = e.target; if(!t || !t.getAttribute) return;
+    var rec = curRec(); if(!rec) return;
+    var dk = t.getAttribute('data-apt-date');
+    if(dk){
+      if(!rec.docs[dk]) rec.docs[dk] = { ok:false, date:'', memo:'' };
+      var v = String(t.value || '').trim();
+      rec.docs[dk].date = parseYmd(v) ? v : '';
+      rec.updatedAt = Date.now();
+      saveSoon();
+      if(dk === 'checkup') refreshWarn(rec);
+      return;
+    }
+    var mk = t.getAttribute('data-apt-memo');
+    if(mk){
+      if(!rec.docs[mk]) rec.docs[mk] = { ok:false, date:'', memo:'' };
+      rec.docs[mk].memo = String(t.value || '').slice(0, 200);
+      rec.updatedAt = Date.now();
+      saveSoon();
+      return;
+    }
+  }
+  function onChange(e){
+    var t = e.target; if(!t || !t.getAttribute) return;
+    var rec = curRec(); if(!rec) return;
+    var okc = t.getAttribute('data-apt-ok');
+    if(okc){
+      if(!rec.docs[okc]) rec.docs[okc] = { ok:false, date:'', memo:'' };
+      rec.docs[okc].ok = !!t.checked; rec.updatedAt = Date.now();
+      if(!saveA()) toast('저장하지 못했습니다 · 잠시 뒤 다시 시도해 주세요');
+      render();
+      return;
+    }
+    var dk = t.getAttribute('data-apt-date');
+    if(dk){
+      if(!rec.docs[dk]) rec.docs[dk] = { ok:false, date:'', memo:'' };
+      var v = String(t.value || '').trim();
+      rec.docs[dk].date = parseYmd(v) ? v : '';
+      rec.updatedAt = Date.now();
+      if(!saveA()) toast('저장하지 못했습니다 · 잠시 뒤 다시 시도해 주세요');
+      render();
+      return;
+    }
+    var mk = t.getAttribute('data-apt-memo');
+    if(mk){
+      if(!rec.docs[mk]) rec.docs[mk] = { ok:false, date:'', memo:'' };
+      rec.docs[mk].memo = String(t.value || '').slice(0, 200);
+      rec.updatedAt = Date.now();
+      saveA();
+      return;
+    }
+  }
+  function onDocClick(e){
+    var t = e.target && e.target.closest ? e.target.closest('[data-apt-printnow],[data-apt-a4close]') : null;
+    if(!t) return;
+    e.preventDefault();
+    if(t.hasAttribute('data-apt-printnow')){ try{ window.print(); }catch(err){} return; }
+    if(t.hasAttribute('data-apt-a4close')){ a4Close(); return; }
+  }
+  function onDocKey(e){
+    if(e.key !== 'Escape') return;
+    if(!document.body.classList.contains('a4-preview')) return;
+    if(document.querySelector('#modal.show')) return;
+    a4Close();
+  }
+  function inFormFocus(){
+    var ae = document.activeElement;
+    var body = document.getElementById('aptBody');
+    if(!ae || !body || !ae.tagName) return false;
+    if(!body.contains(ae)) return false;
+    return /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName);
+  }
+
+  function init(){
+    if(bound) return;
+    var host = document.getElementById('sec-appoint');
+    if(!host) return;
+    bound = true;
+    loadA();
+    render();
+    host.addEventListener('click', onClick);
+    host.addEventListener('input', onInput);
+    host.addEventListener('change', onChange);
+    document.addEventListener('click', onDocClick);
+    document.addEventListener('keydown', onDocKey);
+    document.addEventListener('chogok:staffchange', function(){
+      if(UI.form || inFormFocus()) return;
+      if(Date.now() - lastSelf < 900) return;
+      render();
+    });
+    try{
+      if(window.Store && Store.onWrite){
+        Store.onWrite(function(k){
+          if(k !== KEY && k !== STAFF_KEY) return;
+          if(Date.now() - lastSelf < 900) return;
+          if(UI.form || inFormFocus()) return;
+          loadA(); render();
+        });
+      }
+    }catch(e){}
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+
+  /* 검증·외부 호출용 */
+  window.APPOINT_API = {
+    key: KEY, staffKey: STAFF_KEY,
+    docs: DOCS.map(function(d){ return { code:d.code, no:d.no, name:d.name, guide:d.guide }; }),
+    state: function(){ return A; },
+    ui: function(){ return UI; },
+    list: function(){ return A.list; },
+    rec: curRec,
+    progress: function(id){ var r = recById(id) || curRec(); return r ? progOf(r) : 0; },
+    checkup: checkupState, hrPos: hrPos,
+    text: function(){ var r = curRec(); return r ? statusText(r) : ''; },
+    sheet: aptA4HTML,
+    lastCopy: function(){ return lastCopy; },
+    save: saveA, reload: function(){ loadA(); render(); },
+    doPrint: doPrint, closeA4: a4Close, render: render,
+    close: aptClose
   };
 })();
 </script>
