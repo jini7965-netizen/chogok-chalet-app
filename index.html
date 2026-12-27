@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FAF7F0">
 <title>초곡샬레어린이집 · 원 운영 플랫폼 (공개 샘플)</title>
+<!-- v28 보완㊵ (2026-12-28): 🖨️ A4 인쇄·미리보기 버튼 맨 위 통일 — 체크리스트·법정 서식 창(cl-mode) 머리 첫 줄 「저장」 옆에 🖨️ A4 인쇄 · 👀 미리보기 · CCTV 간단 머리 · 서류 상세 머리 미리보기 노출 · 🧾 교사 임면 서류 맨 위 🖨️ A4 인쇄(묶음 표지+9종 체크리스트) · 🪪 인사기록카드 · 📮 공문서 도우미 맨 위 👀 A4 미리보기·🖨️ A4 인쇄 · 🎓 필수교육 현황 맨 위 🖨️ A4 인쇄(이름별·과목별) · 🗓️ 근무표 맨 위 🖨️ A4 인쇄 · 📚 참고자료(동물 도안) 🖨️ A4 인쇄 맨 위 · 식단표 미리보기 도구줄 .a4-prevbar 통일 · 기존 저장·동작 그대로 -->
 <!-- v28 보완㊴ (2026-12-27): 🧾 교사 임면 서류 — 교직원 · 근태 새 타일(#sec-appoint) · 임면 건(선생님 한 분)별 시청 제출서류 9종 체크리스트(항목별 ✓ · 제출일 · 메모 · 진행률 N/9) · 채용신체검사서 12개월 경과 경고 · 핵심 안내·절차 4단계(접힘) · 🪪 인사기록카드 작성·인쇄(기존 hrcard 서식에 이름·직위·담당반·입사일 빈 칸 채움) · 📮 공문서 도우미(임면사항보고 유형) · 🎓 필수교육 요약 + 필수교육 현황 · 👩‍🏫 교직원 등록·관리 · 📋 서류 현황 복사 · 🖨️ 임면 서류 묶음 인쇄(A4 표지 + 체크리스트 · page-break) · 저장 키 chogok.appoint.v1(구글 실시간 연동 push·pull · 전체 백업) · 공개 코드 실명·실제 기록 0건 -->
 <!-- v28 보완㊳ (2026-12-27): 🎓 필수교육 현황판 + 🗂️ 수료증 묶음 — 교직원 등록(chogok.staff.v1) docs(필수교육 · 보수·직무교육)에서 과목 자동 등장 · 과목별 이수 현황표(행=과목 · 열=선생님 · 이수=초록 / 만료 임박 60일=주황 / 미이수·기한지남=빨강) · 전체·과목별 이수율 · 미이수만 보기 · 칸에서 이수일 저장 · 실적보고용 요약 복사 · 수료증 이름별/과목별 묶음 · A4 인쇄(표지 + 이름별 · page-break) · 수료증 목록 복사 · 저장 키 chogok.edu.v1(구글 실시간 연동 push·pull · 전체 백업) · 공개 코드 실명·실제 이수 기록 0건 -->
 <!-- v28 보완㊲ (2026-12-27): 📮 공문서 도우미 — 포항시청으로 보내는 공문 초안(유형 6종: 임면사항보고 보육교직원 · 임면사항보고 아이행복도우미 등 · 일반 보고·제출 · 협조 요청 · 질의 · 결과보고) · 머리표 포항시 최신 표기(시정비전 All Good POHANG · 시정슬로건 위대한 포항, 더 나은 내일 · 포항시 CI — ref/pohang/ · 포항시 시정자료실 2026-07-01) · 결재란·수신·경유·제목·본문·표·붙임·발신명의[직인]·문서번호·주소/전화/FAX · A4 미리보기·인쇄 · 한글 붙여넣기용 텍스트 복사(탭 구분) · 저장 키 chogok.letter.v1(구글 실시간 연동 push·pull 대상 · 최근 공문 20건) · 주민등록번호는 저장하지 않음(마스킹) · 공개 코드 개인정보 0건 -->
@@ -2719,6 +2720,13 @@ body.print-a4.a4-preview #a4Print{display:block!important}
 .a4-prevbar button.ghost{background:#F6F2E8}
 @media screen{body.print-a4.a4-preview{padding-bottom:110px}}
 @media print{.a4-prevbar{display:none!important}}
+/* ================= 2026-12-28 — v28 보완㊵: A4 인쇄·미리보기 맨 위 통일 ================= */
+.a4topbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 2px}
+.a4topbar > button,.a4topbar > a{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.a4topbar .a4top-hint{font-size:11.5px;color:#8A8577;font-weight:700;line-height:1.45}
+.duty-topacts{margin:0 0 10px}
+.edu-topacts{margin:0 0 12px}
+.lt-topacts{margin:10px 0 12px}
 
 /* ================= 2026-12-22 — v28 보완⑯: CCTV 법정 서식 컴팩트 탭 · A4 공문서형 시트 ================= */
 .cctv-law-card{padding-top:14px}
@@ -2876,6 +2884,16 @@ body.print-a4.a4-preview #a4Print{display:block!important}
 #sec-docs .docs-dhead .acts.cl-acts > details.cl-more > summary{min-height:44px;min-width:44px;padding:0 14px;justify-content:center;font-size:18px;font-weight:900;line-height:1}
 #sec-docs .docs-dhead .acts.cl-acts > details.cl-more > .head-more-list{display:flex;flex-direction:column;flex-wrap:nowrap;gap:6px;margin:0;padding:8px;min-width:200px;position:absolute;right:0;top:calc(100% + 6px);z-index:70;background:#fff;border:1px solid #D9CFBB;border-radius:14px;box-shadow:0 14px 34px rgba(36,48,60,.2)}
 #sec-docs .docs-dhead .acts.cl-acts details.cl-more > .head-more-list > .btn{width:100%;min-height:42px;justify-content:flex-start;text-align:left;padding:8px 11px;font-size:12.5px;white-space:nowrap}
+/* v28 보완㊵ — cl-mode 첫 줄: 「저장」 옆에 🖨️ A4 인쇄 · 👀 미리보기 (한 줄 유지 · 360px 넘침 0) */
+#sec-docs .docs-dhead .acts.cl-acts > .cl-printtop{flex:0 0 auto;min-height:44px;padding:8px 10px;border:1px solid #5F7A61;border-radius:12px;background:#5F7A61;color:#fff;font-size:12px;font-weight:900;letter-spacing:-.01em;white-space:nowrap}
+#sec-docs .docs-dhead .acts.cl-acts > .cl-prevtop{flex:0 0 auto;min-height:44px;padding:8px 9px;border:1px solid #BFD3B5;border-radius:12px;background:#F3F8EF;color:#2F4A32;font-size:12px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+@media (max-width:420px){
+  #sec-docs .docs-dhead .acts.cl-acts{gap:5px}
+  #sec-docs .docs-dhead .acts.cl-acts > .btn{padding:8px 7px;font-size:11.5px}
+  #sec-docs .docs-dhead .acts.cl-acts > [data-law-save],
+  #sec-docs .docs-dhead .acts.cl-acts > .cl-savebig{padding:8px 10px;font-size:13.5px}
+  #sec-docs .docs-dhead .acts.cl-acts > details.cl-more > summary{min-width:40px;padding:0 10px}
+}
 .cl-guide{margin:0 0 8px;border-top:1px dashed #E7DFCE;padding-top:6px}
 .cl-guide > summary{list-style:none;appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:4px 11px;border-radius:999px;border:1px solid #DCE7D4;background:#F8FBF5;color:#2F4A32;font:inherit;font-size:11.5px;font-weight:800;cursor:pointer}
 .cl-guide > summary::-webkit-details-marker{display:none}
@@ -5908,7 +5926,7 @@ table.edu-tbl{border-collapse:separate;border-spacing:0;width:100%;min-width:520
                 <div>
                   <span class="eyebrow">📚 참고자료 · 놀이도안</span>
                   <h2>🦁 입 벌린 동물 도안 4종 + 놀이방법</h2>
-                  <p><b>강아지 · 고양이 · 돼지 · 햄스터</b> 입 벌린 동물 도안 4종과 폼폼이 놀이방법입니다. <b>🖨️ 인쇄용 (A4 5장)</b>을 누르면 표지 1장(놀이방법·준비물·주의)과 동물 한 마리씩 4장이 A4 미리보기로 뜹니다. 도안은 원본 화질 그대로 인쇄됩니다.</p>
+                  <p><b>강아지 · 고양이 · 돼지 · 햄스터</b> 입 벌린 동물 도안 4종과 폼폼이 놀이방법입니다. 맨 위 <b>🖨️ A4 인쇄 (5장)</b>을 누르면 표지 1장(놀이방법·준비물·주의)과 동물 한 마리씩 4장이 A4 미리보기로 뜹니다. 도안은 원본 화질 그대로 인쇄됩니다.</p>
                 </div>
               </div>
               <div id="refAnimalBody"></div>
@@ -5961,6 +5979,12 @@ table.edu-tbl{border-collapse:separate;border-spacing:0;width:100%;min-width:520
                 </div>
               </div>
               <div id="eduBody">
+                <!-- v28 보완㊵ — 필수교육 맨 위 🖨️ A4 인쇄 (이름별 · 과목별 묶음) · 누르면 A4 미리보기(.a4-prevbar)가 열리고 인쇄 창이 뜬다 -->
+                <div class="edu-topacts a4topbar" id="eduTopActs" role="group" aria-label="필수교육 수료증 A4 인쇄">
+                  <button type="button" class="edu-copy" data-edu-print="name" id="eduTopPrintNameBtn">🖨️ A4 인쇄</button>
+                  <button type="button" class="edu-copy" data-edu-print="subj" id="eduTopPrintSubjBtn">🖨️ A4 인쇄 (과목별)</button>
+                  <span class="a4top-hint">이름별 묶음 · 과목별 묶음 — 표지 + 수료증을 A4로</span>
+                </div>
                 <div id="eduDash"></div>
                 <details class="edu-fold" id="eduBundleFold">
                   <summary>🗂️ 수료증 묶음 — 이름별 · 과목별 <span class="edu-fold-hint" id="eduBundleHint">0건</span></summary>
@@ -5995,7 +6019,7 @@ table.edu-tbl{border-collapse:separate;border-spacing:0;width:100%;min-width:520
                   <span class="eyebrow">교직원 · 근태 · 임면 서류</span>
                   <h2>🧾 교사 임면 서류 — 시청 제출서류 9종 · 인사기록카드 · 필수교육</h2>
                   <details class="sec-desc-toggle"><summary><span class="sdt-label sdt-closed">📖 안내 보기 ▾</span><span class="sdt-label sdt-open">📖 안내 접기 ▴</span></summary>
-                  <p>새 선생님이 오면 <b>임면 건</b>을 하나 만들어 <b>시청 제출서류 9종</b>(임면 공문 · 보육교직원 관리대장 사본 · 인사기록카드 사본 · 자격증 사본 · 채용신체검사서 사본 · 성범죄 경력 및 아동학대 범죄전력 조회 회신서 · 개인정보제공 및 고유식별정보 처리 동의서 원본 · 보수교육 수료증 또는 장기미종사자교육 이수증 사본 · 4대보험 가입 확인서 사본)을 항목마다 <b>✓ 체크 · 제출일 · 메모</b>로 챙깁니다. <b>🪪 인사기록카드 작성·인쇄</b>는 보육교직원 인사기록카드 서식에 이름 · 직위 · 담당반 · 입사일을 채워 열고, <b>🎓 필수교육</b>은 교직원 등록·관리에 있는 그 선생님의 이수증을 한 줄로 요약합니다. <b>🖨️ 임면 서류 묶음 인쇄</b>로 표지 + 9종 체크리스트를 A4로 뽑습니다.</p>
+                  <p>새 선생님이 오면 <b>임면 건</b>을 하나 만들어 <b>시청 제출서류 9종</b>(임면 공문 · 보육교직원 관리대장 사본 · 인사기록카드 사본 · 자격증 사본 · 채용신체검사서 사본 · 성범죄 경력 및 아동학대 범죄전력 조회 회신서 · 개인정보제공 및 고유식별정보 처리 동의서 원본 · 보수교육 수료증 또는 장기미종사자교육 이수증 사본 · 4대보험 가입 확인서 사본)을 항목마다 <b>✓ 체크 · 제출일 · 메모</b>로 챙깁니다. <b>🪪 인사기록카드 작성·인쇄</b>는 보육교직원 인사기록카드 서식에 이름 · 직위 · 담당반 · 입사일을 채워 열고, <b>🎓 필수교육</b>은 교직원 등록·관리에 있는 그 선생님의 이수증을 한 줄로 요약합니다. 맨 위 <b>🖨️ A4 인쇄</b>로 표지 + 9종 체크리스트를 A4로 뽑습니다.</p>
                   </details>
                 </div>
               </div>
@@ -7685,11 +7709,15 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     document.body.classList.add('print-a4');
     document.body.classList.toggle('a4-preview', !!preview);
     if(preview){
-      var btn = document.createElement('button');
-      btn.type = 'button'; btn.id = 'mealA4Close'; btn.className = 'ms-close';
-      btn.textContent = '닫기';
-      btn.addEventListener('click', mealA4Close);
-      area.appendChild(btn);
+      /* v28 보완㊵ — 다른 메뉴와 같은 A4 미리보기 도구줄(.a4-prevbar): 🖨️ 인쇄 · ✕ 닫기 */
+      var bar = document.createElement('div');
+      bar.className = 'a4-prevbar'; bar.setAttribute('role', 'toolbar'); bar.setAttribute('aria-label', 'A4 미리보기 도구줄');
+      bar.innerHTML = '<b>A4 미리보기 · 식단표</b>'
+        + '<button type="button" class="primary" data-meal-prev-print="1">🖨️ 인쇄</button>'
+        + '<button type="button" class="ghost" data-meal-prev-close="1">✕ 닫기</button>';
+      area.appendChild(bar);
+      bar.querySelector('[data-meal-prev-print]').addEventListener('click', function(){ try{ window.print(); }catch(e){} });
+      bar.querySelector('[data-meal-prev-close]').addEventListener('click', mealA4Close);
       return;
     }
     var cleaned = false;
@@ -19734,7 +19762,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       + '<div class="acts">'
       + '<button type="button" class="btn primary" data-write="1">✏️ 작성하기</button>'
       + '<button type="button" class="btn" data-law-print="'+esc(s.id)+'">🖨️ A4 인쇄</button>'
-      + '<button type="button" class="btn ghost" data-law-preview="'+esc(s.id)+'">미리보기</button>'
+      + '<button type="button" class="btn ghost" data-law-preview="'+esc(s.id)+'">👀 A4 미리보기</button>'
       + '<button type="button" class="btn ghost" data-law-save="'+esc(s.id)+'">저장</button>'
       + '<button type="button" class="btn ghost" data-law-reset="'+esc(s.id)+'">비우기</button>'
       + '</div>';
@@ -21019,13 +21047,13 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     }
     docsTidyActs();
   }
-  /* 2026-12-19 — 머리 첫 줄은 「✏️ 작성하기 · 🖨️ A4 인쇄」만 · 미리보기/저장/비우기/한글 양식/한글문서로 보기/삭제는 「⋯ 더보기」 접힘 안으로 */
+  /* 2026-12-19 — 머리 첫 줄은 「✏️ 작성하기 · 🖨️ A4 인쇄」만 · 나머지는 「⋯ 더보기」 접힘 안으로 */
+  /* 2026-12-28 — v28 보완㊵: 머리 첫 줄에 👀 A4 미리보기도 꺼낸다 · 체크리스트 창(cl-mode) 첫 줄은 「저장」 옆에 🖨️ A4 인쇄 · 👀 미리보기 (나머지 보조만 ⋯ 안으로) */
   function docsTidyActs(){
     var acts = headEl.querySelector('.acts'); if(!acts) return;
     var keep = function(el){
-      /* v28 보완㉒ — 체크리스트 창(cl-mode)의 첫 줄은 「저장」만. A4 인쇄·한글문서는 ⋯ 더보기 안으로 */
-      if(CL.on) return el.hasAttribute('data-law-save');
-      return el.hasAttribute('data-write') || el.hasAttribute('data-a4') || el.hasAttribute('data-law-print') || el.hasAttribute('data-att-a4') || el.hasAttribute('data-ledger-open');
+      if(CL.on) return el.hasAttribute('data-law-save') || el.hasAttribute('data-law-print') || el.hasAttribute('data-law-preview') || el.getAttribute('data-cctv-act') === 'print';
+      return el.hasAttribute('data-write') || el.hasAttribute('data-a4') || el.hasAttribute('data-law-print') || el.hasAttribute('data-law-preview') || el.hasAttribute('data-att-a4') || el.hasAttribute('data-ledger-open');
     };
     var det = acts.querySelector('details.head-more');
     var box = det ? det.querySelector('.head-more-list') : null;
@@ -22292,8 +22320,10 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     /* 날짜 ▾ 한 줄 (기본 오늘) */
     top.appendChild(clDateRow(clYmdChanged));
 
-    /* 저장만 크게 + ⋯ 더보기 (A4 인쇄 · 한글문서 · 나머지 전부 안으로) */
+    /* v28 보완㊵ — 첫 줄: 저장(크게) + 🖨️ A4 인쇄 + 👀 미리보기 + ⋯ 더보기 (한글문서 · 작성하기 · 비우기 · 삭제 등 보조만 안으로) */
     var saveB = acts.querySelector('[data-law-save]');
+    var printB = acts.querySelector('[data-law-print]');
+    var prevB = acts.querySelector('[data-law-preview]');
     var hwpB = acts.querySelector('[data-hwp-export]');
     if(!hwpB){
       hwpB = document.createElement('button'); hwpB.type = 'button'; hwpB.className = 'btn ghost'; hwpB.setAttribute('data-hwp-export', '1');
@@ -22312,11 +22342,11 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       if(!moreList){ moreList = document.createElement('div'); moreList.className = 'head-more-list'; more.appendChild(moreList); }
     }
     [].slice.call(acts.children).forEach(function(el){
-      if(el === saveB || el === more) return;
+      if(el === saveB || el === more || el === printB || el === prevB) return;
       if(el.parentNode !== moreList) moreList.appendChild(el);
     });
     if(hwpB.parentNode !== moreList) moreList.appendChild(hwpB);
-    var orderAttrs = ['data-law-print','data-hwp-export','data-write','data-law-preview','data-law-reset','data-dl-jump','data-v9-fav','data-docs-del'];
+    var orderAttrs = ['data-hwp-export','data-write','data-law-reset','data-dl-jump','data-v9-fav','data-docs-del'];
     var ordered = [].slice.call(moreList.children).map(function(el){
       var rank = 99;
       orderAttrs.forEach(function(a, i){ if(el.hasAttribute && el.hasAttribute(a)) rank = i; });
@@ -22326,9 +22356,13 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var sum = more.querySelector('summary');
     if(sum){ sum.textContent = '⋯'; sum.setAttribute('aria-label', '더보기 (보조 메뉴)'); }
     if(saveB){ saveB.textContent = '저장'; saveB.classList.add('btn', 'primary', 'cl-savebig'); }
+    if(printB){ printB.textContent = '🖨️ A4 인쇄'; printB.classList.add('cl-printtop'); printB.setAttribute('aria-label', '이 서식을 A4로 인쇄'); }
+    if(prevB){ prevB.textContent = '👀 미리보기'; prevB.classList.add('cl-prevtop'); prevB.setAttribute('aria-label', '이 서식을 A4 미리보기'); }
     acts.classList.add('cl-acts');
     acts.innerHTML = '';
     if(saveB) acts.appendChild(saveB);
+    if(printB) acts.appendChild(printB);
+    if(prevB) acts.appendChild(prevB);
     acts.appendChild(more);
     top.appendChild(acts);
 
@@ -22408,17 +22442,20 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var acts = document.createElement('div'); acts.className = 'acts cl-acts';
     var save = document.createElement('button'); save.type = 'button'; save.className = 'btn primary cl-savebig';
     save.setAttribute('data-cctv-act', 'save'); save.setAttribute('data-cctv-id', cur); save.textContent = '저장';
+    /* v28 보완㊵ — 첫 줄: 저장 + 🖨️ A4 인쇄 + ⋯ 더보기 (한글문서 · 양식 · 비우기 등 보조만 안으로) */
+    var printB = document.createElement('button'); printB.type = 'button'; printB.className = 'btn cl-printtop';
+    printB.setAttribute('data-cctv-act', 'print'); printB.setAttribute('data-cctv-id', cur); printB.setAttribute('id', 'cctvHeadPrintBtn');
+    printB.setAttribute('aria-label', '이 CCTV 서식을 A4로 인쇄'); printB.textContent = '🖨️ A4 인쇄';
     var more = document.createElement('details'); more.className = 'head-more cl-more';
     more.innerHTML = '<summary class="head-more-btn" aria-label="더보기 (보조 메뉴)">⋯</summary>';
     var list = document.createElement('div'); list.className = 'head-more-list';
     list.innerHTML =
-      '<button type="button" class="btn" data-cctv-act="print" data-cctv-id="' + esc(cur) + '">🖨️ A4 인쇄</button>'
-      + '<button type="button" class="btn ghost" data-cctv-hwp="1" data-cctv-id="' + esc(cur) + '">📝 한글문서</button>'
+      '<button type="button" class="btn ghost" data-cctv-hwp="1" data-cctv-id="' + esc(cur) + '">📝 한글문서</button>'
       + '<button type="button" class="btn ghost dl-open-btn" data-dl-jump="cctv_check">📄 한글 양식 열기</button>'
       + '<button type="button" class="btn ghost" data-ops-law="' + esc(cur) + '">📄 서류 화면에서 열기</button>'
       + '<button type="button" class="btn ghost" data-cctv-act="reset" data-cctv-id="' + esc(cur) + '">↺ 비우기</button>';
     more.appendChild(list);
-    acts.appendChild(save); acts.appendChild(more);
+    acts.appendChild(save); acts.appendChild(printB); acts.appendChild(more);
     top.appendChild(acts);
 
     var guide = document.createElement('details'); guide.className = 'cl-guide';
@@ -35502,6 +35539,13 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       + '<button type="button" class="duty-nb" data-duty-week="1" id="dutyNextWeek">다음 주 ▶</button>'
       + '</div>';
 
+    /* v28 보완㊵ — 맨 위 🖨️ A4 인쇄 (월별 완성본 · 누르면 A4 미리보기 .a4-prevbar) */
+    var _my = D.month || '', _myL = _my.slice(0, 4) + '년 ' + (+_my.slice(5, 7)) + '월';
+    h += '<div class="duty-topacts a4topbar" id="dutyTopActs" role="group" aria-label="근무표 A4 인쇄">'
+      + '<button type="button" class="duty-primary" data-duty-a4="month" id="dutyTopA4Btn">🖨️ A4 인쇄</button>'
+      + '<span class="a4top-hint" id="dutyTopA4Hint">' + esc(_myL) + ' 월별 완성본 (A4 1장) — 보고 있는 주는 아래 표</span>'
+      + '</div>';
+
     if(cfg.sample){
       h += '<div class="duty-sample" id="dutySampleNote">지금은 <b>가상 샘플 근무표</b>(선생님 1~7)입니다. 구글 실시간 연동이 연결된 기기에서 <b>⬇️ 구글에서 최신 불러오기</b>를 하면 실제 근무표를 받습니다.</div>';
     }
@@ -36581,6 +36625,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var host = document.getElementById('refAnimalBody');
     if(!host) return;
     var h = '<div class="refanimal-lead">입을 크게 벌린 동물 4마리 도안을 코팅해 오린 뒤, 입에 색깔 폼폼이를 쏙쏙 넣는 오감·소근육 놀이예요. <b>인쇄용 A4 5장</b>(표지 1장 + 동물 한 마리씩 4장)으로 바로 뽑아 쓰실 수 있어요.</div>';
+    /* v28 보완㊵ — 🖨️ A4 인쇄 단추를 도안 사진 위(맨 위)로 */
+    h += '<div class="refanimal-acts a4topbar"><button type="button" class="refplan-copy" data-refanimal-print="1" id="refAnimalPrintBtn">🖨️ A4 인쇄 (5장)</button></div>';
     h += '<div class="refanimal-grid" id="refAnimalGrid">';
     ANIMALS.forEach(function(a){
       var src = '';
@@ -36588,7 +36634,6 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       h += '<figure class="refanimal-card" data-animal="' + a.id + '"><img src="' + esc(src) + '" alt="입 벌린 ' + esc(a.name) + ' 도안" loading="lazy"><b>입 벌린 ' + esc(a.name) + '</b></figure>';
     });
     h += '</div>';
-    h += '<div class="refanimal-acts"><button type="button" class="refplan-copy" data-refanimal-print="1" id="refAnimalPrintBtn">🖨️ 인쇄용 (A4 5장)</button></div>';
     h += '<details class="refs-method" id="refAnimalMethod"><summary><span>📖 놀이방법 보기</span><span aria-hidden="true">▾</span></summary><div class="refs-method-b">'
       + '<h4>🧺 준비물</h4><p>' + esc(SUPPLIES) + '</p>'
       + '<h4>🎯 놀이 방법</h4>' + methodListHTML()
@@ -37171,6 +37216,12 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     h += '<div class="lt-head-row"><h3 class="lt-h">✍️ 새 공문 쓰기<small>초곡샬레어린이집 → 포항시청</small></h3>'
       + '<button type="button" class="lt-newbtn" data-lt-new="1" id="ltNewBtn">🆕 새 문서</button></div>';
 
+    /* v28 보완㊵ — 👀 A4 미리보기 · 🖨️ A4 인쇄를 맨 위(새 공문 쓰기 바로 아래)로 · 도구줄은 모든 메뉴와 같은 .a4-prevbar */
+    h += '<div class="lt-topacts a4topbar" id="ltTopActs" role="group" aria-label="공문서 A4 미리보기·인쇄">'
+      + '<button type="button" class="lt-primary" data-lt-preview="1" id="ltPreviewBtn">👀 A4 미리보기</button>'
+      + '<button type="button" class="lt-btn" data-lt-print="1" id="ltPrintBtn">🖨️ A4 인쇄</button>'
+      + '</div>';
+
     /* 수신 */
     var toVal = str(d.to), isPre = TO_PRESETS.indexOf(trim(toVal)) >= 0;
     h += '<div class="lt-fld"><label for="ltTo">수신</label><div class="lt-chips" role="group" aria-label="수신 선택">';
@@ -37223,11 +37274,9 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       + '<div class="lt-fld"><label for="ltDirector">원장</label><input type="text" class="lt-in" id="ltDirector" data-lt-f="director" value="' + esc(d.director) + '" autocomplete="off" placeholder="원장 이름"></div>'
       + '</div>';
 
-    /* 단추 */
+    /* 단추 — 미리보기·인쇄는 맨 위(ltTopActs)로 · 여기는 복사·닫기만 */
     h += '<div class="lt-acts">'
-      + '<button type="button" class="lt-primary" data-lt-preview="1" id="ltPreviewBtn">📄 공문 미리보기</button>'
       + '<button type="button" class="lt-btn" data-lt-copy="1" id="ltCopyBtn">📋 공문 텍스트 복사</button>'
-      + '<button type="button" class="lt-btn" data-lt-print="1" id="ltPrintBtn">🖨️ 인쇄</button>'
       + '<button type="button" class="lt-btn ghost" data-lt-close="1" id="ltFormCloseBtn">✕ 닫기</button>'
       + '</div>'
       + '<p class="lt-save" id="ltSaveNote">✏️ 쓰는 내용은 <b>이 기기에 자동 저장</b>돼요 (최근 공문 20건 · 구글 실시간 연동으로 선생님 기기와 함께 맞춰짐)</p>';
@@ -38783,6 +38832,14 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       + '</div>';
     if(r.memo) h += '<p class="apt-recmemo" id="aptRecMemo">📝 ' + esc(r.memo) + '</p>';
 
+    /* v28 보완㊵ — 🖨️ A4 인쇄 · 🪪 인사기록카드 · 📮 공문서 도우미 · 📋 복사를 체크리스트 위(제목·진행률 바 바로 아래)로 올린다 */
+    h += '<div class="apt-acts" id="aptActs">'
+      + '<button type="button" class="apt-primary" data-apt-bundle="1" id="aptBundleBtn" aria-label="🖨️ 임면 서류 묶음 인쇄 (표지 + 9종 체크리스트 A4)">🖨️ A4 인쇄</button>'
+      + '<button type="button" class="apt-g" data-apt-hrcard="1" id="aptHrcardBtn">🪪 인사기록카드 작성·인쇄</button>'
+      + '<button type="button" class="apt-g" data-apt-letter="1" id="aptLetterBtn">📮 공문서 도우미 (임면사항보고)</button>'
+      + '<button type="button" class="apt-g" data-apt-copy="1" id="aptCopyBtn">📋 서류 현황 복사</button>'
+      + '</div>';
+
     h += '<details class="apt-fold" id="aptGuideFold"><summary>📌 임용 승인 전 확인 — 전체 임용서류 도착 + 시 범죄결격조회 완료 후 임용 승인 <span class="apt-fold-hint">핵심 안내 · 절차 4단계</span></summary>'
       + '<div class="apt-fold-b">'
       + '<p class="apt-coreline" id="aptCoreLine">전체 임용서류 도착 + 시(시청) <b>범죄결격조회 완료 후 임용 승인</b>(미완료 시 사전 승인 불가) · 신규 담임교사는 <b>임용신청 중 반 배정 가능</b>, 연장전담교사는 <b>임용승인 후</b> 배정</p>'
@@ -38822,13 +38879,6 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       + '<div class="apt-edu-t"><b>🎓 필수교육 요약</b><span id="aptEduLine">' + esc(edu.html) + '</span></div>'
       + '<div class="apt-edu-b"><button type="button" class="apt-mini" data-apt-edu="1" id="aptEduBtn">🎓 필수교육 현황</button>'
       + '<button type="button" class="apt-mini" data-staff-open="1" id="aptStaffBtn">👩‍🏫 교직원 등록·관리</button></div>'
-      + '</div>';
-
-    h += '<div class="apt-acts" id="aptActs">'
-      + '<button type="button" class="apt-primary" data-apt-hrcard="1" id="aptHrcardBtn">🪪 인사기록카드 작성·인쇄</button>'
-      + '<button type="button" class="apt-g" data-apt-letter="1" id="aptLetterBtn">📮 공문서 도우미 (임면사항보고)</button>'
-      + '<button type="button" class="apt-g" data-apt-bundle="1" id="aptBundleBtn">🖨️ 임면 서류 묶음 인쇄</button>'
-      + '<button type="button" class="apt-g" data-apt-copy="1" id="aptCopyBtn">📋 서류 현황 복사</button>'
       + '</div>';
 
     var roleOpts = ROLE_LIST.map(function(x){ return '<option value="' + esc(x) + '"' + (x === r.role ? ' selected' : '') + '>' + esc(x || '선택') + '</option>'; }).join('');
