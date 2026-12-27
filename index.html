@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FAF7F0">
 <title>초곡샬레어린이집 · 원 운영 플랫폼 (공개 샘플)</title>
+<!-- v28 보완㊲ (2026-12-27): 📮 공문서 도우미 — 포항시청으로 보내는 공문 초안(유형 6종: 임면사항보고 보육교직원 · 임면사항보고 아이행복도우미 등 · 일반 보고·제출 · 협조 요청 · 질의 · 결과보고) · 머리표 포항시 최신 표기(시정비전 All Good POHANG · 시정슬로건 위대한 포항, 더 나은 내일 · 포항시 CI — ref/pohang/ · 포항시 시정자료실 2026-07-01) · 결재란·수신·경유·제목·본문·표·붙임·발신명의[직인]·문서번호·주소/전화/FAX · A4 미리보기·인쇄 · 한글 붙여넣기용 텍스트 복사(탭 구분) · 저장 키 chogok.letter.v1(구글 실시간 연동 push·pull 대상 · 최근 공문 20건) · 주민등록번호는 저장하지 않음(마스킹) · 공개 코드 개인정보 0건 -->
 <!-- v28 보완㊱ (2026-12-27): 📚 참고자료 저장소 — 7번째 분류 「📚 참고자료」(2027 반별 보육계획 만0·1·2세 + 만1 몬테소리 · 달력·연간·월간·주간 · 주간 놀이칸 수정 · 주간 계획안 복사 · 이 주 원래대로) · 🌱 자존감 쑥쑥대회 12개월 계획(칸 수정 · A4 인쇄) · 🦁 입 벌린 동물 도안 4종 + 놀이방법(A4 5장 · 도안은 구글 드라이브 gd:<id>) · 저장 키 chogok.refs.v1(구글 실시간 연동 push·pull 대상) · 공개 코드 개인정보 0건 -->
 <!-- v28 보완㉟ (2026-12-27): 🗓️ 근무표(당직·청소·오후 통합반 순환표) — 7주 한 바퀴 주 단위 순환 · 첫 화면은 이번 주(◀ 이전 주 · 이번 주 · 다음 주 ▶) · 월별 완성본(A4 인쇄) · 연차·행사 배지 · 학년도 누계 · 설정(순환 순서·기준 주·청소 문구·오후 통합반·매주 각자·안내문·JSON 백업) · 저장 키 chogok.duty.v1(구글 실시간 연동 push·pull 대상) · 공개 코드 실명 0건 -->
 <!-- v28 보완㉞ (2026-12-25): 🪪 교직원 등록·관리(chogok.staff.v1) ↔ 교직원 명부·보육교직원 인사기록카드·비상연락망·근로자 명부·교직원별 이수 현황 빈 칸 자동 연동(직접 입력·수정한 값은 덮어쓰지 않음) · 교직원 명부 안내 보강 · 인사기록카드 「교직원 불러오기」 칩 · 분류 메뉴(교직원 · 근태 등 모든 분류 칸) 위 「← 이전 · ← 처음으로」 막대 · 운영일지 열면 36개 서류 목록 없이 운영일지 작성 화면만 최상단 -->
@@ -4306,6 +4307,114 @@ table.refself-tbl{border-collapse:collapse;width:100%;min-width:680px;table-layo
   .refplan-wbtn{padding:8px 8px;font-size:11.5px}
   .refself-title{font-size:15px}
 }
+/* ================= 2026-12-27 — v28 보완㊲: 📮 공문서 도우미 (포항시청 공문 작성 · A4 인쇄 · 텍스트 복사) ================= */
+#sec-letter{padding:24px 26px 26px;scroll-margin-top:150px}
+@media(min-width:760px){#sec-letter{scroll-margin-top:120px}}
+#sec-letter [hidden]{display:none!important}
+.letter-bar{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:0 0 6px}
+.lt-types{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 11px}
+.lt-type{appearance:none;border:1px solid #E1D7C4;background:#fff;color:#5C5B52;border-radius:999px;padding:8px 12px;min-height:40px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;line-height:1.25;text-align:left}
+.lt-type[aria-selected="true"]{background:#445C46;border-color:#445C46;color:#fff}
+.lt-head-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;flex-wrap:wrap}
+.lt-h{margin:0;font-size:14.5px;font-weight:900;color:var(--navy);letter-spacing:-.01em}
+.lt-head-row small{font-size:11px;font-weight:700;color:#8A8577;margin-left:5px}
+.lt-newbtn{appearance:none;border:1px solid #DCE3D0;background:#F8FBF5;color:#2F4A32;border-radius:11px;min-height:40px;padding:8px 12px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+.lt-fld{display:flex;flex-direction:column;gap:4px;min-width:0;margin:0 0 9px}
+.lt-fld > label{font-size:11px;font-weight:900;color:#7C7668;letter-spacing:.02em}
+.lt-fld > label small{font-weight:700;color:#9A9384;margin-left:3px}
+.lt-in,.lt-ta{width:100%;border:1px solid #D9CFBB;border-radius:11px;background:#fff;font:inherit;font-size:13px;font-weight:700;color:#2F3A32;padding:9px 10px;min-height:42px;box-sizing:border-box}
+.lt-ta{min-height:66px;line-height:1.5;resize:vertical}
+.lt-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.lt-chips{display:flex;flex-wrap:wrap;gap:5px}
+.lt-chip{appearance:none;border:1px solid #DCE3D0;background:#F8FBF5;color:#2F4A32;border-radius:999px;min-height:36px;padding:6px 11px;font:inherit;font-size:11.8px;font-weight:800;cursor:pointer;line-height:1.2}
+.lt-chip[aria-pressed="true"]{background:#445C46;border-color:#445C46;color:#fff}
+.lt-hint{margin:6px 0 0;font-size:11px;font-weight:700;color:#7C7668;line-height:1.55}
+.lt-hint code{font-family:inherit;font-weight:800;background:#F2EDE2;border-radius:6px;padding:1px 5px;color:#3F4A3C}
+.lt-tblbox{border:1px solid #E3DCCB;border-radius:13px;background:#FCFAF4;padding:10px 11px 11px;margin:0 0 10px}
+.lt-tblbox-h{font-size:12.5px;font-weight:900;color:var(--navy);margin:0 0 7px}
+.lt-tblbox-h small{font-size:10.5px;font-weight:700;color:#8A8577;margin-left:4px}
+.lt-tblprev{margin:2px 0 9px}
+.lt-tblcap{font-size:11.8px;font-weight:800;color:#3F4A3C;margin:0 0 4px;min-height:16px}
+.lt-tblnote{font-size:11px;font-weight:700;color:#5A6155;margin:4px 0 0;min-height:14px}
+.lt-tblscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;border:1px solid #2B333A;border-radius:4px;background:#fff}
+.lt-tbl{border-collapse:collapse;width:100%;font-size:10.5px;table-layout:fixed}
+.lt-tbl th,.lt-tbl td{border:.5px solid #333;padding:4px 3px;text-align:center;line-height:1.3;word-break:break-all;vertical-align:middle;color:#222}
+.lt-tbl th{background:#F1F0EA;font-weight:800;font-size:10px}
+.lt-tbl td{height:22px}
+.lt-rows{display:flex;flex-direction:column;gap:8px}
+.lt-row{border:1px solid #E3DCCB;border-radius:12px;background:#fff;padding:8px 9px 9px}
+.lt-row-h{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 0 6px}
+.lt-row-h b{font-size:12px;font-weight:900;color:#3F4A3C}
+.lt-rowdel{appearance:none;border:1px solid #EBD3CD;background:#FDF6F4;color:#A2564A;border-radius:9px;min-height:34px;padding:5px 9px;font:inherit;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
+.lt-row-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense;gap:6px}
+.lt-cell{display:flex;flex-direction:column;gap:3px;min-width:0}
+.lt-cell.wide{grid-column:1/-1}
+.lt-cell > span{font-size:10.3px;font-weight:800;color:#8A8577}
+.lt-cell .lt-in{min-height:38px;padding:7px 8px;font-size:12.5px}
+.lt-cell-no b{display:flex;align-items:center;min-height:38px;font-size:13px;font-weight:900;color:var(--sage-deep);padding-left:2px}
+.lt-addrow{appearance:none;width:100%;border:1px dashed #B9C7AE;background:#F8FBF5;color:#2F4A32;border-radius:11px;min-height:42px;padding:8px 12px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;margin:8px 0 0}
+.lt-pii{margin:8px 0 0;font-size:11.3px;font-weight:800;color:#8A5A2E;background:#FBF3E2;border:1px dashed #E4CFA4;border-radius:10px;padding:7px 10px;line-height:1.5}
+.lt-acts{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:12px 0 0}
+.lt-acts .lt-primary{grid-column:1/-1}
+.lt-primary{appearance:none;border:1px solid #445C46;background:#445C46;color:#fff;border-radius:12px;min-height:48px;padding:11px 14px;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;line-height:1.3}
+.lt-btn{appearance:none;border:1px solid #D9CFBB;background:#F6F2E8;color:#3F4A3C;border-radius:12px;min-height:44px;padding:9px 10px;font:inherit;font-size:12.3px;font-weight:800;cursor:pointer;line-height:1.3}
+.lt-btn.ghost{background:#fff}
+.lt-save{margin:8px 0 0;font-size:11.3px;font-weight:700;color:#7C7668;line-height:1.5}
+.lt-save b{color:#445C46;font-weight:800}
+.letter-fold{margin:10px 0 0;border:1px solid #E3DCCB;border-radius:14px;background:#FCFAF4;overflow:hidden}
+.letter-fold > summary{list-style:none;appearance:none;-webkit-appearance:none;display:flex;align-items:center;gap:8px;min-height:48px;padding:10px 13px;font-size:13px;font-weight:800;color:#2F4A32;cursor:pointer}
+.letter-fold > summary::-webkit-details-marker{display:none}
+.letter-fold > summary::before{content:"▸";font-size:12px;color:#7C9A7E}
+.letter-fold[open] > summary::before{content:"▾";color:#fff}
+.letter-fold[open] > summary{background:#445C46;color:#fff}
+.letter-fold > summary .letter-fold-hint{margin-left:auto;font-size:10.8px;font-weight:700;opacity:.75;white-space:nowrap}
+.letter-fold-b{padding:12px 13px 14px;background:#fff;border-top:1px solid #E3DCCB}
+.lt-recent{display:flex;flex-direction:column;gap:6px}
+.lt-ritem{display:flex;align-items:stretch;gap:6px}
+.lt-rload{flex:1;min-width:0;text-align:left;appearance:none;border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px 11px;font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.lt-rload b{font-size:12.8px;font-weight:800;color:var(--navy);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lt-rload span{font-size:11px;font-weight:700;color:#7C7668}
+.lt-ritem.is-cur .lt-rload{border-color:#445C46;background:#F8FBF5}
+.lt-rdel{appearance:none;flex:none;border:1px solid #EBD3CD;background:#FDF6F4;color:#A2564A;border-radius:11px;min-width:42px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.lt-empty{border:1px dashed #D9CFBB;border-radius:12px;background:#fff;padding:14px;text-align:center;font-size:12px;font-weight:700;color:#7C7668}
+.lt-setgrp > h4{margin:0 0 7px;font-size:12.8px;font-weight:900;color:var(--navy);letter-spacing:-.01em}
+.lt-setgrp > h4 small{font-size:10.5px;font-weight:700;color:#8A8577;margin-left:4px}
+.lt-src{margin:12px 0 0;font-size:10.6px;font-weight:600;color:#8A8577;line-height:1.55}
+/* 공문 A4 (a4-sheet 위) */
+.a4-sheet.letter-sheet{display:flex;flex-direction:column}
+.lt-pohang{display:flex;align-items:center;justify-content:space-between;gap:4mm;padding:0 0 1.2mm}
+.lt-pohang-l{display:flex;align-items:center;gap:4.5mm;min-width:0}
+.lt-ci{height:9.6mm;width:auto;display:block}
+.lt-vision{height:13.6mm;width:auto;display:block}
+.lt-slogan{height:13.6mm;width:auto;display:block;margin-left:auto}
+.lt-acc{display:inline-block;margin-left:16mm}
+.lt-org{margin:0;padding:0 0 1.4mm;text-align:center;font-size:13.5pt;font-weight:800;letter-spacing:.28em;color:#111;border-bottom:1.2pt solid #111}
+.lt-top{display:flex;align-items:flex-start;gap:3mm;margin:2.6mm 0 0}
+.lt-topl{flex:1;min-width:0;padding-top:1mm}
+.lt-line{font-size:9.4pt;line-height:1.8;color:#111}
+.lt-top-r{flex:none;width:106mm}
+.lt-sign{width:100%;border-collapse:collapse;table-layout:fixed}
+.lt-sign th,.lt-sign td{border:.6pt solid #111;padding:0 .8mm;font-size:7.4pt;color:#111;text-align:center;vertical-align:middle;height:5.2mm;font-weight:700;line-height:1.15;letter-spacing:0}
+.lt-sign th.v{font-size:7.2pt;line-height:1.05;padding:0;letter-spacing:-.03em}
+.lt-sign th.sm{font-size:6.8pt;font-weight:700;line-height:1.1}
+.lt-docbody{margin:4mm 0 0}
+.lt-docbody p{margin:0 0 1.4mm;font-size:9.6pt;line-height:1.72;color:#111;text-align:left;word-break:keep-all}
+.lt-doccap{font-size:9.4pt;font-weight:700;margin:2.6mm 0 1.2mm;color:#111;min-height:3mm}
+.lt-doctbl{width:100%;border-collapse:collapse;table-layout:fixed}
+.lt-doctbl th,.lt-doctbl td{border:.9pt solid #111;padding:.9mm .5mm;text-align:center;font-size:8pt;line-height:1.3;color:#111;word-break:break-all;vertical-align:middle;letter-spacing:0}
+.lt-doctbl th{font-weight:700}
+.lt-doctbl td{height:7.6mm}
+.lt-docnote{font-size:8.8pt;margin:1.2mm 0 0;color:#111}
+.lt-docattach{margin:3mm 0 0;font-size:9.4pt;color:#111;white-space:pre-wrap}
+.lt-signname{margin:12mm 0 0;display:flex;justify-content:center;align-items:center;gap:2.2mm;font-size:13.5pt;font-weight:800;letter-spacing:.06em;color:#111}
+.lt-seal{display:inline-flex;align-items:center;justify-content:center;width:11.5mm;height:11.5mm;border-radius:50%;border:.8pt dashed #B03A2E;color:#B03A2E;font-size:6.6pt;font-weight:800;letter-spacing:0;transform:rotate(-8deg)}
+.lt-dash{border-top:1pt dashed #111;margin:3.4mm 0 1.6mm}
+.lt-staffrow{display:flex;gap:16mm;font-size:9pt;color:#111;line-height:1.6}
+.lt-footline{font-size:8.4pt;line-height:1.66;color:#111;margin:0}
+@media(max-width:520px){
+  #sec-letter{padding:18px 14px 18px}
+  .lt-two{grid-template-columns:1fr}
+}
 </style>
 <body>
 <script id="v16-kw">
@@ -4794,6 +4903,7 @@ table.refself-tbl{border-collapse:collapse;width:100%;min-width:680px;table-layo
     'chogok.eventTools.v1': 'normal',
     'chogok.staff.v1': 'personal', 'chogok.duty.v1': 'personal',
     'chogok.refs.v1': 'normal',
+    'chogok.letter.v1': 'personal',
     'chogok.v28.archive.added.v1': 'normal',
     'chogok.v28.archive.hidden.v1': 'normal'
   };
@@ -5516,6 +5626,36 @@ table.refself-tbl{border-collapse:collapse;width:100%;min-width:680px;table-layo
               <div id="refAnimalBody"></div>
             </section>
 
+
+            <!-- ============ v28 보완㊲: 📮 공문서 도우미 (포항시청 공문 작성 · A4 인쇄 · 텍스트 복사) ============ -->
+            <section class="card tsection scroll-target" id="sec-letter">
+              <div class="letter-bar" role="navigation" aria-label="공문서 도우미 닫기">
+                <button type="button" class="refs-close" data-letter-close="1" id="letterCloseBtn" aria-label="운영관리 목록으로 닫기">✕ 닫기</button>
+              </div>
+              <div class="tsection-head">
+                <div>
+                  <span class="eyebrow">운영관리 · 공문서</span>
+                  <h2>📮 공문서 도우미 — 포항시청으로 보내는 공문</h2>
+                  <details class="sec-desc-toggle"><summary><span class="sdt-label sdt-closed">📖 안내 보기 ▾</span><span class="sdt-label sdt-open">📖 안내 접기 ▴</span></summary>
+                  <p>포항시청(여성가족과)으로 보내는 <b>공문 초안</b>을 앱 안에서 쓰고 <b>인쇄 · 한글 붙여넣기용 글 복사</b>까지 합니다. 유형(임면사항보고 · 일반 보고 · 협조 요청 · 질의 · 결과보고)을 고르면 <b>본문 문장과 표 열</b>이 그 유형에 맞게 바뀌고, 머리표는 <b>2026년 7월 민선 9기 포항시 최신 표기</b>(All Good POHANG · 위대한 포항, 더 나은 내일)를 씁니다. 쓰는 내용은 이 기기에 자동 저장되고, 구글 실시간 연동이 된 기기는 선생님 기기와 함께 맞춰집니다. <b>주민등록번호는 저장하지 않습니다</b>(인쇄·복사에만 쓰임).</p>
+                  </details>
+                </div>
+              </div>
+              <div id="letterBody">
+                <div id="ltForm"></div>
+                <details class="letter-fold" id="ltRecentFold">
+                  <summary>📁 최근 공문 <span class="letter-fold-hint" id="ltRecentHint">0건</span></summary>
+                  <div class="letter-fold-b">
+                    <div class="lt-recent" id="ltRecentList"></div>
+                  </div>
+                </details>
+                <details class="letter-fold" id="ltSetFold">
+                  <summary>⚙️ 기관 정보 설정 <span class="letter-fold-hint">주소 · 전화 · FAX · 담당자 · 문서번호</span></summary>
+                  <div class="letter-fold-b" id="ltSettings"></div>
+                </details>
+                <p class="lt-src" id="ltSrc">머리표 이미지 출처: 포항시 시정자료실(2026-07-01) 「포항시 상징 이미지 파일」 — 시정비전 올굿포항(국문형) · 시정슬로건 위대한 포항, 더 나은 내일 · 포항시 CI(국문조합형). 포항시 안내에 따라 비율·형태를 바꾸지 않고 원본 그대로 씁니다.</p>
+              </div>
+            </section>
 
 <!-- ============================================================ v27 서류 바로 열기 -->
 <section class="card tsection scroll-target" id="sec-doclinks">
@@ -23953,7 +24093,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     'chogok.v27.doclinks.v1': 'object',
     'chogok.v27.eventphotos.v1': 'object',
     'chogok.eventTools.v1': 'object',
-    'chogok.staff.v1': 'object', 'chogok.duty.v1': 'object', 'chogok.refs.v1': 'object',
+    'chogok.staff.v1': 'object', 'chogok.duty.v1': 'object', 'chogok.refs.v1': 'object', 'chogok.letter.v1': 'object',
     'chogok.v28.archive.added.v1': 'object',
     'chogok.v28.archive.hidden.v1': 'object'
   };
@@ -27299,6 +27439,10 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     items.push(v20Item({ name:'입 벌린 동물 도안 4종 + 놀이방법', sub:'📚 참고자료 · 강아지 · 고양이 · 돼지 · 햄스터 · 인쇄용', ico:'🦁', badge:'참고자료', group:'menu', pri:76,
       aliases:['참고자료','동물 도안','입 벌린 동물','입벌린동물','도안','놀이도안','인쇄용','놀이방법','폼폼이','집게','강아지','고양이','돼지','햄스터'],
       act:{ k:'goto', v:'teacher:sec-ref-animal' } }));
+    /* 4f) v28 보완㊲ — 📮 공문서 도우미 (포항시청 공문 작성 · A4 인쇄 · 텍스트 복사) */
+    items.push(v20Item({ name:'공문서 도우미', sub:'운영관리 · 포항시청 공문 작성 · 임면사항보고 · A4 인쇄', ico:'📮', badge:'운영관리', group:'menu', pri:76,
+      aliases:['공문','공문서','공문서도우미','공문 작성','공문서 작성','공문양식','공문서양식','임면보고','임면사항보고','임면 보고','보육교직원 임면','아이행복도우미','시청','포항시','포항시청','보고공문','협조요청','질의','결과보고','발신명의','직인'],
+      act:{ k:'goto', v:'teacher:sec-letter' } }));
     /* 5) 평가제 참고자료 — 제목·영역·본문 질문 */
     var recs = [];
     try{ recs = (window.V19 && window.V19.records) ? window.V19.records() : []; }catch(e){ recs = []; }
@@ -27790,7 +27934,9 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         { id:'events',   name:'행사 운영표',   ico:'📊',  act:{k:'modal', key:'events'},       covers:[] },
         /* 2026-12-19 — 0건 빈 껍데기이던 「문서보관함」을 실제 문서접수·발송대장과 서류 바로 열기로 교체 */
         { id:'docreg',   name:'문서접수·발송대장', ico:'📥', act:{k:'docs', name:'문서접수·발송대장'}, covers:[] },
-        { id:'doclinks', name:'서류 바로 열기', ico:'📂', act:{k:'goto', sec:'sec-doclinks'}, covers:[] }
+        { id:'doclinks', name:'서류 바로 열기', ico:'📂', act:{k:'goto', sec:'sec-doclinks'}, covers:[] },
+        /* 2026-12-27 — v28 보완㊲: 📮 공문서 도우미 (포항시청 공문 작성 · A4 인쇄 · 텍스트 복사) */
+        { id:'letter',   name:'공문서 도우미', ico:'📮', act:{k:'goto', sec:'sec-letter'}, covers:[] }
       ]},
     { id:'staffroom', name:'교직원 · 근태', tone:'navy', ico:'attstaff', desc:'출퇴근 · 인사·명부 · 교육자료 · 평가 · 연차',
       items:[
@@ -27875,7 +28021,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   var V26_SEC_LABEL = {
     'sec-check':'일일 안전 · 위생 점검', 'sec-log':'운영일지 · 교직원 회의록', 'sec-att':'교사출퇴근부 · 근무현황부',
     'sec-docs':'📚 서류·기록', 'sec-ops':'운영관리 서류',
-    'sec-doclinks':'📂 서류 바로 열기', 'sec-duty':'🗓️ 근무표',
+    'sec-doclinks':'📂 서류 바로 열기', 'sec-duty':'🗓️ 근무표', 'sec-letter':'📮 공문서 도우미',
     'sec-ref-plan':'📅 2027 반별 보육계획', 'sec-ref-self':'🌱 자존감 쑥쑥대회 12개월 계획', 'sec-ref-animal':'🦁 입 벌린 동물 도안'
   };
   var V26_ALL = {};
@@ -28295,6 +28441,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   function v26Reveal(secId, opts){
     /* 2026-12-27 — v28 보완㊱: 참고자료 화면을 열면 「← 이전」이 참고자료 목록으로 돌아가게 분류를 refs 로 */
     if(secId && secId.indexOf('sec-ref-') === 0) v26Sel = 'refs';
+    /* 2026-12-27 — v28 보완㊲: 공문서 도우미 화면을 열면 「← 이전」이 운영관리 목록으로 돌아가게 분류를 ops 로 */
+    if(secId === 'sec-letter') v26Sel = 'ops';
     /* 2026-12-22 — v28 보완⑯: 「일일 안전·위생·미세먼지 점검표」(sec-check)는 임의 체크리스트 대신
        법정 서식 「통합안전점검표(일별)」으로 바로 연다 */
     if(secId === 'sec-check'){ v26DocsGo('통합안전점검표(일별)', 'C'); return true; }
@@ -36385,5 +36533,771 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
 })();
 </script>
 
+
+<script id="letter-app">
+/* ============================================================
+   v28 보완㊲ — 📮 공문서 도우미 (2026-12-27)
+     · 포항시청으로 보내는 공문 초안을 앱 안에서 쓰고 A4 인쇄 · 한글 붙여넣기용 글 복사
+     · 유형 6종 — 임면사항보고 · 보육교직원 / 임면사항보고 · 아이행복도우미 등 /
+                  일반 보고·제출 / 협조 요청 / 질의 / 결과보고
+     · 머리표 — 포항시 CI(ci_ko.png) · 시정비전 All Good POHANG(vision_ko.png) ·
+                슬로건 「위대한 포항, 더 나은 내일」(slogan.png)  ← ref/pohang/ (포항시 시정자료실 2026-07-01)
+                비율 그대로 · 색 반전·변형 없음
+     · 📄 공문 미리보기 (A4 · #a4Print · .a4-sheet) · 📋 공문 텍스트 복사(표는 탭 구분) · 🖨️ 인쇄(window.print())
+     · 저장 키: chogok.letter.v1  (JSON 객체 · META personal · KEY_TYPES object
+         → 구글 실시간 연동 push·pull · 전체 백업·복원 대상)
+       { v:1, settings:{ org, addr, tel, fax, mobile, staff, director, docNo },
+         docs:[ { id, type, title, data, updatedAt } ], current }  — 최근 공문 20건
+     · 주민등록번호(rrc 칸)는 저장하지 않는다 — 저장(JSON·localStorage·동기화)할 때 ******-******* 로 가리고,
+       화면 · 인쇄 · 복사에는 지금 입력값을 그대로 쓴다.
+     · 공개 index.html 에 선생님 실명 · 주소 · 주민등록번호 0건 — 입력칸은 빈칸에서 시작.
+   ============================================================ */
+(function(){
+  'use strict';
+  var KEY = 'chogok.letter.v1';
+  var MAX_DOCS = 20;
+  var MASK = '******-*******';
+  var PII_KEYS = ['rrc'];
+  var TO_PRESETS = ['포항시장(여성가족과장)', '포항시장', '포항시 여성가족과장'];
+  var DEF_SETTINGS = {
+    org: '초곡샬레어린이집',
+    addr: '포항시 북구 흥해읍 초곡지구로 58번길 82 화산샬레아파트 관리동어린이집',
+    tel: '054-261-9070',
+    fax: '0504-075-9742',
+    mobile: '',
+    staff: '',
+    director: '',
+    docNo: '2026- ○호'
+  };
+  var TYPES = [
+    { id:'immun1', label:'임면사항보고 · 보육교직원',
+      cols:[ {k:'no',t:'연번',no:1,w:6}, {k:'job',t:'직종',w:11}, {k:'name',t:'성명',w:10}, {k:'addr',t:'주소',w:35},
+             {k:'act',t:'임면사항',w:11}, {k:'date',t:'임면일자',w:15}, {k:'note',t:'비고',w:12} ],
+      rows:3, title:'보육교직원 임면사항보고', cite:'영유아보육법 시행규칙 제11조 제1항', greet:true,
+      lead:function(c){ return (c ? c + '의 규정에 의하여 ' : '') + '어린이집 보육교직원의 임면사항을 아래와 같이 보고합니다.'; },
+      cap:'○ 임면사항', note:'※ 임면 후 반드시 14일 이내에 제출',
+      attach:'붙임  임면관련 서류 각 1부.  끝.' },
+    { id:'immun2', label:'임면사항보고 · 아이행복도우미 등',
+      cols:[ {k:'no',t:'연번',no:1,w:5}, {k:'job',t:'직종별',w:9}, {k:'name',t:'성명',w:8},
+             {k:'rrc',t:'주민등록번호',w:13,pii:1}, {k:'addr',t:'주소',w:27}, {k:'date',t:'발령일자',w:10},
+             {k:'act',t:'발령사항',w:9}, {k:'signer',t:'기록자(날인)',w:10}, {k:'note',t:'비고',w:9} ],
+      rows:3, title:'보육교직원 임면사항보고', cite:'영유아보육법 시행규칙 제11조 제1항', greet:false,
+      lead:function(c){ return (c ? c + '의 규정에 의하여 ' : '') + '어린이집 보육교직원의 임면사항을 아래와 같이 보고 합니다.'; },
+      cap:'○ 인적사항 등', note:'',
+      attach:'붙임 : 어린이집 보육교직원 임면 관련서류 각 1부(퇴임일 경우 사직서 첨부).  끝.' },
+    { id:'report', label:'일반 보고·제출',
+      cols:[ {k:'no',t:'연번',no:1,w:7}, {k:'gubun',t:'구분',w:16}, {k:'content',t:'내용',w:55}, {k:'note',t:'비고',w:22} ],
+      rows:2, title:'', cite:'2026년 보육사업안내', greet:true,
+      lead:function(c){ return (c ? c + '에 따라 ' : '') + '아래와 같이 보고합니다.'; },
+      cap:'○ 보고 내역', note:'', attach:'붙임  관련 서류 각 1부.  끝.' },
+    { id:'coop', label:'협조 요청',
+      cols:[ {k:'no',t:'연번',no:1,w:7}, {k:'item',t:'요청 사항',w:21}, {k:'content',t:'내용',w:50}, {k:'note',t:'비고',w:22} ],
+      rows:2, title:'', cite:'2026년 보육사업안내', greet:true,
+      lead:function(c){ return (c ? c + '에 따라 ' : '') + '아래와 같이 협조를 요청합니다.'; },
+      cap:'○ 요청 내역', note:'', attach:'붙임  관련 서류 각 1부.  끝.' },
+    { id:'query', label:'질의',
+      cols:[ {k:'no',t:'연번',no:1,w:7}, {k:'item',t:'질의 사항',w:21}, {k:'content',t:'내용',w:50}, {k:'note',t:'비고',w:22} ],
+      rows:2, title:'', cite:'2026년 보육사업안내', greet:true,
+      lead:function(c){ return c ? c + '에 관하여 아래와 같이 질의합니다.' : '아래와 같이 질의합니다.'; },
+      cap:'○ 질의 사항', note:'', attach:'붙임  관련 자료 각 1부.  끝.' },
+    { id:'result', label:'결과보고',
+      cols:[ {k:'no',t:'연번',no:1,w:7}, {k:'item',t:'사업명',w:18}, {k:'content',t:'추진 내용',w:32}, {k:'result',t:'결과',w:25}, {k:'note',t:'비고',w:18} ],
+      rows:2, title:'', cite:'2026년 보육사업안내', greet:true,
+      lead:function(c){ return (c ? c + '에 따라 추진한 결과를 ' : '') + '아래와 같이 보고합니다.'; },
+      cap:'○ 추진 결과', note:'', attach:'붙임  결과보고서 1부.  끝.' }
+  ];
+  var FKEYS = ['to','via','title','cite','body','cap','note','attach','docNo','date','staff','director'];
+  var S = { v:1, settings: {}, docs: [], current: '' };
+  var D = { del:'' };
+  var bound = false, lastSelfSave = 0, saveT = null, prevT = null, lastCopy = '', extPending = false;
+
+  function p2(n){ return (n < 10 ? '0' : '') + n; }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function trim(s){ return String(s == null ? '' : s).replace(/\u00a0/g, ' ').replace(/[ \t]+/g, ' ').trim(); }
+  function str(v, max){ var t = (v == null ? '' : String(v)); return max ? t.slice(0, max) : t; }
+  function tkeep(s){ return String(s == null ? '' : s).replace(/\u00a0/g, ' ').replace(/[ \t]+\n/g, '\n').trim(); }
+  function oneLine(s){ return trim(s).replace(/\s*\n\s*/g, ' '); }
+  function todayKo(){ var d = new Date(); return d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate() + '.'; }
+  function uid(){ return 'lt_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function toast(m){
+    var t = document.getElementById('toast');
+    if(!t) return;
+    t.textContent = m; t.classList.add('show');
+    if(toast._t) clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ t.classList.remove('show'); }, 2500);
+  }
+  function stamp(ms){
+    var d = new Date(ms || Date.now());
+    return (d.getMonth() + 1) + '. ' + d.getDate() + '. ' + p2(d.getHours()) + ':' + p2(d.getMinutes());
+  }
+  function typeById(id){ for(var i = 0; i < TYPES.length; i++){ if(TYPES[i].id === id) return TYPES[i]; } return null; }
+  function typeOf(id){ return typeById(id) || TYPES[0]; }
+  function hasPii(T){ for(var i = 0; i < T.cols.length; i++){ if(T.cols[i].pii) return true; } return false; }
+
+  /* ---------------- 저장소 (chogok.letter.v1) ---------------- */
+  function directorName(){
+    try{
+      var s = Store.load('chogok.staff.v1', null);
+      var list = (s && Array.isArray(s.list)) ? s.list : [];
+      for(var i = 0; i < list.length; i++){
+        var x = list[i];
+        if(x && trim(x.role).indexOf('원장') === 0 && trim(x.name)) return trim(x.name);
+      }
+    }catch(e){}
+    return '';
+  }
+  function lastDocName(k){
+    for(var i = 0; i < S.docs.length; i++){
+      var d = S.docs[i] && S.docs[i].data;
+      if(d && trim(d[k])) return trim(d[k]);
+    }
+    return '';
+  }
+  function defaultStaff(){ return trim(S.settings.staff) || directorName() || lastDocName('staff'); }
+  function defaultDirector(){ return trim(S.settings.director) || directorName() || lastDocName('director'); }
+
+  function blankRows(n){ var a = []; for(var i = 0; i < n; i++) a.push({ id: uid(), v: {} }); return a; }
+  function blankData(tid, keep){
+    var T = typeOf(tid);
+    return {
+      to: '포항시장(여성가족과장)', via: '', title: T.title, cite: T.cite, body: '',
+      cap: T.cap, note: T.note, attach: T.attach,
+      docNo: trim(S.settings.docNo) || DEF_SETTINGS.docNo, date: todayKo(),
+      staff: defaultStaff(), director: defaultDirector(),
+      rows: blankRows(T.rows)
+    };
+  }
+  function blankDoc(tid){
+    var id = uid(), T = typeOf(tid), d = blankData(T.id);
+    return { id: id, type: T.id, title: d.title, data: d, updatedAt: Date.now() };
+  }
+  function normDoc(x, tid){
+    var T = typeOf(tid), d = (x.data && typeof x.data === 'object' && !Array.isArray(x.data)) ? x.data : {};
+    var out = {
+      to: str(d.to), via: str(d.via), title: str(d.title, 200), cite: str(d.cite, 200), body: str(d.body, 4000),
+      cap: str(d.cap, 120), note: str(d.note, 200), attach: str(d.attach, 1000), docNo: str(d.docNo, 60), date: str(d.date, 40),
+      staff: str(d.staff, 40), director: str(d.director, 40), rows: []
+    };
+    (Array.isArray(d.rows) ? d.rows : []).forEach(function(r){
+      if(!r || typeof r !== 'object') return;
+      var v = (r.v && typeof r.v === 'object' && !Array.isArray(r.v)) ? r.v : {}, vv = {};
+      T.cols.forEach(function(c){ if(c.no) return; vv[c.k] = str(v[c.k], 300); });
+      out.rows.push({ id: str(r.id) || uid(), v: vv });
+    });
+    if(!out.rows.length) out.rows = blankRows(T.rows);
+    return { id: str(x.id) || uid(), type: T.id, title: out.title, data: out, updatedAt: Number(x.updatedAt) || Date.now() };
+  }
+  function loadStore(){
+    var raw = null;
+    try{ raw = Store.load(KEY, null); }catch(e){ raw = null; }
+    var o = (raw && typeof raw === 'object' && !Array.isArray(raw)) ? raw : {};
+    var rs = (o.settings && typeof o.settings === 'object' && !Array.isArray(o.settings)) ? o.settings : {};
+    var st = {};
+    Object.keys(DEF_SETTINGS).forEach(function(k){
+      st[k] = (typeof rs[k] === 'string') ? str(rs[k], k === 'addr' ? 200 : 60) : DEF_SETTINGS[k];
+    });
+    var docs = [];
+    (Array.isArray(o.docs) ? o.docs : []).forEach(function(x){
+      if(!x || typeof x !== 'object' || !typeById(x.type)) return;
+      docs.push(normDoc(x, x.type));
+    });
+    docs.sort(function(a, b){ return (b.updatedAt || 0) - (a.updatedAt || 0); });
+    S = { v:1, settings: st, docs: docs.slice(0, MAX_DOCS), current: str(o.current) };
+    if(!docById(S.current)) S.current = S.docs.length ? S.docs[0].id : '';
+  }
+  function docById(id){ for(var i = 0; i < S.docs.length; i++){ if(S.docs[i].id === id) return S.docs[i]; } return null; }
+  function curDoc(){ return docById(S.current) || S.docs[0] || null; }
+  function sanitizeRows(rows){
+    return (rows || []).map(function(r){
+      var v = {}, src = (r && r.v) || {};
+      Object.keys(src).forEach(function(k){
+        var val = str(src[k]);
+        if(PII_KEYS.indexOf(k) >= 0) v[k] = val ? MASK : '';   /* 주민등록번호는 절대 저장하지 않는다 */
+        else v[k] = val.slice(0, 300);
+      });
+      return { id: str(r && r.id) || uid(), v: v };
+    });
+  }
+  function buildStore(){
+    return {
+      v: 1,
+      settings: {
+        org: trim(S.settings.org), addr: trim(S.settings.addr), tel: trim(S.settings.tel), fax: trim(S.settings.fax),
+        mobile: trim(S.settings.mobile), staff: trim(S.settings.staff), director: trim(S.settings.director), docNo: S.settings.docNo
+      },
+      docs: S.docs.map(function(d){
+        var c = {};
+        FKEYS.forEach(function(k){ c[k] = d.data[k]; });
+        c.rows = sanitizeRows(d.data.rows);
+        return { id: d.id, type: d.type, title: trim(d.data.title), data: c, updatedAt: d.updatedAt };
+      }),
+      current: S.current
+    };
+  }
+  function saveNow(){
+    try{
+      lastSelfSave = Date.now();
+      return Store.save(KEY, buildStore()) === true;
+    }catch(e){ return false; }
+  }
+  function scheduleSave(){
+    if(saveT) clearTimeout(saveT);
+    saveT = setTimeout(function(){
+      saveT = null;
+      if(!saveNow()) toast('저장하지 못했습니다 · 잠시 뒤 다시 시도해 주세요');
+    }, 350);
+  }
+  function flushSave(){ if(saveT){ clearTimeout(saveT); saveT = null; } saveNow(); }
+
+  /* ---------------- 본문 · 표 ---------------- */
+  function bodyParas(d, T){
+    var out = [], cite = trim(d.cite), lead = T.lead(cite);
+    if(T.greet){ out.push('1. 귀 기관의 무궁한 발전을 기원합니다.'); out.push('2. ' + lead); }
+    else { out.push(lead); }
+    var no = T.greet ? 3 : 1;
+    String(d.body || '').split(/\n+/).forEach(function(raw){
+      var line = trim(raw);
+      if(!line) return;
+      out.push(no + '. ' + line); no++;
+    });
+    return out;
+  }
+  function rowNo(d, T, i){
+    var r = d.rows[i] || { v:{} };
+    var v = trim(r.v && r.v.no);
+    return v || String(i + 1);
+  }
+  function tableCells(d, T, i){
+    var r = d.rows[i] || { v:{} };
+    return T.cols.map(function(c){ return c.no ? rowNo(d, T, i) : trim(r.v ? r.v[c.k] : ''); });
+  }
+
+  /* ---------------- 화면 — 입력 폼 ---------------- */
+  function rowCardHTML(T, d, r, i){
+    var h = '<div class="lt-row" data-lt-rowbox="' + esc(r.id) + '">'
+      + '<div class="lt-row-h"><b>' + (i + 1) + '행</b>'
+      + '<button type="button" class="lt-rowdel" data-lt-delrow="' + esc(r.id) + '" aria-label="' + (i + 1) + '행 삭제">🗑 삭제</button></div>'
+      + '<div class="lt-row-g">';
+    T.cols.forEach(function(c){
+      if(c.no){ h += '<div class="lt-cell lt-cell-no"><span>' + esc(c.t) + '</span><b>' + esc(rowNo(d, T, i)) + '</b></div>'; return; }
+      var val = str(r.v ? r.v[c.k] : '');
+      var wide = c.w >= 25 ? ' wide' : '';
+      h += '<label class="lt-cell' + wide + '"><span>' + esc(c.t) + '</span>'
+        + '<input type="text" class="lt-in" data-lt-row="' + esc(r.id) + '" data-lt-col="' + esc(c.k) + '" value="' + esc(val) + '"'
+        + ' autocomplete="off" autocapitalize="off" spellcheck="false"'
+        + (c.pii ? ' inputmode="numeric" placeholder="숫자 13자리"' : ' placeholder="' + esc(c.t) + '"') + '></label>';
+    });
+    return h + '</div></div>';
+  }
+  function formHTML(doc){
+    var T = typeOf(doc.type), d = doc.data, i;
+    var h = '';
+    h += '<div class="lt-types" role="tablist" aria-label="공문 유형">';
+    TYPES.forEach(function(t){
+      h += '<button type="button" class="lt-type" role="tab" data-lt-type="' + t.id + '" aria-selected="' + (t.id === T.id ? 'true' : 'false') + '">' + esc(t.label) + '</button>';
+    });
+    h += '</div>';
+    h += '<div class="lt-head-row"><h3 class="lt-h">✍️ 새 공문 쓰기<small>초곡샬레어린이집 → 포항시청</small></h3>'
+      + '<button type="button" class="lt-newbtn" data-lt-new="1" id="ltNewBtn">🆕 새 문서</button></div>';
+
+    /* 수신 */
+    var toVal = str(d.to), isPre = TO_PRESETS.indexOf(trim(toVal)) >= 0;
+    h += '<div class="lt-fld"><label for="ltTo">수신</label><div class="lt-chips" role="group" aria-label="수신 선택">';
+    TO_PRESETS.forEach(function(p){
+      h += '<button type="button" class="lt-chip" data-lt-to="' + esc(p) + '" aria-pressed="' + (trim(toVal) === p ? 'true' : 'false') + '">' + esc(p) + '</button>';
+    });
+    h += '<button type="button" class="lt-chip" data-lt-to="__custom" id="ltToCustom" aria-pressed="' + (isPre ? 'false' : 'true') + '">직접 입력</button></div>'
+      + '<input type="text" class="lt-in" id="ltTo" data-lt-f="to" value="' + esc(toVal) + '" autocomplete="off" placeholder="받는 분 (예: 포항시장(여성가족과장))"></div>';
+
+    /* 경유 · 제목 · 근거 */
+    h += '<div class="lt-fld"><label for="ltVia">경유 <small>선택</small></label>'
+      + '<input type="text" class="lt-in" id="ltVia" data-lt-f="via" value="' + esc(d.via) + '" autocomplete="off" placeholder="거치는 곳 (없으면 비워 두세요)"></div>';
+    h += '<div class="lt-two">'
+      + '<div class="lt-fld"><label for="ltTitle">제목</label><input type="text" class="lt-in" id="ltTitle" data-lt-f="title" value="' + esc(d.title) + '" autocomplete="off" placeholder="공문 제목"></div>'
+      + '<div class="lt-fld"><label for="ltCite">근거 <small>법조항 · 공문번호</small></label><input type="text" class="lt-in" id="ltCite" data-lt-f="cite" value="' + esc(d.cite) + '" autocomplete="off" placeholder="예: 영유아보육법 시행규칙 제11조 제1항"></div>'
+      + '</div>';
+
+    /* 내용 요지 */
+    h += '<div class="lt-fld"><label for="ltBody">내용 요지 <small>한 줄에 하나씩 → 번호를 붙여 본문에 들어가요</small></label>'
+      + '<textarea class="lt-ta" id="ltBody" data-lt-f="body" rows="3" placeholder="한 줄에 하나씩 적으면 번호를 붙여 본문에 들어가요. 표에 적는 내용이면 비워 두어도 됩니다.">' + esc(d.body) + '</textarea></div>';
+
+    /* 표 */
+    h += '<div class="lt-tblbox"><div class="lt-tblbox-h">표 <small>표 열: ' + esc(T.cols.map(function(c){ return c.t; }).join(' · ')) + '</small></div>'
+      + '<div class="lt-two">'
+      + '<div class="lt-fld"><label for="ltCap">표 위 제목</label><input type="text" class="lt-in" id="ltCap" data-lt-f="cap" value="' + esc(d.cap) + '" autocomplete="off" placeholder="○ 표 제목"></div>'
+      + '<div class="lt-fld"><label for="ltNote">표 아래 안내 <small>선택</small></label><input type="text" class="lt-in" id="ltNote" data-lt-f="note" value="' + esc(d.note) + '" autocomplete="off" placeholder="※ 안내문 (없으면 비워 두세요)"></div>'
+      + '</div>'
+      + '<div class="lt-tblprev" id="ltTblPrev">' + tblPrevInner(T, d) + '</div>'
+      + '<div class="lt-rows" id="ltRows">';
+    d.rows.forEach(function(r, idx){ h += rowCardHTML(T, d, r, idx); });
+    h += '</div>'
+      + '<button type="button" class="lt-addrow" data-lt-addrow="1" id="ltAddRow">＋ 행 추가</button>'
+      + (hasPii(T) ? '<p class="lt-pii" id="ltPiiNote">🔒 주민등록번호는 저장되지 않아요(인쇄·복사에만 쓰임) — 다른 기기·백업·동기화에는 남지 않습니다.</p>' : '')
+      + '<p class="lt-hint">표 칸 표기 — 날짜 <code>2026. 12. 27.</code> · 시각 <code>14:30</code> · 금액 <code>금○원(금○○○원)</code></p>'
+      + '</div>';
+
+    /* 붙임 */
+    h += '<div class="lt-fld"><label for="ltAttach">붙임</label>'
+      + '<textarea class="lt-ta" id="ltAttach" data-lt-f="attach" rows="2" placeholder="붙임  관련 서류 각 1부.  끝.">' + esc(d.attach) + '</textarea></div>';
+
+    /* 문서번호 · 시행일 */
+    h += '<div class="lt-two">'
+      + '<div class="lt-fld"><label for="ltDocNo">문서번호</label><input type="text" class="lt-in" id="ltDocNo" data-lt-f="docNo" value="' + esc(d.docNo) + '" autocomplete="off" placeholder="2026- ○호"></div>'
+      + '<div class="lt-fld"><label for="ltDate">시행일</label><input type="text" class="lt-in" id="ltDate" data-lt-f="date" value="' + esc(d.date) + '" autocomplete="off" placeholder="2026. 12. 27."></div>'
+      + '</div>';
+
+    /* 담당자 · 원장 */
+    h += '<div class="lt-two">'
+      + '<div class="lt-fld"><label for="ltStaff">담당자</label><input type="text" class="lt-in" id="ltStaff" data-lt-f="staff" value="' + esc(d.staff) + '" autocomplete="off" placeholder="담당자 이름"></div>'
+      + '<div class="lt-fld"><label for="ltDirector">원장</label><input type="text" class="lt-in" id="ltDirector" data-lt-f="director" value="' + esc(d.director) + '" autocomplete="off" placeholder="원장 이름"></div>'
+      + '</div>';
+
+    /* 단추 */
+    h += '<div class="lt-acts">'
+      + '<button type="button" class="lt-primary" data-lt-preview="1" id="ltPreviewBtn">📄 공문 미리보기</button>'
+      + '<button type="button" class="lt-btn" data-lt-copy="1" id="ltCopyBtn">📋 공문 텍스트 복사</button>'
+      + '<button type="button" class="lt-btn" data-lt-print="1" id="ltPrintBtn">🖨️ 인쇄</button>'
+      + '<button type="button" class="lt-btn ghost" data-lt-close="1" id="ltFormCloseBtn">✕ 닫기</button>'
+      + '</div>'
+      + '<p class="lt-save" id="ltSaveNote">✏️ 쓰는 내용은 <b>이 기기에 자동 저장</b>돼요 (최근 공문 20건 · 구글 실시간 연동으로 선생님 기기와 함께 맞춰짐)</p>';
+    return h;
+  }
+  function tblPrevInner(T, d){
+    var h = '<div class="lt-tblcap" id="ltTblCap">' + esc(trim(d.cap)) + '</div>'
+      + '<div class="lt-tblscroll"><table class="lt-tbl" style="min-width:' + Math.max(300, T.cols.length * 64) + 'px"><colgroup>';
+    T.cols.forEach(function(c){ h += '<col style="width:' + c.w + '%">'; });
+    h += '</colgroup><thead><tr>';
+    T.cols.forEach(function(c){ h += '<th>' + esc(c.t) + '</th>'; });
+    h += '</tr></thead><tbody>';
+    d.rows.forEach(function(r, i){
+      h += '<tr>';
+      tableCells(d, T, i).forEach(function(v){ h += '<td>' + esc(v) + '</td>'; });
+      h += '</tr>';
+    });
+    h += '</tbody></table></div><div class="lt-tblnote" id="ltTblNote">' + esc(trim(d.note)) + '</div>';
+    return h;
+  }
+  function renderTblPrev(){
+    var doc = curDoc(), el = document.getElementById('ltTblPrev');
+    if(!doc || !el) return;
+    var T = typeOf(doc.type);
+    el.innerHTML = tblPrevInner(T, doc.data);
+  }
+
+  function renderForm(){
+    var doc = curDoc(), host = document.getElementById('ltForm');
+    if(!doc || !host) return;
+    host.innerHTML = formHTML(doc);
+  }
+  function renderRecent(){
+    var list = document.getElementById('ltRecentList'), hint = document.getElementById('ltRecentHint');
+    if(hint) hint.textContent = S.docs.length + '건 · 최대 ' + MAX_DOCS + '건';
+    if(!list) return;
+    if(!S.docs.length){ list.innerHTML = '<div class="lt-empty">아직 저장된 공문이 없어요. 위에서 새 공문을 써 보세요.</div>'; return; }
+    var h = '';
+    S.docs.forEach(function(d){
+      var T = typeOf(d.type);
+      var tt = trim(d.data.title) || '(제목 없음)';
+      var cur = d.id === S.current;
+      h += '<div class="lt-ritem' + (cur ? ' is-cur' : '') + '" data-lt-doc="' + esc(d.id) + '">'
+        + '<button type="button" class="lt-rload" data-lt-load="' + esc(d.id) + '">'
+        + '<b>' + esc(tt) + '</b><span>' + esc(T.label) + ' · ' + esc(stamp(d.updatedAt)) + (cur ? ' · 지금 쓰는 중' : '') + '</span></button>'
+        + '<button type="button" class="lt-rdel" data-lt-del="' + esc(d.id) + '" aria-label="이 공문 삭제">🗑</button></div>';
+    });
+    list.innerHTML = h;
+  }
+  function renderSettings(){
+    var host = document.getElementById('ltSettings');
+    if(!host) return;
+    var s = S.settings;
+    var dir = directorName();
+    var h = '<div class="lt-setgrp"><h4>기관 정보 <small>공문 아래줄 · 발신명의에 들어가요</small></h4>'
+      + '<div class="lt-fld"><label for="ltSetOrg">기관명</label><input type="text" class="lt-in" id="ltSetOrg" data-lt-s="org" value="' + esc(s.org) + '" autocomplete="off"></div>'
+      + '<div class="lt-fld"><label for="ltSetAddr">주소</label><input type="text" class="lt-in" id="ltSetAddr" data-lt-s="addr" value="' + esc(s.addr) + '" autocomplete="off"></div>'
+      + '<div class="lt-two">'
+      + '<div class="lt-fld"><label for="ltSetTel">전화</label><input type="text" class="lt-in" id="ltSetTel" data-lt-s="tel" value="' + esc(s.tel) + '" autocomplete="off" inputmode="tel"></div>'
+      + '<div class="lt-fld"><label for="ltSetFax">FAX</label><input type="text" class="lt-in" id="ltSetFax" data-lt-s="fax" value="' + esc(s.fax) + '" autocomplete="off" inputmode="tel"></div>'
+      + '</div>'
+      + '<div class="lt-two">'
+      + '<div class="lt-fld"><label for="ltSetMobile">휴대폰 <small>선택</small></label><input type="text" class="lt-in" id="ltSetMobile" data-lt-s="mobile" value="' + esc(s.mobile) + '" autocomplete="off" inputmode="tel" placeholder="비우면 표시하지 않아요"></div>'
+      + '<div class="lt-fld"><label for="ltSetDocNo">기본 문서번호</label><input type="text" class="lt-in" id="ltSetDocNo" data-lt-s="docNo" value="' + esc(s.docNo) + '" autocomplete="off"></div>'
+      + '</div>'
+      + '<div class="lt-two">'
+      + '<div class="lt-fld"><label for="ltSetStaff">담당자 기본값</label><input type="text" class="lt-in" id="ltSetStaff" data-lt-s="staff" value="' + esc(s.staff) + '" autocomplete="off" placeholder="비우면 교직원 등록의 원장 이름"></div>'
+      + '<div class="lt-fld"><label for="ltSetDirector">원장 기본값</label><input type="text" class="lt-in" id="ltSetDirector" data-lt-s="director" value="' + esc(s.director) + '" autocomplete="off" placeholder="비우면 교직원 등록의 원장 이름"></div>'
+      + '</div>'
+      + '<p class="lt-hint">담당자 · 원장을 비워 두면 <b>교직원 등록·관리</b>에 등록된 원장 이름을 씁니다' + (dir ? ' (지금: <b>' + esc(dir) + '</b>)' : ' (아직 교직원 등록에 원장이 없어요)') + '. 바꾸는 즉시 이 기기에 저장돼요.</p>'
+      + '<p class="lt-hint" id="ltSetNote">표 아래 안내 · 문서번호 · 기관 정보는 <b>새 문서</b>에 차례로 쓰여요.</p></div>';
+    host.innerHTML = h;
+  }
+
+  /* ---------------- 동작 ---------------- */
+  function syncToChips(){
+    var inp = document.getElementById('ltTo');
+    if(!inp) return;
+    var v = trim(inp.value);
+    var pre = TO_PRESETS.indexOf(v) >= 0;
+    Array.prototype.forEach.call(document.querySelectorAll('#ltForm .lt-chip[data-lt-to]'), function(b){
+      var k = b.getAttribute('data-lt-to');
+      b.setAttribute('aria-pressed', k === '__custom' ? (pre ? 'false' : 'true') : (trim(k) === v ? 'true' : 'false'));
+    });
+  }
+  function setType(tid){
+    var doc = curDoc(), nt = typeById(tid);
+    if(!doc || !nt) return;
+    var ot = typeOf(doc.type);
+    if(ot.id === nt.id) return;
+    var d = doc.data;
+    if(!trim(d.title) || trim(d.title) === trim(ot.title)) d.title = nt.title;
+    if(!trim(d.cite) || trim(d.cite) === trim(ot.cite)) d.cite = nt.cite;
+    if(!trim(d.cap) || trim(d.cap) === trim(ot.cap)) d.cap = nt.cap;
+    if(!trim(d.attach) || trim(d.attach) === trim(ot.attach)) d.attach = nt.attach;
+    if(trim(d.note) === trim(ot.note)) d.note = nt.note;
+    doc.type = nt.id;
+    while(d.rows.length < nt.rows) d.rows.push({ id: uid(), v: {} });
+    doc.updatedAt = Date.now();
+    flushSave(); renderForm(); renderRecent();
+  }
+  function addRow(){
+    var doc = curDoc(); if(!doc) return;
+    doc.data.rows.push({ id: uid(), v: {} });
+    doc.updatedAt = Date.now();
+    flushSave(); renderForm(); renderRecent();
+    var rows = document.querySelectorAll('#ltRows .lt-row');
+    var last = rows[rows.length - 1];
+    if(last){ try{ last.scrollIntoView({ block:'center' }); }catch(e){} var f = last.querySelector('input'); if(f){ try{ f.focus({ preventScroll:true }); }catch(e2){} } }
+  }
+  function delRow(rid){
+    var doc = curDoc(); if(!doc) return;
+    if(doc.data.rows.length <= 1){ toast('행은 한 줄 이상 있어야 해요'); return; }
+    doc.data.rows = doc.data.rows.filter(function(r){ return r.id !== rid; });
+    doc.updatedAt = Date.now();
+    flushSave(); renderForm(); renderRecent();
+  }
+  function newDoc(){
+    flushSave();
+    var doc = blankDoc(curDoc() ? curDoc().type : TYPES[0].id);
+    S.docs.unshift(doc);
+    S.current = doc.id;
+    trimDocs();
+    saveNow(); renderForm(); renderRecent();
+    toast('새 공문을 열었습니다');
+  }
+  function trimDocs(){
+    if(S.docs.length <= MAX_DOCS) return;
+    S.docs.sort(function(a, b){ return (b.updatedAt || 0) - (a.updatedAt || 0); });
+    S.docs = S.docs.slice(0, MAX_DOCS);
+  }
+  function pickDoc(id){
+    if(!docById(id)) return;
+    flushSave();
+    S.current = id;
+    saveNow(); renderForm(); renderRecent();
+    toast('공문을 불러왔습니다');
+  }
+  function delDoc(id){
+    var d = docById(id); if(!d) return;
+    var ok = true;
+    try{ ok = window.confirm('최근 공문에서 이 공문을 지울까요?\n되돌릴 수 없어요.'); }catch(e){ ok = true; }
+    if(!ok) return;
+    flushSave();
+    S.docs = S.docs.filter(function(x){ return x.id !== id; });
+    if(S.current === id){
+      if(S.docs.length){ S.docs.sort(function(a, b){ return (b.updatedAt || 0) - (a.updatedAt || 0); }); S.current = S.docs[0].id; }
+      else { var nd = blankDoc(TYPES[0].id); S.docs.push(nd); S.current = nd.id; }
+    }
+    saveNow(); renderForm(); renderRecent();
+    toast('삭제했습니다');
+  }
+  function letterClose(){
+    try{
+      if(window.V26 && typeof window.V26.backMenu === 'function'){ window.V26.backMenu(); return true; }
+      if(window.V26 && typeof window.V26.goCat === 'function'){ window.V26.goCat('ops'); return true; }
+    }catch(e){}
+    return false;
+  }
+
+  /* ---------------- A4 공문서 ---------------- */
+  function signTableHTML(){
+    return '<table class="lt-sign"><colgroup><col style="width:9%"><col style="width:11%"><col style="width:27%"><col style="width:7%"><col style="width:15%"><col style="width:31%"></colgroup><tbody>'
+      + '<tr><th class="v">선<br>람</th><th>과장</th><td></td><th>지시</th><td colspan="2"></td></tr>'
+      + '<tr><th class="v" rowspan="2">접<br>수</th><th class="sm">일자<br>시간</th><td></td><th class="v" rowspan="4">결<br>재</th><th>담당</th><td></td></tr>'
+      + '<tr><th class="sm">번호</th><td></td><td></td><td></td></tr>'
+      + '<tr><th>처리과</th><td colspan="2">여성가족과</td><td></td><td></td></tr>'
+      + '<tr><th>담당자</th><td colspan="2"></td><td></td><td></td></tr>'
+      + '</tbody></table>';
+  }
+  function docTableHTML(T, d){
+    var h = '<table class="lt-doctbl"><colgroup>';
+    T.cols.forEach(function(c){ h += '<col style="width:' + c.w + '%">'; });
+    h += '</colgroup><thead><tr>';
+    T.cols.forEach(function(c){ h += '<th>' + esc(c.t) + '</th>'; });
+    h += '</tr></thead><tbody>';
+    d.rows.forEach(function(r, i){
+      h += '<tr>';
+      tableCells(d, T, i).forEach(function(v){ h += '<td>' + esc(v) + '</td>'; });
+      h += '</tr>';
+    });
+    return h + '</tbody></table>';
+  }
+  function contactLine(st){
+    var parts = [];
+    if(trim(st.tel)) parts.push('전화 : ' + trim(st.tel));
+    if(trim(st.mobile)) parts.push('휴대폰 ' + trim(st.mobile));
+    if(trim(st.fax)) parts.push('FAX : ' + trim(st.fax));
+    return parts.join(', ');
+  }
+  function sheetHTML(){
+    var doc = curDoc(); if(!doc) return '';
+    var T = typeOf(doc.type), d = doc.data, st = S.settings;
+    var org = trim(st.org) || DEF_SETTINGS.org;
+    var h = '<div class="a4-sheet letter-sheet" id="letterA4Sheet">';
+    /* 머리표 — 포항시 CI · All Good POHANG(왼쪽) / 슬로건(오른쪽) · 비율 그대로 */
+    h += '<div class="lt-pohang">'
+      + '<div class="lt-pohang-l">'
+      + '<img class="lt-ci" src="ref/pohang/ci_ko.png" alt="포항시 CI" width="626" height="199">'
+      + '<img class="lt-vision" src="ref/pohang/vision_ko.png" alt="올굿포항 ALL GOOD POHANG" width="1000" height="503">'
+      + '</div>'
+      + '<img class="lt-slogan" src="ref/pohang/slogan.png" alt="위대한 포항, 더 나은 내일" width="1000" height="435">'
+      + '</div>';
+    h += '<div class="lt-org">' + esc(org) + '</div>';
+    h += '<div class="lt-top"><div class="lt-topl">'
+      + '<div class="lt-line">수신 : ' + esc(trim(d.to)) + '</div>'
+      + '<div class="lt-line">(경유) ' + esc(trim(d.via)) + '</div>'
+      + '<div class="lt-line">제목 : ' + esc(trim(d.title)) + '</div>'
+      + '</div><div class="lt-top-r">' + signTableHTML() + '</div></div>';
+    h += '<div class="lt-docbody">' + bodyParas(d, T).map(function(p){ return '<p>' + esc(p) + '</p>'; }).join('') + '</div>';
+    if(trim(d.cap)) h += '<div class="lt-doccap">' + esc(trim(d.cap)) + '</div>';
+    h += docTableHTML(T, d);
+    if(trim(d.note)) h += '<div class="lt-docnote">' + esc(tkeep(d.note)) + '</div>';
+    if(tkeep(d.attach)) h += '<div class="lt-docattach">' + esc(tkeep(d.attach)) + '</div>';
+    h += '<div class="lt-signname"><span>' + esc(org + '원장') + '</span><span class="lt-seal" aria-label="직인 자리">직인</span></div>';
+    h += '<div class="lt-dash"></div>';
+    h += '<div class="lt-staffrow"><span>담당자 ' + esc(trim(d.staff) || '○○○') + '</span><span>원장 ' + esc(trim(d.director) || '○○○') + '</span></div>';
+    h += '<div class="lt-footline">문서번호: ' + esc(trim(d.docNo)) + '  (' + esc(trim(d.date)) + ')<span class="lt-acc">접수 ( &nbsp;&nbsp; )</span></div>';
+    h += '<div class="lt-footline">주소 : ' + esc(trim(st.addr)) + '</div>';
+    h += '<div class="lt-footline">' + esc(contactLine(st)) + '</div>';
+    return h + '</div>';
+  }
+  function a4El(){
+    var a = document.getElementById('a4Print');
+    if(!a){ a = document.createElement('div'); a.id = 'a4Print'; document.body.appendChild(a); }
+    return a;
+  }
+  function a4Open(){
+    var a = a4El();
+    a.innerHTML = sheetHTML() + '<div class="a4-prevbar" role="toolbar" aria-label="A4 미리보기 도구줄"><b>A4 미리보기 · 공문</b>'
+      + '<button type="button" class="primary" data-letter-print="1" id="ltA4PrintBtn">🖨️ 인쇄</button>'
+      + '<button type="button" class="ghost" data-letter-a4close="1" id="ltA4CloseBtn">✕ 닫기</button></div>';
+    document.body.classList.add('print-a4');
+    document.body.classList.add('a4-preview');
+    try{ window.scrollTo(0, 0); }catch(e){}
+    return true;
+  }
+  function a4Close(){
+    document.body.classList.remove('print-a4');
+    document.body.classList.remove('a4-preview');
+    var a = document.getElementById('a4Print');
+    if(a) a.innerHTML = '';
+  }
+  function printNow(){
+    try{ window.print(); }catch(e){}
+  }
+  function doPrint(){ a4Open(); setTimeout(printNow, 80); }
+
+  /* ---------------- 한글 붙여넣기용 글 ---------------- */
+  function textOut(){
+    var doc = curDoc(); if(!doc) return '';
+    var T = typeOf(doc.type), d = doc.data, st = S.settings;
+    var org = trim(st.org) || DEF_SETTINGS.org;
+    var L = [];
+    L.push('수신 : ' + tkeep(d.to));
+    L.push('(경유) ' + tkeep(d.via));
+    L.push('제목 : ' + tkeep(d.title));
+    L.push('');
+    bodyParas(d, T).forEach(function(p){ L.push(p); });
+    L.push('');
+    if(tkeep(d.cap)) L.push(tkeep(d.cap));
+    L.push(T.cols.map(function(c){ return c.t; }).join('\t'));
+    d.rows.forEach(function(r, i){ L.push(tableCells(d, T, i).join('\t')); });
+    if(tkeep(d.note)) L.push(tkeep(d.note));
+    L.push('');
+    if(tkeep(d.attach)) L.push(tkeep(d.attach));
+    L.push('');
+    L.push(org + '원장 [직인]');
+    L.push('담당자 ' + (tkeep(d.staff) || '○○○') + '   원장 ' + (tkeep(d.director) || '○○○'));
+    L.push('문서번호: ' + tkeep(d.docNo) + ' (' + tkeep(d.date) + ')   접수 (   )');
+    L.push('주소 : ' + tkeep(st.addr));
+    L.push(contactLine(st));
+    return L.join('\n');
+  }
+  function copyText(){
+    var txt = textOut();
+    lastCopy = txt;
+    function fallback(){
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = txt; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.left = '0';
+        document.body.appendChild(ta); ta.select();
+        var ok = false; try{ ok = document.execCommand('copy'); }catch(err){ ok = false; }
+        document.body.removeChild(ta);
+        return ok;
+      }catch(e){ return false; }
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{
+        navigator.clipboard.writeText(txt).then(function(){ toast('공문 글을 복사했습니다 — 한글에 붙여넣어 주세요'); }, function(){
+          toast(fallback() ? '공문 글을 복사했습니다 — 한글에 붙여넣어 주세요' : '복사하지 못했습니다 — 공문 미리보기를 길게 눌러 복사해 주세요');
+        });
+      }catch(e){ toast(fallback() ? '공문 글을 복사했습니다 — 한글에 붙여넣어 주세요' : '복사하지 못했습니다'); }
+    }else{
+      toast(fallback() ? '공문 글을 복사했습니다 — 한글에 붙여넣어 주세요' : '복사하지 못했습니다');
+    }
+    return txt;
+  }
+
+  /* ---------------- 이벤트 ---------------- */
+  function onInput(e){
+    var t = e.target;
+    if(!t || !t.getAttribute) return;
+    var doc = curDoc(); if(!doc) return;
+    var f = t.getAttribute('data-lt-f');
+    if(f && FKEYS.indexOf(f) >= 0){
+      doc.data[f] = t.value;
+      doc.updatedAt = Date.now();
+      if(f === 'to') syncToChips();
+      if(f === 'cap' || f === 'note'){
+        var c = document.getElementById('ltTblCap'), n = document.getElementById('ltTblNote');
+        if(c) c.textContent = trim(doc.data.cap);
+        if(n) n.textContent = trim(doc.data.note);
+      }
+      if(f === 'title') renderRecent();
+      scheduleSave();
+      return;
+    }
+    var rid = t.getAttribute('data-lt-row'), ck = t.getAttribute('data-lt-col');
+    if(rid && ck){
+      var r = null;
+      for(var i = 0; i < doc.data.rows.length; i++){ if(doc.data.rows[i].id === rid){ r = doc.data.rows[i]; break; } }
+      if(!r) return;
+      r.v[ck] = t.value;
+      doc.updatedAt = Date.now();
+      if(prevT) clearTimeout(prevT);
+      prevT = setTimeout(function(){ prevT = null; renderTblPrev(); }, 120);
+      scheduleSave();
+      return;
+    }
+    var sk = t.getAttribute('data-lt-s');
+    if(sk && Object.prototype.hasOwnProperty.call(DEF_SETTINGS, sk)){
+      S.settings[sk] = t.value;
+      scheduleSave();
+    }
+  }
+  function onClick(e){
+    var t = e.target && e.target.closest ? e.target.closest(
+      '[data-lt-type],[data-lt-to],[data-lt-addrow],[data-lt-delrow],[data-lt-preview],[data-lt-copy],[data-lt-print],'
+      + '[data-lt-close],[data-lt-new],[data-lt-load],[data-lt-del]') : null;
+    if(!t) return;
+    e.preventDefault();
+    if(t.hasAttribute('data-lt-type')){ setType(t.getAttribute('data-lt-type')); return; }
+    if(t.hasAttribute('data-lt-to')){
+      var v = t.getAttribute('data-lt-to'), inp = document.getElementById('ltTo');
+      if(!inp) return;
+      if(v === '__custom'){ inp.value = ''; inp.focus(); }
+      else inp.value = v;
+      var doc = curDoc();
+      if(doc){ doc.data.to = inp.value; doc.updatedAt = Date.now(); scheduleSave(); }
+      syncToChips();
+      return;
+    }
+    if(t.hasAttribute('data-lt-addrow')){ addRow(); return; }
+    if(t.hasAttribute('data-lt-delrow')){ delRow(t.getAttribute('data-lt-delrow')); return; }
+    if(t.hasAttribute('data-lt-preview')){ a4Open(); return; }
+    if(t.hasAttribute('data-lt-copy')){ copyText(); return; }
+    if(t.hasAttribute('data-lt-print')){ doPrint(); return; }
+    if(t.hasAttribute('data-lt-close')){ letterClose(); return; }
+    if(t.hasAttribute('data-lt-new')){ newDoc(); return; }
+    if(t.hasAttribute('data-lt-load')){ pickDoc(t.getAttribute('data-lt-load')); return; }
+    if(t.hasAttribute('data-lt-del')){ delDoc(t.getAttribute('data-lt-del')); return; }
+  }
+  function onDocClick(e){
+    var t = e.target && e.target.closest ? e.target.closest('[data-letter-print],[data-letter-a4close],[data-letter-close]') : null;
+    if(!t) return;
+    e.preventDefault();
+    if(t.hasAttribute('data-letter-print')){ printNow(); return; }
+    if(t.hasAttribute('data-letter-a4close')){ a4Close(); return; }
+    if(t.hasAttribute('data-letter-close')){ letterClose(); return; }
+  }
+  function onDocKey(e){
+    if(e.key !== 'Escape') return;
+    if(!document.body.classList.contains('a4-preview')) return;
+    if(document.querySelector('#modal.show')) return;
+    a4Close();
+  }
+  function inFormFocus(){
+    var a = document.activeElement;
+    if(!a || !a.getAttribute) return false;
+    var h = document.getElementById('ltForm');
+    return !!(h && h.contains(a) && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA'));
+  }
+  function onFocusOut(e){
+    if(!extPending) return;
+    setTimeout(function(){
+      if(inFormFocus()) return;
+      extPending = false;
+      loadStore(); renderAll();
+    }, 30);
+  }
+
+  function renderAll(){ renderForm(); renderRecent(); renderSettings(); }
+
+  function init(){
+    if(bound) return;
+    var host = document.getElementById('letterBody');
+    if(!host) return;
+    bound = true;
+    host.addEventListener('click', onClick);
+    host.addEventListener('input', onInput);
+    host.addEventListener('focusout', onFocusOut);
+    document.addEventListener('click', onDocClick);
+    document.addEventListener('keydown', onDocKey);
+    loadStore();
+    if(!S.docs.length){ var nd = blankDoc(TYPES[0].id); S.docs.push(nd); S.current = nd.id; saveNow(); }
+    renderAll();
+    try{
+      if(window.Store && Store.onWrite){
+        Store.onWrite(function(k){
+          if(k !== KEY) return;
+          if(Date.now() - lastSelfSave < 900) return;
+          if(inFormFocus()){ extPending = true; return; }
+          loadStore(); renderAll();
+        });
+      }
+    }catch(e){}
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+
+  /* 검증·외부 호출용 */
+  window.LETTER_API = {
+    key: KEY, types: TYPES.map(function(t){ return t.id; }),
+    state: function(){ return S; },
+    doc: function(){ return curDoc(); },
+    text: textOut,
+    sheetHTML: sheetHTML,
+    lastCopy: function(){ return lastCopy; },
+    setType: setType, newDoc: newDoc, pick: pickDoc, del: delDoc,
+    saveNow: saveNow, refresh: function(){ loadStore(); renderAll(); },
+    openA4: a4Open, closeA4: a4Close,
+    settings: function(){ return S.settings; },
+    director: directorName, mask: MASK,
+    rowCount: function(){ var d = curDoc(); return d ? d.data.rows.length : 0; },
+    err: function(){ return ''; }
+  };
+})();
+</script>
 </body>
 </html>
