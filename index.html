@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FAF7F0">
 <title>초곡샬레어린이집 · 원 운영 플랫폼 (공개 샘플)</title>
+<!-- v28 보완㊱ (2026-12-27): 📚 참고자료 저장소 — 7번째 분류 「📚 참고자료」(2027 반별 보육계획 만0·1·2세 + 만1 몬테소리 · 달력·연간·월간·주간 · 주간 놀이칸 수정 · 주간 계획안 복사 · 이 주 원래대로) · 🌱 자존감 쑥쑥대회 12개월 계획(칸 수정 · A4 인쇄) · 🦁 입 벌린 동물 도안 4종 + 놀이방법(A4 5장 · 도안은 구글 드라이브 gd:<id>) · 저장 키 chogok.refs.v1(구글 실시간 연동 push·pull 대상) · 공개 코드 개인정보 0건 -->
 <!-- v28 보완㉟ (2026-12-27): 🗓️ 근무표(당직·청소·오후 통합반 순환표) — 7주 한 바퀴 주 단위 순환 · 첫 화면은 이번 주(◀ 이전 주 · 이번 주 · 다음 주 ▶) · 월별 완성본(A4 인쇄) · 연차·행사 배지 · 학년도 누계 · 설정(순환 순서·기준 주·청소 문구·오후 통합반·매주 각자·안내문·JSON 백업) · 저장 키 chogok.duty.v1(구글 실시간 연동 push·pull 대상) · 공개 코드 실명 0건 -->
 <!-- v28 보완㉞ (2026-12-25): 🪪 교직원 등록·관리(chogok.staff.v1) ↔ 교직원 명부·보육교직원 인사기록카드·비상연락망·근로자 명부·교직원별 이수 현황 빈 칸 자동 연동(직접 입력·수정한 값은 덮어쓰지 않음) · 교직원 명부 안내 보강 · 인사기록카드 「교직원 불러오기」 칩 · 분류 메뉴(교직원 · 근태 등 모든 분류 칸) 위 「← 이전 · ← 처음으로」 막대 · 운영일지 열면 36개 서류 목록 없이 운영일지 작성 화면만 최상단 -->
 <!-- v28 보완㉝ (2026-12-25): 🕗 교사출퇴근부 — 「오늘 현황」 3칸 한 줄 고정 · 안내 3줄 기본 접힘(ℹ️ 안내 보기) · 선생님 이름 버튼 바로 보임 → 클릭하면 큰 출근/퇴근 찍기 버튼 · 이름 버튼마다 오늘 상태 배지(기록 없음/출근 시각/완료/연차) · #attMeSel 숨김 호환 유지 -->
@@ -4134,6 +4135,177 @@ html[data-mode="real"] .v9-mode,html[data-mode="real"] .org-badge.soft{display:n
   .duty-fold > summary{font-size:12.5px;padding:10px 11px}
   .duty-fold-b{padding:11px 10px 12px}
 }
+/* ================= 2026-12-27 — v28 보완㊱: 📚 참고자료 저장소 (보육계획 · 자존감 · 동물 도안) ================= */
+/* 분류 7번째 「📚 참고자료」 색 (하늘빛) */
+.v26-card[data-tone="sky"] .v26-card-ico,
+.v26-cat[data-tone="sky"] .v26-c-ico,
+.v26-item[data-tone="sky"] .v26-ico{background:#E4EFF7;color:#3D6788}
+#sec-ref-plan,#sec-ref-self,#sec-ref-animal{padding:24px 26px 26px;scroll-margin-top:150px}
+@media(min-width:760px){#sec-ref-plan,#sec-ref-self,#sec-ref-animal{scroll-margin-top:120px}}
+#sec-ref-plan [hidden],#sec-ref-self [hidden],#sec-ref-animal [hidden]{display:none!important}
+.refs-bar{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:0 0 8px}
+.refs-close{appearance:none;border:1px solid #E1D7C4;background:#fff;color:#5C5B52;border-radius:999px;padding:7px 14px;min-height:36px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;box-shadow:var(--shadow)}
+.refs-close:hover{border-color:#D0C4AC;background:#FDFBF6}
+.refs-inf{font-size:11.5px;font-weight:800;color:#7C7668}
+.refs-src{font-size:10.5px;line-height:1.55;color:#8A8577;font-weight:600;margin-top:10px}
+/* 반 선택 칩 · 탭 */
+.refplan-planbar,.refself-chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 9px}
+.refplan-pchip{appearance:none;border:1px solid #E1D7C4;background:#fff;color:#5C5B52;border-radius:999px;padding:8px 13px;min-height:40px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+.refplan-pchip[aria-pressed="true"]{background:#445C46;border-color:#445C46;color:#fff;box-shadow:0 10px 20px -18px rgba(68,92,70,.95)}
+.refplan-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 9px}
+.refplan-tab{appearance:none;border:1px solid #E1D7C4;background:#F8F5EE;color:#5C5B52;border-radius:12px;padding:8px 15px;min-height:42px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+.refplan-tab[aria-selected="true"]{background:#2F4A32;border-color:#2F4A32;color:#fff}
+.refplan-note{font-size:11.5px;line-height:1.6;color:#6E6A5E;background:#F7F4EC;border:1px solid #EAE3D3;border-radius:12px;padding:8px 11px;margin:0 0 11px;font-weight:600}
+.refplan-note b{color:#3F4A3C;font-weight:800}
+/* 연간 */
+.refplan-goals{background:#F7F4EC;border:1px solid #EAE3D3;border-radius:14px;padding:11px 13px;margin:0 0 11px}
+.refplan-goals h3{font-size:12.5px;font-weight:800;color:#3F4A3C;margin:0 0 6px}
+.refplan-goals ol{margin:0;padding-left:19px;font-size:12px;line-height:1.65;color:#4A4942;font-weight:600}
+.refplan-months{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.refplan-mtile{appearance:none;text-align:left;font:inherit;cursor:pointer;border:1px solid #E3DCCB;border-radius:14px;padding:10px 11px;background:#fff;display:flex;flex-direction:column;gap:3px;min-height:78px}
+.refplan-mtile b{font-size:13px;font-weight:800;color:#2D2C28}
+.refplan-mtile span{font-size:12px;font-weight:700;color:#3F3E39;line-height:1.35;word-break:keep-all}
+.refplan-mtile em{font-style:normal;font-size:10.5px;font-weight:800;color:#8A8577;margin-top:auto}
+.refplan-mtile[data-season="spring"]{background:#F4F9EF;border-color:#D8E6CC}
+.refplan-mtile[data-season="summer"]{background:#EEF6FA;border-color:#CFE2EE}
+.refplan-mtile[data-season="autumn"]{background:#FBF4EA;border-color:#EFDCC2}
+.refplan-mtile[data-season="winter"]{background:#F4F1F8;border-color:#DFD7EC}
+/* 월간 */
+.refplan-mnav{display:grid;grid-template-columns:auto 1fr auto;gap:7px;align-items:stretch;margin:0 0 9px}
+.refplan-mnav b{display:flex;align-items:center;justify-content:center;text-align:center;font-size:13.5px;font-weight:800;color:#2F4A32;background:#F3F7EE;border:1px solid #DCE6D2;border-radius:14px;padding:8px 8px;word-break:keep-all}
+.refplan-wbtn{appearance:none;border:1px solid #DCE3D0;background:#F8FBF5;color:#2F4A32;border-radius:12px;min-height:44px;padding:8px 11px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+.refplan-wbtn[disabled]{opacity:.42;cursor:default}
+.refplan-mcard{background:#F7F4EC;border:1px solid #EAE3D3;border-radius:14px;padding:11px 13px;margin:0 0 10px}
+.refplan-mcard h3{font-size:16px;font-weight:800;color:#2D2C28;margin:0 0 8px;word-break:keep-all}
+.refplan-mlist{display:flex;flex-direction:column;gap:7px;margin:0}
+.refplan-mrow{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;line-height:1.55}
+.refplan-mrow dt{flex:none;width:62px;font-size:11px;font-weight:800;color:#fff;background:#94A08C;border-radius:999px;padding:2px 8px;text-align:center}
+.refplan-mrow dd{margin:0;font-weight:700;color:#3F3E39;word-break:keep-all}
+.refplan-wcards{display:flex;flex-direction:column;gap:8px}
+.refplan-wcard{appearance:none;text-align:left;font:inherit;cursor:pointer;background:#fff;border:1px solid #E3DCCB;border-radius:14px;padding:11px 12px;display:block}
+.refplan-wcard:hover{border-color:#C9BC9F;background:#FDFBF6}
+.refplan-wcard-h{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.refplan-wcard-h b{font-size:13.5px;font-weight:800;color:#2F4A32}
+.refplan-wcard-h span{font-size:13px;font-weight:800;color:#2D2C28;word-break:keep-all}
+.refplan-wcard-h em{font-style:normal;font-size:10.5px;font-weight:800;color:#8A8577;margin-left:auto;white-space:nowrap}
+.refplan-wprev{display:flex;flex-direction:column;gap:2px;margin-top:6px}
+.refplan-wprev span{font-size:11.5px;line-height:1.45;font-weight:600;color:#4A4942;word-break:keep-all}
+.refplan-wprev i{font-style:normal;display:inline-block;width:28px;font-weight:800;color:#3D6788}
+.refplan-wprev .is-hol{color:#9A5A3A;font-weight:800}
+/* 달력 */
+.refplan-cal{display:flex;flex-direction:column;gap:8px}
+.refplan-cmonth{border:1px solid #E3DCCB;border-radius:14px;background:#fff;overflow:hidden}
+.refplan-cmhead{appearance:none;width:100%;text-align:left;font:inherit;cursor:pointer;border:0;background:#F7F4EC;padding:9px 12px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.refplan-cmhead b{font-size:13px;font-weight:800;color:#2F4A32}
+.refplan-cmhead span{font-size:12px;font-weight:700;color:#4A4942}
+.refplan-cweeks{display:flex;flex-direction:column}
+.refplan-cweek{appearance:none;width:100%;text-align:left;font:inherit;cursor:pointer;border:0;border-top:1px solid #F0EADC;background:#fff;padding:8px 12px;display:flex;gap:8px;align-items:baseline}
+.refplan-cweek:hover{background:#FBF8F1}
+.refplan-cw-no{flex:none;font-size:10.5px;font-weight:800;color:#3D6788;background:#E4EFF7;border-radius:999px;padding:1px 7px}
+.refplan-cw-t{font-size:12.5px;font-weight:800;color:#2D2C28;word-break:keep-all}
+.refplan-cw-d{margin-left:auto;flex:none;font-size:10.5px;font-weight:800;color:#8A8577;white-space:nowrap}
+/* 주간 */
+.refplan-wnav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:7px;align-items:stretch;margin:0 0 9px}
+.refplan-wmid{text-align:center;background:#F3F7EE;border:1px solid #DCE6D2;border-radius:14px;padding:7px 8px;min-width:0}
+.refplan-wmid b{display:block;font-size:13.5px;font-weight:800;color:#2F4A32}
+.refplan-wmid span{display:block;font-size:12.5px;font-weight:800;color:#3F4A3C;margin-top:1px;word-break:keep-all}
+.refplan-wmid em{display:block;font-style:normal;font-size:10.5px;font-weight:700;color:#7C7668;margin-top:2px;white-space:nowrap}
+.refplan-wacts{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 9px;align-items:center}
+.refplan-copy{appearance:none;border:1px solid #445C46;background:#445C46;color:#fff;border-radius:12px;min-height:44px;padding:9px 14px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap;box-shadow:0 12px 24px -20px rgba(68,92,70,.95)}
+.refplan-copy:hover{background:#3A503C}
+.refplan-base{display:flex;gap:8px;align-items:stretch;border:1px solid #DCE6D2;background:#F6FAF2;border-radius:14px;padding:8px 10px;margin:0 0 9px}
+.refplan-base-l{flex:none;display:flex;flex-direction:column;justify-content:center;font-size:11.5px;font-weight:800;color:#2F4A32;width:58px;line-height:1.3;word-break:keep-all}
+.refplan-base-l small{font-size:9.5px;color:#7C8A74;font-weight:800}
+.refplan-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.refplan-day{background:#fff;border:1px solid #E3DCCB;border-radius:14px;padding:9px 10px;min-width:0;display:flex;flex-direction:column;gap:5px}
+.refplan-day.is-hol{background:#FFF9EE;border-color:#EED9AF}
+.refplan-day-h{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.refplan-day-h b{font-size:13px;font-weight:800;color:#2F4A32}
+.refplan-day-h>span{font-size:11.5px;font-weight:800;color:#7C7668}
+.refplan-day-h .refplan-hol{font-size:10.5px;font-weight:800;color:#9A5A3A;background:#FBE9DE;border:1px solid #F0D6C6;border-radius:999px;padding:1px 7px}
+.refplan-area{font-size:10.5px;font-weight:800;color:#3D6788;background:#E4EFF7;border-radius:999px;padding:2px 8px;align-self:flex-start}
+.refplan-cell-txt{flex:1;min-height:32px;font-size:13px;line-height:1.5;font-weight:700;color:#2D2C28;background:#FBFAF6;border:1.5px solid #EAE3D3;border-radius:10px;padding:7px 9px;word-break:keep-all;overflow-wrap:anywhere;outline:none;-webkit-user-select:text;user-select:text;cursor:text}
+.refplan-cell-txt:focus{border-color:#8FA98B;background:#fff;box-shadow:0 0 0 3px rgba(143,169,139,.18)}
+.refplan-cell-txt.is-edited{border-color:#E46C97;background:#FFF4F8;box-shadow:inset 0 0 0 1px rgba(228,108,151,.28)}
+/* 자존감 */
+.refself-title{font-size:16px;font-weight:800;color:#2D2C28;margin:0 0 3px;letter-spacing:-.02em;word-break:keep-all}
+.refself-sub{font-size:11.5px;color:#7C7668;font-weight:700;margin:0 0 9px;line-height:1.55}
+.refself-acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 9px}
+.refself-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #E3DCCB;border-radius:14px;background:#fff}
+table.refself-tbl{border-collapse:collapse;width:100%;min-width:680px;table-layout:fixed}
+.refself-tbl th,.refself-tbl td{border-bottom:1px solid #EFE9DB;border-right:1px solid #EFE9DB;padding:0;vertical-align:middle}
+.refself-tbl tr:last-child th,.refself-tbl tr:last-child td{border-bottom:0}
+.refself-tbl th:last-child,.refself-tbl td:last-child{border-right:0}
+.refself-tbl thead th{background:#F3F7EE;color:#2F4A32;font-size:11.5px;font-weight:800;padding:9px 6px;text-align:center;line-height:1.35}
+.refself-tbl tbody th{background:#F8F6F0;font-size:12px;font-weight:800;color:#3F4A3C;text-align:center}
+.refself-cell{min-height:36px;padding:7px 8px;font-size:12px;line-height:1.45;font-weight:600;color:#2D2C28;outline:none;word-break:keep-all;overflow-wrap:anywhere;cursor:text}
+.refself-cell:focus{background:#fff;box-shadow:inset 0 0 0 2px #8FA98B}
+.refself-cell.is-edited{background:#FFF4F8;box-shadow:inset 0 0 0 1.5px #E46C97}
+/* 동물 도안 */
+.refanimal-lead{font-size:12.5px;line-height:1.65;color:#4A4942;font-weight:600;margin:0 0 10px;word-break:keep-all}
+.refanimal-lead b{color:#3F4A3C;font-weight:800}
+.refanimal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.refanimal-card{margin:0;background:#fff;border:1px solid #E3DCCB;border-radius:16px;padding:8px 8px 10px;display:flex;flex-direction:column;gap:6px;align-items:center}
+.refanimal-card img{width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;border-radius:10px;background:#F7F4EC;display:block}
+.refanimal-card b{font-size:13px;font-weight:800;color:#2D2C28}
+.refs-method{border:1px solid #E3DCCB;border-radius:14px;background:#FCFAF4;padding:0 12px;margin:0 0 4px}
+.refs-method>summary{list-style:none;cursor:pointer;font-size:12.5px;font-weight:800;color:#3F4A3C;padding:11px 0;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.refs-method>summary::-webkit-details-marker{display:none}
+.refs-method-b{padding:0 0 12px}
+.refs-method-b h4{font-size:12px;font-weight:800;color:#3F4A3C;margin:10px 0 4px}
+.refs-method-b p,.refs-method-b li{font-size:12.5px;line-height:1.65;color:#4A4942;font-weight:600;margin:0}
+.refs-method-b ol,.refs-method-b ul{margin:0;padding-left:19px;display:flex;flex-direction:column;gap:4px}
+.refs-method-b .warn{color:#9A5A3A;font-weight:800}
+/* A4 — 자존감 */
+.refself-a4 h1{font-size:13.5pt!important;letter-spacing:.02em!important}
+.refself-a4-tbl td{font-size:8pt;line-height:1.4;vertical-align:middle}
+.refself-a4-tbl td.l{text-align:left;padding:1.2mm 1.4mm}
+.refself-a4-tbl th{font-size:8pt}
+/* A4 — 동물 도안 5장 */
+.a4-sheet.refs-sheet{display:flex;flex-direction:column}
+.a4-sheet.refs-sheet + .a4-sheet.refs-sheet{margin-top:10mm}
+.refs-a4-cover{flex:1;padding:6mm 3mm 0;display:flex;flex-direction:column}
+.refs-a4-kicker{font-size:8pt;font-weight:800;letter-spacing:.18em;color:#5E6B58;text-align:center}
+.refs-a4-cover h1{margin:2.4mm 0 0;text-align:center;font-size:23pt;font-weight:800;letter-spacing:.1em;color:#111;line-height:1.2}
+.refs-a4-lead{margin:2.2mm 0 4mm;text-align:center;font-size:9.2pt;color:#333;line-height:1.5}
+.refs-a4-animals{display:flex;justify-content:center;gap:4mm;margin:0 0 4.5mm}
+.refs-a4-an{width:30mm;display:flex;flex-direction:column;align-items:center;gap:1mm;border:.5pt solid #999;border-radius:2.2mm;padding:1.5mm 1mm 1.2mm}
+.refs-a4-an img{width:24mm;height:24mm;object-fit:contain;display:block}
+.refs-a4-an b{font-size:8.4pt;font-weight:800;color:#111}
+.refs-a4-sec{border:.6pt solid #999;border-radius:2.4mm;padding:2.8mm 3.4mm;margin:0 0 3mm}
+.refs-a4-sec h2{margin:0 0 1.4mm;font-size:10pt;font-weight:800;color:#111;letter-spacing:.02em}
+.refs-a4-sec p,.refs-a4-sec li{font-size:8.8pt;line-height:1.6;color:#111;margin:0}
+.refs-a4-sec ol,.refs-a4-sec ul{margin:0;padding-left:5.2mm;display:flex;flex-direction:column;gap:1.1mm}
+.refs-a4-sec.warn{border-color:#B4694C;background:#FDF5EF}
+.refs-a4-sec.warn h2{color:#9A5A3A}
+.refs-a4-bottom{margin-top:auto;padding-top:1mm}
+.refs-a4-src{font-size:7.4pt;color:#444;line-height:1.5;padding:0 1mm 2mm;text-align:center}
+.refs-a4-anhead{display:flex;align-items:center;gap:3mm;border-bottom:.7pt solid #222;padding:0 0 2.2mm;margin:0 0 1mm}
+.refs-a4-anhead h1{margin:0;font-size:16.5pt;font-weight:800;letter-spacing:.12em;color:#111;line-height:1.2}
+.refs-a4-anno{flex:none;font-size:8pt;font-weight:800;color:#333;border:.5pt solid #888;border-radius:999px;padding:.4mm 2.2mm;letter-spacing:.04em}
+.refs-a4-tag{font-size:8pt;color:#444;margin-left:auto;white-space:nowrap}
+.refs-a4-drawing{flex:1;display:flex;align-items:center;justify-content:center;padding:2mm 0;min-height:0}
+.refs-a4-drawing img{max-width:100%;max-height:186mm;width:auto;height:auto;display:block}
+.refs-a4-tip{border:.6pt solid #999;border-radius:2.4mm;padding:2.2mm 3mm;font-size:8.6pt;line-height:1.55;color:#111;margin:0 0 2mm}
+.refs-a4-tip b{font-weight:800}
+.refs-a4-tip .refs-a4-warn{color:#9A5A3A;font-weight:800}
+@media print{
+  .a4-sheet.refs-sheet{page-break-after:always;break-after:page;margin-top:0!important}
+  .a4-sheet.refs-sheet.refs-last{page-break-after:auto;break-after:auto}
+}
+@media(min-width:760px){
+  .refplan-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .refplan-months{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .refanimal-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:520px){
+  #sec-ref-plan,#sec-ref-self,#sec-ref-animal{padding:18px 14px 18px}
+  .refplan-wmid b{font-size:12.5px}
+  .refplan-wmid span{font-size:11.5px}
+  .refplan-wmid em{font-size:10px}
+  .refplan-wbtn{padding:8px 8px;font-size:11.5px}
+  .refself-title{font-size:15px}
+}
 </style>
 <body>
 <script id="v16-kw">
@@ -4305,7 +4477,7 @@ html[data-mode="real"] .v9-mode,html[data-mode="real"] .org-badge.soft{display:n
   function src(v, size){
     var id = idOf(v);
     if(id){
-      var w = size === 'thumb' ? 'w400' : (size === 'mid' ? 'w800' : 'w1200');
+      var w = size === 'thumb' ? 'w400' : (size === 'mid' ? 'w800' : (size === 'full' ? 'w1254' : 'w1200'));
       return CDN + id + '=' + w;
     }
     try{ return (window.safeUrl ? window.safeUrl(v) : '') || ''; }catch(e){ return ''; }
@@ -4621,6 +4793,7 @@ html[data-mode="real"] .v9-mode,html[data-mode="real"] .org-badge.soft{display:n
     'chogok.v27.eventphotos.v1': 'normal',
     'chogok.eventTools.v1': 'normal',
     'chogok.staff.v1': 'personal', 'chogok.duty.v1': 'personal',
+    'chogok.refs.v1': 'normal',
     'chogok.v28.archive.added.v1': 'normal',
     'chogok.v28.archive.hidden.v1': 'normal'
   };
@@ -5299,6 +5472,50 @@ html[data-mode="real"] .v9-mode,html[data-mode="real"] .org-badge.soft{display:n
               </div>
               <div id="dutyBody"></div>
             </section>
+
+            <!-- ============ v28 보완㊱: 📚 참고자료 저장소 (2027 보육계획 · 자존감 12개월 · 입 벌린 동물 도안) ============ -->
+            <section class="card tsection scroll-target" id="sec-ref-plan">
+              <div class="refs-bar" role="navigation" aria-label="참고자료 닫기">
+                <button type="button" class="refs-close" data-refs-close="1" id="refPlanCloseBtn" aria-label="참고자료 목록으로 닫기">✕ 닫기</button>
+              </div>
+              <div class="tsection-head">
+                <div>
+                  <span class="eyebrow">📚 참고자료 · 보육계획</span>
+                  <h2>📅 2027 반별 보육계획</h2>
+                  <p>2027학년도(3월~다음 해 2월) <b>만0세 · 만1세 · 만2세 · 만1 몬테소리 일상생활</b>의 연간·월간·주간 놀이 계획입니다. 위쪽 <b>달력 · 연간 · 월간 · 주간</b>으로 오가며 보고, <b>주간</b> 화면의 놀이 칸을 눌러 바로 고칠 수 있습니다. 고친 칸은 <b>분홍 테두리</b>로 표시되고, 고친 내용은 이 기기에 저장되어 선생님 기기와 구글 실시간 연동으로 함께 맞춰집니다.</p>
+                </div>
+              </div>
+              <div id="refPlanBody"></div>
+            </section>
+
+            <section class="card tsection scroll-target" id="sec-ref-self">
+              <div class="refs-bar" role="navigation" aria-label="참고자료 닫기">
+                <button type="button" class="refs-close" data-refs-close="1" id="refSelfCloseBtn" aria-label="참고자료 목록으로 닫기">✕ 닫기</button>
+              </div>
+              <div class="tsection-head">
+                <div>
+                  <span class="eyebrow">📚 참고자료 · 자존감 쑥쑥대회</span>
+                  <h2>🌱 자존감 쑥쑥대회 12개월 계획</h2>
+                  <p>새싹반(만0세) · 풀잎반(만1세) · 잎새반(만2세)의 <b>자존감 쑥쑥!! 프로젝트 12개월 계획</b>입니다. 달마다 주제 · 종목 · 일과 속 5분 연습 · 칭찬 포인트를 표로 보고, <b>칸을 눌러 바로 고칠</b> 수 있습니다. 고친 칸은 분홍 테두리로 표시되고, <b>🖨️ A4 인쇄</b>로 그대로 뽑을 수 있습니다.</p>
+                </div>
+              </div>
+              <div id="refSelfBody"></div>
+            </section>
+
+            <section class="card tsection scroll-target" id="sec-ref-animal">
+              <div class="refs-bar" role="navigation" aria-label="참고자료 닫기">
+                <button type="button" class="refs-close" data-refs-close="1" id="refAnimalCloseBtn" aria-label="참고자료 목록으로 닫기">✕ 닫기</button>
+              </div>
+              <div class="tsection-head">
+                <div>
+                  <span class="eyebrow">📚 참고자료 · 놀이도안</span>
+                  <h2>🦁 입 벌린 동물 도안 4종 + 놀이방법</h2>
+                  <p><b>강아지 · 고양이 · 돼지 · 햄스터</b> 입 벌린 동물 도안 4종과 폼폼이 놀이방법입니다. <b>🖨️ 인쇄용 (A4 5장)</b>을 누르면 표지 1장(놀이방법·준비물·주의)과 동물 한 마리씩 4장이 A4 미리보기로 뜹니다. 도안은 원본 화질 그대로 인쇄됩니다.</p>
+                </div>
+              </div>
+              <div id="refAnimalBody"></div>
+            </section>
+
 
 <!-- ============================================================ v27 서류 바로 열기 -->
 <section class="card tsection scroll-target" id="sec-doclinks">
@@ -6229,7 +6446,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   window.V9_DOCK_ICONS = { notebook:ICONS.notebook, album:ICONS.album, notice:ICONS.notice, eduplan:ICONS.eduplan,
     menu:ICONS.menu, med:ICONS.med, attend:ICONS.attend, pickup:ICONS.pickup, journal:ICONS.journal,
     daylog:ICONS.daylog, consult:ICONS.consult, bus:ICONS.bus, food:ICONS.food, docs:ICONS.docs,
-    ledger:ICONS.ledger, safety:ICONS.safety, attstaff:ICONS.attstaff, evalref:ICONS.evalref };
+    ledger:ICONS.ledger, safety:ICONS.safety, attstaff:ICONS.attstaff, evalref:ICONS.evalref,
+    refs:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.4C10.4 5 8.2 4.1 5.4 4.1c-.8 0-1.4.6-1.4 1.4v11.2c0 .8.6 1.4 1.4 1.4 2.8 0 5 .9 6.6 2.3 1.6-1.4 3.8-2.3 6.6-2.3.8 0 1.4-.6 1.4-1.4V5.5c0-.8-.6-1.4-1.4-1.4-2.8 0-5 .9-6.6 2.3Z"/><path d="M12 6.4v13"/><path d="M7.4 8.6h2.2"/><path d="M7.4 11.6h2.2"/><path d="M14.4 8.6h2.2"/><path d="M14.4 11.6h2.2"/></svg>' };
   function buildDock(){
     var wrap = $('#homeDock');
     if(!wrap) return;
@@ -23735,7 +23953,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     'chogok.v27.doclinks.v1': 'object',
     'chogok.v27.eventphotos.v1': 'object',
     'chogok.eventTools.v1': 'object',
-    'chogok.staff.v1': 'object', 'chogok.duty.v1': 'object',
+    'chogok.staff.v1': 'object', 'chogok.duty.v1': 'object', 'chogok.refs.v1': 'object',
     'chogok.v28.archive.added.v1': 'object',
     'chogok.v28.archive.hidden.v1': 'object'
   };
@@ -27071,6 +27289,16 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     items.push(v20Item({ name:'근무표', sub:'교직원 · 당직 · 청소 · 오후 통합반 순환표', ico:'🗓️', badge:'교직원', group:'menu', pri:76,
       aliases:['근무표','당직','당직표','당번','당직표 작성','청소담당','청소 당번','오후통합반','통합반','순환표','당직 순환','근무 순환','선생님 근무표','교사 근무표'],
       act:{ k:'goto', v:'teacher:sec-duty' } }));
+    /* 4e) v28 보완㊱ — 📚 참고자료 저장소 (2027 반별 보육계획 · 자존감 12개월 계획 · 입 벌린 동물 도안) */
+    items.push(v20Item({ name:'2027 반별 보육계획', sub:'📚 참고자료 · 만0세 · 만1세 · 만2세 · 만1 몬테소리', ico:'📅', badge:'참고자료', group:'menu', pri:76,
+      aliases:['참고자료','보육계획','놀이계획','2027 보육계획','2027 놀이계획','연간계획','월간계획','주간계획','주간 계획안','몬테소리','일상생활','만0세','만1세','만2세'],
+      act:{ k:'goto', v:'teacher:sec-ref-plan' } }));
+    items.push(v20Item({ name:'자존감 쑥쑥대회 12개월 계획', sub:'📚 참고자료 · 새싹반 · 풀잎반 · 잎새반', ico:'🌱', badge:'참고자료', group:'menu', pri:76,
+      aliases:['참고자료','자존감','자존감대회','자존감 쑥쑥','쑥쑥대회','쑥쑥','12개월 계획','새싹반','풀잎반','잎새반'],
+      act:{ k:'goto', v:'teacher:sec-ref-self' } }));
+    items.push(v20Item({ name:'입 벌린 동물 도안 4종 + 놀이방법', sub:'📚 참고자료 · 강아지 · 고양이 · 돼지 · 햄스터 · 인쇄용', ico:'🦁', badge:'참고자료', group:'menu', pri:76,
+      aliases:['참고자료','동물 도안','입 벌린 동물','입벌린동물','도안','놀이도안','인쇄용','놀이방법','폼폼이','집게','강아지','고양이','돼지','햄스터'],
+      act:{ k:'goto', v:'teacher:sec-ref-animal' } }));
     /* 5) 평가제 참고자료 — 제목·영역·본문 질문 */
     var recs = [];
     try{ recs = (window.V19 && window.V19.records) ? window.V19.records() : []; }catch(e){ recs = []; }
@@ -27630,6 +27858,13 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         { id:'counsel',  name:'부모면담 일지',   ico:'💬',       act:{k:'docs', name:'학부모상담예약(상담일지)'}, covers:[] },
         { id:'parentedu',name:'부모교육·참여활동', ico:'👨‍👩‍👧', act:{k:'docs', name:'부모교육·참여활동'}, covers:[] },
         { id:'parentorient', name:'신입원아 부모 오리엔테이션', ico:'🎈', act:{k:'docs', name:'신입원아 부모 오리엔테이션'}, covers:[] }
+      ]},
+    /* 2026-12-27 — v28 보완㊱: 📚 참고자료 저장소 (내용이 앱 안에 · 인쇄용 · 수정 가능) */
+    { id:'refs', name:'📚 참고자료', tone:'sky', ico:'refs', desc:'2027 반별 보육계획 · 자존감 12개월 계획 · 입 벌린 동물 도안',
+      items:[
+        { id:'refplan',   name:'2027 반별 보육계획', ico:'📅', act:{k:'goto', sec:'sec-ref-plan'}, covers:[] },
+        { id:'refself',   name:'자존감 쑥쑥대회 12개월 계획', ico:'🌱', act:{k:'goto', sec:'sec-ref-self'}, covers:[] },
+        { id:'refanimal', name:'입 벌린 동물 도안 4종 + 놀이방법', ico:'🦁', act:{k:'goto', sec:'sec-ref-animal'}, covers:[] }
       ]}
   ];
   /* 메모 39 — 일지기록은 원장님 결정으로 진입 경로 확인 목록에서도 뺐다(누락 아님) */
@@ -27640,7 +27875,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   var V26_SEC_LABEL = {
     'sec-check':'일일 안전 · 위생 점검', 'sec-log':'운영일지 · 교직원 회의록', 'sec-att':'교사출퇴근부 · 근무현황부',
     'sec-docs':'📚 서류·기록', 'sec-ops':'운영관리 서류',
-    'sec-doclinks':'📂 서류 바로 열기', 'sec-duty':'🗓️ 근무표'
+    'sec-doclinks':'📂 서류 바로 열기', 'sec-duty':'🗓️ 근무표',
+    'sec-ref-plan':'📅 2027 반별 보육계획', 'sec-ref-self':'🌱 자존감 쑥쑥대회 12개월 계획', 'sec-ref-animal':'🦁 입 벌린 동물 도안'
   };
   var V26_ALL = {};
   var v26State = 'home', v26Sel = '', v26Fav = [], v26Built = false;
@@ -28057,6 +28293,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   }
   /* 기능 화면 열기 — 메뉴 길만 잇고 화면·동작은 그대로 쓴다 */
   function v26Reveal(secId, opts){
+    /* 2026-12-27 — v28 보완㊱: 참고자료 화면을 열면 「← 이전」이 참고자료 목록으로 돌아가게 분류를 refs 로 */
+    if(secId && secId.indexOf('sec-ref-') === 0) v26Sel = 'refs';
     /* 2026-12-22 — v28 보완⑯: 「일일 안전·위생·미세먼지 점검표」(sec-check)는 임의 체크리스트 대신
        법정 서식 「통합안전점검표(일별)」으로 바로 연다 */
     if(secId === 'sec-check'){ v26DocsGo('통합안전점검표(일별)', 'C'); return true; }
@@ -35468,5 +35706,684 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   };
 })();
 </script>
+
+<script id="REFS_PLAN_DATA" type="application/json">{"plans":[{"id":"age0","title":"2027 만0세 놀이계획","areas":["기본생활","신체운동","의사소통","사회관계","예술경험","자연탐구"],"dayArea":{"1":1,"2":2,"3":4,"4":5,"5":3},"goals":[],"note":"놀이 내용은 지니쌤이 쓴 예시예요. 음력 공휴일(설·추석·부처님오신날)과 대체공휴일, 원 행사 날짜는 우리 원 일정에 맞게 확인해 주세요.","holidays":{"2027-03-01":"삼일절","2027-05-05":"어린이날"},"months":[{"m":3,"t":"어린이집이 좋아요","g":"새로운 환경과 선생님에게 편안함을 느낀다.","ev":"입학·적응 프로그램, 오리엔테이션","h":"집에서 쓰던 애착 물건을 보내 주세요.","w":[["선생님 안녕",["낮잠 이불 냄새 맡기","엎드려 거울 보기","이름 불러 주는 노래","까꿍 놀이","딸랑이 소리 듣기","교실 창밖 바라보기"]],["우리 교실 둘러보기",["손 씻기 물 느끼기","교실 기어서 탐색","사진 보며 이름 듣기","친구 얼굴 사진 보기","부드러운 공 만지기","바구니 장난감 꺼내기"]],["내 자리, 내 물건",["내 사물함 찾기","매트 위 굴러 보기","내 물건 이름 듣기","교사 품에서 노래 듣기","손수건 흔들기","바구니 속 물건 탐색"]],["어린이집의 하루",["기저귀 갈며 노래","낮은 쿠션 넘기","일과 사진 보며 말 듣기","등원 인사 놀이","봄 노래 듣기","햇빛 드는 창 보기"]]]},{"m":4,"t":"봄이 왔어요","g":"봄의 소리, 색, 바람을 감각으로 느낀다.","ev":"봄 산책(유모차 나들이), 식목일","h":"산책길에 꽃과 나무를 함께 보여 주세요.","w":[["봄바람 살랑",["산책 후 손 씻기","유모차 바깥 나들이","\"바람\" 소리 들려주기","친구와 나란히 산책","스카프 바람 놀이","바람개비 바라보기"]],["알록달록 꽃",["꽃 냄새 맡아 보기","꽃 사진 따라 기기","꽃 그림책 보기","친구에게 꽃 보여 주기","꽃잎 만져 보기","화분 꽃 관찰"]],["봄 소리",["컵으로 물 마시기","새소리 따라 몸 흔들기","새소리 흉내 듣기","함께 노래 부르기","작은 악기 흔들기","바깥 소리 듣기"]],["봄 나들이",["모자 쓰고 나가기","잔디 위 기기·걷기","\"꽃\", \"나무\" 이름 듣기","산책 인사하기","풀잎 촉감 놀이","나뭇잎 만져 보기"]]]},{"m":5,"t":"나는요, 우리 가족","g":"내 몸과 가족에 관심을 가진다.","ev":"어린이날, 어버이날","h":"가족사진 한 장을 보내 주세요.","w":[["내 얼굴",["거울 보며 얼굴 닦기","거울 앞 몸 흔들기","눈·코·입 이름 듣기","친구 얼굴 바라보기","얼굴 그림 붙이기","거울 속 나 탐색"]],["내 손과 발",["손 씻기 뽀득뽀득","발바닥 매트 걷기","\"손\", \"발\" 노래","손 잡고 흔들기","손바닥 물감 찍기","촉감 발판 밟기"]],["우리 가족",["가족사진 보며 먹기","가족 인형 밀기","\"엄마\", \"아빠\" 말 듣기","가족사진 보며 웃기","가족 노래 듣기","가족 목소리 듣기"]],["사랑해요",["안아 주며 인사","함께 춤추기","\"사랑해\" 말 듣기","인형 토닥이기","하트 스티커 붙이기","부드러운 인형 탐색"]]]},{"m":6,"t":"놀잇감이 좋아요","g":"여러 놀잇감을 탐색하며 즐긴다.","ev":"장마철 실내 대근육 놀이","h":"집의 안전한 통과 숟가락도 좋은 놀잇감이에요.","w":[["굴러가는 공",["공 바구니에 정리","공 따라 기기","\"데굴데굴\" 말 듣기","공 주고받기","공 굴리기 노래","크기 다른 공 탐색"]],["쏟고 담아요",["바구니에 넣기","통 들고 걷기","\"쏙\", \"와르르\" 말 듣기","함께 쏟아 보기","통 두드리기","쏟고 다시 담기"]],["소리 나는 놀잇감",["소리 듣고 기다리기","악기 들고 흔들기","소리 흉내 듣기","친구와 악기 놀이","냄비 북 두드리기","소리 다른 통 탐색"]],["열고 닫아요",["뚜껑 열고 닫기","상자 밀기","\"열어\", \"닫아\" 말 듣기","숨긴 인형 찾아 주기","상자에 스티커 붙이기","상자 속 물건 탐색"]]]},{"m":7,"t":"시원한 물놀이","g":"물을 안전하게 탐색하며 시원함을 느낀다.","ev":"여름 건강 관리, 얕은 대야 물놀이","h":"여벌 옷과 모자를 챙겨 주세요.","w":[["물이 좋아요",["컵으로 물 마시기","물 대야 앞에 앉기","\"첨벙\" 말 듣기","함께 물 만지기","물방울 그림 보기","손바닥으로 물 탐색"]],["첨벙첨벙",["물놀이 후 옷 갈아입기","물 튀기며 손 흔들기","물소리 흉내","친구와 나란히 물놀이","색 물 섞이는 것 보기","뜨고 가라앉는 장난감"]],["시원한 얼음",["차가운 수건으로 닦기","얼음 지퍼백 따라 기기","\"차가워\" 말 듣기","얼음 지퍼백 나눠 보기","색 얼음 지퍼백 누르기","얼음 녹는 것 보기"]],["여름 소리",["낮잠 전 쉬기","부채 따라 몸 흔들기","매미 소리 듣기","부채질해 주기","부채 흔들기","바람 느끼기"]]]},{"m":8,"t":"느낌이 달라요","g":"여러 감각으로 주변을 탐색한다.","ev":"1학기 관찰 정리","h":"다른 촉감의 천을 집에서도 만져 보게 해 주세요.","w":[["말랑말랑",["스스로 손 닦기","쿠션 위 오르기","\"말랑\" 말 듣기","촉감 공 건네기","말랑 반죽 누르기","젤 주머니 만지기"]],["까슬까슬",["수건으로 닦기","촉감 길 기기","\"까슬\" 말 듣기","친구 손 만져 보기","종이 구기기","솔·수세미 만지기"]],["빛과 그림자",["커튼 치고 쉬기","그림자 따라 기기","\"반짝\", \"깜깜\" 말 듣기","손전등 함께 보기","셀로판 창 보기","그림자 손 흔들기"]],["많이 컸어요",["스스로 컵 잡기","걷기 연습","이름 부르면 돌아보기","친구 사진 붙이기","사진 보며 노래","1학기 사진 보기"]]]},{"m":9,"t":"동물 친구","g":"동물의 소리와 움직임에 관심을 가진다.","ev":"2학기 부모 상담","h":"동물 그림책을 함께 읽어 주세요.","w":[["멍멍 야옹",["인형 밥 주기","네발로 기기 흉내","\"멍멍\" 소리 흉내","인형 쓰다듬기","동물 노래 듣기","동물 인형 탐색"]],["꼬꼬 음매",["인형 재우기","농장 동물 걸음 흉내","동물 소리 듣기","동물 인형 나누기","동물 그림 붙이기","동물 사진 보기"]],["물고기 친구",["물고기 밥 주는 것 보기","물고기처럼 팔 흔들기","\"뻐끔\" 말 듣기","어항 함께 보기","물고기 스티커 붙이기","어항 관찰"]],["동물 흉내",["동물 머리띠 써 보기","토끼처럼 깡충","동물 그림책 가리키기","동물 흉내 놀이","동물 소리 악기","동물 퍼즐 탐색"]]]},{"m":10,"t":"가을 나들이","g":"가을 자연물을 보고 만지며 즐긴다.","ev":"가을 산책","h":"주말 산책에서 낙엽을 함께 밟아 보세요.","w":[["바스락 낙엽",["낙엽 놀이 후 손 씻기","낙엽 길 걷기","\"바스락\" 말 듣기","낙엽 건네기","낙엽 뿌리기","낙엽 만지기"]],["데굴데굴 열매",["간식 과일 맛보기","사과 굴리기","과일 이름 듣기","과일 나눠 먹기","과일 도장 찍기","과일 냄새 맡기"]],["가을 하늘",["바깥놀이 옷 입기","놀이터 걷기","\"하늘\" 말 듣기","함께 하늘 보기","파란 물감 놀이","구름 보기"]],["가을 소리",["낮잠 음악 듣기","낙엽 밟으며 걷기","가을 노래 듣기","친구와 손잡고 걷기","낙엽 흔들기","가을 소리 모으기"]]]},{"m":11,"t":"그림책이 좋아요","g":"그림책과 말소리에 관심을 가진다.","ev":"2학기 관찰 정리","h":"잠자기 전 짧은 그림책을 읽어 주세요.","w":[["그림책 넘기기",["책 바구니에 정리","책 들고 걷기","책장 넘기기","교사 무릎에서 책 읽기","책 속 색 보기","헝겊책 탐색"]],["물건 그림책",["그림 보고 숟가락 잡기","그림 카드 찾아 기기","물건 이름 듣기","친구에게 책 주기","그림 따라 끼적이기","실물과 그림 맞추기"]],["소리 그림책",["양말 벗기 도전","노래에 맞춰 걷기","의성어 따라 하기","함께 손뼉 치기","소리 버튼 책 누르기","소리 흉내 탐색"]],["\"해 볼래?\"",["혼자 신발 벗기","가방 메 보기","\"내가\" 말 듣기","친구 도와주는 모습 보기","스스로 끼적이기","컵 쌓기"]]]},{"m":12,"t":"겨울과 즐거운 날","g":"겨울의 느낌과 즐거운 행사를 경험한다.","ev":"성탄 행사, 부모 상담","h":"따뜻한 옷차림으로 등원해 주세요.","w":[["차가운 겨울",["장갑 껴 보기","실내 눈뭉치 공 던지기","\"추워\" 말 듣기","함께 이불 덮기","흰 종이 찢기","차가운 물건 만지기"]],["반짝반짝",["비누 거품 손 씻기","불빛 따라 걷기","\"반짝\" 말 듣기","트리 함께 보기","반짝이 스티커 붙이기","불빛 바라보기"]],["선물 상자",["포장 뜯어 보기","상자 밀기","\"선물\" 말 듣기","선물 주고받기","포장지 구기기","상자 열기 탐색"]],["고마워요",["인사하기","함께 춤추기","\"고마워\" 말 듣기","안아 주기","캐럴 듣기","한 해 사진 보기"]]]},{"m":1,"t":"몸을 움직여요","g":"실내에서 몸을 마음껏 움직인다.","ev":"겨울 건강 관리, 설 연휴(원 일정 확인)","h":"충분히 자고 일찍 등원하면 하루가 편안해요.","w":[["기어서 터널",["겉옷 입기 도전","터널 기어가기","\"들어가\" 말 듣기","친구 따라 터널","터널 꾸미기 보기","터널 속 빛 보기"]],["오르고 내려요",["신발 신기 도전","낮은 계단 오르기","\"올라가\" 말 듣기","손잡고 오르기","계단 노래","경사판 공 굴리기"]],["걷고 밀어요",["컵으로 물 마시기","밀기 장난감 걷기","\"출발\" 말 듣기","함께 걷기","리본 막대 흔들기","걷는 길 탐색"]],["춤춰요",["땀 닦기","음악에 맞춰 흔들기","\"멈춰\" 말 듣기","손잡고 빙글","악기 흔들기","몸 그림자 보기"]]]},{"m":2,"t":"많이 자랐어요","g":"한 해 동안 자란 나를 느끼고 새 반을 기대한다.","ev":"진급 준비, 수료","h":"새 반 이야기를 즐겁게 들려주세요.","w":[["많이 컸어요",["스스로 먹기","키 재기","사진 속 나 보기","친구 사진 보기","손도장 비교하기","처음 사진 보기"]],["새 반 둘러보기",["새 교실에서 손 씻기","새 교실 걸어 보기","새 선생님 이름 듣기","새 선생님과 인사","새 반 노래","새 교실 장난감 탐색"]],["고마워 친구야",["친구와 간식","함께 공 굴리기","친구 이름 부르기","안녕 인사","함께 그린 그림 보기","함께한 사진 보기"]],["안녕 새싹반",["내 물건 챙기기","축하 춤","\"안녕\" 인사","고마움 나누기","수료 노래","한 해 앨범 보기"]]]}]},{"id":"age1","title":"2027 만1세 보육계획","areas":["기본생활","신체운동","의사소통","사회관계","예술경험","자연탐구"],"dayArea":{"1":1,"2":2,"3":4,"4":5,"5":3},"goals":["안정된 관계 속에서 어린이집 생활에 편안하게 적응한다.","걷기, 오르기, 잡기 등 몸을 마음껏 움직이며 논다.","몸짓과 소리, 한두 단어로 원하는 것과 마음을 표현한다.","주변 사물과 자연을 감각으로 탐색하며 호기심을 키운다.","먹기, 손 씻기, 정리하기를 조금씩 스스로 해 본다."],"note":"놀이 내용은 제4차 표준보육과정(0~1세) 6개 영역에 맞춘 예시예요. 공휴일은 우주항공청 월력요항 기준이고, 원 행사 날짜는 우리 원 일정에 맞게 확인해 주세요. 고친 내용은 이 기기의 브라우저에만 저장돼요.","holidays":{"2027-03-01":"삼일절","2027-05-01":"노동절","2027-05-03":"대체공휴일","2027-05-05":"어린이날","2027-05-13":"부처님오신날","2027-06-06":"현충일","2027-07-17":"제헌절","2027-07-19":"대체공휴일","2027-08-15":"광복절","2027-08-16":"대체공휴일","2027-09-14":"추석 연휴","2027-09-15":"추석","2027-09-16":"추석 연휴","2027-10-03":"개천절","2027-10-04":"대체공휴일","2027-10-09":"한글날","2027-10-11":"대체공휴일","2027-12-25":"성탄절","2027-12-27":"대체공휴일","2028-01-01":"신정","2028-01-26":"설 연휴","2028-01-27":"설날","2028-01-28":"설 연휴"},"months":[{"m":3,"t":"새로운 곳이 궁금해요","g":"낯선 교실과 선생님에게 편안함을 느낀다.","ev":"입학·적응 프로그램, 오리엔테이션","h":"등원 때 짧고 밝게 인사하고 헤어져 주세요.","w":[["선생님 안녕",["내 자리에서 쉬기","교실 기어 다니며 둘러보기","이름 불러 주는 노래","선생님과 까꿍 놀이","좋아하는 노래에 몸 흔들기","창밖 소리 듣기"]],["우리 반이 궁금해요",["손 씻기 따라 하기","문 열고 닫기 놀이","\"안녕\" 손 흔들기","거울 속 나와 친구 보기","북 두드리기","교실 물건 만져 보기"]],["내 물건, 내 자리",["내 컵·내 이불 알아보기","바구니 들고 걷기","내 사진 보며 이름 말하기","친구 사진 찾기","스티커 붙이기","바구니에 넣고 빼기"]],["친구가 있어요",["간식 자리에 앉기","공 굴려 주고받기","친구 이름 부르기","친구 옆에서 놀기","함께 손뼉 치기","모래 만져 보기"]]]},{"m":4,"t":"봄이 왔어요","g":"봄 햇살과 꽃, 바람을 몸으로 느낀다.","ev":"봄 산책, 식목일","h":"주말에 아이와 꽃 한 송이 관찰해 보세요.","w":[["따뜻한 햇살",["바깥놀이 전 모자 쓰기","그림자 따라 걷기","\"햇님\" 말하기","함께 돗자리 놀이","노란 셀로판 비춰 보기","햇볕 느끼기"]],["꽃이 피었어요",["꽃 보고 손 씻기","화단까지 걷기","꽃 이름 따라 말하기","친구에게 꽃 보여 주기","꽃 스티커 붙이기","꽃잎 만지고 냄새 맡기"]],["봄바람 살랑",["겉옷 입고 벗기 시도","비눗방울 따라 뛰기","\"후\" 불며 말하기","친구와 스카프 흔들기","바람개비 들고 걷기","바람 느끼기"]],["꼬물꼬물 작은 벌레",["산책 후 손 씻기","애벌레처럼 기어가기","벌레 그림책 보기","손가락 인형 인사","벌레 흉내 율동","개미 찾기 산책"]]]},{"m":5,"t":"사랑하는 가족","g":"가족의 사랑을 느끼고 표현한다.","ev":"어린이날, 어버이날","h":"가족사진 한 장을 보내 주세요.","w":[["신나는 어린이날",["간식 나눠 먹기","풍선 따라 뛰기","\"축하해\" 말하기","함께 선물 상자 열기","노래에 맞춰 흔들기","풍선 만져 보기"]],["엄마 아빠 사랑해요",["인형 안아 주기","가족과 춤추기 흉내","가족 이름 말하기","\"사랑해\" 손짓","하트 스티커 붙이기","가족사진 탐색"]],["우리 집",["신발 스스로 벗기","상자 집 드나들기","전화 놀이로 말하기","인형 재우기 역할놀이","손바닥 찍기","집 안 물건 찾기"]],["가족과 함께 놀아요",["숟가락으로 먹어 보기","모래 케이크 만들기","그릇 냠냠 역할놀이","가족 인형 놀이","가족 노래 듣기","모래 담고 쏟기"]]]},{"m":6,"t":"몸으로 놀아요","g":"내 몸을 알고 마음껏 움직인다.","ev":"장마철 실내 대근육 놀이","h":"집에서 몸 부분 이름 놀이를 함께해 주세요.","w":[["내 몸이 궁금해요",["코 풀기 흉내","몸 흔들며 걷기","눈·코·입 가리키기","친구 얼굴 바라보기","거울 보며 표정 따라 하기","스티커 몸에 붙였다 떼기"]],["걷고 뛰고",["신발 신어 보기","쿠션 길 건너기","\"출발\", \"멈춰\" 말하기","손잡고 걷기","음악에 맞춰 걷기","잔디밭 걷기"]],["소리 나는 몸",["노래하며 손 씻기","발 구르기","입으로 소리 내기","함께 손뼉 치기","악기 흔들기","몸 소리 듣기"]],["손으로 꼭꼭",["컵으로 물 마시기","큰 공 밀기","\"꼭꼭\" 말하기","친구 손 잡아 보기","밀가루 반죽 주무르기","뚜껑 열고 닫기"]]]},{"m":7,"t":"시원한 여름","g":"물과 여름 소리를 즐겁게 탐색한다.","ev":"여름 건강 관리, 물놀이","h":"여분 옷과 수건을 챙겨 주세요.","w":[["물이 좋아요",["물 마시는 습관","물 대야 앞에서 놀기","\"첨벙\" 말하기","함께 물 만지기","물감 물 섞기","스펀지 짜기"]],["첨벙첨벙 물놀이",["물놀이 후 옷 갈아입기","물 뿌리개 들고 걷기","\"차가워\" 말하기","친구와 나란히 물놀이","컵으로 붓기","배 띄우기"]],["시원한 과일",["과일 간식 스스로 집기","그늘 산책","과일 이름 말하기","과일 나눠 먹기","과일 도장 찍기","수박·참외 만져 보기"]],["여름 소리",["땀 닦기","우산 쓰고 걷기","매미 소리 흉내","함께 부채질하기","통 두드리기","빗소리 듣기"]]]},{"m":8,"t":"알록달록 탐색","g":"색과 모양, 촉감을 감각으로 느낀다.","ev":"1학기 관찰 정리","h":"집에 있는 물건의 색 이름을 말해 주세요.","w":[["알록달록 색깔",["색 이름 들으며 옷 고르기","색깔 공 따라가기","색 이름 따라 말하기","친구에게 공 건네기","손도장 찍기","색 셀로판 보기"]],["동글동글 모양",["컵 쌓기","바퀴 굴리며 걷기","\"동글동글\" 말하기","함께 상자 쌓기","동그라미 끼적이기","모양 끼우기"]],["말랑말랑 촉감",["손 씻기 스스로","촉감 길 걷기","\"말랑\", \"딱딱\" 말하기","촉감 공 나누기","휴지 찢기","젤리 반죽 만지기"]],["쏟고 담고",["놀잇감 제자리 넣기","통 들고 걷기","\"와르르\" 말하기","함께 쏟고 담기","통 두드리기","모래 퍼 담기"]]]},{"m":9,"t":"동물 친구","g":"동물의 소리와 움직임에 관심을 가진다.","ev":"2학기 부모 상담, 추석","h":"동물 그림책을 함께 읽어 주세요.","w":[["멍멍 야옹",["인형 밥 주기","네발로 기기 흉내","동물 소리 흉내","동물 인형 쓰다듬기","동물 노래 듣기","동물 인형 탐색"]],["한가위 냠냠",["간식 나눠 먹기","한복 입고 걸어 보기","\"송편\" 말하기","인형에게 절하기 흉내","송편 모양 주무르기","가을 하늘 보기"]],["농장 동물",["스스로 먹어 보기","농장 동물 걸음 흉내","\"꿀꿀\", \"음매\" 말하기","먹이 주기 역할놀이","동물 그림 붙이기","동물 퍼즐 탐색"]],["동물처럼 움직여요",["신발 신기","토끼 깡충, 거북 엉금","동물 그림책 가리키기","동물 흉내 같이 하기","동물 소리 악기","풀잎 만져 보기"]]]},{"m":10,"t":"가을 열매","g":"가을 자연물을 만지고 모으며 탐색한다.","ev":"가을 산책","h":"주말 산책에서 낙엽·도토리를 주워 와 주세요.","w":[["도토리 데굴데굴",["작은 것 입에 넣지 않기","도토리 따라 걷기","\"데굴데굴\" 말하기","도토리 건네기","통에 넣고 흔들기","도토리 굴리기"]],["알록달록 낙엽",["겉옷 입기","낙엽길 걷기","\"바스락\" 말하기","낙엽 비 함께 뿌리기","낙엽 붙이기","낙엽 밟는 소리 듣기"]],["과일 냠냠",["숟가락 사용","과일 굴리기","과일 이름 말하기","과일 나눠 먹기","과일 도장 찍기","사과·귤 만져 보기"]],["가을 소풍",["손 잡고 걷기","가방 메고 걷기","\"소풍 가요\" 말하기","돗자리 소풍 놀이","도시락 역할놀이","공원 나무 보기"]]]},{"m":11,"t":"따뜻하게 지내요","g":"따뜻한 옷과 포근한 놀이를 즐긴다.","ev":"2학기 관찰 정리","h":"옷에 이름을 써서 보내 주세요.","w":[["내 옷이에요",["겉옷 입고 벗기","옷 입고 산책","옷 이름 말하기","인형 옷 입혀 주기","단추 만져 보기","양말 짝 찾기"]],["모자와 장갑",["장갑 스스로 끼기","모자 쓰고 바깥놀이","\"모자\", \"장갑\" 말하기","친구 모자 씌워 주기","목도리 흔들기","모자 쓰고 거울 보기"]],["포근포근 이불",["낮잠 이불 펴기","이불 터널 기기","\"포근해\" 말하기","이불 썰매 태워 주기","솜 붙이기","솜 만져 보기"]],["따뜻한 손",["손 씻고 로션 바르기","햇볕 쬐며 걷기","\"따뜻해\" 말하기","손바닥 맞대기 노래","손 비비기 놀이","따뜻한 물 만지기"]]]},{"m":12,"t":"반짝반짝 겨울","g":"겨울 불빛과 즐거운 날을 함께 느낀다.","ev":"성탄 행사, 부모 상담","h":"가족과 찍은 겨울 사진을 보내 주세요.","w":[["추운 겨울",["따뜻한 물 마시기","짧은 겨울 산책","\"추워\" 말하기","함께 이불 덮기","하얀 솜 놀이","얼음 만져 보기"]],["반짝반짝 불빛",["불 끄고 켜기","불빛 따라 걷기","\"반짝\" 말하기","손전등 함께 보기","반짝이 병 흔들기","불빛 그림자 보기"]],["즐거운 성탄",["함께 나누기","방울 흔들며 걷기","\"메리 크리스마스\" 흉내","선물 주고받기","트리 꾸미기","종소리 듣기"]],["한 해 동안 고마워",["정리 노래","좋아하는 놀이 다시 하기","\"고마워\" 말하기","친구 안아 주기","캐럴 듣기","사진 앨범 보기"]]]},{"m":1,"t":"하얀 눈","g":"눈과 겨울 놀이를 감각으로 즐긴다.","ev":"겨울 건강 관리, 설 연휴","h":"눈 오는 날 창밖을 함께 봐 주세요.","w":[["새해가 왔어요",["인사하기","실내 신체놀이","새해 인사 따라 하기","친구와 손 흔들기","종이 찢기","달력 넘겨 보기"]],["하얀 눈",["장갑 끼기","눈 밟기","\"하얀 눈\" 말하기","솜 눈 함께 뿌리기","하얀 종이 구기기","통에 담은 눈 만지기"]],["추워요 따뜻해요",["옷 여미기","짧은 바깥 공기 쐬기","\"차가워\", \"따뜻해\" 말하기","담요 함께 덮기","따뜻한 색 그리기","차가운 것·따뜻한 것 만지기"]],["설날이에요",["절하기 흉내","한복 입고 걸어 보기","\"새해 복\" 말 듣기","세배 흉내 놀이","떡 모양 반죽","한복 천 만져 보기"]],["겨울잠 자요",["낮잠 준비","곰처럼 기어가기","\"쉿, 자요\" 말하기","인형 재워 주기","자장가 듣기","이불 동굴 탐색"]]]},{"m":2,"t":"많이 컸어요","g":"한 해 동안 자란 나를 느끼고 새 반을 기대한다.","ev":"진급 준비, 수료","h":"새 반 이야기를 즐겁게 들려주세요.","w":[["이만큼 컸어요",["스스로 해 보기","혼자 걷는 길","사진 속 나 말하기","친구 사진 보기","큰 옷 작은 옷 입어 보기","키 재기"]],["좋아하는 놀이",["정리하기","놀이터 놀이","좋아하는 놀잇감 말하기","함께 좋아한 놀이 하기","좋아하는 노래 부르기","그림책 골라 보기"]],["형님반 놀러 가요",["새 반에서 손 씻기","형님반 걸어 보기","새 선생님께 인사","형님과 인사하기","새 반 노래 듣기","새 놀잇감 탐색"]],["고마워요 안녕",["내 물건 챙기기","함께 축하 춤","\"안녕\" 인사","고마워 손짓","함께 노래","한 해 앨범 보기"]]]}]},{"id":"age2","title":"2027 만2세 보육계획","areas":["기본생활","신체운동","의사소통","사회관계","예술경험","자연탐구"],"dayArea":{"1":1,"2":2,"3":4,"4":5,"5":3},"goals":["새 반과 친구에게 익숙해지고 함께 지내는 즐거움을 느낀다.","달리기, 오르기, 던지기 등 몸을 조절하며 활발히 움직인다.","짧은 문장으로 생각과 느낌을 말하고 그림책을 즐긴다.","친구와 차례를 지키며 역할놀이와 함께 놀이를 해 본다.","옷 입기, 손 씻기, 화장실 가기를 스스로 해 본다."],"note":"놀이 내용은 제4차 표준보육과정(2세) 6개 영역에 맞춘 예시예요. 공휴일은 우주항공청 월력요항 기준이고, 원 행사 날짜는 우리 원 일정에 맞게 확인해 주세요. 고친 내용은 이 기기의 브라우저에만 저장돼요.","holidays":{"2027-03-01":"삼일절","2027-05-01":"노동절","2027-05-03":"대체공휴일","2027-05-05":"어린이날","2027-05-13":"부처님오신날","2027-06-06":"현충일","2027-07-17":"제헌절","2027-07-19":"대체공휴일","2027-08-15":"광복절","2027-08-16":"대체공휴일","2027-09-14":"추석 연휴","2027-09-15":"추석","2027-09-16":"추석 연휴","2027-10-03":"개천절","2027-10-04":"대체공휴일","2027-10-09":"한글날","2027-10-11":"대체공휴일","2027-12-25":"성탄절","2027-12-27":"대체공휴일","2028-01-01":"신정","2028-01-26":"설 연휴","2028-01-27":"설날","2028-01-28":"설 연휴"},"months":[{"m":3,"t":"반가워요, 우리 반","g":"새 반과 선생님, 친구에게 익숙해지고 즐겁게 지낸다.","ev":"입학·진급 적응, 오리엔테이션","h":"아침에 \"오늘 누구랑 놀까?\" 이야기 나눠 주세요.","w":[["새 교실이 궁금해요",["내 사물함·신발장 찾기","교실 한 바퀴 기차 놀이","선생님 이름 말하기","\"안녕\" 인사 노래","이름표 꾸미기","교실 물건 찾기 놀이"]],["선생님과 친구",["손 씻는 순서 따라 하기","친구 손잡고 걷기","친구 이름 부르기","친구 사진 짝 찾기","함께 노래하며 율동","친구 얼굴 그림 보기"]],["우리 반 약속",["놀잇감 제자리에 두기","줄 서서 걷기","\"차례차례\" 말하기","차례 기다리기 놀이","약속 그림 붙이기","교실 영역 이름 알기"]],["어린이집의 하루",["화장실 가기 연습","실외 놀이터 탐색","하루 일과 그림 보며 말하기","간식 나눠 먹기","등원 노래 만들기","창밖 날씨 보기"]],["함께 놀아요",["스스로 신발 신기","공 던지고 받기","좋아하는 놀이 말하기","친구와 블록 쌓기","함께 그림 그리기","모래 놀이"]]]},{"m":4,"t":"봄이 왔어요","g":"봄의 변화를 보고 만지며 궁금한 것을 말해 본다.","ev":"봄 산책, 식목일","h":"산책길에 본 꽃 이름을 함께 말해 주세요.","w":[["따뜻한 봄",["얇은 옷 스스로 입기","봄 산책 걷기","\"봄\", \"따뜻해\" 말하기","친구와 손잡고 산책","봄 노래 부르기","계절 그림책 보기"]],["꽃이 피었어요",["꽃 보고 손 씻기","꽃처럼 피어나기 율동","꽃 이름 말하기","꽃 선물 주고받기 놀이","꽃 도장 찍기","꽃잎 모아 보기"]],["씨앗을 심어요",["물 주고 손 씻기","삽으로 흙 파기","\"쑥쑥\" 말하기","함께 화분 돌보기","씨앗 붙이기","씨앗 심고 관찰하기"]],["봄 곤충",["산책 후 옷 털기","나비처럼 날기","곤충 그림책 이야기","곤충 흉내 같이 하기","나비 데칼코마니","돋보기로 개미 보기"]]]},{"m":5,"t":"나와 가족","g":"나와 가족의 소중함을 느끼고 사랑을 표현한다.","ev":"어린이날, 어버이날","h":"가족사진 한 장을 보내 주세요.","w":[["신나는 어린이날",["간식 나눠 먹기","풍선 배구","\"축하해요\" 말하기","함께 선물 상자 열기","고깔모자 꾸미기","풍선 불기 보기"]],["나는요",["스스로 옷 벗기","거울 앞 몸 흉내","내 이름과 나이 말하기","\"나도 할래\" 놀이","내 손 본뜨기","내 키 재기"]],["우리 가족",["가족 사진 보며 정리","가족 흉내 걷기","가족 소개하기","엄마 아빠 역할놀이","가족 얼굴 그리기","가족 사진 탐색"]],["사랑해요, 고마워요",["\"고마워요\" 인사","함께 춤추기","사랑 표현 말하기","카네이션 선물하기 놀이","카네이션 만들기","꽃 냄새 맡기"]]]},{"m":6,"t":"우리 동네","g":"동네의 사람과 장소에 관심을 가진다.","ev":"장마철 실내 대근육 놀이","h":"동네 가게에 함께 가서 이름을 말해 주세요.","w":[["우리 동네 산책",["길 건너기 약속","동네 한 바퀴 걷기","본 것 말하기","이웃에게 인사","동네 그림 붙이기","동네 나무 찾기"]],["가게 놀이",["계산하고 기다리기","장바구니 들고 걷기","\"주세요\" 말하기","가게 주인·손님 놀이","과일 가게 꾸미기","과일 무게 비교"]],["도와주는 사람들",["다쳤을 때 말하기","소방관처럼 호스 끌기","직업 이름 말하기","병원 놀이","소방차 색칠","청진기 소리 듣기"]],["비 오는 날",["우비 입고 벗기","물웅덩이 건너뛰기","\"주룩주룩\" 말하기","우산 함께 쓰기","빗방울 물감 놀이","빗소리 관찰"]]]},{"m":7,"t":"시원한 여름","g":"물과 여름 자연을 안전하게 즐긴다.","ev":"여름 건강 관리, 물놀이","h":"여벌 옷과 모자, 수건을 챙겨 주세요.","w":[["물놀이 첨벙",["물놀이 후 옷 갈아입기","물총 놀이","물놀이 약속 말하기","함께 물 퍼 나르기","물감 물 뿌리기","뜨는 것 가라앉는 것"]],["시원한 과일",["과일 스스로 먹기","수박 굴리기","과일 맛 말하기","과일 나눠 주기","수박 그림 꾸미기","과일 속 씨앗 찾기"]],["여름 바다",["선크림 바르기 흉내","모래 위 걷기","바다 동물 이름","모래성 같이 쌓기","조개 붙이기","모래와 물 섞기"]],["여름 날씨",["땀 닦고 물 마시기","부채 바람 달리기","\"더워\", \"시원해\" 말하기","부채질해 주기","부채 꾸미기","얼음 녹는 것 보기"]]]},{"m":8,"t":"타고 다녀요","g":"여러 교통기관의 모습과 소리에 관심을 가진다.","ev":"1학기 관찰 정리","h":"버스나 지하철을 탈 때 이름을 말해 주세요.","w":[["부릉부릉 자동차",["안전벨트 매는 흉내","자동차 밀며 걷기","자동차 소리 흉내","차례로 자동차 타기","바퀴 굴려 그리기","경사로 자동차 굴리기"]],["칙칙폭폭 기차",["줄 서서 기다리기","기차 놀이 걷기","\"칙칙폭폭\" 노래","친구와 기차 연결","상자 기차 꾸미기","기찻길 블록 잇기"]],["하늘을 나는 비행기",["손 씻기 비행기 노래","비행기처럼 달리기","하늘 탈것 이름","비행기 날리기 같이","종이 비행기 꾸미기","바람 방향 보기"]],["안전하게 타요",["횡단보도 약속","신호등 놀이 멈춰·출발","색 신호 말하기","버스 기사·승객 놀이","신호등 만들기","빨강 노랑 초록 찾기"]]]},{"m":9,"t":"동물 친구","g":"동물의 생김새와 소리를 알고 아끼는 마음을 가진다.","ev":"2학기 부모 상담, 추석","h":"좋아하는 동물 그림책을 함께 읽어 주세요.","w":[["좋아하는 동물",["인형 돌보기","동물 걸음 흉내","좋아하는 동물 말하기","동물 인형 나누기","동물 가면 꾸미기","동물 사진 분류"]],["한가위",["송편 빚기 흉내","강강술래 손잡고 돌기","추석 인사 말하기","함께 음식 나누기","송편 반죽 놀이","보름달 보기"]],["농장 동물",["먹이 주고 손 씻기","농장 동물 흉내","\"꼬꼬\", \"음매\" 소리","농장 역할놀이","동물 발자국 찍기","알과 닭 그림책"]],["동물 흉내 놀이",["낮잠 동물 노래","동물 체조","동물 수수께끼","동물 흉내 맞히기","동물 소리 악기","동물 퍼즐"]]]},{"m":10,"t":"풍성한 가을","g":"가을 열매와 낙엽을 탐색하고 변화를 말해 본다.","ev":"가을 산책, 가을 나들이","h":"주말에 낙엽·도토리를 함께 주워 주세요.","w":[["알록달록 낙엽",["겉옷 입고 단추 채우기","낙엽 밟으며 걷기","낙엽 색 말하기","낙엽 비 함께 뿌리기","낙엽 붙이기","낙엽 모양 비교"]],["맛있는 열매",["껍질 벗겨 먹기","사과 굴리기 놀이","열매 맛 말하기","열매 나눠 먹기","열매 도장 찍기","열매 속 보기"]],["도토리와 다람쥐",["작은 것 입에 넣지 않기","다람쥐처럼 뛰기","다람쥐 그림책 이야기","도토리 숨기기 놀이","도토리 굴려 그리기","도토리 세어 보기"]],["가을 나들이",["도시락 스스로 열기","공원 산책","나들이 이야기 나누기","돗자리 함께 펴기","가을 소리 노래","공원 나무 관찰"]]]},{"m":11,"t":"따뜻한 옷과 집","g":"추워지는 날씨에 맞게 옷을 입고 스스로 해 본다.","ev":"2학기 관찰 정리","h":"혼자 입기 쉬운 겉옷을 보내 주세요.","w":[["내 옷 입기",["지퍼 올리기 연습","옷 입고 달리기","옷 이름 말하기","친구 옷 도와주기","옷 그림 꾸미기","두꺼운 옷 얇은 옷 비교"]],["모자·장갑·목도리",["장갑 스스로 끼기","목도리 기차 놀이","\"따뜻해\" 말하기","서로 모자 씌워 주기","장갑 짝 맞추기","털실 만져 보기"]],["우리 집",["정리 정돈","이불 썰매","집 안 물건 이름","소꿉 역할놀이","상자 집 꾸미기","집 크기 비교"]],["따뜻한 음식",["숟가락·포크 사용","요리사처럼 젓기","음식 이름 말하기","음식점 놀이","국수 반죽 놀이","김 나는 것 보기"]]]},{"m":12,"t":"즐거운 겨울","g":"겨울의 날씨와 즐거운 행사를 친구와 함께 즐긴다.","ev":"성탄 행사, 부모 상담","h":"가족과 찍은 겨울 사진을 보내 주세요.","w":[["추운 겨울",["따뜻한 물 마시기","실내 신체놀이","\"추워요\" 말하기","함께 담요 덮기","하얀 솜 붙이기","얼음 관찰"]],["반짝반짝 불빛",["불 끄고 켜기 약속","불빛 따라 걷기","불빛 색 말하기","손전등 함께 비추기","반짝이 꾸미기","그림자 놀이"]],["즐거운 성탄",["선물 나누기","방울 흔들며 춤","성탄 인사 말하기","선물 주고받기 놀이","트리 꾸미기","종소리 듣기"]],["한 해 동안 고마워",["정리 노래","좋아한 놀이 다시 하기","한 해 이야기 나누기","친구에게 고마워 말하기","캐럴 부르기","사진 앨범 보기"]]]},{"m":1,"t":"겨울 놀이","g":"눈과 얼음을 탐색하며 몸을 활발히 움직인다.","ev":"겨울 건강 관리, 설 연휴","h":"눈 오는 날 아이와 눈을 만져 보세요.","w":[["새해가 왔어요",["새해 인사하기","실내 체조","새해 소망 말하기","친구와 인사 나누기","달력 꾸미기","달력 넘겨 보기"]],["하얀 눈",["장갑 끼고 나가기","눈 밟기","\"뽀드득\" 말하기","눈사람 함께 만들기","하얀 물감 그리기","눈 녹는 것 보기"]],["얼음 꽁꽁",["손 녹이고 씻기","얼음 썰매 흉내","\"꽁꽁\" 말하기","얼음 함께 옮기기","색 얼음 그림","얼음 속 물건 꺼내기"]],["설날이에요",["세배하는 법","한복 입고 걷기","새해 인사 말하기","윷놀이 흉내","복주머니 꾸미기","떡 만져 보기"]],["겨울잠 자는 동물",["낮잠 준비","곰처럼 걷기","겨울잠 그림책 이야기","동굴 놀이 함께","곰 그림 꾸미기","동물 겨울나기 사진"]]]},{"m":2,"t":"형님이 될래요","g":"한 해 동안 자란 나를 느끼고 형님반을 기대한다.","ev":"진급 준비, 수료","h":"\"형님반 가면 뭐 하고 싶어?\" 물어봐 주세요.","w":[["이만큼 컸어요",["혼자 해 본 일 자랑","키 재기","자란 모습 말하기","친구 사진 보며 이야기","손 본뜨기 비교","처음 사진 비교"]],["좋아하는 놀이",["스스로 정리하기","놀이터 놀이","좋아한 놀이 말하기","친구와 함께 놀기","좋아한 노래 부르기","좋아한 그림책 다시 보기"]],["형님반 놀러 가요",["새 반에서 손 씻기","형님반 탐색","새 선생님께 인사","형님과 놀기","새 반 노래","새 놀잇감 탐색"]],["고마워요 안녕",["내 물건 챙기기","축하 춤","고마운 마음 말하기","친구와 인사 나누기","한 해 앨범 꾸미기","한 해 사진 보기"]]]}]},{"id":"mont1","title":"2027 만1세 몬테소리 일상생활","areas":["기본 동작","자기 관리","환경 관리","예절과 배려","움직임 조절"],"dayArea":{"1":0,"2":1,"3":2,"4":3,"5":4},"goals":["교실의 질서를 익히고 물건을 제자리에 둔다. (질서감)","옮기기, 붓기, 열고 닫기로 눈과 손의 협응을 기른다. (기본 동작)","손 씻기, 옷 입기, 먹기를 스스로 해 본다. (자기 관리)","닦기, 정리하기, 식물 돌보기로 환경을 아낀다. (환경 관리)","인사하고 기다리며 친구를 배려한다. (예절과 배려)","천천히 걷고 조절하며 몸의 움직임을 다스린다. (움직임 조절)"],"note":"몬테소리 일상생활 영역(기본 동작, 자기 관리, 환경 관리, 예절과 배려, 움직임 조절)에 맞춘 예시예요. 교사가 천천히 시범을 보인 뒤 아이가 원하는 만큼 반복하게 해 주세요. 만1세는 입에 넣을 수 있는 작은 교구 대신 큰 교구를 쓰세요. 공휴일은 우주항공청 월력요항 기준이고, 원 행사 날짜는 우리 원 일정에 맞게 확인해 주세요. 고친 내용은 이 기기의 브라우저에만 저장돼요.","holidays":{"2027-03-01":"삼일절","2027-05-01":"노동절","2027-05-03":"대체공휴일","2027-05-05":"어린이날","2027-05-13":"부처님오신날","2027-06-06":"현충일","2027-07-17":"제헌절","2027-07-19":"대체공휴일","2027-08-15":"광복절","2027-08-16":"대체공휴일","2027-09-14":"추석 연휴","2027-09-15":"추석","2027-09-16":"추석 연휴","2027-10-03":"개천절","2027-10-04":"대체공휴일","2027-10-09":"한글날","2027-10-11":"대체공휴일","2027-12-25":"성탄절","2027-12-27":"대체공휴일","2028-01-01":"신정","2028-01-26":"설 연휴","2028-01-27":"설날","2028-01-28":"설 연휴"},"months":[{"m":3,"t":"내 자리, 내 물건","g":"교실의 질서를 익히고 내 물건과 자리를 스스로 찾는다.","ev":"입학·적응 / 교구: 낮은 선반, 바구니, 개인 매트","h":"집에서도 아이 물건을 아이 키 높이에 두어 주세요.","w":[["선반이 궁금해요",["바구니 꺼내고 제자리 넣기","내 사물함에 가방 넣기","매트 펴고 말기 보기","\"안녕하세요\" 인사 시범","교실 천천히 걷기"]],["내 매트",["매트 두 손으로 나르기","신발 벗어 신발장 두기","놀이 후 매트 말아 두기","친구 매트 돌아 걷기","매트 위에 앉아 기다리기"]],["내 컵, 내 수건",["컵 두 손으로 들기","내 수건으로 손 닦기","수건 걸이에 걸기","\"주세요\" 손 내밀기","컵 들고 조심조심 걷기"]],["교구는 쟁반 위에",["쟁반 수평으로 들기","손 씻기 순서 따라 하기","쟁반 선반에 돌려놓기","선생님 시범 기다려 보기","쟁반 들고 선 따라 걷기"]],["스스로 해 봐요",["좋아하는 교구 다시 하기","겉옷 걸이에 걸기","바닥 흘린 것 줍기","\"고마워요\" 고개 숙이기","조용히 의자 끌기"]]]},{"m":4,"t":"옮기고 날라요","g":"물건을 두 손으로 안전하게 옮기며 협응력을 기른다.","ev":"봄 산책 / 교구: 쟁반, 큰 공, 의자","h":"장보기 후 가벼운 봉지를 함께 들어 보게 해 주세요.","w":[["의자 옮기기",["의자 들고 옮기기","의자에 스스로 앉기","의자 제자리 밀어 넣기","친구 지날 때 기다리기","의자 소리 안 나게 내려놓기"]],["쟁반 나르기",["빈 쟁반 나르기","간식 쟁반 받기","쟁반 위 물건 정리","\"지나갈게요\" 말하기","쟁반 들고 천천히 걷기"]],["바구니 옮기기",["큰 공 바구니 옮기기","모자 스스로 쓰기","바깥 놀잇감 바구니에 담기","바구니 함께 들기","바구니 들고 계단 오르기"]],["꽃 화분 옮기기",["작은 화분 두 손으로 옮기기","산책 후 손 씻기","화분 잎 닦기 보기","꽃에게 인사하기","화분 들고 선 따라 걷기"]]]},{"m":5,"t":"열고 닫아요","g":"뚜껑, 상자, 문을 열고 닫으며 손목 돌리기를 익힌다.","ev":"어린이날, 어버이날 / 교구: 뚜껑 병, 상자, 지퍼 주머니","h":"반찬통 뚜껑 열기를 아이에게 맡겨 보세요.","w":[["상자 열고 닫기",["상자 뚜껑 열고 닫기","선물 상자 스스로 열기","상자 제자리 두기","\"축하해요\" 인사","상자 들고 걷기"]],["돌려 여는 뚜껑",["큰 뚜껑 병 돌려 열기","물병 뚜껑 열기 도전","병 뚜껑 닫아 정리","\"도와주세요\" 말하기","병 들고 조심히 걷기"]],["지퍼와 찍찍이",["찍찍이 떼고 붙이기","신발 찍찍이 스스로","주머니 지퍼 닫아 정리","친구 신발 기다려 주기","신발 신고 걷기"]],["문 열고 닫기",["서랍 열고 닫기","화장실 문 살살 닫기","교실 문 닫는 법","노크하기 흉내","문 앞에서 멈추기"]]]},{"m":6,"t":"담고 옮겨요","g":"손과 숟가락으로 담아 옮기며 눈과 손을 맞춘다.","ev":"장마철 실내 활동 / 교구: 큰 그릇, 숟가락, 큰 콩 대신 폼볼","h":"식사 때 숟가락을 스스로 쓰게 기다려 주세요.","w":[["손으로 옮기기",["큰 폼볼 그릇에서 그릇으로","간식 손으로 집어 먹기","흘린 폼볼 주워 담기","\"내 차례\"·\"네 차례\"","그릇 들고 걷기"]],["숟가락으로 옮기기",["큰 숟가락으로 옮기기","숟가락으로 밥 떠먹기","숟가락 제자리 두기","친구 교구 지켜보기","그릇 수평 유지하며 걷기"]],["국자로 옮기기",["국자로 공 옮기기","국자로 국 떠 보기 흉내","국자 걸어 두기","\"고마워요\" 받기","국자 들고 걷기"]],["집게로 옮기기",["큰 집게로 폼볼 집기","빨래집게 집어 보기","집게 바구니에 정리","\"기다려요\" 손 모으기","집게 바구니 나르기"]]]},{"m":7,"t":"물을 다뤄요","g":"물을 붓고 따르며 조절하는 힘을 기른다.","ev":"여름 건강 관리, 물놀이 / 교구: 작은 물병, 컵, 스펀지, 앞치마","h":"욕조에서 컵으로 물 붓기 놀이를 해 주세요.","w":[["앞치마 입기",["앞치마 걸이에서 꺼내기","앞치마 입혀 주기·벗기","앞치마 제자리 걸기","\"도와줄래요?\" 묻기","앞치마 입고 걷기"]],["물 붓기",["컵에서 컵으로 물 붓기","컵으로 물 마시기","흘린 물 스펀지로 닦기","친구 컵 기다려 주기","물컵 들고 걷기"]],["물병으로 따르기",["작은 물병으로 따르기","스스로 물 따라 마시기","물병 제자리 두기","물 나눠 주기","물병 들고 걷기"]],["스펀지 짜기",["스펀지 물 짜기","세수하고 닦기","탁자 물기 닦기","\"고마워요\" 말하기","스펀지 그릇 나르기"]]]},{"m":8,"t":"닦고 정리해요","g":"닦기와 정리하기로 환경을 돌보는 기쁨을 느낀다.","ev":"1학기 관찰 정리 / 교구: 작은 걸레, 빗자루, 쓰레받기","h":"식사 후 식탁 닦기를 함께해 주세요.","w":[["탁자 닦기",["걸레 접기","손 씻고 수건 닦기","탁자 왼쪽에서 오른쪽 닦기","친구 자리도 닦아 주기","걸레 들고 걷기"]],["거울 닦기",["분무기 누르기","거울 보며 얼굴 닦기","거울 닦기","\"깨끗해졌어요\" 말하기","거울 앞에서 멈추기"]],["쓸고 담기",["작은 빗자루 쥐기","흘린 간식 줍기","쓸고 쓰레받기에 담기","함께 쓸기","빗자루 들고 걷기"]],["놀잇감 정리",["바구니에 같은 것끼리","내 가방 정리","선반 제자리 정리","정리 노래 함께","바구니 들고 선반까지"]]]},{"m":9,"t":"끼우고 꽂아요","g":"끼우기와 꽂기로 손끝 힘과 집중력을 기른다.","ev":"2학기 부모 상담, 추석 / 교구: 큰 구슬, 굵은 막대, 꽂기판","h":"큰 링 끼우기를 집에서도 해 보세요.","w":[["링 끼우기",["큰 링 막대에 끼우기","팔에 소매 끼우기","링 교구 정리","차례 기다리기","링 들고 걷기"]],["한가위 준비",["큰 송편 반죽 빚기 흉내","한복 고름 만져 보기","상 차리기 흉내","어른께 절하기 흉내","한복 입고 걷기"]],["꽂기판",["굵은 막대 꽂기","양말 발에 끼우기","꽂기판 정리","\"같이 해요\" 말하기","꽂기판 나르기"]],["큰 구슬 꿰기",["굵은 끈에 큰 구슬 꿰기","모자 끈 잡아 쓰기","구슬 바구니 정리","친구에게 구슬 건네기","구슬 바구니 나르기"]]]},{"m":10,"t":"자연을 돌봐요","g":"식물과 자연물을 소중히 다루며 돌본다.","ev":"가을 산책 / 교구: 물뿌리개, 작은 바구니, 잎 닦는 천","h":"집 화분에 물 주기를 아이에게 맡겨 주세요.","w":[["식물에 물 주기",["작은 물뿌리개로 물 주기","물 주고 손 씻기","흘린 물 닦기","식물에게 인사하기","물뿌리개 들고 걷기"]],["잎 닦기",["넓은 잎 천으로 닦기","손수건으로 코 닦기","잎 닦은 천 빨래통에","\"예쁘다\" 말하기","화분 사이 천천히 걷기"]],["낙엽 모으기",["낙엽 바구니에 담기","겉옷 입고 나가기","낙엽 쓸기","친구와 바구니 함께 들기","낙엽 길 걷기"]],["열매 씻기",["큰 과일 물에 씻기","과일 스스로 먹기","과일 껍질 모으기","과일 나눠 주기","과일 그릇 나르기"]]]},{"m":11,"t":"혼자서 입어요","g":"옷과 신발을 스스로 입고 벗으며 자신감을 가진다.","ev":"2학기 관찰 정리 / 교구: 큰 단추 옷틀, 지퍼 옷틀, 양말","h":"아침에 바지 하나만 스스로 입도록 기다려 주세요.","w":[["양말 신기",["양말 짝 맞추기","양말 스스로 벗기","양말 빨래통에 넣기","친구 양말 기다려 주기","양말 신고 걷기"]],["바지와 신발",["큰 지퍼 옷틀","바지 올리기 도전","신발 가지런히 두기","\"도와주세요\" 말하기","신발 신고 선 따라 걷기"]],["겉옷 입기",["큰 단추 옷틀","겉옷 뒤집어 입기 방법","겉옷 걸이에 걸기","친구 겉옷 건네주기","겉옷 입고 산책"]],["모자와 장갑",["장갑 짝 맞추기","모자 스스로 쓰기","장갑 바구니 정리","\"고마워요\" 말하기","장갑 끼고 걷기"]]]},{"m":12,"t":"함께 차려요","g":"간식을 함께 차리고 나누며 예절을 익힌다.","ev":"성탄 행사, 부모 상담 / 교구: 매트, 컵, 접시, 냅킨","h":"식탁에 수저 놓기를 맡겨 주세요.","w":[["식탁 매트 놓기",["매트 펴서 놓기","의자에 바르게 앉기","매트 접어 정리","\"잘 먹겠습니다\"","접시 들고 걷기"]],["컵과 접시 놓기",["컵 접시 짝 놓기","스스로 먹기","다 먹은 그릇 두기","친구에게 간식 건네기","컵 들고 걷기"]],["즐거운 성탄",["선물 포장 풀기","선물 상자 열기","포장지 모아 버리기","\"고마워요\" 인사","방울 소리 안 나게 걷기"]],["나눠요",["간식 나누어 담기","냅킨으로 입 닦기","냅킨 쓰레기통에","\"같이 먹자\" 말하기","간식 쟁반 나르기"]]]},{"m":1,"t":"스스로 먹고 치워요","g":"먹고 치우는 과정을 스스로 해 보며 질서감을 기른다.","ev":"겨울 건강 관리, 설 연휴 / 교구: 앞치마, 작은 행주, 숟가락","h":"다 먹은 그릇을 싱크대 옆에 두게 해 주세요.","w":[["새해 인사",["새해 달력 넘기기","옷매무새 정리","교실 새해 정리","새해 인사하기","조용히 걷기 놀이"]],["숟가락 포크",["포크로 과일 찍기","숟가락으로 스스로 먹기","숟가락 통에 넣기","기다렸다 먹기","쟁반 나르기"]],["그릇 치우기",["그릇 포개기","입 닦기","그릇 정리 바구니에","\"잘 먹었습니다\"","그릇 들고 걷기"]],["설날이에요",["떡 모양 반죽","한복 스스로 입어 보기","상 닦기","세배 흉내","한복 입고 걷기"]],["행주로 닦기",["행주 짜기","손 씻고 닦기","식탁 닦기","친구 자리 닦아 주기","행주 들고 걷기"]]]},{"m":2,"t":"혼자서도 잘해요","g":"한 해 동안 익힌 일상 활동을 스스로 하며 자란 나를 느낀다.","ev":"진급 준비, 수료 / 교구: 그동안 쓴 교구 전체","h":"아이가 해낸 일을 구체적으로 칭찬해 주세요.","w":[["내가 좋아하는 교구",["좋아하는 교구 골라 하기","스스로 옷 입기","교구 끝까지 정리","친구 교구 존중하기","쟁반 들고 걷기"]],["처음부터 끝까지",["꺼내고 하고 정리까지","손 씻기 혼자 하기","선반 정리","\"다 했어요\" 말하기","선 따라 걷기"]],["형님반 놀러 가요",["형님반 교구 보기","새 반 사물함 찾기","형님반 정리 돕기","형님에게 인사","형님반까지 걸어가기"]],["고마워요 안녕",["내 물건 챙기기","내 가방 메기","교실 함께 정리","고마운 마음 인사","조용히 둘러 걷기"]]]}]}],"holidays_common":{"2027-03-01":"삼일절","2027-05-01":"노동절","2027-05-03":"대체공휴일","2027-05-05":"어린이날","2027-05-13":"부처님오신날","2027-06-06":"현충일","2027-07-17":"제헌절","2027-07-19":"대체공휴일","2027-08-15":"광복절","2027-08-16":"대체공휴일","2027-09-14":"추석 연휴","2027-09-15":"추석","2027-09-16":"추석 연휴","2027-10-03":"개천절","2027-10-04":"대체공휴일","2027-10-09":"한글날","2027-10-11":"대체공휴일","2027-12-25":"성탄절","2027-12-27":"대체공휴일","2028-01-01":"신정","2028-01-26":"설 연휴","2028-01-27":"설날","2028-01-28":"설 연휴"}}</script>
+<script id="REFS_SELF_DATA" type="application/json">[{"cls":"새싹반 (만 0세)","rows":[{"월":"3월","이번 달 주제":"나를 찾아요","이번 달 종목":"이름 부르면 손 번쩍","일과 속 5분 연습":"등원·하원 때 이름 부르고 손 번쩍 (하루 5분)","칭찬 포인트":"스스로 했어요 — 손 든 순간 바로"},{"월":"4월","이번 달 주제":"깨끗이 쑥쑥","이번 달 종목":"손 닦고 수건 만지기","일과 속 5분 연습":"배변 후·점심 전, 물티슈로 손 닦고 수건 만지기","칭찬 포인트":"끝까지 해봤어요 — 손 닦는 끝까지"},{"월":"5월","이번 달 주제":"걸음마 쑥쑥","이번 달 종목":"걸음마 파티 (기기·걷기)","일과 속 5분 연습":"오전 실내놀이 때 매트 위에서 기기·걷기","칭찬 포인트":"다시 도전했어요 — 넘어져도 다시 일어난 순간"},{"월":"6월","이번 달 주제":"내 손으로 옮겨요","이번 달 종목":"큰 공 바구니에 옮기기","일과 속 5분 연습":"간식 시간 전, 큰 공을 바구니에 하나씩","칭찬 포인트":"스스로 했어요 — 공을 집어 넣은 순간"},{"월":"7월","이번 달 주제":"양말 쑥쑥","이번 달 종목":"양말 벗기","일과 속 5분 연습":"낮잠 전·바깥놀이 전후, 양말 끝 잡고 벗기","칭찬 포인트":"끝까지 해봤어요 — 끝까지 당겨 벗은 과정"},{"월":"8월","이번 달 주제":"내 신발 정리","이번 달 종목":"신발 제자리에 놓기","일과 속 5분 연습":"외출 전후·하원 전, 신발을 제자리에","칭찬 포인트":"스스로 했어요 — 혼자 놓은 순간"},{"월":"9월","이번 달 주제":"입고 벗기 쑥쑥","이번 달 종목":"모자 쓰고 벗기","일과 속 5분 연습":"바깥놀이 전후, 모자 쓰고 벗기","칭찬 포인트":"다시 도전했어요 — 다시 써 본 순간"},{"월":"10월","이번 달 주제":"잘 집어요","이번 달 종목":"손으로 작은 간식 집기","일과 속 5분 연습":"오전·오후 간식 시간, 손으로 간식 집기","칭찬 포인트":"끝까지 해봤어요 — 입까지 간 과정"},{"월":"11월","이번 달 주제":"알아맞혀요","이번 달 종목":"그림카드 “어디 있나?”","일과 속 5분 연습":"실내 자유놀이 시작 전, 그림카드 숨기고 찾기","칭찬 포인트":"스스로 했어요 — 손으로 가리킨 순간"},{"월":"12월","이번 달 주제":"노래해요","이번 달 종목":"동요 율동 따라하기","일과 속 5분 연습":"실내 자유놀이 시작 전, 동요 한 곡 율동","칭찬 포인트":"끝까지 해봤어요 — 끝까지 몸 흔든 순간"},{"월":"1월","이번 달 주제":"정리해요","이번 달 종목":"장난감 바구니에 넣기","일과 속 5분 연습":"바깥놀이 전·하원 전, 장난감 바구니에 넣기","칭찬 포인트":"스스로 했어요 — 하나라도 넣은 순간"},{"월":"2월","이번 달 주제":"쑥쑥 자랐어요","이번 달 종목":"성장 발표회","일과 속 5분 연습":"월말, 좋아하는 놀이 1가지 발표","칭찬 포인트":"다시 도전했어요 — 1년 전과 달라진 점"}]},{"cls":"풀잎반 (만 1세)","rows":[{"월":"3월","이번 달 주제":"나를 찾아요","이번 달 종목":"내 신발·가방 찾기","일과 속 5분 연습":"등원·하원 때 내 신발과 가방 찾기","칭찬 포인트":"스스로 했어요 — 내 물건을 찾은 순간"},{"월":"4월","이번 달 주제":"깨끗이 쑥쑥","이번 달 종목":"손 씻기 노래 따라하기","일과 속 5분 연습":"배변 후·점심 전, 손 씻기 노래 따라 부르기","칭찬 포인트":"끝까지 해봤어요 — 노래 끝까지 부른 과정"},{"월":"5월","이번 달 주제":"걸음마 쑥쑥","이번 달 종목":"걸음마 대회 + 기저귀 안녕","일과 속 5분 연습":"오전 실내놀이, 걷기 놀이와 기저귀 벗기 연습","칭찬 포인트":"다시 도전했어요 — 다시 걸어 본 순간"},{"월":"6월","이번 달 주제":"내 손으로 옮겨요","이번 달 종목":"숟가락으로 콩주머니 옮기기","일과 속 5분 연습":"오전·오후 간식 시간, 숟가락으로 콩주머니 옮기기","칭찬 포인트":"끝까지 해봤어요 — 떨어져도 끝까지"},{"월":"7월","이번 달 주제":"양말 쑥쑥","이번 달 종목":"양말 벗고 신기","일과 속 5분 연습":"낮잠 전·바깥놀이 전후, 양말 벗고 신기","칭찬 포인트":"스스로 했어요 — 혼자 신은 순간"},{"월":"8월","이번 달 주제":"내 신발 정리","이번 달 종목":"내 신발 정리하기","일과 속 5분 연습":"외출 전후·하원 전, 내 신발 정리하기","칭찬 포인트":"스스로 했어요 — 혼자 정리한 순간"},{"월":"9월","이번 달 주제":"입고 벗기 쑥쑥","이번 달 종목":"조끼·외투 벗기","일과 속 5분 연습":"바깥놀이 전후, 조끼와 외투 벗기","칭찬 포인트":"끝까지 해봤어요 — 끝까지 벗은 과정"},{"월":"10월","이번 달 주제":"잘 집어요","이번 달 종목":"포크로 찍어 먹기","일과 속 5분 연습":"오전·오후 간식 시간, 포크로 간식 찍어 먹기","칭찬 포인트":"다시 도전했어요 — 다시 찍어 본 순간"},{"월":"11월","이번 달 주제":"알아맞혀요","이번 달 종목":"두 개 중 골라 맞히기","일과 속 5분 연습":"실내 자유놀이 시작 전, 두 그림 중 하나 고르기","칭찬 포인트":"스스로 했어요 — 스스로 고른 순간"},{"월":"12월","이번 달 주제":"노래해요","이번 달 종목":"동요 한 소절 부르기","일과 속 5분 연습":"실내 자유놀이 시작 전, 동요 한 소절 부르기","칭찬 포인트":"끝까지 해봤어요 — 끝까지 부른 과정"},{"월":"1월","이번 달 주제":"정리해요","이번 달 종목":"장난감 제자리 정리","일과 속 5분 연습":"바깥놀이 전·하원 전, 장난감 제자리 정리","칭찬 포인트":"스스로 했어요 — 혼자 정리한 순간"},{"월":"2월","이번 달 주제":"쑥쑥 자랐어요","이번 달 종목":"성장 발표회","일과 속 5분 연습":"월말, 좋아하는 놀이 1가지 발표","칭찬 포인트":"다시 도전했어요 — 1년 전과 달라진 점"}]},{"cls":"잎새반 (만 2세)","rows":[{"월":"3월","이번 달 주제":"나를 찾아요","이번 달 종목":"내 이름표 찾기","일과 속 5분 연습":"등원할 때 내 이름표 찾아 붙이기","칭찬 포인트":"스스로 했어요 — 이름표를 찾은 순간"},{"월":"4월","이번 달 주제":"깨끗이 쑥쑥","이번 달 종목":"손 씻기 순서대로","일과 속 5분 연습":"배변 후·점심 전, 손 씻기 순서 지키기","칭찬 포인트":"끝까지 해봤어요 — 순서대로 끝까지"},{"월":"5월","이번 달 주제":"걸음마 쑥쑥","이번 달 종목":"팬티 입고 벗기","일과 속 5분 연습":"낮잠 전후·화장실 다녀온 뒤, 팬티 입고 벗기","칭찬 포인트":"다시 도전했어요 — 다시 입어 본 순간"},{"월":"6월","이번 달 주제":"내 손으로 옮겨요","이번 달 종목":"숟가락으로 곡식 옮기기","일과 속 5분 연습":"오전·오후 간식 시간, 숟가락으로 곡식 옮기기","칭찬 포인트":"끝까지 해봤어요 — 끝까지 옮긴 과정"},{"월":"7월","이번 달 주제":"양말 쑥쑥","이번 달 종목":"양말 신고 짝 맞추기","일과 속 5분 연습":"낮잠 전·바깥놀이 전후, 양말 신고 짝 맞추기","칭찬 포인트":"스스로 했어요 — 짝을 맞춘 순간"},{"월":"8월","이번 달 주제":"내 신발 정리","이번 달 종목":"신발장 내 칸에 정리","일과 속 5분 연습":"외출 전후·하원 전, 신발장 내 칸에 정리","칭찬 포인트":"스스로 했어요 — 내 칸에 넣은 순간"},{"월":"9월","이번 달 주제":"입고 벗기 쑥쑥","이번 달 종목":"외투 입고 지퍼 올리기","일과 속 5분 연습":"바깥놀이 전후, 외투 입고 지퍼 올리기","칭찬 포인트":"끝까지 해봤어요 — 지퍼 끝까지 올린 과정"},{"월":"10월","이번 달 주제":"잘 집어요","이번 달 종목":"젓가락 집게로 옮기기","일과 속 5분 연습":"오전·오후 간식 시간, 젓가락 집게로 옮기기","칭찬 포인트":"다시 도전했어요 — 다시 집어 본 순간"},{"월":"11월","이번 달 주제":"알아맞혀요","이번 달 종목":"쑥쑥 골든벨 (쉬운 퀴즈)","일과 속 5분 연습":"실내 자유놀이 시작 전, 쉽고 재미있는 퀴즈","칭찬 포인트":"스스로 했어요 — 스스로 답한 순간"},{"월":"12월","이번 달 주제":"노래해요","이번 달 종목":"동요 대회 (혼자·짝과)","일과 속 5분 연습":"실내 자유놀이 시작 전, 동요 연습","칭찬 포인트":"끝까지 해봤어요 — 끝까지 부른 과정"},{"월":"1월","이번 달 주제":"정리해요","이번 달 종목":"정리정돈 대회","일과 속 5분 연습":"바깥놀이 전·하원 전, 정리정돈 연습","칭찬 포인트":"스스로 했어요 — 혼자 정리한 순간"},{"월":"2월","이번 달 주제":"쑥쑥 자랐어요","이번 달 종목":"내가 고른 종목 도전","일과 속 5분 연습":"월말, 스스로 고른 종목에 도전","칭찬 포인트":"다시 도전했어요 — 끝까지 도전한 과정"}]}]</script>
+<script id="refs-app">
+/* ============================================================
+   v28 보완㊱ — 📚 참고자료 저장소 (2026-12-27)
+     · 📅 2027 반별 보육계획 — 만0세 · 만1세 · 만2세 · 만1 몬테소리
+         달력 · 연간 · 월간 · 주간 · 주간 놀이칸 눌러 바로 수정(분홍 테두리)
+         주간 계획안 복사 · 이 주 원래대로
+     · 🌱 자존감 쑥쑥대회 12개월 계획 — 새싹반 · 풀잎반 · 잎새반 · 칸 수정 · A4 인쇄
+     · 🦁 입 벌린 동물 도안 4종 + 놀이방법 — A4 5장 인쇄
+         도안 사진은 구글 드라이브 사진 폴더(gd:<파일 id>) → photoSrc()
+     · 저장 키: chogok.refs.v1  (JSON 객체 · META normal · KEY_TYPES object
+         → 구글 실시간 연동 push·pull · 전체 백업·복원 대상)
+       { v:1, plan2027:{ edits:{ "age0|2027-03-02":"고친 글", "age0|2027-03-01|b":"기본생활 고친 글" } },
+              selfesteem:{ edits:{ "self|0|0|2":"고친 글" } } }
+       원문과 같은 글은 키를 지우고, 고친 칸만 남긴다.
+     · 외부 통신 0건 — 사진은 기존 photoSrc()의 구글 이미지 주소만 쓴다.
+   ============================================================ */
+(function(){
+  'use strict';
+  var KEY = 'chogok.refs.v1';
+  var DOW = ['일','월','화','수','목','금','토'];
+  var PLAN_ORDER = ['age0','age1','age2','mont1'];
+  var PLAN_LABEL = { age0:'만0세', age1:'만1세', age2:'만2세', mont1:'만1 몬테소리' };
+  var SELF_HEAD = ['월','이번 달 주제','이번 달 종목','일과 속 5분 연습','칭찬 포인트'];
+  var TABS = [ {k:'cal', l:'달력'}, {k:'year', l:'연간'}, {k:'month', l:'월간'}, {k:'week', l:'주간'} ];
+  /* 도안 사진 — 구글 드라이브 초곡샬레_앱_사진(링크 가진 사람 보기)에 올린 파일 ID */
+  var ANIMALS = [
+    { id:'dog',  name:'강아지', gd:'gd:1BBIJyNA3jn7a5YL2TQh_8HhwH4ksnSc6',
+      tip:'손으로 폼폼이를 집어 강아지 입에 쏙 — “강아지한테 하나 줄까?” “이번엔 무슨 색 줄까?” 하고 말 걸어 주세요. 익숙해지면 집게로 옮겨요.' },
+    { id:'cat',  name:'고양이', gd:'gd:1NInpiVh3S99FsFGWgy_-hRsMLOu14Gzq',
+      tip:'“고양이한테 분홍 콩 하나 줄까?” 색깔별로 넣어 보고, 넣은 개수를 세며 놀아요. 집게로 집어 옮기면 손가락 힘이 길러져요.' },
+    { id:'pig',  name:'돼지', gd:'gd:1008wocg59a_LeTaKzMngsBduIBEgNAMF',
+      tip:'“돼지가 배고파요 — 빨간 폼폼이 다섯 개 먹여 줄까?” 개수 세며 넣기, 색깔 이름 말하기로 이어 가요.' },
+    { id:'ham',  name:'햄스터', gd:'gd:1Z2YZ1sOuIUMpjuf5Vq9cI4aqbxE5u09R',
+      tip:'햄스터 볼주머니에 하나씩 쏙쏙 — 손으로 집어 넣다가 집게로 옮겨 보며 동물 이름도 같이 말해요.' }
+  ];
+
+  var PLANS = {}, PLAN = {}, SELF = [], E = { v:1, plan2027:{edits:{}}, selfesteem:{edits:{}} };
+  var D = { plan:{ pid:'age0', tab:'week', mi:0, sel:0 }, self:{ ci:0 } };
+  var bound = false, lastCopy = '', rerenderT = null, loadErr = '', lastSelfSave = 0;
+
+  function esc(s){
+    return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function p2(n){ return (n < 10 ? '0' : '') + n; }
+  function clean(s){ return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
+  function iso(d){ return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()); }
+  function addDays(d, n){ var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() + n); return x; }
+  function firstMonday(y, m){ var d = new Date(y, m - 1, 1); d.setDate(1 + ((8 - d.getDay()) % 7)); d.setHours(0,0,0,0); return d; }
+  function toast(m){
+    var t = document.getElementById('toast');
+    if(!t) return;
+    t.textContent = m; t.classList.add('show');
+    if(toast._t) clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ t.classList.remove('show'); }, 2600);
+  }
+  function readJSON(id){
+    try{ var el = document.getElementById(id); return el ? JSON.parse(el.textContent || '[]') : null; }catch(e){ loadErr = id + ': ' + e.message; return null; }
+  }
+
+  /* ---------------- 저장 (chogok.refs.v1) ---------------- */
+  function normStore(){
+    var raw = null;
+    try{ raw = Store.load(KEY, null); }catch(e){ raw = null; }
+    var o = (raw && typeof raw === 'object' && !Array.isArray(raw)) ? raw : {};
+    var p = (o.plan2027 && typeof o.plan2027 === 'object' && !Array.isArray(o.plan2027)) ? o.plan2027 : {};
+    var s = (o.selfesteem && typeof o.selfesteem === 'object' && !Array.isArray(o.selfesteem)) ? o.selfesteem : {};
+    var pe = (p.edits && typeof p.edits === 'object' && !Array.isArray(p.edits)) ? p.edits : {};
+    var se = (s.edits && typeof s.edits === 'object' && !Array.isArray(s.edits)) ? s.edits : {};
+    var outP = {}, outS = {};
+    Object.keys(pe).forEach(function(k){ if(typeof pe[k] === 'string' && k.length <= 60) outP[k] = pe[k].slice(0, 240); });
+    Object.keys(se).forEach(function(k){ if(typeof se[k] === 'string' && k.length <= 60) outS[k] = se[k].slice(0, 240); });
+    return { v:1, plan2027:{ edits: outP }, selfesteem:{ edits: outS } };
+  }
+  function saveNow(){
+    try{
+      lastSelfSave = Date.now(); /* 내 저장으로 인한 Store.onWrite 는 다시 그리지 않는다(칸 사이 이동 중 커서 유지) */
+      return Store.save(KEY, { v:1, plan2027:{ edits: E.plan2027.edits }, selfesteem:{ edits: E.selfesteem.edits } }) === true;
+    }catch(e){ return false; }
+  }
+
+  /* ---------------- 보육계획 날짜·칸 모델 ---------------- */
+  function buildPlan(p){
+    var o = { id:p.id, title:p.title, areas:(p.areas || []).slice(), dayArea:p.dayArea || {},
+      goals:(p.goals || []).slice(), note:p.note || '', holidays:p.holidays || {}, months:[], weeks:[] };
+    var used = {};
+    [1,2,3,4,5].forEach(function(k){ if(o.dayArea[k] != null) used[+o.dayArea[k]] = 1; });
+    o.baseIdx = -1;
+    for(var ai = 0; ai < o.areas.length; ai++){ if(!used[ai]){ o.baseIdx = ai; break; } }
+    (p.months || []).forEach(function(m, mi){
+      var yy = (mi >= 10) ? 2028 : 2027; /* 3월~12월 = 2027년, 1월~2월 = 2028년 */
+      var mon0 = firstMonday(yy, m.m);
+      var mw = [];
+      (m.w || []).forEach(function(w, wi){
+        var start = addDays(mon0, wi * 7);
+        var dates = [0,1,2,3,4].map(function(k){ return iso(addDays(start, k)); });
+        var wk = { pid:p.id, g:o.weeks.length, mi:mi, wi:wi, m:m.m, yy:yy, title:w[0] || '', texts:(w[1] || []).slice(), dates:dates, monday:dates[0] };
+        o.weeks.push(wk); mw.push(wk);
+      });
+      o.months.push({ mi:mi, m:m.m, yy:yy, t:m.t || '', g:m.g || '', ev:m.ev || '', h:m.h || '', weeks:mw });
+    });
+    return o;
+  }
+  function dayAreaIdx(P, di){ /* di 0=월 … 4=금 */
+    var a = P.dayArea[String(di + 1)];
+    return (a == null) ? di : +a;
+  }
+  function editKeyDay(wk, di){ return wk.pid + '|' + wk.dates[di]; }
+  function editKeyBase(wk){ return wk.pid + '|' + wk.monday + '|b'; }
+  function getDayText(P, wk, di){
+    var eds = E.plan2027.edits, k = editKeyDay(wk, di);
+    if(typeof eds[k] === 'string') return eds[k];
+    return wk.texts[dayAreaIdx(P, di)] || '';
+  }
+  function getBaseText(P, wk){
+    if(P.baseIdx < 0) return '';
+    var eds = E.plan2027.edits, k = editKeyBase(wk);
+    if(typeof eds[k] === 'string') return eds[k];
+    return wk.texts[P.baseIdx] || '';
+  }
+  function isEditedKey(k){ return typeof E.plan2027.edits[k] === 'string'; }
+  function weekKeys(P, wk){
+    var a = [];
+    if(P.baseIdx >= 0) a.push(editKeyBase(wk));
+    for(var di = 0; di < 5; di++) a.push(editKeyDay(wk, di));
+    return a;
+  }
+  function weekEditCount(P, wk){
+    return weekKeys(P, wk).filter(isEditedKey).length;
+  }
+  function dateMD(ds){ var x = new Date(ds + 'T00:00:00'); return (x.getMonth() + 1) + '/' + x.getDate(); }
+  function dateDOW(ds){ var x = new Date(ds + 'T00:00:00'); return DOW[x.getDay()]; }
+  function rangeLabel(wk){ return dateMD(wk.dates[0]) + '(' + dateDOW(wk.dates[0]) + ') ~ ' + dateMD(wk.dates[4]) + '(' + dateDOW(wk.dates[4]) + ')'; }
+  function seasonOf(m){ return (m >= 3 && m <= 5) ? 'spring' : (m >= 6 && m <= 8) ? 'summer' : (m >= 9 && m <= 11) ? 'autumn' : 'winter'; }
+
+  /* ---------------- 보육계획 그리기 ---------------- */
+  function planChipsHTML(){
+    return '<div class="refplan-planbar" role="group" aria-label="반 선택">'
+      + PLAN_ORDER.map(function(id){
+          if(!PLAN[id]) return '';
+          return '<button type="button" class="refplan-pchip" data-refplan-pid="' + id + '" aria-pressed="' + (id === D.plan.pid ? 'true' : 'false') + '">'
+            + esc(PLAN_LABEL[id]) + '</button>';
+        }).join('')
+      + '</div>';
+  }
+  function planTabsHTML(){
+    return '<div class="refplan-tabs" role="tablist" aria-label="보기 선택">'
+      + TABS.map(function(t){
+          return '<button type="button" class="refplan-tab" role="tab" data-refplan-tab="' + t.k + '" aria-selected="' + (D.plan.tab === t.k ? 'true' : 'false') + '">' + t.l + '</button>';
+        }).join('')
+      + '</div>';
+  }
+  function planYearHTML(P){
+    var h = '<div class="refplan-goals" id="refPlanGoals"><h3>🌱 연간 목표</h3>';
+    if(P.goals.length){
+      h += '<ol>' + P.goals.map(function(g){ return '<li>' + esc(g) + '</li>'; }).join('') + '</ol>';
+    }else{
+      h += '<div class="refs-inf">연간 목표는 따로 적혀 있지 않아요 — 아래 12개월 주제와 월간·주간 놀이로 살펴봐 주세요.</div>';
+    }
+    h += '</div><div class="refplan-months" id="refPlanMonths">';
+    P.months.forEach(function(m){
+      h += '<button type="button" class="refplan-mtile" data-refplan-month="' + m.mi + '" data-season="' + seasonOf(m.m) + '">'
+        + '<b>' + m.m + '월</b><span>' + esc(m.t) + '</span><em>' + m.weeks.length + '주</em></button>';
+    });
+    h += '</div>';
+    return h;
+  }
+  function planMonthHTML(P){
+    if(D.plan.mi < 0) D.plan.mi = 0;
+    if(D.plan.mi > P.months.length - 1) D.plan.mi = P.months.length - 1;
+    var m = P.months[D.plan.mi];
+    var h = '<div class="refplan-mnav">'
+      + '<button type="button" class="refplan-wbtn" data-refplan-mnav="-1" id="refPlanPrevMonth" aria-label="이전 달"' + (D.plan.mi <= 0 ? ' disabled' : '') + '>◀</button>'
+      + '<b id="refPlanMonthTitle">' + m.yy + '년 ' + m.m + '월 · ' + esc(m.t) + '</b>'
+      + '<button type="button" class="refplan-wbtn" data-refplan-mnav="1" id="refPlanNextMonth" aria-label="다음 달"' + (D.plan.mi >= P.months.length - 1 ? ' disabled' : '') + '>▶</button>'
+      + '</div>';
+    h += '<div class="refplan-mcard" id="refPlanMonthCard"><h3>' + m.m + '월 주제 · ' + esc(m.t) + '</h3><dl class="refplan-mlist">'
+      + '<div class="refplan-mrow"><dt>교육목표</dt><dd>' + esc(m.g) + '</dd></div>'
+      + '<div class="refplan-mrow"><dt>행사</dt><dd>' + esc(m.ev) + '</dd></div>'
+      + '<div class="refplan-mrow"><dt>가정안내</dt><dd>' + esc(m.h) + '</dd></div>'
+      + '</dl></div>';
+    h += '<div class="refplan-wcards" id="refPlanWeekCards">';
+    m.weeks.forEach(function(wk){
+      h += '<button type="button" class="refplan-wcard" data-refplan-week="' + wk.g + '">'
+        + '<div class="refplan-wcard-h"><b>' + (wk.wi + 1) + '주</b><span>' + esc(wk.title) + '</span><em>' + rangeLabel(wk) + '</em></div>'
+        + '<div class="refplan-wprev">';
+      if(P.baseIdx >= 0) h += '<span><i>기본</i>' + esc(getBaseText(P, wk)) + '</span>';
+      for(var di = 0; di < 5; di++){
+        var hol = (P.holidays || {})[wk.dates[di]] || '';
+        h += '<span' + (hol ? ' class="is-hol"' : '') + '><i>' + DOW[di + 1] + '</i>' + esc(getDayText(P, wk, di)) + (hol ? ' (' + esc(hol) + ')' : '') + '</span>';
+      }
+      h += '</div></button>';
+    });
+    h += '</div>';
+    return h;
+  }
+  function planCalHTML(P){
+    var h = '<div class="refplan-cal" id="refPlanCal">';
+    P.months.forEach(function(m){
+      h += '<div class="refplan-cmonth" data-month="' + m.m + '">'
+        + '<button type="button" class="refplan-cmhead" data-refplan-month="' + m.mi + '"><b>' + m.m + '월</b><span>' + esc(m.t) + '</span></button>'
+        + '<div class="refplan-cweeks">';
+      m.weeks.forEach(function(wk){
+        h += '<button type="button" class="refplan-cweek" data-refplan-week="' + wk.g + '">'
+          + '<span class="refplan-cw-no">' + (wk.wi + 1) + '주</span><span class="refplan-cw-t">' + esc(wk.title) + '</span>'
+          + '<span class="refplan-cw-d">' + rangeLabel(wk) + '</span></button>';
+      });
+      h += '</div></div>';
+    });
+    h += '</div>';
+    return h;
+  }
+  function planWeekHTML(P){
+    if(D.plan.sel < 0) D.plan.sel = 0;
+    if(D.plan.sel > P.weeks.length - 1) D.plan.sel = P.weeks.length - 1;
+    var wk = P.weeks[D.plan.sel];
+    D.plan.mi = wk.mi;
+    var n = weekEditCount(P, wk);
+    var h = '<div class="refplan-wnav">'
+      + '<button type="button" class="refplan-wbtn" data-refplan-wshift="-1" id="refPlanPrevWeek"' + (wk.g <= 0 ? ' disabled' : '') + '>◀ 이전 주</button>'
+      + '<div class="refplan-wmid" id="refPlanWeekTitle"><b>' + wk.m + '월 ' + (wk.wi + 1) + '주</b><span>' + esc(wk.title) + '</span><em>' + rangeLabel(wk) + '</em></div>'
+      + '<button type="button" class="refplan-wbtn" data-refplan-wshift="1" id="refPlanNextWeek"' + (wk.g >= P.weeks.length - 1 ? ' disabled' : '') + '>다음 주 ▶</button>'
+      + '</div>';
+    h += '<div class="refplan-wacts">'
+      + '<button type="button" class="refplan-copy" data-refplan-copy="1" id="refPlanCopyBtn">📋 주간 계획안 복사</button>'
+      + '<button type="button" class="refplan-wbtn" data-refplan-revert="1" id="refPlanRevertBtn"' + (n ? '' : ' disabled') + '>↺ 이 주 원래대로</button>'
+      + '<span class="refs-inf" id="refPlanEditCnt">고친 칸 ' + n + '개</span></div>';
+    if(P.baseIdx >= 0){
+      var bk = editKeyBase(wk), bt = getBaseText(P, wk), bEd = isEditedKey(bk);
+      h += '<div class="refplan-base" id="refPlanBase"><span class="refplan-base-l">기본생활<small>매일</small></span>'
+        + '<div class="refplan-cell-txt' + (bEd ? ' is-edited' : '') + '" contenteditable="true" role="textbox" aria-label="기본생활 (매일) 놀이" enterkeyhint="done" spellcheck="false" data-rk="' + esc(bk) + '" data-orig="' + esc(bt) + '">' + esc(bt) + '</div></div>';
+    }
+    h += '<div class="refplan-grid" id="refPlanGrid">';
+    for(var di = 0; di < 5; di++){
+      var ds = wk.dates[di], hol = (P.holidays || {})[ds] || '';
+      var ai = dayAreaIdx(P, di), k = editKeyDay(wk, di), t = getDayText(P, wk, di), ed = isEditedKey(k);
+      h += '<div class="refplan-day' + (hol ? ' is-hol' : '') + '" data-date="' + ds + '" data-day="' + (di + 1) + '">'
+        + '<div class="refplan-day-h"><b>' + DOW[di + 1] + '</b><span>' + dateMD(ds) + '</span>'
+        + (hol ? '<span class="refplan-hol">' + esc(hol) + '</span>' : '') + '</div>'
+        + '<span class="refplan-area">' + esc(P.areas[ai] || '') + '</span>'
+        + '<div class="refplan-cell-txt' + (ed ? ' is-edited' : '') + '" contenteditable="true" role="textbox" aria-label="' + DOW[di + 1] + '요일 ' + esc(P.areas[ai] || '') + ' 놀이" enterkeyhint="done" spellcheck="false" data-rk="' + esc(k) + '" data-orig="' + esc(t) + '">' + esc(t) + '</div>'
+        + '</div>';
+    }
+    h += '</div>';
+    return h;
+  }
+  function renderPlan(){
+    var host = document.getElementById('refPlanBody');
+    if(!host) return;
+    var P = PLAN[D.plan.pid] || PLAN.age0;
+    if(!P){ host.innerHTML = '<div class="refs-inf">보육계획 자료를 불러오지 못했습니다.</div>'; return; }
+    D.plan.pid = P.id;
+    var h = planChipsHTML() + planTabsHTML()
+      + '<div class="refplan-note" id="refPlanSaveNote"><b>✏️ 고친 내용은 이 기기에 저장돼요.</b> ' + esc(P.note) + '</div>';
+    if(D.plan.tab === 'year') h += planYearHTML(P);
+    else if(D.plan.tab === 'month') h += planMonthHTML(P);
+    else if(D.plan.tab === 'cal') h += planCalHTML(P);
+    else h += planWeekHTML(P);
+    host.innerHTML = h;
+  }
+  function updatePlanCounts(){
+    var P = PLAN[D.plan.pid];
+    if(!P) return;
+    var wk = P.weeks[D.plan.sel];
+    var n = weekEditCount(P, wk);
+    var c = document.getElementById('refPlanEditCnt');
+    if(c) c.textContent = '고친 칸 ' + n + '개';
+    var b = document.getElementById('refPlanRevertBtn');
+    if(b) b.disabled = !n;
+  }
+
+  /* ---------------- 자존감 12개월 계획 ---------------- */
+  function selfShort(c){ return String((c && c.cls) || '').replace(/\s*\(.*$/, ''); }
+  function selfShow(c){
+    var s = String((c && c.cls) || '');
+    var m = /\(([^)]+)\)/.exec(s);
+    return selfShort(c) + (m ? ' (' + m[1] + ')' : '');
+  }
+  function selfKey(ci, ri, fi){ return 'self|' + ci + '|' + ri + '|' + fi; }
+  function selfText(ci, ri, fi){
+    var eds = E.selfesteem.edits, k = selfKey(ci, ri, fi);
+    if(typeof eds[k] === 'string') return eds[k];
+    var c = SELF[ci];
+    return (c && c.rows && c.rows[ri]) ? String(c.rows[ri][SELF_HEAD[fi]] || '') : '';
+  }
+  function selfEditCount(){
+    return Object.keys(E.selfesteem.edits).length;
+  }
+  function renderSelf(){
+    var host = document.getElementById('refSelfBody');
+    if(!host) return;
+    if(!SELF.length){ host.innerHTML = '<div class="refs-inf">자존감 계획 자료를 불러오지 못했습니다.</div>'; return; }
+    var ci = D.self.ci; if(!SELF[ci]) ci = D.self.ci = 0;
+    var c = SELF[ci], cn = selfShort(c);
+    var h = '<div class="refself-chips" role="group" aria-label="반 선택">'
+      + SELF.map(function(x, i){
+          return '<button type="button" class="refplan-pchip" data-refself-ci="' + i + '" aria-pressed="' + (i === ci ? 'true' : 'false') + '">' + esc(selfShow(x)) + '</button>';
+        }).join('') + '</div>';
+    h += '<div class="refself-title" id="refSelfTitle">자존감 쑥쑥!! 프로젝트 12개월 계획 — ' + esc(cn) + '</div>';
+    h += '<div class="refself-sub">초곡샬레어린이집 · 12개월 (3월 ~ 다음 해 2월) · ✏️ 고친 내용은 이 기기에 저장돼요</div>';
+    h += '<div class="refself-acts">'
+      + '<button type="button" class="refplan-copy" data-refself-print="1" id="refSelfPrintBtn">🖨️ A4 인쇄</button>'
+      + '<span class="refs-inf" id="refSelfEditCnt">고친 칸 ' + selfEditCount() + '개</span></div>';
+    h += '<div class="refself-scroll"><table class="refself-tbl" id="refSelfTable">'
+      + '<colgroup><col style="width:46px"><col style="width:88px"><col style="width:124px"><col style="width:200px"><col style="width:200px"></colgroup>'
+      + '<thead><tr>' + SELF_HEAD.map(function(t){ return '<th scope="col">' + esc(t) + '</th>'; }).join('') + '</tr></thead><tbody>';
+    c.rows.forEach(function(r, ri){
+      h += '<tr data-row="' + ri + '"><th scope="row">' + esc(r['월']) + '</th>';
+      for(var fi = 1; fi < 5; fi++){
+        var k = selfKey(ci, ri, fi), t = selfText(ci, ri, fi), orig = String(r[SELF_HEAD[fi]] || ''), ed = (typeof E.selfesteem.edits[k] === 'string');
+        h += '<td><div class="refself-cell' + (ed ? ' is-edited' : '') + '" contenteditable="true" role="textbox" aria-label="' + esc(r['월']) + ' ' + esc(SELF_HEAD[fi]) + '" enterkeyhint="done" spellcheck="false" data-sk="' + esc(k) + '" data-orig="' + esc(orig) + '">' + esc(t) + '</div></td>';
+      }
+      h += '</tr>';
+    });
+    h += '</tbody></table></div>';
+    host.innerHTML = h;
+  }
+  function selfA4HTML(){
+    var ci = D.self.ci, c = SELF[ci];
+    if(!c) return '';
+    var cn = selfShort(c);
+    var h = '<div class="a4-sheet refself-a4" id="refSelfA4Sheet"><div class="a4-head"><div class="a4-titles">'
+      + '<h1>자존감 쑥쑥!! 프로젝트 12개월 계획 — ' + esc(cn) + '</h1>'
+      + '<div class="sub">초곡샬레어린이집 · 12개월 (3월 ~ 다음 해 2월)</div></div></div><div class="a4-body">';
+    h += '<table class="a4-tbl refself-a4-tbl" id="refSelfA4Table"><colgroup><col style="width:6.5%"><col style="width:14%"><col style="width:19%"><col style="width:31.5%"><col style="width:29%"></colgroup>'
+      + '<thead><tr>' + SELF_HEAD.map(function(t){ return '<th>' + esc(t) + '</th>'; }).join('') + '</tr></thead><tbody>';
+    c.rows.forEach(function(r, ri){
+      h += '<tr><td class="c"><b>' + esc(r['월']) + '</b></td>';
+      for(var fi = 1; fi < 5; fi++) h += '<td class="l">' + esc(selfText(ci, ri, fi)) + '</td>';
+      h += '</tr>';
+    });
+    h += '</tbody></table>';
+    h += '<div class="a4-note">칸을 눌러 고친 내용이 이 인쇄본에 그대로 들어갑니다. 고친 내용은 이 기기에 저장돼요.</div>';
+    h += '</div><div class="a4-foot">초곡샬레어린이집</div></div>';
+    return h;
+  }
+
+  /* ---------------- 입 벌린 동물 도안 + 놀이방법 ---------------- */
+  var METHOD_ITEMS = [
+    '도안을 코팅해 동물 모양대로 오르고, 입 부분을 가위로 뚫어요. (가위질은 어른이 해 주세요.)',
+    '처음엔 손으로 폼폼이를 집어 동물 입에 쏙쏙 넣어요. “강아지한테 하나 줄까?” “이번엔 무슨 색 줄까?” 하고 말 걸어 주세요.',
+    '익숙해지면 집게로 폼폼이를 집어 옮겨서 입에 넣어요. 손가락 힘을 기르는 놀이가 돼요.',
+    '색깔별로 넣어 보기, 개수 세며 넣기, 동물 이름 말하기로 놀이를 이어 가요.'
+  ];
+  var WARN = '작은 폼폼이가 입에 들어가지 않게 옆에서 지켜봐 주세요.';
+  var SUPPLIES = '도안(인쇄·코팅), 가위, 색깔 폼폼이, 집게';
+  var SOURCE = '도안 출처: 네이버 블로그 「퍼니퍼니오감발달미술」 — 무료 「입 벌린 동물들 도안 나눔」 글(2026-08-12) · 무료 배포 도안';
+  var CIRCLED = ['①','②','③','④','⑤'];
+
+  function methodListHTML(){
+    return '<ol>' + METHOD_ITEMS.map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('') + '</ol>';
+  }
+  function renderAnimal(){
+    var host = document.getElementById('refAnimalBody');
+    if(!host) return;
+    var h = '<div class="refanimal-lead">입을 크게 벌린 동물 4마리 도안을 코팅해 오린 뒤, 입에 색깔 폼폼이를 쏙쏙 넣는 오감·소근육 놀이예요. <b>인쇄용 A4 5장</b>(표지 1장 + 동물 한 마리씩 4장)으로 바로 뽑아 쓰실 수 있어요.</div>';
+    h += '<div class="refanimal-grid" id="refAnimalGrid">';
+    ANIMALS.forEach(function(a){
+      var src = '';
+      try{ src = window.photoSrc ? window.photoSrc(a.gd) : ''; }catch(e){ src = ''; }
+      h += '<figure class="refanimal-card" data-animal="' + a.id + '"><img src="' + esc(src) + '" alt="입 벌린 ' + esc(a.name) + ' 도안" loading="lazy"><b>입 벌린 ' + esc(a.name) + '</b></figure>';
+    });
+    h += '</div>';
+    h += '<div class="refanimal-acts"><button type="button" class="refplan-copy" data-refanimal-print="1" id="refAnimalPrintBtn">🖨️ 인쇄용 (A4 5장)</button></div>';
+    h += '<details class="refs-method" id="refAnimalMethod"><summary><span>📖 놀이방법 보기</span><span aria-hidden="true">▾</span></summary><div class="refs-method-b">'
+      + '<h4>🧺 준비물</h4><p>' + esc(SUPPLIES) + '</p>'
+      + '<h4>🎯 놀이 방법</h4>' + methodListHTML()
+      + '<h4>⚠️ 꼭 지켜 주세요</h4><p class="warn">' + esc(WARN) + '</p>'
+      + '</div></details>';
+    h += '<div class="refs-src">' + esc(SOURCE) + '</div>';
+    host.innerHTML = h;
+  }
+  function animalCoverHTML(){
+    var h = '<div class="a4-sheet refs-sheet refs-cover" id="refAnimalCover"><div class="refs-a4-cover">'
+      + '<div class="refs-a4-kicker">초곡샬레어린이집 · 참고자료 · 놀이도안</div>'
+      + '<h1>입 벌린 동물과 폼폼이 놀이</h1>'
+      + '<p class="refs-a4-lead">입을 크게 벌린 동물 4마리에게 색깔 폼폼이를 쏙쏙 넣으며 노는 오감 · 소근육 놀이</p>'
+      + '<div class="refs-a4-animals">';
+    ANIMALS.forEach(function(a){
+      var t = '';
+      try{ t = window.photoSrc ? window.photoSrc(a.gd, 'thumb') : ''; }catch(e){ t = ''; }
+      h += '<span class="refs-a4-an"><img src="' + esc(t) + '" alt=""><b>' + esc(a.name) + '</b></span>';
+    });
+    h += '</div>';
+    h += '<div class="refs-a4-sec"><h2>🧺 준비물</h2><p>' + esc(SUPPLIES) + '</p></div>';
+    h += '<div class="refs-a4-sec"><h2>🌱 놀이 목표</h2><p>색을 보고 만지고 옮기며 오감을 깨우고, 손과 집게로 집는 힘, “하나, 둘” 세기와 색깔 · 동물 이름 말하기를 함께 길러요.</p></div>';
+    h += '<div class="refs-a4-sec"><h2>🎯 놀이 방법</h2><ol>' + METHOD_ITEMS.map(function(t, i){
+      return '<li><b>' + CIRCLED[i] + '</b> ' + esc(t) + '</li>';
+    }).join('') + '</ol></div>';
+    h += '<div class="refs-a4-sec warn"><h2>⚠️ 꼭 지켜 주세요</h2><p>' + esc(WARN) + '</p></div>';
+    h += '<div class="refs-a4-bottom"><div class="refs-a4-src">' + esc(SOURCE) + '</div></div>';
+    h += '</div><div class="a4-foot">초곡샬레어린이집</div></div>';
+    return h;
+  }
+  function animalPageHTML(a, idx){
+    var full = '';
+    try{ full = window.photoSrc ? window.photoSrc(a.gd, 'full') : ''; }catch(e){ full = ''; }
+    return '<div class="a4-sheet refs-sheet refs-animal-page' + (idx === ANIMALS.length - 1 ? ' refs-last' : '') + '" data-animal="' + a.id + '">'
+      + '<div class="refs-a4-anhead"><span class="refs-a4-anno">' + (idx + 1) + ' / ' + ANIMALS.length + '</span><h1>입 벌린 ' + esc(a.name) + '</h1><span class="refs-a4-tag">코팅해서 오리고, 입을 뚫어요</span></div>'
+      + '<div class="refs-a4-drawing"><img src="' + esc(full) + '" alt="입 벌린 ' + esc(a.name) + ' 도안"></div>'
+      + '<div class="refs-a4-tip"><b>놀이 방법</b> ' + esc(a.tip) + ' <span class="refs-a4-warn">' + esc(WARN) + '</span></div>'
+      + '<div class="a4-foot">초곡샬레어린이집</div></div>';
+  }
+  function animalA4HTML(){
+    return animalCoverHTML() + ANIMALS.map(animalPageHTML).join('');
+  }
+
+  /* ---------------- A4 미리보기 ---------------- */
+  function a4El(){
+    var a = document.getElementById('a4Print');
+    if(!a){ a = document.createElement('div'); a.id = 'a4Print'; document.body.appendChild(a); }
+    return a;
+  }
+  function a4Open(html){
+    var a = a4El();
+    a.innerHTML = html + '<div class="a4-prevbar" role="toolbar" aria-label="A4 미리보기 도구줄"><b>A4 미리보기</b>'
+      + '<button type="button" class="primary" data-refs-print="1" id="refsPrintBtn">🖨️ 인쇄</button>'
+      + '<button type="button" class="ghost" data-refs-a4close="1" id="refsA4CloseBtn">✕ 닫기</button></div>';
+    document.body.classList.add('print-a4');
+    document.body.classList.add('a4-preview');
+    try{ window.scrollTo(0, 0); }catch(e){}
+  }
+  function a4Close(){
+    document.body.classList.remove('print-a4');
+    document.body.classList.remove('a4-preview');
+    var a = document.getElementById('a4Print');
+    if(a) a.innerHTML = '';
+  }
+  function openSelfA4(){ var h = selfA4HTML(); if(!h) return false; a4Open(h); return true; }
+  function openAnimalA4(){ a4Open(animalA4HTML()); return true; }
+
+  /* ---------------- 수정 저장 ---------------- */
+  function savePlanCell(el, rk){
+    var orig = el.getAttribute('data-orig') || '';
+    var t = clean(el.innerText);
+    var eds = E.plan2027.edits;
+    if(!t || t === orig) delete eds[rk]; else eds[rk] = t.slice(0, 240);
+    el.classList.toggle('is-edited', !!t && t !== orig);
+    if(!saveNow()) toast('저장하지 못했습니다 · 잠시 뒤 다시 시도해 주세요');
+    updatePlanCounts();
+  }
+  function saveSelfCell(el, sk){
+    var orig = el.getAttribute('data-orig') || '';
+    var t = clean(el.innerText);
+    var eds = E.selfesteem.edits;
+    if(!t || t === orig) delete eds[sk]; else eds[sk] = t.slice(0, 240);
+    el.classList.toggle('is-edited', !!t && t !== orig);
+    if(!saveNow()) toast('저장하지 못했습니다 · 잠시 뒤 다시 시도해 주세요');
+    var c = document.getElementById('refSelfEditCnt');
+    if(c) c.textContent = '고친 칸 ' + selfEditCount() + '개';
+  }
+  function onEdit(e){
+    var el = e.target;
+    if(!el || !el.getAttribute) return;
+    var rk = el.getAttribute('data-rk'), sk = el.getAttribute('data-sk');
+    if(rk) savePlanCell(el, rk);
+    else if(sk) saveSelfCell(el, sk);
+  }
+  function onEditDone(e){
+    var el = e.target;
+    if(!el || !el.getAttribute) return;
+    var rk = el.getAttribute('data-rk'), sk = el.getAttribute('data-sk');
+    if(!rk && !sk) return;
+    if(rk) savePlanCell(el, rk); else saveSelfCell(el, sk);
+    /* 한 줄로 정리한 글을 칸에도 되돌려 놓는다 */
+    var t = clean(el.innerText);
+    if(el.innerText !== t){ try{ el.innerText = t; }catch(err){ el.textContent = t; } }
+  }
+  function onEditKey(e){
+    var el = e.target;
+    if(!el || !el.getAttribute) return;
+    if(!(el.getAttribute('data-rk') || el.getAttribute('data-sk'))) return;
+    if(e.key === 'Enter'){ e.preventDefault(); try{ el.blur(); }catch(err){} }
+    else if(e.key === 'Escape'){ try{ el.blur(); }catch(err){} }
+  }
+  function onEditPaste(e){
+    var el = e.target;
+    if(!el || !el.getAttribute || !(el.getAttribute('data-rk') || el.getAttribute('data-sk'))) return;
+    e.preventDefault();
+    var t = '';
+    try{ t = (e.clipboardData || window.clipboardData).getData('text') || ''; }catch(err){ t = ''; }
+    t = clean(t);
+    if(!t) return;
+    try{ document.execCommand('insertText', false, t); }catch(err){ el.textContent = clean(el.textContent) + t; }
+  }
+
+  /* ---------------- 동작 ---------------- */
+  function planCopyText(){
+    var P = PLAN[D.plan.pid], wk = P.weeks[D.plan.sel];
+    var lines = [];
+    lines.push(P.title + ' · ' + wk.m + '월 ' + (wk.wi + 1) + '주 (' + rangeLabel(wk) + ') — ' + wk.title);
+    if(P.baseIdx >= 0) lines.push('기본생활(매일): ' + getBaseText(P, wk));
+    for(var di = 0; di < 5; di++){
+      var ds = wk.dates[di], hol = (P.holidays || {})[ds] || '';
+      lines.push(DOW[di + 1] + '요일(' + dateMD(ds) + (hol ? ', ' + hol : '') + ') ' + P.areas[dayAreaIdx(P, di)] + ': ' + getDayText(P, wk, di));
+    }
+    return lines.join('\n');
+  }
+  function copyWeek(){
+    var txt = planCopyText();
+    lastCopy = txt;
+    function fallback(){
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = txt; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.left = '0';
+        document.body.appendChild(ta); ta.select();
+        var ok = false; try{ ok = document.execCommand('copy'); }catch(err){ ok = false; }
+        document.body.removeChild(ta);
+        return ok;
+      }catch(e){ return false; }
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{
+        navigator.clipboard.writeText(txt).then(function(){ toast('주간 계획안을 복사했습니다'); }, function(){
+          toast(fallback() ? '주간 계획안을 복사했습니다' : '복사하지 못했습니다 — 화면 글을 길게 눌러 복사해 주세요');
+        });
+      }catch(e){ toast(fallback() ? '주간 계획안을 복사했습니다' : '복사하지 못했습니다'); }
+    }else{
+      toast(fallback() ? '주간 계획안을 복사했습니다' : '복사하지 못했습니다');
+    }
+    return txt;
+  }
+  function revertWeek(){
+    var P = PLAN[D.plan.pid], wk = P.weeks[D.plan.sel];
+    var eds = E.plan2027.edits, n = 0;
+    weekKeys(P, wk).forEach(function(k){ if(typeof eds[k] === 'string'){ delete eds[k]; n++; } });
+    if(!n) return 0;
+    saveNow();
+    renderPlan();
+    toast('이 주를 원래대로 돌렸습니다');
+    return n;
+  }
+  function refsClose(){
+    try{
+      if(window.V26 && typeof window.V26.backMenu === 'function'){ window.V26.backMenu(); return true; }
+      if(window.V26 && typeof window.V26.goCat === 'function'){ window.V26.goCat('refs'); return true; }
+    }catch(e){}
+    return false;
+  }
+  function switchPlan(pid){
+    if(!PLAN[pid]) return;
+    D.plan.pid = pid; D.plan.mi = 0; D.plan.sel = 0;
+    renderPlan();
+  }
+  function setTab(tab){
+    if(!TABS.some(function(t){ return t.k === tab; })) return;
+    D.plan.tab = tab;
+    renderPlan();
+  }
+  function goWeek(g){
+    var P = PLAN[D.plan.pid];
+    if(!P) return;
+    g = Math.max(0, Math.min(P.weeks.length - 1, +g || 0));
+    D.plan.sel = g; D.plan.tab = 'week'; D.plan.mi = P.weeks[g].mi;
+    renderPlan();
+  }
+  function shiftWeek(n){
+    var P = PLAN[D.plan.pid]; if(!P) return;
+    goWeek(D.plan.sel + n);
+  }
+  function goMonth(mi){
+    var P = PLAN[D.plan.pid]; if(!P) return;
+    D.plan.mi = Math.max(0, Math.min(P.months.length - 1, +mi || 0));
+    D.plan.tab = 'month';
+    renderPlan();
+  }
+  function editInHosts(){
+    var a = document.activeElement;
+    if(!a || !a.getAttribute) return false;
+    if(!(a.getAttribute('data-rk') || a.getAttribute('data-sk'))) return false;
+    var ids = ['refPlanBody', 'refSelfBody', 'refAnimalBody'];
+    for(var i = 0; i < ids.length; i++){ var h = document.getElementById(ids[i]); if(h && h.contains(a)) return true; }
+    return false;
+  }
+  function renderAll(){ renderPlan(); renderSelf(); renderAnimal(); }
+
+  function onClick(e){
+    var t = e.target && e.target.closest ? e.target.closest(
+      '[data-refplan-pid],[data-refplan-tab],[data-refplan-month],[data-refplan-mnav],[data-refplan-week],'
+      + '[data-refplan-wshift],[data-refplan-copy],[data-refplan-revert],[data-refself-ci],[data-refself-print],[data-refanimal-print]') : null;
+    if(!t) return;
+    e.preventDefault();
+    if(t.hasAttribute('data-refplan-pid')){ switchPlan(t.getAttribute('data-refplan-pid')); return; }
+    if(t.hasAttribute('data-refplan-tab')){ setTab(t.getAttribute('data-refplan-tab')); return; }
+    if(t.hasAttribute('data-refplan-month')){ goMonth(t.getAttribute('data-refplan-month')); return; }
+    if(t.hasAttribute('data-refplan-mnav')){
+      var P = PLAN[D.plan.pid]; D.plan.mi = Math.max(0, Math.min(P.months.length - 1, D.plan.mi + (+t.getAttribute('data-refplan-mnav'))));
+      renderPlan(); return;
+    }
+    if(t.hasAttribute('data-refplan-week')){ goWeek(t.getAttribute('data-refplan-week')); return; }
+    if(t.hasAttribute('data-refplan-wshift')){ shiftWeek(+t.getAttribute('data-refplan-wshift')); return; }
+    if(t.hasAttribute('data-refplan-copy')){ copyWeek(); return; }
+    if(t.hasAttribute('data-refplan-revert')){ revertWeek(); return; }
+    if(t.hasAttribute('data-refself-ci')){ D.self.ci = +t.getAttribute('data-refself-ci') || 0; renderSelf(); return; }
+    if(t.hasAttribute('data-refself-print')){ openSelfA4(); return; }
+    if(t.hasAttribute('data-refanimal-print')){ openAnimalA4(); return; }
+  }
+  function onDocClick(e){
+    var t = e.target && e.target.closest ? e.target.closest('[data-refs-print],[data-refs-a4close],[data-refs-close]') : null;
+    if(!t) return;
+    e.preventDefault();
+    if(t.hasAttribute('data-refs-print')){ try{ window.print(); }catch(err){} return; }
+    if(t.hasAttribute('data-refs-a4close')){ a4Close(); return; }
+    if(t.hasAttribute('data-refs-close')){ refsClose(); return; }
+  }
+  function onDocKey(e){
+    if(e.key !== 'Escape') return;
+    if(!document.body.classList.contains('a4-preview')) return;
+    if(document.querySelector('#modal.show')) return;
+    a4Close();
+  }
+
+  function init(){
+    if(bound) return;
+    var host = document.getElementById('refPlanBody');
+    if(!host) return;
+    bound = true;
+    var raw = readJSON('REFS_PLAN_DATA');
+    (raw && raw.plans ? raw.plans : []).forEach(function(p){ var o = buildPlan(p); PLANS[p.id] = o; PLAN[p.id] = o; });
+    var s = readJSON('REFS_SELF_DATA');
+    SELF = Array.isArray(s) ? s : [];
+    if(!PLAN[D.plan.pid] && PLAN[PLAN_ORDER[0]]) D.plan.pid = PLAN_ORDER[0];
+    E = normStore();
+
+    var hosts = [document.getElementById('refPlanBody'), document.getElementById('refSelfBody'), document.getElementById('refAnimalBody')];
+    hosts.forEach(function(h){
+      if(!h) return;
+      h.addEventListener('click', onClick);
+      h.addEventListener('input', onEdit);
+      h.addEventListener('focusout', onEditDone);
+      h.addEventListener('keydown', onEditKey);
+      h.addEventListener('paste', onEditPaste);
+    });
+    document.addEventListener('click', onDocClick);
+    document.addEventListener('keydown', onDocKey);
+    try{
+      if(window.Store && Store.onWrite){
+        Store.onWrite(function(k){
+          if(k !== KEY) return;
+          if(Date.now() - lastSelfSave < 700) return; /* 방금 내가 저장한 것 */
+          E = normStore();
+          if(editInHosts()) return; /* 내가 칸을 고치는 중이면 그리지 않는다(커서 유지) */
+          if(rerenderT) clearTimeout(rerenderT);
+          rerenderT = setTimeout(function(){ rerenderT = null; renderAll(); }, 60);
+        });
+      }
+    }catch(e){}
+    renderAll();
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+
+  /* 검증·외부 호출용 */
+  window.REFS_API = {
+    key: KEY,
+    plans: function(){ return Object.keys(PLAN); },
+    plan: function(pid){ return PLAN[pid || D.plan.pid]; },
+    state: function(){ return D; },
+    edits: function(){ return E; },
+    refresh: function(){ E = normStore(); renderAll(); },
+    openPlan: function(pid, tab){ if(pid) switchPlan(pid); if(tab) setTab(tab); },
+    goWeek: goWeek,
+    goMonth: goMonth,
+    setTab: setTab,
+    weekHTML: function(){ return planWeekHTML(PLAN[D.plan.pid]); },
+    copyText: planCopyText,
+    lastCopy: function(){ return lastCopy; },
+    selfA4HTML: selfA4HTML,
+    animalA4HTML: animalA4HTML,
+    animals: ANIMALS,
+    err: function(){ return loadErr; },
+    closeA4: a4Close
+  };
+})();
+</script>
+
 </body>
 </html>
