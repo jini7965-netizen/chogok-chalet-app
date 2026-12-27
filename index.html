@@ -37105,7 +37105,20 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   function printNow(){
     try{ window.print(); }catch(e){}
   }
-  function doPrint(){ a4Open(); setTimeout(printNow, 80); }
+  /* 인쇄 — 미리보기를 열고 머리표 이미지 3장이 다 그려진 뒤 window.print() (오래 걸리면 1.2초 뒤 그대로 호출) */
+  function doPrint(){
+    a4Open();
+    var imgs = Array.prototype.slice.call(document.querySelectorAll('#a4Print .lt-pohang img'));
+    var left = imgs.length, fired = false;
+    function go(){ if(fired) return; fired = true; setTimeout(printNow, 40); }
+    imgs.forEach(function(im){
+      if(im.complete && im.naturalWidth){ left--; return; }
+      im.addEventListener('load', function(){ left--; if(left <= 0) go(); });
+      im.addEventListener('error', function(){ left--; if(left <= 0) go(); });
+    });
+    if(left <= 0) go();
+    setTimeout(go, 1200);
+  }
 
   /* ---------------- 한글 붙여넣기용 글 ---------------- */
   function textOut(){
