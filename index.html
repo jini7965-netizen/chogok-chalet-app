@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FAF7F0">
 <title>초곡샬레어린이집 · 원 운영 플랫폼 (공개 샘플)</title>
+<!-- v28 보완㊶ (2026-12-28): 📄 한글문서 버튼 맨 위 노출 — 맨 위 🖨️ A4 인쇄 옆에 📄 한글문서(좁은 줄은 📄 한글) · 체크리스트·법정 서식 창(저장 옆) · CCTV 간단 머리 · 서류 상세 머리 · 🧾 교사 임면 서류(표지+체크리스트 2장) · 📮 공문서 도우미 · 🎓 필수교육 현황(이름별·과목별) · 🗓️ 근무표(월별 완성본) · 📚 참고자료(자존감·동물 도안 5장) · 식단표 창 · 교사출퇴근부·근무현황부·휴가신청서 · 모든 .a4-prevbar 미리보기 도구줄에 한글문서 · 한글에서 [파일 → 열기]로 열어 편집·인쇄 · 교사출퇴근부 PIN 잊음 🔄 초기화 버튼(#attPinResetBtn — PIN 해시만 지우고 출퇴근·연차 기록은 그대로) · 공개 코드 개인정보 0건 -->
 <!-- v28 보완㊵ (2026-12-28): 🖨️ A4 인쇄·미리보기 버튼 맨 위 통일 — 체크리스트·법정 서식 창(cl-mode) 머리 첫 줄 「저장」 옆에 🖨️ A4 인쇄 · 👀 미리보기 · CCTV 간단 머리 · 서류 상세 머리 미리보기 노출 · 🧾 교사 임면 서류 맨 위 🖨️ A4 인쇄(묶음 표지+9종 체크리스트) · 🪪 인사기록카드 · 📮 공문서 도우미 맨 위 👀 A4 미리보기·🖨️ A4 인쇄 · 🎓 필수교육 현황 맨 위 🖨️ A4 인쇄(이름별·과목별) · 🗓️ 근무표 맨 위 🖨️ A4 인쇄 · 📚 참고자료(동물 도안) 🖨️ A4 인쇄 맨 위 · 식단표 미리보기 도구줄 .a4-prevbar 통일 · 기존 저장·동작 그대로 -->
 <!-- v28 보완㊴ (2026-12-27): 🧾 교사 임면 서류 — 교직원 · 근태 새 타일(#sec-appoint) · 임면 건(선생님 한 분)별 시청 제출서류 9종 체크리스트(항목별 ✓ · 제출일 · 메모 · 진행률 N/9) · 채용신체검사서 12개월 경과 경고 · 핵심 안내·절차 4단계(접힘) · 🪪 인사기록카드 작성·인쇄(기존 hrcard 서식에 이름·직위·담당반·입사일 빈 칸 채움) · 📮 공문서 도우미(임면사항보고 유형) · 🎓 필수교육 요약 + 필수교육 현황 · 👩‍🏫 교직원 등록·관리 · 📋 서류 현황 복사 · 🖨️ 임면 서류 묶음 인쇄(A4 표지 + 체크리스트 · page-break) · 저장 키 chogok.appoint.v1(구글 실시간 연동 push·pull · 전체 백업) · 공개 코드 실명·실제 기록 0건 -->
 <!-- v28 보완㊳ (2026-12-27): 🎓 필수교육 현황판 + 🗂️ 수료증 묶음 — 교직원 등록(chogok.staff.v1) docs(필수교육 · 보수·직무교육)에서 과목 자동 등장 · 과목별 이수 현황표(행=과목 · 열=선생님 · 이수=초록 / 만료 임박 60일=주황 / 미이수·기한지남=빨강) · 전체·과목별 이수율 · 미이수만 보기 · 칸에서 이수일 저장 · 실적보고용 요약 복사 · 수료증 이름별/과목별 묶음 · A4 인쇄(표지 + 이름별 · page-break) · 수료증 목록 복사 · 저장 키 chogok.edu.v1(구글 실시간 연동 push·pull · 전체 백업) · 공개 코드 실명·실제 이수 기록 0건 -->
@@ -2590,6 +2591,8 @@ body.print-a4.a4-preview #a4Print{display:block!important}
 #sec-att .att-pin[hidden]{display:none}
 #sec-att .att-pin input{border:1px solid #DED2BA;border-radius:10px;padding:9px 11px;font-size:14px;letter-spacing:.3em;width:120px;font-family:inherit;background:#fff}
 #sec-att .att-pin .msg{font-size:11.5px;color:#9A5A3A;font-weight:800}
+#sec-att .att-pin .att-pin-reset{flex:0 1 auto;max-width:100%;white-space:normal;line-height:1.3;min-height:40px;padding:9px 12px;font-size:12.5px;font-weight:800;background:#F6F2E8;border-color:#D9CFBB;color:#3F4A3C}
+@media (max-width:430px){#sec-att .att-pin .att-pin-reset{flex:1 1 100%;width:100%;min-height:44px;text-align:center}}
 #sec-att .att-pin .tip{font-size:11px;color:#8A8577;line-height:1.55;flex:1 1 100%}
 #sec-att .att-doc{border:1px solid #E7DFCE;border-radius:14px;padding:16px 18px;background:#fff}
 #sec-att .att-doc h4{font-size:15.5px;text-align:center;letter-spacing:.06em;margin-bottom:4px}
@@ -2894,6 +2897,29 @@ body.print-a4.a4-preview #a4Print{display:block!important}
   #sec-docs .docs-dhead .acts.cl-acts > .cl-savebig{padding:8px 10px;font-size:13.5px}
   #sec-docs .docs-dhead .acts.cl-acts > details.cl-more > summary{min-width:40px;padding:0 10px}
 }
+/* ================= 2026-12-28 — v28 보완㊶: 📄 한글문서 버튼 맨 위 노출 ================= */
+.hwp-full{display:inline}
+.hwp-short{display:none}
+#sec-docs .docs-dhead .acts.cl-acts > .cl-hwptop{flex:0 0 auto;min-height:44px;padding:8px 10px;border:1px solid #D9CFBB;border-radius:12px;background:#F6F2E8;color:#3F4A3C;font-size:12px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+#sec-docs .docs-dhead .acts > [data-hwp-export].hwp-top{min-height:44px;white-space:nowrap}
+@media (max-width:430px){
+  #sec-docs .docs-dhead .acts.cl-acts{flex-wrap:wrap;gap:5px}
+  #sec-docs .docs-dhead .acts.cl-acts > [data-law-save]{order:1}
+  #sec-docs .docs-dhead .acts.cl-acts > .cl-printtop{order:2}
+  #sec-docs .docs-dhead .acts.cl-acts > .cl-hwptop{order:3}
+  #sec-docs .docs-dhead .acts.cl-acts > details.cl-more{order:4}
+  #sec-docs .docs-dhead .acts.cl-acts > .cl-prevtop{order:5;flex:1 1 auto}
+  #sec-docs .docs-dhead .acts.cl-acts .hwp-full{display:none}
+  #sec-docs .docs-dhead .acts.cl-acts .hwp-short{display:inline}
+}
+.a4topbar > .hwp-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:9px 12px;border:1px solid #D9CFBB;border-radius:11px;background:#F6F2E8;color:#3F4A3C;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+.apt-acts .apt-hwp{appearance:none;border:1px solid #D9CFBB;background:#F6F2E8;color:#3F4A3C;border-radius:11px;min-height:44px;padding:9px 12px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;flex:0 0 auto;white-space:nowrap}
+.edu-hwpbtn{background:#F6F2E8 !important;border-color:#D9CFBB !important;color:#3F4A3C !important}
+.duty-topacts .duty-primary{width:auto;flex:1 1 auto;min-width:0}
+.duty-hwpbtn{appearance:none;border:1px solid #D9CFBB;background:#F6F2E8;color:#3F4A3C;border-radius:11px;min-height:44px;padding:10px 12px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;flex:0 0 auto;white-space:nowrap}
+.refplan-hwp{appearance:none;border:1px solid #D9CFBB;background:#F6F2E8;color:#3F4A3C;border-radius:12px;min-height:44px;padding:9px 13px;font:inherit;font-size:12.4px;font-weight:800;cursor:pointer;white-space:nowrap}
+.ops-btn.hwp-btn{background:#F6F2E8;border-color:#D9CFBB;color:#3F4A3C;font-weight:800;white-space:nowrap}
+.a4-prevbar button.hwp{background:#F6F2E8}
 .cl-guide{margin:0 0 8px;border-top:1px dashed #E7DFCE;padding-top:6px}
 .cl-guide > summary{list-style:none;appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:4px 11px;border-radius:999px;border:1px solid #DCE7D4;background:#F8FBF5;color:#2F4A32;font:inherit;font-size:11.5px;font-weight:800;cursor:pointer}
 .cl-guide > summary::-webkit-details-marker{display:none}
@@ -4682,6 +4708,8 @@ table.edu-tbl{border-collapse:separate;border-spacing:0;width:100%;min-width:520
 .apt-edu[data-apt-edu-state="nostaff"] .apt-edu-t span,.apt-edu[data-apt-edu-state="none"] .apt-edu-t span{font-weight:700;color:#6F7A6C}
 .apt-edu-b{display:flex;flex-wrap:wrap;gap:5px}
 .apt-acts{display:flex;flex-wrap:wrap;gap:6px;margin:11px 0 0}
+.apt-acts .apt-mainacts{display:flex;gap:6px;flex:1 1 100%;min-width:0}
+.apt-acts .apt-mainacts .apt-primary{flex:1 1 auto;min-width:0}
 .apt-acts .apt-primary{flex:1 1 100%}
 .apt-g{appearance:none;border:1px solid #D9CFBB;background:#fff;color:#3F4A3C;border-radius:11px;min-height:44px;padding:9px 11px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;flex:1 1 140px}
 .apt-edit-memo{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px;margin:7px 0 0}
@@ -5717,6 +5745,8 @@ table.edu-tbl{border-collapse:separate;border-spacing:0;width:100%;min-width:520
                 <input type="password" id="attPinInput" inputmode="numeric" maxlength="8" placeholder="PIN" aria-label="원장 PIN">
                 <button class="ops-btn primary" type="button" id="attPinOk">확인</button>
                 <button class="ops-btn ghost" type="button" id="attPinCancel">취소</button>
+                <!-- v28 보완㊶ — PIN을 잊었을 때 이 기기의 원장 PIN 해시만 초기화 (출퇴근·연차 기록은 그대로) -->
+                <button class="ops-btn ghost att-pin-reset" type="button" id="attPinResetBtn" aria-label="PIN을 잊었을 때 이 기기의 원장 PIN 초기화 (출퇴근 기록은 그대로 유지)">🔄 PIN 잊었어요 · 초기화</button>
                 <span class="msg" id="attPinMsg"></span>
                 <span class="tip" id="attPinTip"><b>화면 PIN은 기기 내 보조 잠금용이며, 실데이터를 공개 주소에 배포하지 마세요.</b> PIN을 정하기 전에는 잠금 없이 열리고, 해제한 뒤 [PIN 변경]에서 정할 수 있습니다. PIN은 이 기기에 <b>솔트+SHA-256 해시</b>로만 저장하고 평문으로 남기지 않습니다. 이 잠금은 화면에서 수정 권한을 가리는 보조 장치입니다.</span>
               </div>
@@ -5772,6 +5802,7 @@ table.edu-tbl{border-collapse:separate;border-spacing:0;width:100%;min-width:520
                   <span id="attMonthPickWrap" hidden><label for="attMonth">월</label> <input type="month" id="attMonth"></span>
                   <button class="ops-btn" type="button" id="attTodayBtn">오늘</button>
                   <button class="ops-btn primary" type="button" id="attPrintTime">🖨️ A4 인쇄</button>
+                  <button class="ops-btn hwp-btn" type="button" id="attHwpTime">📄 한글문서</button>
                   <span class="att-note" id="attTimeHint"></span>
                 </div>
                 <div id="attTimeBody"></div>
@@ -5786,6 +5817,7 @@ table.edu-tbl{border-collapse:separate;border-spacing:0;width:100%;min-width:520
                   <label for="attWorkDate">날짜</label> <input type="date" id="attWorkDate">
                   <button class="ops-btn ghost" type="button" id="attWorkDateClear">전체 기간</button>
                   <button class="ops-btn primary" type="button" id="attPrintWork">🖨️ A4 인쇄</button>
+                  <button class="ops-btn hwp-btn" type="button" id="attHwpWork">📄 한글문서</button>
                   <span class="att-note">출퇴근부 기록 + <b>승인된 휴가신청서</b>가 함께 집계됩니다. ‘연차대장’은 한그루에서 이관한 2026학년도 사용 기록입니다.</span>
                 </div>
                 <div class="att-sum" id="attWorkSum"></div>
@@ -5858,6 +5890,7 @@ table.edu-tbl{border-collapse:separate;border-spacing:0;width:100%;min-width:520
                     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
                       <h3 style="font-size:13.5px;color:#3F4A3C">신청서 미리보기 <span class="ops-tag" id="lvDocState">선택 없음</span></h3>
                       <button class="ops-btn primary" type="button" id="attPrintLeave">🖨️ A4 인쇄</button>
+                      <button class="ops-btn hwp-btn" type="button" id="attHwpLeave">📄 한글문서</button>
                     </div>
                     <div id="lvDoc" style="margin-top:10px"></div>
                   </div>
@@ -5980,10 +6013,12 @@ table.edu-tbl{border-collapse:separate;border-spacing:0;width:100%;min-width:520
               </div>
               <div id="eduBody">
                 <!-- v28 보완㊵ — 필수교육 맨 위 🖨️ A4 인쇄 (이름별 · 과목별 묶음) · 누르면 A4 미리보기(.a4-prevbar)가 열리고 인쇄 창이 뜬다 -->
-                <div class="edu-topacts a4topbar" id="eduTopActs" role="group" aria-label="필수교육 수료증 A4 인쇄">
+                <div class="edu-topacts a4topbar" id="eduTopActs" role="group" aria-label="필수교육 수료증 A4 인쇄 · 한글문서">
                   <button type="button" class="edu-copy" data-edu-print="name" id="eduTopPrintNameBtn">🖨️ A4 인쇄</button>
+                  <button type="button" class="edu-copy edu-hwpbtn" data-edu-hwp="name" id="eduTopHwpNameBtn">📄 한글문서</button>
                   <button type="button" class="edu-copy" data-edu-print="subj" id="eduTopPrintSubjBtn">🖨️ A4 인쇄 (과목별)</button>
-                  <span class="a4top-hint">이름별 묶음 · 과목별 묶음 — 표지 + 수료증을 A4로</span>
+                  <button type="button" class="edu-copy edu-hwpbtn" data-edu-hwp="subj" id="eduTopHwpSubjBtn">📄 한글문서 (과목별)</button>
+                  <span class="a4top-hint">이름별 묶음 · 과목별 묶음 — 표지 + 수료증을 A4로 · 한글문서(.html)로도</span>
                 </div>
                 <div id="eduDash"></div>
                 <details class="edu-fold" id="eduBundleFold">
@@ -7702,21 +7737,23 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     return h;
   }
   /* A4 인쇄 — 이 화면 전용(다른 앱 모듈과 독립) */
-  function mealA4Open(html, preview){
+  function mealA4Open(html, preview, ym){
     var area = document.getElementById('a4Print');
     if(!area){ area = document.createElement('div'); area.id = 'a4Print'; document.body.appendChild(area); }
     area.innerHTML = html;
     document.body.classList.add('print-a4');
     document.body.classList.toggle('a4-preview', !!preview);
     if(preview){
-      /* v28 보완㊵ — 다른 메뉴와 같은 A4 미리보기 도구줄(.a4-prevbar): 🖨️ 인쇄 · ✕ 닫기 */
+      /* v28 보완㊵ — 다른 메뉴와 같은 A4 미리보기 도구줄(.a4-prevbar): 🖨️ 인쇄 · 📄 한글문서 · ✕ 닫기 */
       var bar = document.createElement('div');
       bar.className = 'a4-prevbar'; bar.setAttribute('role', 'toolbar'); bar.setAttribute('aria-label', 'A4 미리보기 도구줄');
       bar.innerHTML = '<b>A4 미리보기 · 식단표</b>'
         + '<button type="button" class="primary" data-meal-prev-print="1">🖨️ 인쇄</button>'
+        + '<button type="button" class="hwp" data-meal-prev-hwp="1">📄 한글문서</button>'
         + '<button type="button" class="ghost" data-meal-prev-close="1">✕ 닫기</button>';
       area.appendChild(bar);
       bar.querySelector('[data-meal-prev-print]').addEventListener('click', function(){ try{ window.print(); }catch(e){} });
+      bar.querySelector('[data-meal-prev-hwp]').addEventListener('click', function(){ mealHwpDownload(ym); });
       bar.querySelector('[data-meal-prev-close]').addEventListener('click', mealA4Close);
       return;
     }
@@ -7735,6 +7772,15 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var a = document.getElementById('a4Print');
     if(a) a.innerHTML = '';
   }
+  /* v28 보완㊶ — 식단표를 한글문서(.html)로 내려받는다 */
+  function mealHwpDownload(ym){
+    ym = (ym === '2026-11') ? '2026-11' : '2026-12';
+    var html = mealA4HTML(ym);
+    if(!html){ toast('내려받을 식단표가 없습니다'); return null; }
+    if(!(window.DOCS_A4 && window.DOCS_A4.hwpDownload)){ toast('한글문서를 만들지 못했습니다'); return null; }
+    var title = (ym === '2026-12') ? '2026년 12월 식단표' : '2026년 11월 넷째 주 식단표';
+    return window.DOCS_A4.hwpDownload(html, title, { multi:false });
+  }
 
   /* 식단표 모달 — 11월(넷째 주) / 12월(월간) 탭 + A4 인쇄 */
   function mealModal(){
@@ -7749,6 +7795,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         + '<div class="meal-acts">'
         +   '<button class="btn" type="button" id="mealPrev">👀 A4 미리보기</button>'
         +   '<button class="btn primary" type="button" id="mealPrint">🖨️ A4 인쇄</button>'
+        +   '<button class="btn" type="button" id="mealHwp">📄 한글문서</button>'
         + '</div>'
         + '</div>'
         + '<div id="mealBody"></div>',
@@ -7771,9 +7818,11 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
           });
         });
         var pr = document.getElementById('mealPrint');
-        if(pr) pr.addEventListener('click', function(){ mealA4Open(mealA4HTML(ym), false); });
+        if(pr) pr.addEventListener('click', function(){ mealA4Open(mealA4HTML(ym), false, ym); });
         var pv = document.getElementById('mealPrev');
-        if(pv) pv.addEventListener('click', function(){ mealA4Open(mealA4HTML(ym), true); });
+        if(pv) pv.addEventListener('click', function(){ mealA4Open(mealA4HTML(ym), true, ym); });
+        var hp = document.getElementById('mealHwp');
+        if(hp) hp.addEventListener('click', function(){ mealHwpDownload(ym); });
         paint();
       }
     };
@@ -21035,8 +21084,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var acts = headEl.querySelector('.acts');
     if(acts && !acts.querySelector('[data-hwp-export]')){
       var hb = document.createElement('button');
-      hb.type = 'button'; hb.className = 'btn ghost'; hb.setAttribute('data-hwp-export', '1');
-      hb.textContent = '📝 한글문서로 보기';
+      hb.type = 'button'; hb.className = 'btn ghost hwp-top'; hb.setAttribute('data-hwp-export', '1');
+      hb.textContent = '📄 한글문서';
       acts.appendChild(hb);
     }
     if(!(it.kind==='ledger' || it.kind==='arch' || it.kind==='ops') && acts && !acts.querySelector('[data-docs-del]')){
@@ -21049,11 +21098,12 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   }
   /* 2026-12-19 — 머리 첫 줄은 「✏️ 작성하기 · 🖨️ A4 인쇄」만 · 나머지는 「⋯ 더보기」 접힘 안으로 */
   /* 2026-12-28 — v28 보완㊵: 머리 첫 줄에 👀 A4 미리보기도 꺼낸다 · 체크리스트 창(cl-mode) 첫 줄은 「저장」 옆에 🖨️ A4 인쇄 · 👀 미리보기 (나머지 보조만 ⋯ 안으로) */
+  /* 2026-12-28 — v28 보완㊶: 📄 한글문서(data-hwp-export)도 🖨️ A4 인쇄 옆(첫 줄)으로 · 순서: 작성하기 → A4 인쇄 → 📄 한글문서 → 미리보기 → ⋯ */
   function docsTidyActs(){
     var acts = headEl.querySelector('.acts'); if(!acts) return;
     var keep = function(el){
-      if(CL.on) return el.hasAttribute('data-law-save') || el.hasAttribute('data-law-print') || el.hasAttribute('data-law-preview') || el.getAttribute('data-cctv-act') === 'print';
-      return el.hasAttribute('data-write') || el.hasAttribute('data-a4') || el.hasAttribute('data-law-print') || el.hasAttribute('data-law-preview') || el.hasAttribute('data-att-a4') || el.hasAttribute('data-ledger-open');
+      if(CL.on) return el.hasAttribute('data-law-save') || el.hasAttribute('data-law-print') || el.hasAttribute('data-law-preview') || el.hasAttribute('data-hwp-export') || el.getAttribute('data-cctv-act') === 'print';
+      return el.hasAttribute('data-write') || el.hasAttribute('data-a4') || el.hasAttribute('data-law-print') || el.hasAttribute('data-law-preview') || el.hasAttribute('data-hwp-export') || el.hasAttribute('data-att-a4') || el.hasAttribute('data-ledger-open');
     };
     var det = acts.querySelector('details.head-more');
     var box = det ? det.querySelector('.head-more-list') : null;
@@ -21068,6 +21118,19 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       }
       if(el.parentNode !== box) box.appendChild(el);
     });
+    /* v28 보완㊶ — 첫 줄 순서 정리 (cl-mode 는 clAfterPaint 가 저장 → 인쇄 → 한글문서 → 미리보기 → ⋯ 로 이미 정리) */
+    if(!CL.on){
+      var ordo = ['data-write','data-ledger-open','data-a4','data-law-print','data-att-a4','data-hwp-export','data-law-preview'];
+      var kept = [].slice.call(acts.children).filter(function(el){ return el.tagName === 'BUTTON' && keep(el); });
+      kept.sort(function(x, y){
+        var rx = 99, ry = 99;
+        ordo.forEach(function(a, i){ if(x.hasAttribute(a)) rx = i; if(y.hasAttribute(a)) ry = i; });
+        return rx - ry;
+      });
+      kept.forEach(function(el){ acts.insertBefore(el, det || null); });
+    }
+    var hw = acts.querySelector('[data-hwp-export]');
+    if(hw) hw.classList.add('hwp-top');
   }
   function docsDelete(it){
     if(!it) return;
@@ -21331,7 +21394,94 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       '.a4-photo-grid img{display:block;width:100%;aspect-ratio:4/3;max-height:70mm;object-fit:cover;border:.5pt solid #bbb;border-radius:1.2mm;background:#F4F1E8;page-break-inside:avoid;break-inside:avoid}',
       '.a4-photo-grid.n2{grid-template-columns:repeat(2,minmax(0,1fr))}',
       '.a4-photo-grid.n1{grid-template-columns:1fr;max-width:132mm;margin-left:auto;margin-right:auto}',
-      '.a4-photo-grid.n1 img{aspect-ratio:16/10;max-height:86mm}'
+      '.a4-photo-grid.n1 img{aspect-ratio:16/10;max-height:86mm}',
+      /* v28 보완㊶ — 한글문서(.html)에서도 다른 메뉴 A4 시트(임면·수료증·공문·동물 도안·식단표·근무표)가 모양대로 보이게 */
+      '.a4-sheet + .a4-sheet{margin-top:8mm}',
+      '.apt-a4-cover,.edu-a4-cover,.refs-a4-cover{padding:5mm 0 0}',
+      '.apt-a4-kicker,.edu-a4-kicker,.refs-a4-kicker{font-size:8pt;font-weight:bold;letter-spacing:.18em;color:#5E6B58;text-align:center}',
+      '.apt-a4-cover h1,.edu-a4-cover h1,.refs-a4-cover h1{margin:2.4mm 0 0;text-align:center;font-size:19pt;font-weight:bold;letter-spacing:.08em;color:#111;line-height:1.25}',
+      '.apt-a4-lead,.apt-a4-lead2,.edu-a4-lead,.refs-a4-lead{margin:2mm 0 3mm;text-align:center;font-size:9pt;color:#333;line-height:1.5}',
+      '.apt-a4-steps{margin:4mm 0 0;text-align:center;font-size:9.4pt;font-weight:bold;color:#111;border:.5pt solid #999;padding:2.2mm 1mm}',
+      '.apt-a4-note{margin:2.4mm 0 0;font-size:8.2pt;color:#333;line-height:1.55}',
+      '.apt-a4-thead,.edu-a4-thead,.refs-a4-anhead{border-bottom:.7pt solid #222;padding:0 0 2.2mm;margin:0 0 3mm}',
+      '.apt-a4-thead h1,.edu-a4-thead h1,.refs-a4-anhead h1{margin:0;font-size:15pt;font-weight:bold;letter-spacing:.06em;color:#111;line-height:1.2}',
+      '.apt-a4-tag,.edu-a4-tag,.refs-a4-tag,.refs-a4-anno,.edu-a4-no{font-size:8.2pt;font-weight:bold;color:#333}',
+      '.apt-a4-chk td{font-size:7.8pt;padding:1.2mm 1.1mm}',
+      '.apt-a4-stamp{margin:3.4mm 0 0;font-size:8.6pt;font-weight:bold;color:#111;line-height:1.55;border:.5pt solid #222;padding:2mm 2.6mm;background:#FAFAF8}',
+      '.apt-a4-sign{margin:6mm 2mm 0;font-size:8.8pt;font-weight:bold;color:#111;text-align:right}',
+      '.apt-a4-sign span{display:inline-block;margin-left:8mm}',
+      '.apt-a4-sign i{display:inline-block;width:11mm;height:11mm;border:.8pt dashed #B03A2E}',
+      '.apt-a4-tbl,.edu-a4-tbl{width:100%;border-collapse:collapse;table-layout:fixed}',
+      '.edu-a4-h{font-size:10.5pt;font-weight:bold;color:#111;margin:4mm 0 1.6mm;padding:0 0 1.2mm;border-bottom:.7pt solid #333}',
+      '.edu-a4-subjectline{font-size:10pt;font-weight:bold;color:#111;margin:0 0 3mm}',
+      '.edu-a4-cert{border:.5pt solid #999;padding:2mm 2.4mm;margin:0 0 2.5mm;page-break-inside:avoid;break-inside:avoid}',
+      '.edu-a4-cert .ph{display:inline-block;width:40mm;vertical-align:middle}',
+      '.edu-a4-cert .ph img{width:38mm;height:auto;display:block}',
+      '.edu-a4-cert .mt{display:inline-block;vertical-align:middle;margin-left:3mm;width:130mm}',
+      '.edu-a4-cert .mt b{display:block;font-size:9.2pt;font-weight:bold;color:#111}',
+      '.edu-a4-cert .mt span{display:block;font-size:8pt;color:#333;line-height:1.55}',
+      '.edu-a4-nophoto{font-size:8.4pt;font-weight:bold;color:#333;border:.5pt dashed #999;padding:2.2mm 3mm;margin:0 0 2.2mm}',
+      '.edu-a4-emptyline{font-size:9.6pt;font-weight:bold;color:#444;border:.6pt dashed #999;padding:5mm;text-align:center;margin:4mm 0 0}',
+      '.refs-a4-animals{text-align:center;margin:0 0 4mm}',
+      '.refs-a4-an{display:inline-block;width:30mm;vertical-align:top;border:.5pt solid #999;padding:1.5mm 1mm;margin:0 1mm;text-align:center}',
+      '.refs-a4-an img{width:24mm;height:24mm;display:block;margin:0 auto}',
+      '.refs-a4-an b{font-size:8.4pt;font-weight:bold;color:#111}',
+      '.refs-a4-sec{border:.6pt solid #999;padding:2.8mm 3.4mm;margin:0 0 3mm}',
+      '.refs-a4-sec h2{margin:0 0 1.4mm;font-size:10pt;font-weight:bold;color:#111}',
+      '.refs-a4-sec p,.refs-a4-sec li{font-size:8.8pt;line-height:1.6;color:#111;margin:0}',
+      '.refs-a4-sec.warn{border-color:#B4694C;background:#FDF5EF}',
+      '.refs-a4-src{font-size:7.4pt;color:#444;line-height:1.5;text-align:center;padding:0 1mm 2mm}',
+      '.refs-a4-drawing{text-align:center;padding:2mm 0}',
+      '.refs-a4-drawing img{max-width:100%;max-height:180mm;width:auto;height:auto}',
+      '.refs-a4-tip{border:.6pt solid #999;padding:2.2mm 3mm;font-size:8.6pt;line-height:1.55;color:#111;margin:0 0 2mm}',
+      '.refs-a4-tip b{font-weight:bold}',
+      '.refs-a4-tip .refs-a4-warn{color:#9A5A3A;font-weight:bold}',
+      '.lt-pohang{text-align:center;padding:0 0 1.2mm}',
+      '.lt-pohang img{display:inline-block;vertical-align:middle}',
+      '.lt-pohang-l{display:inline-block}',
+      '.lt-ci{height:9.6mm;width:auto;margin-right:4mm}',
+      '.lt-vision{height:13.6mm;width:auto;margin-right:4mm}',
+      '.lt-slogan{height:13.6mm;width:auto}',
+      '.lt-org{margin:0;padding:0 0 1.4mm;text-align:center;font-size:13.5pt;font-weight:bold;letter-spacing:.28em;color:#111;border-bottom:1.2pt solid #111}',
+      '.lt-top{margin:2.6mm 0 0}',
+      '.lt-topl{vertical-align:top}',
+      '.lt-line{font-size:9.4pt;line-height:1.8;color:#111}',
+      '.lt-top-r{margin-top:1.5mm}',
+      '.lt-sign{width:106mm;margin-left:auto;border-collapse:collapse;table-layout:fixed}',
+      '.lt-sign th,.lt-sign td{border:.6pt solid #111;padding:0 .8mm;font-size:7.4pt;color:#111;text-align:center;vertical-align:middle;height:5.2mm;font-weight:bold;line-height:1.15}',
+      '.lt-docbody{margin:4mm 0 0}',
+      '.lt-docbody p{margin:0 0 1.4mm;font-size:9.6pt;line-height:1.72;color:#111;text-align:left}',
+      '.lt-doccap{font-size:9.4pt;font-weight:bold;margin:2.6mm 0 1.2mm;color:#111}',
+      '.lt-doctbl{width:100%;border-collapse:collapse;table-layout:fixed}',
+      '.lt-doctbl th,.lt-doctbl td{border:.9pt solid #111;padding:.9mm .5mm;text-align:center;font-size:8pt;line-height:1.3;color:#111;vertical-align:middle}',
+      '.lt-docnote{font-size:8.8pt;margin:1.2mm 0 0;color:#111}',
+      '.lt-docattach{margin:3mm 0 0;font-size:9.4pt;color:#111;white-space:pre-wrap}',
+      '.lt-signname{margin:10mm 0 0;text-align:center;font-size:13.5pt;font-weight:bold;letter-spacing:.06em;color:#111}',
+      '.lt-seal{display:inline-block;width:11.5mm;height:11.5mm;border:.8pt dashed #B03A2E;color:#B03A2E;font-size:6.6pt;font-weight:bold;text-align:center;line-height:11.5mm;margin-left:2mm}',
+      '.lt-dash{border-top:1pt dashed #111;margin:3.4mm 0 1.6mm}',
+      '.lt-staffrow{font-size:9pt;color:#111;line-height:1.6}',
+      '.lt-staffrow span{margin-right:12mm}',
+      '.lt-footline{font-size:8.4pt;line-height:1.66;color:#111;margin:0}',
+      '.lt-acc{margin-left:12mm}',
+      '.meal-sheet .ms-head{border-bottom:1.4pt solid #D2A24E;padding-bottom:2mm;margin-bottom:2.4mm}',
+      '.meal-sheet .ms-org{display:inline-block;background:#FBEBCF;padding:1.6mm 3mm;font-size:8pt;font-weight:bold;line-height:1.25;text-align:center;color:#3A3226;vertical-align:middle}',
+      '.meal-sheet .ms-title{display:inline-block;text-align:center;line-height:1.3;vertical-align:middle;margin:0 4mm}',
+      '.meal-sheet .ms-title b{display:block;font-size:15pt;font-weight:bold;letter-spacing:-.01em;color:#111}',
+      '.meal-sheet .ms-title span{display:block;font-size:8pt;color:#4A4438;margin-top:.8mm}',
+      '.meal-sheet .ms-meta{display:inline-block;text-align:right;font-size:6.2pt;line-height:1.55;color:#4A4438;vertical-align:middle}',
+      '.a4-meal{width:100%;border-collapse:collapse;table-layout:fixed;font-size:6.2pt;line-height:1.32}',
+      '.a4-meal th,.a4-meal td{border:.4pt solid #8A7A5C;padding:.9mm .6mm;text-align:center;vertical-align:middle}',
+      '.a4-meal thead th{background:#F6E7C8;font-size:6.6pt;font-weight:bold;color:#3A3226}',
+      '.a4-meal th.lb{background:#FFF9EC;font-size:5.7pt;font-weight:bold;color:#4A4438}',
+      '.a4-meal td.lunch{text-align:left;font-size:6.1pt;line-height:1.38;font-weight:bold;color:#222}',
+      '.meal-sheet .ms-note{font-size:5.8pt;line-height:1.55;color:#3D3A33;margin-top:1.1mm;border-top:.3pt dashed #B9A98C;padding-top:.9mm}',
+      '.meal-sheet .ms-note b{font-weight:bold;color:#8A5A2A;margin-right:1mm}',
+      '.meal-sheet .ms-foot{margin-top:1.6mm;text-align:right;font-size:5.6pt;color:#6D6350}',
+      '.duty-a4-main th,.duty-a4-main td{font-size:7.2pt;padding:.7mm .4mm;text-align:center;line-height:1.25}',
+      '.duty-a4-sub th,.duty-a4-sub td{font-size:7.6pt;padding:.8mm 1mm;line-height:1.35}',
+      '.duty-a4-sub td.l{text-align:left}',
+      '.duty-a4-hint{font-size:7.4pt;color:#333;margin:1.2mm 0 0;line-height:1.45}',
+      '.refself-a4-tbl td.l{text-align:left}'
     ].join('\n');
   }
   function hwpInlineHtml(html){
@@ -21391,6 +21541,52 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   function docsDownloadHtml(modelOpt){
     var pack = docsHwpDoc(modelOpt);
     if(!pack){ docsToast('내보낼 문서가 없습니다'); return null; }
+    try{
+      var blob = new Blob([pack.html], { type: 'text/html;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = pack.name; a.rel = 'noopener'; a.style.display = 'none';
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ try{ URL.revokeObjectURL(url); }catch(e){} if(a.parentNode) a.parentNode.removeChild(a); }, 2500);
+      docsToast('한글문서로 내려받았습니다 — 한글에서 [파일 → 열기]로 열어 편집·인쇄하세요 (' + pack.name + ')');
+    }catch(e){ docsToast('한글문서를 만들지 못했습니다'); return null; }
+    return pack;
+  }
+  /* v28 보완㊶ — 다른 메뉴(임면 서류 · 필수교육 수료증 · 공문 · 근무표 · 동물 도안 · 식단표 등)의
+     A4 시트(한 장 또는 묶음)를 한글에서 [파일 → 열기]로 열 수 있는 .html 파일로 내려받는다 */
+  function hwpAbsolutize(box){
+    try{
+      Array.prototype.forEach.call(box.querySelectorAll('img[src]'), function(im){
+        var s0 = im.getAttribute('src') || '';
+        if(!s0 || /^(https?:|data:|blob:|file:)/i.test(s0)) return;
+        try{ im.setAttribute('src', new URL(s0, location.href).href); }catch(e){}
+      });
+    }catch(e){}
+  }
+  function hwpSheetDoc(innerHTML, title, opts){
+    opts = opts || {};
+    var t = String(title || '문서').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '') || '문서';
+    var css0 = a4StandaloneCss();
+    var box = document.createElement('div');
+    box.innerHTML = innerHTML || '';
+    hwpAbsolutize(box);
+    var bodyHtml;
+    if(opts.multi){
+      css0 += '\n.hwp-page{page-break-after:always;break-after:page}\n.hwp-page:last-child{page-break-after:auto;break-after:auto}';
+      var pages = [].slice.call(box.children).filter(function(el){ return el.nodeType === 1; });
+      if(pages.length) bodyHtml = pages.map(function(el){ return '<div class="hwp-page">' + hwpInlineHtml(el.outerHTML) + '</div>'; }).join('\n');
+      else bodyHtml = hwpInlineHtml(box.innerHTML);
+    } else {
+      bodyHtml = hwpInlineHtml(box.innerHTML);
+    }
+    var doc = '<!DOCTYPE html>\n<html lang="ko">\n<head>\n<meta http-equiv="Content-Type" content="text/html; charset=utf-8">\n'
+      + '<meta charset="utf-8">\n<title>' + esc(t) + '</title>\n<style>\n' + css0 + '\n</style>\n</head>\n<body>\n'
+      + bodyHtml + '\n</body>\n</html>';
+    return { name: hwpFileName(t), title: t, html: doc, count: (opts.multi ? (box.children ? box.children.length : 0) : 1) };
+  }
+  function hwpDownloadHTML(innerHTML, title, opts){
+    if(!innerHTML){ docsToast('내보낼 문서가 없습니다'); return null; }
+    var pack = hwpSheetDoc(innerHTML, title, opts);
     try{
       var blob = new Blob([pack.html], { type: 'text/html;charset=utf-8' });
       var url = URL.createObjectURL(blob);
@@ -22342,11 +22538,10 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       if(!moreList){ moreList = document.createElement('div'); moreList.className = 'head-more-list'; more.appendChild(moreList); }
     }
     [].slice.call(acts.children).forEach(function(el){
-      if(el === saveB || el === more || el === printB || el === prevB) return;
+      if(el === saveB || el === more || el === printB || el === hwpB || el === prevB) return;
       if(el.parentNode !== moreList) moreList.appendChild(el);
     });
-    if(hwpB.parentNode !== moreList) moreList.appendChild(hwpB);
-    var orderAttrs = ['data-hwp-export','data-write','data-law-reset','data-dl-jump','data-v9-fav','data-docs-del'];
+    var orderAttrs = ['data-write','data-law-reset','data-dl-jump','data-v9-fav','data-docs-del'];
     var ordered = [].slice.call(moreList.children).map(function(el){
       var rank = 99;
       orderAttrs.forEach(function(a, i){ if(el.hasAttribute && el.hasAttribute(a)) rank = i; });
@@ -22357,11 +22552,13 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(sum){ sum.textContent = '⋯'; sum.setAttribute('aria-label', '더보기 (보조 메뉴)'); }
     if(saveB){ saveB.textContent = '저장'; saveB.classList.add('btn', 'primary', 'cl-savebig'); }
     if(printB){ printB.textContent = '🖨️ A4 인쇄'; printB.classList.add('cl-printtop'); printB.setAttribute('aria-label', '이 서식을 A4로 인쇄'); }
+    if(hwpB){ hwpB.innerHTML = '📄 <span class="hwp-full">한글문서</span><span class="hwp-short">한글</span>'; hwpB.classList.add('btn', 'ghost', 'cl-hwptop'); hwpB.setAttribute('aria-label', '이 서식을 한글문서(.html)로 내려받기'); }
     if(prevB){ prevB.textContent = '👀 미리보기'; prevB.classList.add('cl-prevtop'); prevB.setAttribute('aria-label', '이 서식을 A4 미리보기'); }
     acts.classList.add('cl-acts');
     acts.innerHTML = '';
     if(saveB) acts.appendChild(saveB);
     if(printB) acts.appendChild(printB);
+    if(hwpB) acts.appendChild(hwpB);
     if(prevB) acts.appendChild(prevB);
     acts.appendChild(more);
     top.appendChild(acts);
@@ -22446,16 +22643,20 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var printB = document.createElement('button'); printB.type = 'button'; printB.className = 'btn cl-printtop';
     printB.setAttribute('data-cctv-act', 'print'); printB.setAttribute('data-cctv-id', cur); printB.setAttribute('id', 'cctvHeadPrintBtn');
     printB.setAttribute('aria-label', '이 CCTV 서식을 A4로 인쇄'); printB.textContent = '🖨️ A4 인쇄';
+    /* v28 보완㊶ — 📄 한글문서를 🖨️ A4 인쇄 옆(첫 줄)으로 꺼낸다 (⋯ 안에는 양식·서류 화면·비우기만) */
+    var hwpB = document.createElement('button'); hwpB.type = 'button'; hwpB.className = 'btn ghost cl-hwptop';
+    hwpB.setAttribute('data-cctv-hwp', '1'); hwpB.setAttribute('data-cctv-id', cur); hwpB.setAttribute('id', 'cctvHeadHwpBtn');
+    hwpB.setAttribute('aria-label', '이 CCTV 서식을 한글문서(.html)로 내려받기');
+    hwpB.innerHTML = '📄 <span class="hwp-full">한글문서</span><span class="hwp-short">한글</span>';
     var more = document.createElement('details'); more.className = 'head-more cl-more';
     more.innerHTML = '<summary class="head-more-btn" aria-label="더보기 (보조 메뉴)">⋯</summary>';
     var list = document.createElement('div'); list.className = 'head-more-list';
     list.innerHTML =
-      '<button type="button" class="btn ghost" data-cctv-hwp="1" data-cctv-id="' + esc(cur) + '">📝 한글문서</button>'
-      + '<button type="button" class="btn ghost dl-open-btn" data-dl-jump="cctv_check">📄 한글 양식 열기</button>'
+      '<button type="button" class="btn ghost dl-open-btn" data-dl-jump="cctv_check">📄 한글 양식 열기</button>'
       + '<button type="button" class="btn ghost" data-ops-law="' + esc(cur) + '">📄 서류 화면에서 열기</button>'
       + '<button type="button" class="btn ghost" data-cctv-act="reset" data-cctv-id="' + esc(cur) + '">↺ 비우기</button>';
     more.appendChild(list);
-    acts.appendChild(save); acts.appendChild(printB); acts.appendChild(more);
+    acts.appendChild(save); acts.appendChild(printB); acts.appendChild(hwpB); acts.appendChild(more);
     top.appendChild(acts);
 
     var guide = document.createElement('details'); guide.className = 'cl-guide';
@@ -22651,6 +22852,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   window.DOCS_A4 = {
     hwpBuild:function(m){ return docsHwpDoc(m); },
     hwp:function(m){ return docsDownloadHtml(m); },
+    hwpDoc:function(html, title, opts){ return hwpSheetDoc(html, title, opts); },
+    hwpDownload:function(html, title, opts){ return hwpDownloadHTML(html, title, opts); },
     years:function(){ return DOCS_YEARS.slice(); },
     setYear:function(y){ ST.year = (y==null?'all':String(y)); ST.month='all'; ST.day='all'; docsSyncYmd(); renderYears(); renderTabs(); renderMenu(); },
     setMonth:function(m){ ST.month = (m==null?'all':String(m)); docsSyncYmd(); renderYears(); renderTabs(); renderMenu(); },
@@ -23054,6 +23257,22 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(!v){ $('#attPinMsg').textContent='PIN을 입력해 주세요'; return; }
     if(pinCheck(v)!=='ok'){ $('#attPinMsg').textContent='PIN이 맞지 않습니다'; $('#attPinInput').value=''; $('#attPinInput').focus(); return; }
     closePinBox(); setUnlocked(true);
+  }
+  /* v28 보완㊶ — PIN을 잊었을 때: 이 기기의 원장 PIN(솔트+해시)만 지우고 원장 권한을 연다.
+     출퇴근 기록(chogok.att.rows.v1) · 연차(chogok.leave.v1) · 내 이름(chogok.att.me.v1)은 건드리지 않는다. */
+  function resetPin(){
+    var msg = '이 기기에 저장된 출퇴근부 원장 PIN을 초기화할까요?\n출퇴근 기록은 그대로 남고, 초기화 후 원장 권한이 열려 [PIN 변경]에서 새 PIN을 정할 수 있습니다.';
+    var ok = false;
+    try{ ok = window.confirm(msg); }catch(e){ ok = false; }
+    if(!ok) return false;
+    var r = Store.pinClear();
+    if(r === false){ toast('PIN을 초기화하지 못했습니다 · ' + (Store.errorText ? Store.errorText('remove') : '저장소 오류')); return false; }
+    closePinBox();
+    var cb=$('#attPinChangeBox'); if(cb) cb.hidden = true;
+    var pm=$('#attPinMsg'); if(pm) pm.textContent = '';
+    setUnlocked(true, true);
+    toast('PIN을 초기화했습니다 — 출퇴근 기록은 그대로 유지됩니다. [PIN 변경]에서 새 PIN을 정해 주세요');
+    return true;
   }
 
   /* ---------------- 교사출퇴근부 · 렌더 ---------------- */
@@ -23724,6 +23943,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   $('#attUnlockBtn').addEventListener('click', openPinBox);
   $('#attPinOk').addEventListener('click', tryUnlock);
   $('#attPinCancel').addEventListener('click', closePinBox);
+  $('#attPinResetBtn').addEventListener('click', resetPin);
   $('#attPinInput').addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); tryUnlock(); } });
   $('#attLockBtn').addEventListener('click', function(){ setUnlocked(false); });
   $('#attPinChangeBtn').addEventListener('click', function(){
@@ -23759,6 +23979,22 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var app=selApp();
     if(!app){ toast('인쇄할 신청서를 먼저 고르거나 저장해 주세요'); return; }
     openA4(a4Leave(app));
+  });
+  /* v28 보완㊶ — 출퇴근부 · 근무현황부 · 휴가신청서도 한글문서(.html)로 내려받는다 */
+  $('#attHwpTime').addEventListener('click', function(){
+    if(!(window.DOCS_A4 && window.DOCS_A4.hwpDownload)){ toast('한글문서를 만들지 못했습니다'); return; }
+    if(st.mode==='month') window.DOCS_A4.hwpDownload(a4TimeMonth(st.month), '교사 출퇴근부 ' + st.month, { multi:false });
+    else window.DOCS_A4.hwpDownload(a4TimeDay(st.date), '교사 출퇴근부 ' + st.date, { multi:false });
+  });
+  $('#attHwpWork').addEventListener('click', function(){
+    if(!(window.DOCS_A4 && window.DOCS_A4.hwpDownload)){ toast('한글문서를 만들지 못했습니다'); return; }
+    window.DOCS_A4.hwpDownload(a4Work(st.workMonth), '보육교직원 근무현황부 ' + st.workMonth, { multi:false });
+  });
+  $('#attHwpLeave').addEventListener('click', function(){
+    var app=selApp();
+    if(!app){ toast('한글문서로 내려받을 신청서를 먼저 고르거나 저장해 주세요'); return; }
+    if(!(window.DOCS_A4 && window.DOCS_A4.hwpDownload)){ toast('한글문서를 만들지 못했습니다'); return; }
+    window.DOCS_A4.hwpDownload(a4Leave(app), '휴가신청서 ' + app.name, { multi:false });
   });
 
   /* ---------------- 시작 ---------------- */
@@ -23806,6 +24042,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     lock:function(){ setUnlocked(false, true); },
     setPin:function(p){ return Store.pinSet(p); },
     hasPin:function(){ return pinHas(); },
+    resetPin:function(){ return resetPin(); },
     reset:function(){ store.set(ATT_KEY, {}); store.set(LV_KEY, []); renderTime(); renderWork(); renderLeave(); updateTabCounts(); }
   };
 })();
@@ -26119,7 +26356,18 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(!b){
       b = document.createElement('button');
       b.type = 'button'; b.className = 'v9-favbtn';
-      (acts.querySelector('.head-more-list') || acts).appendChild(b);
+      var mlist = acts.querySelector('.head-more-list');
+      /* v28 보완㊶ — 첫 줄에 📄 한글문서가 꺼내져 ⋯ 더보기가 아직 없는 머리(운영일지·추가 문서 등)에는 ⋯ 더보기를 만들어 즐겨찾기를 그 안에 둔다 */
+      if(!mlist){
+        var mdet = acts.querySelector('details.head-more');
+        if(!mdet){
+          mdet = document.createElement('details'); mdet.className = 'head-more';
+          mdet.innerHTML = '<summary class="head-more-btn" aria-label="더보기 (보조 메뉴)">⋯ 더보기</summary>';
+          mlist = document.createElement('div'); mlist.className = 'head-more-list';
+          mdet.appendChild(mlist); acts.appendChild(mdet);
+        } else { mlist = mdet.querySelector('.head-more-list'); }
+      }
+      (mlist || acts).appendChild(b);
     }
     if(b.getAttribute('data-v9-fav') !== nm) b.setAttribute('data-v9-fav', nm);
     var on = isFav(nm) ? '1' : '0';
@@ -35541,8 +35789,9 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
 
     /* v28 보완㊵ — 맨 위 🖨️ A4 인쇄 (월별 완성본 · 누르면 A4 미리보기 .a4-prevbar) */
     var _my = D.month || '', _myL = _my.slice(0, 4) + '년 ' + (+_my.slice(5, 7)) + '월';
-    h += '<div class="duty-topacts a4topbar" id="dutyTopActs" role="group" aria-label="근무표 A4 인쇄">'
+    h += '<div class="duty-topacts a4topbar" id="dutyTopActs" role="group" aria-label="근무표 A4 인쇄 · 한글문서">'
       + '<button type="button" class="duty-primary" data-duty-a4="month" id="dutyTopA4Btn">🖨️ A4 인쇄</button>'
+      + '<button type="button" class="duty-hwpbtn" data-duty-hwp="month" id="dutyTopHwpBtn">📄 한글문서</button>'
       + '<span class="a4top-hint" id="dutyTopA4Hint">' + esc(_myL) + ' 월별 완성본 (A4 1장) — 보고 있는 주는 아래 표</span>'
       + '</div>';
 
@@ -35764,6 +36013,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var a = a4El();
     a.innerHTML = html + '<div class="a4-prevbar" role="toolbar" aria-label="A4 미리보기 도구줄"><b>A4 미리보기</b>'
       + '<button type="button" class="primary" data-duty-print="1" id="dutyPrintBtn">🖨️ 인쇄</button>'
+      + '<button type="button" class="hwp" data-duty-hwpnow="1" id="dutyHwpBtn">📄 한글문서</button>'
       + '<button type="button" class="ghost" data-duty-a4close="1" id="dutyA4CloseBtn">✕ 닫기</button></div>';
     document.body.classList.add('print-a4');
     document.body.classList.add('a4-preview');
@@ -35779,6 +36029,13 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var cfg = loadCfg();
     a4Open(a4MonthHTML(cfg));
     return true;
+  }
+  /* v28 보완㊶ — 월별 완성본(근무표 A4 1장)을 한글문서(.html)로 내려받는다 */
+  function a4DownloadMonthHwp(){
+    var cfg = loadCfg();
+    var ym = D.month || '', y = +ym.slice(0, 4), m = +ym.slice(5, 7);
+    if(!(window.DOCS_A4 && window.DOCS_A4.hwpDownload)){ toast('한글문서를 만들지 못했습니다'); return null; }
+    return window.DOCS_A4.hwpDownload(a4MonthHTML(cfg), y + '년 ' + m + '월 근무표', { multi:false });
   }
 
   /* ---------------- 누계 (학년도) ---------------- */
@@ -36106,7 +36363,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   }
 
   function onClick(e){
-    var sel = '[data-duty-week],[data-duty-mshift],[data-duty-a4],[data-duty-tmode],[data-duty-calshift],[data-duty-date],'
+    var sel = '[data-duty-week],[data-duty-mshift],[data-duty-a4],[data-duty-hwp],[data-duty-tmode],[data-duty-calshift],[data-duty-date],'
       + '[data-duty-range],[data-duty-dateclear],[data-duty-datedel],[data-duty-evadd],[data-duty-evdel],'
       + '[data-duty-up],[data-duty-down],[data-duty-odel],[data-duty-oadd],[data-duty-staff],[data-duty-setsave],'
       + '[data-duty-export],[data-duty-import]';
@@ -36122,6 +36379,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     }
     if(t.hasAttribute('data-duty-mshift')){ D.month = ymShift(D.month, +t.getAttribute('data-duty-mshift')); render(); return; }
     if(t.hasAttribute('data-duty-a4')){ a4OpenMonth(); return; }
+    if(t.hasAttribute('data-duty-hwp')){ a4DownloadMonthHwp(); return; }
     if(t.hasAttribute('data-duty-tmode')){ D.totalMode = t.getAttribute('data-duty-tmode') === 'past' ? 'past' : 'all'; render(); return; }
     if(t.hasAttribute('data-duty-calshift')){ D.ev.cal = ymShift(D.ev.cal, +t.getAttribute('data-duty-calshift')); render(); return; }
     if(t.hasAttribute('data-duty-date')){
@@ -36203,10 +36461,11 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     D.fold[k] = !!t.open;
   }
   function onDocClick(e){
-    var t = e.target && e.target.closest ? e.target.closest('[data-duty-print],[data-duty-a4close]') : null;
+    var t = e.target && e.target.closest ? e.target.closest('[data-duty-print],[data-duty-hwpnow],[data-duty-a4close]') : null;
     if(!t) return;
     e.preventDefault();
     if(t.hasAttribute('data-duty-print')){ try{ window.print(); }catch(err){} return; }
+    if(t.hasAttribute('data-duty-hwpnow')){ a4DownloadMonthHwp(); return; }
     a4Close();
   }
   function onDocKey(e){
@@ -36260,6 +36519,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     weeksOfMonth: weeksOfMonth,
     totals: function(y, mode){ return totalData(loadCfg(), y || D.totalYear, mode || D.totalMode); },
     a4MonthHTML: function(){ return a4MonthHTML(loadCfg()); },
+    hwpMonth: function(){ return a4DownloadMonthHwp(); },
     exportText: function(){ return JSON.stringify(loadCfg().data); },
     importText: function(txt){ var r = importText(txt); if(r.ok) render(); return r; },
     saveData: function(obj){ var ok = saveCfg(obj); D.draft = null; render(); return ok; },
@@ -36571,6 +36831,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     h += '<div class="refself-sub">초곡샬레어린이집 · 12개월 (3월 ~ 다음 해 2월) · ✏️ 고친 내용은 이 기기에 저장돼요</div>';
     h += '<div class="refself-acts">'
       + '<button type="button" class="refplan-copy" data-refself-print="1" id="refSelfPrintBtn">🖨️ A4 인쇄</button>'
+      + '<button type="button" class="refplan-hwp" data-refself-hwp="1" id="refSelfHwpBtn">📄 한글문서</button>'
       + '<span class="refs-inf" id="refSelfEditCnt">고친 칸 ' + selfEditCount() + '개</span></div>';
     h += '<div class="refself-scroll"><table class="refself-tbl" id="refSelfTable">'
       + '<colgroup><col style="width:46px"><col style="width:88px"><col style="width:124px"><col style="width:200px"><col style="width:200px"></colgroup>'
@@ -36626,7 +36887,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(!host) return;
     var h = '<div class="refanimal-lead">입을 크게 벌린 동물 4마리 도안을 코팅해 오린 뒤, 입에 색깔 폼폼이를 쏙쏙 넣는 오감·소근육 놀이예요. <b>인쇄용 A4 5장</b>(표지 1장 + 동물 한 마리씩 4장)으로 바로 뽑아 쓰실 수 있어요.</div>';
     /* v28 보완㊵ — 🖨️ A4 인쇄 단추를 도안 사진 위(맨 위)로 */
-    h += '<div class="refanimal-acts a4topbar"><button type="button" class="refplan-copy" data-refanimal-print="1" id="refAnimalPrintBtn">🖨️ A4 인쇄 (5장)</button></div>';
+    h += '<div class="refanimal-acts a4topbar"><button type="button" class="refplan-copy" data-refanimal-print="1" id="refAnimalPrintBtn">🖨️ A4 인쇄 (5장)</button>'
+      + '<button type="button" class="refplan-hwp" data-refanimal-hwp="1" id="refAnimalHwpBtn">📄 한글문서</button></div>';
     h += '<div class="refanimal-grid" id="refAnimalGrid">';
     ANIMALS.forEach(function(a){
       var src = '';
@@ -36687,6 +36949,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var a = a4El();
     a.innerHTML = html + '<div class="a4-prevbar" role="toolbar" aria-label="A4 미리보기 도구줄"><b>A4 미리보기</b>'
       + '<button type="button" class="primary" data-refs-print="1" id="refsPrintBtn">🖨️ 인쇄</button>'
+      + '<button type="button" class="hwp" data-refs-hwp="1" id="refsHwpBtn">📄 한글문서</button>'
       + '<button type="button" class="ghost" data-refs-a4close="1" id="refsA4CloseBtn">✕ 닫기</button></div>';
     document.body.classList.add('print-a4');
     document.body.classList.add('a4-preview');
@@ -36698,8 +36961,19 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var a = document.getElementById('a4Print');
     if(a) a.innerHTML = '';
   }
-  function openSelfA4(){ var h = selfA4HTML(); if(!h) return false; a4Open(h); return true; }
-  function openAnimalA4(){ a4Open(animalA4HTML()); return true; }
+  function openSelfA4(){ var h = selfA4HTML(); if(!h) return false; D.a4Kind = 'self'; a4Open(h); return true; }
+  function openAnimalA4(){ D.a4Kind = 'animal'; a4Open(animalA4HTML()); return true; }
+  /* v28 보완㊶ — 자존감 12개월 계획 · 입 벌린 동물 도안(5장)을 한글문서(.html)로 내려받는다 */
+  function hwpSelf(){
+    var html = selfA4HTML(), c = SELF[D.self.ci];
+    if(!html || !c){ toast('내려받을 계획이 없습니다'); return null; }
+    if(!(window.DOCS_A4 && window.DOCS_A4.hwpDownload)){ toast('한글문서를 만들지 못했습니다'); return null; }
+    return window.DOCS_A4.hwpDownload(html, '자존감 12개월 계획 ' + selfShort(c), { multi:false });
+  }
+  function hwpAnimal(){
+    if(!(window.DOCS_A4 && window.DOCS_A4.hwpDownload)){ toast('한글문서를 만들지 못했습니다'); return null; }
+    return window.DOCS_A4.hwpDownload(animalA4HTML(), '입 벌린 동물 도안 5장', { multi:true });
+  }
 
   /* ---------------- 수정 저장 ---------------- */
   function savePlanCell(el, rk){
@@ -36850,7 +37124,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   function onClick(e){
     var t = e.target && e.target.closest ? e.target.closest(
       '[data-refplan-pid],[data-refplan-tab],[data-refplan-month],[data-refplan-mnav],[data-refplan-week],'
-      + '[data-refplan-wshift],[data-refplan-copy],[data-refplan-revert],[data-refself-ci],[data-refself-print],[data-refanimal-print]') : null;
+      + '[data-refplan-wshift],[data-refplan-copy],[data-refplan-revert],[data-refself-ci],[data-refself-print],[data-refself-hwp],[data-refanimal-print],[data-refanimal-hwp]') : null;
     if(!t) return;
     e.preventDefault();
     if(t.hasAttribute('data-refplan-pid')){ switchPlan(t.getAttribute('data-refplan-pid')); return; }
@@ -36866,13 +37140,16 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(t.hasAttribute('data-refplan-revert')){ revertWeek(); return; }
     if(t.hasAttribute('data-refself-ci')){ D.self.ci = +t.getAttribute('data-refself-ci') || 0; renderSelf(); return; }
     if(t.hasAttribute('data-refself-print')){ openSelfA4(); return; }
+    if(t.hasAttribute('data-refself-hwp')){ hwpSelf(); return; }
     if(t.hasAttribute('data-refanimal-print')){ openAnimalA4(); return; }
+    if(t.hasAttribute('data-refanimal-hwp')){ hwpAnimal(); return; }
   }
   function onDocClick(e){
-    var t = e.target && e.target.closest ? e.target.closest('[data-refs-print],[data-refs-a4close],[data-refs-close]') : null;
+    var t = e.target && e.target.closest ? e.target.closest('[data-refs-print],[data-refs-hwp],[data-refs-a4close],[data-refs-close]') : null;
     if(!t) return;
     e.preventDefault();
     if(t.hasAttribute('data-refs-print')){ try{ window.print(); }catch(err){} return; }
+    if(t.hasAttribute('data-refs-hwp')){ if(D.a4Kind === 'animal') hwpAnimal(); else hwpSelf(); return; }
     if(t.hasAttribute('data-refs-a4close')){ a4Close(); return; }
     if(t.hasAttribute('data-refs-close')){ refsClose(); return; }
   }
@@ -36940,6 +37217,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     lastCopy: function(){ return lastCopy; },
     selfA4HTML: selfA4HTML,
     animalA4HTML: animalA4HTML,
+    hwpSelf: hwpSelf, hwpAnimal: hwpAnimal,
     animals: ANIMALS,
     err: function(){ return loadErr; },
     closeA4: a4Close
@@ -37217,9 +37495,10 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       + '<button type="button" class="lt-newbtn" data-lt-new="1" id="ltNewBtn">🆕 새 문서</button></div>';
 
     /* v28 보완㊵ — 👀 A4 미리보기 · 🖨️ A4 인쇄를 맨 위(새 공문 쓰기 바로 아래)로 · 도구줄은 모든 메뉴와 같은 .a4-prevbar */
-    h += '<div class="lt-topacts a4topbar" id="ltTopActs" role="group" aria-label="공문서 A4 미리보기·인쇄">'
+    h += '<div class="lt-topacts a4topbar" id="ltTopActs" role="group" aria-label="공문서 A4 미리보기·인쇄·한글문서">'
       + '<button type="button" class="lt-primary" data-lt-preview="1" id="ltPreviewBtn">👀 A4 미리보기</button>'
       + '<button type="button" class="lt-btn" data-lt-print="1" id="ltPrintBtn">🖨️ A4 인쇄</button>'
+      + '<button type="button" class="lt-btn" data-lt-hwp="1" id="ltHwpBtn">📄 한글문서</button>'
       + '</div>';
 
     /* 수신 */
@@ -37508,6 +37787,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var a = a4El();
     a.innerHTML = sheetHTML() + '<div class="a4-prevbar" role="toolbar" aria-label="A4 미리보기 도구줄"><b>A4 미리보기 · 공문</b>'
       + '<button type="button" class="primary" data-letter-print="1" id="ltA4PrintBtn">🖨️ 인쇄</button>'
+      + '<button type="button" class="hwp" data-letter-hwp="1" id="ltA4HwpBtn">📄 한글문서</button>'
       + '<button type="button" class="ghost" data-letter-a4close="1" id="ltA4CloseBtn">✕ 닫기</button></div>';
     document.body.classList.add('print-a4');
     document.body.classList.add('a4-preview');
@@ -37536,6 +37816,15 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     });
     if(left <= 0) go();
     setTimeout(go, 1200);
+  }
+  /* v28 보완㊶ — 지금 쓰고 있는 공문을 한글문서(.html)로 내려받는다 (포항시 머리표 이미지는 주소로 들어감) */
+  function downloadHwp(){
+    var doc = curDoc();
+    if(!doc){ toast('내려받을 공문이 없습니다'); return null; }
+    if(!(window.DOCS_A4 && window.DOCS_A4.hwpDownload)){ toast('한글문서를 만들지 못했습니다'); return null; }
+    var T = typeOf(doc.type), d = doc.data;
+    var title = trim(d.title) || T.label || '공문';
+    return window.DOCS_A4.hwpDownload(sheetHTML(), '공문 ' + title, { multi:false });
   }
 
   /* ---------------- 한글 붙여넣기용 글 ---------------- */
@@ -37629,7 +37918,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   }
   function onClick(e){
     var t = e.target && e.target.closest ? e.target.closest(
-      '[data-lt-type],[data-lt-to],[data-lt-addrow],[data-lt-delrow],[data-lt-preview],[data-lt-copy],[data-lt-print],'
+      '[data-lt-type],[data-lt-to],[data-lt-addrow],[data-lt-delrow],[data-lt-preview],[data-lt-copy],[data-lt-print],[data-lt-hwp],'
       + '[data-lt-close],[data-lt-new],[data-lt-load],[data-lt-del]') : null;
     if(!t) return;
     e.preventDefault();
@@ -37649,16 +37938,18 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(t.hasAttribute('data-lt-preview')){ a4Open(); return; }
     if(t.hasAttribute('data-lt-copy')){ copyText(); return; }
     if(t.hasAttribute('data-lt-print')){ doPrint(); return; }
+    if(t.hasAttribute('data-lt-hwp')){ downloadHwp(); return; }
     if(t.hasAttribute('data-lt-close')){ letterClose(); return; }
     if(t.hasAttribute('data-lt-new')){ newDoc(); return; }
     if(t.hasAttribute('data-lt-load')){ pickDoc(t.getAttribute('data-lt-load')); return; }
     if(t.hasAttribute('data-lt-del')){ delDoc(t.getAttribute('data-lt-del')); return; }
   }
   function onDocClick(e){
-    var t = e.target && e.target.closest ? e.target.closest('[data-letter-print],[data-letter-a4close],[data-letter-close]') : null;
+    var t = e.target && e.target.closest ? e.target.closest('[data-letter-print],[data-letter-hwp],[data-letter-a4close],[data-letter-close]') : null;
     if(!t) return;
     e.preventDefault();
     if(t.hasAttribute('data-letter-print')){ printNow(); return; }
+    if(t.hasAttribute('data-letter-hwp')){ downloadHwp(); return; }
     if(t.hasAttribute('data-letter-a4close')){ a4Close(); return; }
     if(t.hasAttribute('data-letter-close')){ letterClose(); return; }
   }
@@ -37722,7 +38013,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     lastCopy: function(){ return lastCopy; },
     setType: setType, newDoc: newDoc, pick: pickDoc, del: delDoc,
     saveNow: saveNow, refresh: function(){ loadStore(); renderAll(); },
-    openA4: a4Open, closeA4: a4Close,
+    openA4: a4Open, closeA4: a4Close, hwp: downloadHwp,
     settings: function(){ return S.settings; },
     director: directorName, mask: MASK,
     rowCount: function(){ var d = curDoc(); return d ? d.data.rows.length : 0; },
@@ -37770,7 +38061,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     { name:'결핵예방교육', months:12, note:'자체 보관 메모' }
   ];
   var E = { v:1, subjects:[], memo:'' };
-  var UI = { onlyMiss:false, btab:'name', edit:null };
+  var UI = { onlyMiss:false, btab:'name', edit:null, a4Kind:'name' };
   var bound = false, lastSelf = 0, lastCopy = '';
 
   /* ---------------- 공통 도우미 ---------------- */
@@ -38406,6 +38697,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(!a){ a = document.createElement('div'); a.id = 'a4Print'; document.body.appendChild(a); }
     a.innerHTML = html + '<div class="a4-prevbar" role="toolbar" aria-label="A4 미리보기 도구줄"><b>A4 미리보기 · 수료증 묶음</b>'
       + '<button type="button" class="primary" data-edu-printnow="1" id="eduA4PrintBtn">🖨️ 인쇄</button>'
+      + '<button type="button" class="hwp" data-edu-hwpnow="1" id="eduA4HwpBtn">📄 한글문서</button>'
       + '<button type="button" class="ghost" data-edu-a4close="1" id="eduA4CloseBtn">✕ 닫기</button></div>';
     document.body.classList.add('print-a4');
     document.body.classList.add('a4-preview');
@@ -38418,6 +38710,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(a) a.innerHTML = '';
   }
   function doPrint(kind){
+    kind = (kind === 'subj') ? 'subj' : 'name';
+    UI.a4Kind = kind;
     var html = eduA4HTML(kind);
     if(!html){ toast('인쇄할 수료증이 없습니다'); return false; }
     a4Open(html);
@@ -38432,6 +38726,14 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(left <= 0) go();
     setTimeout(go, 1200);
     return true;
+  }
+  /* v28 보완㊶ — 수료증 묶음(이름별 · 과목별)을 한글문서(.html) 한 파일로 내려받는다 */
+  function doHwp(kind){
+    var k = (kind === 'subj') ? 'subj' : 'name';
+    var html = eduA4HTML(k);
+    if(!html){ toast('내려받을 수료증이 없습니다'); return null; }
+    if(!(window.DOCS_A4 && window.DOCS_A4.hwpDownload)){ toast('한글문서를 만들지 못했습니다'); return null; }
+    return window.DOCS_A4.hwpDownload(html, '필수교육 수료증 묶음 ' + (k === 'subj' ? '과목별' : '이름별'), { multi:true });
   }
 
   /* ---------------- 글 복사 ---------------- */
@@ -38468,7 +38770,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
 
   /* ---------------- 이벤트 ---------------- */
   function onClick(e){
-    var t = e.target && e.target.closest ? e.target.closest('[data-edu-cell],[data-edu-btab],[data-edu-print],[data-edu-copy],[data-edu-edit-close],[data-edu-edit-save],[data-edu-add],[data-edu-preset],[data-edu-setdel],[data-edu-setreset],[data-edu-close]') : null;
+    var t = e.target && e.target.closest ? e.target.closest('[data-edu-cell],[data-edu-btab],[data-edu-print],[data-edu-hwp],[data-edu-copy],[data-edu-edit-close],[data-edu-edit-save],[data-edu-add],[data-edu-preset],[data-edu-setdel],[data-edu-setreset],[data-edu-close]') : null;
     if(!t) return;
     if(t.hasAttribute('data-edu-cell')){
       e.preventDefault();
@@ -38482,6 +38784,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     }
     if(t.hasAttribute('data-edu-btab')){ e.preventDefault(); UI.btab = (t.getAttribute('data-edu-btab') === 'subj' ? 'subj' : 'name'); renderBundle(); return; }
     if(t.hasAttribute('data-edu-print')){ e.preventDefault(); doPrint(t.getAttribute('data-edu-print') === 'subj' ? 'subj' : 'name'); return; }
+    if(t.hasAttribute('data-edu-hwp')){ e.preventDefault(); doHwp(t.getAttribute('data-edu-hwp') === 'subj' ? 'subj' : 'name'); return; }
     if(t.hasAttribute('data-edu-copy')){
       e.preventDefault();
       if(t.getAttribute('data-edu-copy') === 'list') copyText(listText(), '수료증 목록을 복사했습니다');
@@ -38514,10 +38817,11 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     }
   }
   function onDocClick(e){
-    var t = e.target && e.target.closest ? e.target.closest('[data-edu-printnow],[data-edu-a4close],[data-edu-close]') : null;
+    var t = e.target && e.target.closest ? e.target.closest('[data-edu-printnow],[data-edu-hwpnow],[data-edu-a4close],[data-edu-close]') : null;
     if(!t) return;
     e.preventDefault();
     if(t.hasAttribute('data-edu-printnow')){ try{ window.print(); }catch(err){} return; }
+    if(t.hasAttribute('data-edu-hwpnow')){ doHwp(UI.a4Kind); return; }
     if(t.hasAttribute('data-edu-a4close')){ a4Close(); return; }
     if(t.hasAttribute('data-edu-close')){ eduClose(); return; }
   }
@@ -38570,7 +38874,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     sheet: eduA4HTML,
     lastCopy: function(){ return lastCopy; },
     save: saveEdu, reload: loadEdu,
-    doPrint: doPrint, closeA4: a4Close, render: renderAll,
+    doPrint: doPrint, hwp: doHwp, closeA4: a4Close, render: renderAll,
     close: eduClose
   };
 })();
@@ -38833,8 +39137,12 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(r.memo) h += '<p class="apt-recmemo" id="aptRecMemo">📝 ' + esc(r.memo) + '</p>';
 
     /* v28 보완㊵ — 🖨️ A4 인쇄 · 🪪 인사기록카드 · 📮 공문서 도우미 · 📋 복사를 체크리스트 위(제목·진행률 바 바로 아래)로 올린다 */
+    /* v28 보완㊶ — 🖨️ A4 인쇄 옆에 📄 한글문서(표지 + 9종 체크리스트 2장 .html) */
     h += '<div class="apt-acts" id="aptActs">'
-      + '<button type="button" class="apt-primary" data-apt-bundle="1" id="aptBundleBtn" aria-label="🖨️ 임면 서류 묶음 인쇄 (표지 + 9종 체크리스트 A4)">🖨️ A4 인쇄</button>'
+      + '<div class="apt-mainacts">'
+      +   '<button type="button" class="apt-primary" data-apt-bundle="1" id="aptBundleBtn" aria-label="🖨️ 임면 서류 묶음 인쇄 (표지 + 9종 체크리스트 A4)">🖨️ A4 인쇄</button>'
+      +   '<button type="button" class="apt-hwp" data-apt-hwp="1" id="aptHwpBtn" aria-label="📄 임면 서류를 한글문서(.html)로 내려받기">📄 한글문서</button>'
+      + '</div>'
       + '<button type="button" class="apt-g" data-apt-hrcard="1" id="aptHrcardBtn">🪪 인사기록카드 작성·인쇄</button>'
       + '<button type="button" class="apt-g" data-apt-letter="1" id="aptLetterBtn">📮 공문서 도우미 (임면사항보고)</button>'
       + '<button type="button" class="apt-g" data-apt-copy="1" id="aptCopyBtn">📋 서류 현황 복사</button>'
@@ -39134,6 +39442,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(!a){ a = document.createElement('div'); a.id = 'a4Print'; document.body.appendChild(a); }
     a.innerHTML = html + '<div class="a4-prevbar" role="toolbar" aria-label="A4 미리보기 도구줄"><b>A4 미리보기 · 임면 서류 묶음</b>'
       + '<button type="button" class="primary" data-apt-printnow="1" id="aptA4PrintBtn">🖨️ 인쇄</button>'
+      + '<button type="button" class="hwp" data-apt-hwpnow="1" id="aptA4HwpBtn">📄 한글문서</button>'
       + '<button type="button" class="ghost" data-apt-a4close="1" id="aptA4CloseBtn">✕ 닫기</button></div>';
     document.body.classList.add('print-a4');
     document.body.classList.add('a4-preview');
@@ -39156,10 +39465,19 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     setTimeout(go, 60);
     return true;
   }
+  /* v28 보완㊶ — 표지 + 9종 체크리스트 2장을 한글문서(.html) 한 파일로 내려받는다 */
+  function doHwp(){
+    var rec = curRec();
+    if(!rec){ toast('한글문서로 내려받을 임면 건이 없습니다'); return null; }
+    var html = aptA4HTML(rec);
+    if(!html){ toast('내려받을 내용이 없습니다'); return null; }
+    if(!(window.DOCS_A4 && window.DOCS_A4.hwpDownload)){ toast('한글문서를 만들지 못했습니다'); return null; }
+    return window.DOCS_A4.hwpDownload(html, '교사 임면 서류 ' + rec.name, { multi:true });
+  }
 
   /* ---------------- 이벤트 ---------------- */
   function onClick(e){
-    var t = e.target && e.target.closest ? e.target.closest('[data-apt-new],[data-apt-newcancel],[data-apt-create],[data-apt-pick],[data-apt-open],[data-apt-list],[data-apt-del],[data-apt-hrcard],[data-apt-letter],[data-apt-edu],[data-apt-copy],[data-apt-bundle],[data-apt-editsave],[data-apt-close]') : null;
+    var t = e.target && e.target.closest ? e.target.closest('[data-apt-new],[data-apt-newcancel],[data-apt-create],[data-apt-pick],[data-apt-open],[data-apt-list],[data-apt-del],[data-apt-hrcard],[data-apt-letter],[data-apt-edu],[data-apt-copy],[data-apt-bundle],[data-apt-hwp],[data-apt-editsave],[data-apt-close]') : null;
     if(!t) return;
     if(t.hasAttribute('data-apt-close')){ e.preventDefault(); aptClose(); return; }
     if(t.hasAttribute('data-apt-new')){
@@ -39181,6 +39499,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(t.hasAttribute('data-apt-edu')){ e.preventDefault(); openEdu(); return; }
     if(t.hasAttribute('data-apt-copy')){ e.preventDefault(); var r0 = curRec(); if(r0) copyText(statusText(r0), '임면 서류 현황을 복사했습니다'); return; }
     if(t.hasAttribute('data-apt-bundle')){ e.preventDefault(); doPrint(); return; }
+    if(t.hasAttribute('data-apt-hwp')){ e.preventDefault(); doHwp(); return; }
     if(t.hasAttribute('data-apt-editsave')){ e.preventDefault(); saveEditInfo(); return; }
   }
   function onInput(e){
@@ -39236,10 +39555,11 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     }
   }
   function onDocClick(e){
-    var t = e.target && e.target.closest ? e.target.closest('[data-apt-printnow],[data-apt-a4close]') : null;
+    var t = e.target && e.target.closest ? e.target.closest('[data-apt-printnow],[data-apt-hwpnow],[data-apt-a4close]') : null;
     if(!t) return;
     e.preventDefault();
     if(t.hasAttribute('data-apt-printnow')){ try{ window.print(); }catch(err){} return; }
+    if(t.hasAttribute('data-apt-hwpnow')){ doHwp(); return; }
     if(t.hasAttribute('data-apt-a4close')){ a4Close(); return; }
   }
   function onDocKey(e){
@@ -39301,7 +39621,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     sheet: aptA4HTML,
     lastCopy: function(){ return lastCopy; },
     save: saveA, reload: function(){ loadA(); render(); },
-    doPrint: doPrint, closeA4: a4Close, render: render,
+    doPrint: doPrint, hwp: doHwp, closeA4: a4Close, render: render,
     close: aptClose
   };
 })();
