@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FAF7F0">
 <title>초곡샬레어린이집 · 원 운영 플랫폼 (공개 샘플)</title>
+<!-- v28 보완㊷ (2026-12-28): 🕗 교사출퇴근부 — 원장 권한 해제(🔓) 시 출석 카드(#attMePanel) 안에서 바로 수정·저장·삭제(선택 선생님 st.me · 선택 날짜 st.date 기준 · 오늘이 아니면 「오늘 아님 · 선택 날짜」 표시 · 잠김이면 종전 찍기 카드만) · 일별 보기(dayListHTML)는 ≤640px screen 에서 표 대신 카드형(.att-daytable · 가로 스크롤 0 · data-label) · 출퇴근 시각·상태·비고·저장·삭제 2열(높이 44px) · PC 표·인쇄·한글문서 그대로 -->
 <!-- v28 보완㊶ (2026-12-28): 📄 한글문서 버튼 맨 위 노출 — 맨 위 🖨️ A4 인쇄 옆에 📄 한글문서(좁은 줄은 📄 한글) · 체크리스트·법정 서식 창(저장 옆) · CCTV 간단 머리 · 서류 상세 머리 · 🧾 교사 임면 서류(표지+체크리스트 2장) · 📮 공문서 도우미 · 🎓 필수교육 현황(이름별·과목별) · 🗓️ 근무표(월별 완성본) · 📚 참고자료(자존감·동물 도안 5장) · 식단표 창 · 교사출퇴근부·근무현황부·휴가신청서 · 모든 .a4-prevbar 미리보기 도구줄에 한글문서 · 한글에서 [파일 → 열기]로 열어 편집·인쇄 · 교사출퇴근부 PIN 잊음 🔄 초기화 버튼(#attPinResetBtn — PIN 해시만 지우고 출퇴근·연차 기록은 그대로) · 공개 코드 개인정보 0건 -->
 <!-- v28 보완㊵ (2026-12-28): 🖨️ A4 인쇄·미리보기 버튼 맨 위 통일 — 체크리스트·법정 서식 창(cl-mode) 머리 첫 줄 「저장」 옆에 🖨️ A4 인쇄 · 👀 미리보기 · CCTV 간단 머리 · 서류 상세 머리 미리보기 노출 · 🧾 교사 임면 서류 맨 위 🖨️ A4 인쇄(묶음 표지+9종 체크리스트) · 🪪 인사기록카드 · 📮 공문서 도우미 맨 위 👀 A4 미리보기·🖨️ A4 인쇄 · 🎓 필수교육 현황 맨 위 🖨️ A4 인쇄(이름별·과목별) · 🗓️ 근무표 맨 위 🖨️ A4 인쇄 · 📚 참고자료(동물 도안) 🖨️ A4 인쇄 맨 위 · 식단표 미리보기 도구줄 .a4-prevbar 통일 · 기존 저장·동작 그대로 -->
 <!-- v28 보완㊴ (2026-12-27): 🧾 교사 임면 서류 — 교직원 · 근태 새 타일(#sec-appoint) · 임면 건(선생님 한 분)별 시청 제출서류 9종 체크리스트(항목별 ✓ · 제출일 · 메모 · 진행률 N/9) · 채용신체검사서 12개월 경과 경고 · 핵심 안내·절차 4단계(접힘) · 🪪 인사기록카드 작성·인쇄(기존 hrcard 서식에 이름·직위·담당반·입사일 빈 칸 채움) · 📮 공문서 도우미(임면사항보고 유형) · 🎓 필수교육 요약 + 필수교육 현황 · 👩‍🏫 교직원 등록·관리 · 📋 서류 현황 복사 · 🖨️ 임면 서류 묶음 인쇄(A4 표지 + 체크리스트 · page-break) · 저장 키 chogok.appoint.v1(구글 실시간 연동 push·pull · 전체 백업) · 공개 코드 실명·실제 기록 0건 -->
@@ -2571,6 +2572,66 @@ body.print-a4.a4-preview #a4Print{display:block!important}
 #sec-att .att-editrow button{border:1px solid #D9CFBB;background:#fff;border-radius:8px;padding:4px 9px;font-size:11px;font-weight:800;cursor:pointer}
 #sec-att .att-editrow button.del{color:#9A5A3A;border-color:#EAD3C6}
 #sec-att .att-lockrow{font-size:11px;color:#A49C8B;white-space:nowrap}
+/* ================= v28 보완㊷ — 출석카드 원장 직접 수정 · 일별 보기 모바일 카드형 ================= */
+#sec-att .att-editcard{margin-top:12px;padding-top:11px;border-top:1px dashed #E4DCCB}
+#sec-att .att-editcap{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11.5px;font-weight:900;color:#3F4A3C;letter-spacing:-.01em;line-height:1.45;margin-bottom:8px}
+#sec-att .att-editcap .d{font-weight:800;color:#6F6A5C;font-variant-numeric:tabular-nums}
+#sec-att .att-editcap.warn .d{color:#9A5A3A}
+#sec-att .att-editcap .tag{display:inline-block;font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 8px;background:#FBF0D8;color:#8A6A2F;white-space:nowrap}
+#sec-att .att-attform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:end}
+#sec-att .att-attform .att-fld{display:block;min-width:0}
+#sec-att .att-attform .att-fld-full{grid-column:1 / -1}
+#sec-att .att-attform .att-fld > span{display:block;font-size:10.5px;font-weight:900;color:#8A8577;letter-spacing:.02em;line-height:1.3;margin-bottom:3px}
+#sec-att .att-attform input[type=time],#sec-att .att-attform select,#sec-att .att-attform input[type=text]{
+  width:100%;max-width:none;min-width:0;min-height:44px;border:1px solid #DED2BA;border-radius:10px;padding:8px 10px;
+  font-size:14px;font-family:inherit;background:#fff;color:var(--ink);line-height:1.2;
+}
+#sec-att .att-attform input[type=time]{font-variant-numeric:tabular-nums}
+#sec-att .att-attform button{min-height:44px;border:1px solid #C9D6BC;background:#F4F9F1;color:#2F4A32;border-radius:10px;padding:8px 10px;font-size:13.5px;font-weight:800;font-family:inherit;cursor:pointer;white-space:nowrap}
+#sec-att .att-attform button.del{background:#FBF1EA;border-color:#EAD3C6;color:#9A5A3A}
+/* PC 일별 표(>640px) — 기존 표 모양 그대로: 라벨 숨김 · 한 줄 flex · 작은 입력칸 */
+#sec-att table.att-daytable .att-attform{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+#sec-att table.att-daytable .att-attform .att-fld{display:contents}
+#sec-att table.att-daytable .att-attform .att-fld > span{display:none}
+#sec-att table.att-daytable .att-attform input[type=time],
+#sec-att table.att-daytable .att-attform select,
+#sec-att table.att-daytable .att-attform input[type=text]{width:auto;min-height:0;border:1px solid var(--line);border-radius:8px;padding:4px 6px;font-size:11.5px}
+#sec-att table.att-daytable .att-attform select,#sec-att table.att-daytable .att-attform input[type=text]{max-width:150px}
+#sec-att table.att-daytable .att-attform button{min-height:0;border:1px solid #D9CFBB;background:#fff;border-radius:8px;padding:4px 9px;font-size:11px}
+#sec-att table.att-daytable .att-attform button.del{background:#fff;color:#9A5A3A;border-color:#EAD3C6}
+/* 모바일(≤640px · screen만) — 일별 보기 각 줄을 카드로 (인쇄·한글문서에는 섞이지 않음) */
+@media screen and (max-width:640px){
+  #sec-att .att-daywrap{overflow-x:visible}
+  #sec-att table.att-daytable{display:block;width:100%;border-collapse:separate;font-size:13px}
+  #sec-att table.att-daytable thead{display:none}
+  #sec-att table.att-daytable tbody{display:block;counter-reset:attrow}
+  #sec-att table.att-daytable tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px;border:1px solid #E7DFCE;border-radius:14px;background:#fff;padding:12px 13px;margin:0 0 10px;counter-increment:attrow}
+  #sec-att table.att-daytable tr.att-hi{border-color:#A9C0A6;background:#FBFDFA;box-shadow:0 0 0 2px rgba(95,122,97,.10)}
+  #sec-att table.att-daytable td,#sec-att table.att-daytable td.c{display:block;min-width:0;border:0;padding:0;text-align:left;font-size:13.5px;vertical-align:top}
+  #sec-att table.att-daytable td::before{content:attr(data-label);display:block;font-size:10px;font-weight:900;color:#8A8577;letter-spacing:.04em;margin-bottom:3px}
+  #sec-att table.att-daytable td.att-td-no{display:none}
+  #sec-att table.att-daytable td.nm{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;white-space:normal;font-size:15.5px;letter-spacing:-.02em;padding-bottom:8px;border-bottom:1px dashed #E7DFCE}
+  #sec-att table.att-daytable td.nm::before{content:counter(attrow) '. ';display:inline;font-size:12px;font-weight:900;color:#8A8577;letter-spacing:0;margin:0}
+  #sec-att table.att-daytable td.nm small{display:inline;font-size:12px;font-weight:700;color:#8A8577}
+  #sec-att table.att-daytable td.att-td-in,#sec-att table.att-daytable td.att-td-out{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--navy);letter-spacing:-.01em}
+  #sec-att table.att-daytable td.att-td-note:empty::after{content:"—";color:#C7BFAE}
+  #sec-att table.att-daytable td.att-td-edit{grid-column:1 / -1;margin-top:2px}
+  #sec-att table.att-daytable td.att-td-edit::before{display:none}
+  #sec-att table.att-daytable td.att-td-edit .att-editrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch}
+  #sec-att table.att-daytable td.att-td-edit .att-editrow.att-punchrow{margin-bottom:8px}
+  #sec-att table.att-daytable td.att-td-edit .att-attform .att-fld{display:block}
+  #sec-att table.att-daytable td.att-td-edit .att-attform .att-fld > span{display:block}
+  #sec-att table.att-daytable td.att-td-edit .att-attform .att-fld-full{grid-column:1 / -1}
+  #sec-att table.att-daytable td.att-td-edit .att-attform input[type=time],
+  #sec-att table.att-daytable td.att-td-edit .att-attform select,
+  #sec-att table.att-daytable td.att-td-edit .att-attform input[type=text]{width:100%;max-width:none;min-height:44px;border:1px solid #DED2BA;border-radius:10px;padding:8px 10px;font-size:14px}
+  #sec-att table.att-daytable td.att-td-edit .att-editrow button{min-height:44px;border-radius:10px;padding:8px 10px;font-size:13.5px;font-weight:800}
+  #sec-att table.att-daytable td.att-td-edit .att-editrow.att-punchrow button{border:1px solid #C9D6BC;background:#F4F9F1;color:#2F4A32}
+  #sec-att table.att-daytable td.att-td-edit .att-editrow.att-punchrow button:disabled{background:#EEE9DE;border-color:#E4DCCB;color:#A49C8B}
+  #sec-att table.att-daytable td.att-td-edit .att-editrow.att-attform button{border:1px solid #C9D6BC;background:#F4F9F1;color:#2F4A32}
+  #sec-att table.att-daytable td.att-td-edit .att-editrow.att-attform button.del{background:#FBF1EA;border-color:#EAD3C6;color:#9A5A3A}
+  #sec-att table.att-daytable .att-lockrow{display:inline-block;white-space:normal;font-size:12px;padding:4px 0}
+}
 #sec-att .att-sum{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 14px}
 #sec-att .att-sum div{background:#F6F2E8;border:1px solid #E7DECB;border-radius:12px;padding:9px 13px;min-width:96px}
 #sec-att .att-sum b{display:block;font-size:18px;color:#3F4A3C;line-height:1.2}
@@ -23316,6 +23377,38 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(s && s.status && s.status !== '정상') return {cls:'leave', txt:s.status};
     return {cls:'none', txt:'기록 없음'};
   }
+  /* v28 보완㊷ — 날짜 라벨(MM/DD) · 출퇴근 기록 수정 폼(카드·일별 보기 공용 · 기존 [data-row]·[data-f]·[data-save]·[data-del] 그대로 재사용) */
+  function mdLabel(s){ var p=String(s||'').split('-'); return p.length===3 ? (+p[1])+'/'+(+p[2]) : String(s||''); }
+  function attEditFormHTML(d, n, ph){
+    var rec = recOf(d, n) || {};
+    var key = d+'|'+n;
+    var cur = rec.status || '';
+    var notePh = ph || '비고';
+    return '<div class="att-editrow att-attform" data-row="'+esc(key)+'">'
+      + '<label class="att-fld"><span>출근 시각</span><input type="time" data-f="in" value="'+esc(rec.in||'')+'" aria-label="출근 시각"></label>'
+      + '<label class="att-fld"><span>퇴근 시각</span><input type="time" data-f="out" value="'+esc(rec.out||'')+'" aria-label="퇴근 시각"></label>'
+      + '<label class="att-fld att-fld-full"><span>상태</span><select data-f="status" aria-label="상태">'+[''].concat(STATUS).map(function(x){
+          return '<option value="'+esc(x)+'"'+(x===cur?' selected':'')+'>'+(x?esc(x):'— 상태 —')+'</option>';
+        }).join('')+'</select></label>'
+      + '<label class="att-fld att-fld-full"><span>비고</span><input type="text" data-f="note" value="'+esc(rec.note||'')+'" placeholder="'+esc(notePh)+'" aria-label="비고"></label>'
+      + '<button type="button" data-save="'+esc(key)+'">저장</button>'
+      + '<button type="button" class="del" data-del="'+esc(key)+'">삭제</button>'
+      + '</div>';
+  }
+  /* v28 보완㊷ — 출석 카드(#attMePanel) 안 원장 수정 폼: st.unlocked 일 때만 · 선택 날짜(st.date) 기준(오늘이 아니면 「오늘 아님 · 선택 날짜」) */
+  function attMeEditHTML(name, today){
+    if(!st.unlocked || !name) return '';
+    var edDate = st.date || today;
+    var isToday = (edDate === today);
+    return '<div class="att-editcard" id="attMeEdit">'
+      + '<div class="att-editcap'+(isToday?'':' warn')+'">✏️ <b>원장 수정</b> <span class="d">'
+      + (isToday ? ('오늘 ('+esc(mdLabel(edDate))+' '+esc(dowLabel(edDate))+') 기록') : (esc(edDate)+' ('+esc(dowLabel(edDate))+') 기록'))
+      + '</span>'
+      + (isToday ? '' : '<span class="tag">오늘 아님 · 선택 날짜</span>')
+      + '</div>'
+      + attEditFormHTML(edDate, name, '예: 오전 병원 · 조퇴 사유')
+      + '</div>';
+  }
   function meCardHTML(){
     var today = todayStr();
     var h = '<div class="cap">내 출퇴근 · 오늘</div>'
@@ -23358,6 +23451,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         + (done
             ? '<div class="att-note att-done-note">✅ 오늘 출·퇴근을 모두 기록했습니다'+(rec.status && rec.status!=='정상' ? (' · '+esc(rec.status)) : '')+(rec.note ? (' · '+esc(rec.note)) : '')+'</div>'
             : (disabledIn ? '<div class="att-note" style="margin-top:6px">출근은 기록됐습니다 — 이어서 <b>퇴근 찍기</b>를 누르세요.</div>' : ''))
+        + attMeEditHTML(name, today)
         + '</div>';
     }
     /* 기존 #attMeSel — 회귀 테스트·외부 참조 호환용으로 숨겨 두고 값만 같이 맞춘다 */
@@ -23388,7 +23482,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   function dayListHTML(){
     var d = st.date;
     var today = todayStr();
-    var h = '<div class="att-scroll"><table class="att-table"><thead><tr>'
+    /* v28 보완㊷ — PC(>640px)는 기존 표 그대로 · 모바일(≤640px · screen)은 CSS로 각 줄을 카드형(.att-daytable)으로 */
+    var h = '<div class="att-scroll att-daywrap"><table class="att-table att-daytable"><thead><tr>'
       + '<th style="width:34px">번호</th><th>성명</th><th style="width:70px">출근</th><th style="width:70px">퇴근</th>'
       + '<th style="width:86px">상태</th><th>비고</th><th style="width:'+(st.unlocked?'300px':'150px')+'">기록 · '+(st.unlocked?'원장 수정':'권한')+'</th>'
       + '</tr></thead><tbody>';
@@ -23396,31 +23491,21 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       var s = dayState(d, n);
       var rec = s.rec || {};
       h += '<tr'+(st.me===n?' class="att-hi"':'')+'>'
-        + '<td class="c">'+(i+1)+'</td>'
-        + '<td class="nm">'+esc(n)+'<small>'+esc(roleOf(n))+(clsOf(n)?(' · '+esc(clsOf(n))):'')+'</small></td>'
-        + '<td class="c">'+(s.in?esc(s.in):'<span style="color:#C7BFAE">—</span>')+'</td>'
-        + '<td class="c">'+(s.out?esc(s.out):'<span style="color:#C7BFAE">—</span>')+'</td>'
-        + '<td class="c">'+stPill(s.status)+(s.src==='ledger'?'<div class="att-mini">연차대장</div>':'')+'</td>'
-        + '<td>'+(s.note?esc(s.note):'')+(s.app?'<div class="att-mini">휴가신청 승인 · '+esc(s.app.kind)+'</div>':'')+'</td>'
-        + '<td>';
+        + '<td class="c att-td-no" data-label="번호">'+(i+1)+'</td>'
+        + '<td class="nm" data-label="성명">'+esc(n)+'<small>'+esc(roleOf(n))+(clsOf(n)?(' · '+esc(clsOf(n))):'')+'</small></td>'
+        + '<td class="c att-td-in" data-label="출근">'+(s.in?esc(s.in):'<span style="color:#C7BFAE">—</span>')+'</td>'
+        + '<td class="c att-td-out" data-label="퇴근">'+(s.out?esc(s.out):'<span style="color:#C7BFAE">—</span>')+'</td>'
+        + '<td class="c att-td-st" data-label="상태">'+stPill(s.status)+(s.src==='ledger'?'<div class="att-mini">연차대장</div>':'')+'</td>'
+        + '<td class="att-td-note" data-label="비고">'+(s.note?esc(s.note):'')+(s.app?'<div class="att-mini">휴가신청 승인 · '+esc(s.app.kind)+'</div>':'')+'</td>'
+        + '<td class="att-td-edit">';
       if(d===today){
-        h += '<div class="att-editrow" style="margin-bottom:4px">'
+        h += '<div class="att-editrow att-punchrow" style="margin-bottom:4px">'
           + '<button type="button" data-punch="in" data-name="'+esc(n)+'"'+(rec.in?' disabled':'')+'>출근</button>'
           + '<button type="button" data-punch="out" data-name="'+esc(n)+'"'+(!rec.in||rec.out?' disabled':'')+'>퇴근</button>'
           + '</div>';
       }
       if(st.unlocked){
-        h += '<div class="att-editrow" data-row="'+esc(d+'|'+n)+'">'
-          + '<input type="time" data-f="in" value="'+esc(rec.in||'')+'" aria-label="출근 시각">'
-          + '<input type="time" data-f="out" value="'+esc(rec.out||'')+'" aria-label="퇴근 시각">'
-          + '<select data-f="status" aria-label="상태">'+[''].concat(STATUS).map(function(x){
-              var cur = rec.status || '';
-              return '<option value="'+esc(x)+'"'+(x===cur?' selected':'')+'>'+(x?esc(x):'— 상태 —')+'</option>';
-            }).join('')+'</select>'
-          + '<input type="text" data-f="note" value="'+esc(rec.note||'')+'" placeholder="비고" aria-label="비고">'
-          + '<button type="button" data-save="'+esc(d+'|'+n)+'">저장</button>'
-          + '<button type="button" class="del" data-del="'+esc(d+'|'+n)+'">삭제</button>'
-          + '</div>';
+        h += attEditFormHTML(d, n);
       } else {
         h += '<span class="att-lockrow" title="수정·삭제는 원장 권한이 필요합니다">🔒 원장 권한</span>';
       }
