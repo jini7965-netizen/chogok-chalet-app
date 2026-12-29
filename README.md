@@ -55,6 +55,8 @@
 
 스크린샷: `work/v28_48_new_forms.png` (부모동의 및 조사서) · `work/v28_48_updated_form.png` (생활기록부 — 연령별 출결·표준예방접종) · `work/v28_48_preview.png` (연장보육일지 A4 미리보기)
 
+**배포** — main `38fc13e` · gh-pages `e26ef7a` · GitHub Pages HTTP 200 · 2,752,732 bytes · MD5 `505ce0a0008b0d710f9e40009e0b4e6b` 일치 · 실서비스 브라우저 LAW_SPECS 135 · 170메뉴 · 오류 0 · Google Drive `초곡샬레_자체플랫폼_공개용.html`(ID 159E30tN51LAq0MugmMtfhgYtpvTFOb_p) 교체 확인(2,752,732 bytes · 다운로드 MD5 일치 · 권한 1개)
+
 
 ## v28 보완㊷ — 🕗 교사출퇴근부 원장 권한 해제 시 출석카드 직접 수정 · 일별 보기 모바일 카드형 (2026-12-28)
 
