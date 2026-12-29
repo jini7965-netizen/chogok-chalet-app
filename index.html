@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FAF7F0">
 <title>초곡샬레어린이집 · 원 운영 플랫폼 (공개 샘플)</title>
+<!-- v28 보완㊹ (2026-12-29): 📚 참고자료 — 🌡️ 거실·각방 온도조절기 사용설명서 카드 추가 · 난방(☀️)·외출(🛒)·예약(⏰ 1회/2회)·취침(🌙)·방선택 요약 · 원문 사진(gd:1a32z2qfy_bVCOMMjHeiD3pW5yo_vxWPp · 상단 16px 정리 · 992×1280 JPEG q82 · 261,952 bytes → 구글 드라이브 초곡샬레_앱_사진) · 사진 크게 보기 창(#refThermoView · 🔍 크게 보기 ↔ ↩ 전체 보기) · 참고자료 분류 4개 메뉴(전체 61개 메뉴) · 저장 키·동기화·LAW_SPECS 그대로 -->
 <!-- v28 보완㊸ (2026-12-29): 📑 2026 보육사업안내 부록 공식 서식 47종(하위번호 6종 포함 53건) 대조 반영 — 신설 11종: Ⅱ-1-1 운영계획 수립 수요조사서 · Ⅱ-3 보육료 수납영수증 · Ⅱ-6 부모동의 및 조사서 · Ⅱ-9 보육교직원 전문성 강화(교사교육 연간계획·교육 실행 기록·교수법 관찰 및 지도·근무평가) · Ⅱ-13/Ⅱ-13-1 보수교육 교과목 수강면제 신청서(안전교육·개정 표준보육과정 0~2세) · Ⅱ-7 연장보육일지 · Ⅲ-3 보육실습확인서 · Ⅲ-4 보육실습평가서 · Ⅳ-7 보육실습생 신상카드 · Ⅲ-7 결격사유조회 요청서(Ⅳ-2 대장 포함) · 보완: 생활기록부(연령 0~5세 출결·표준예방접종 목록·건강진단 연령·활동발달 3~5세) · 투약(요일·반) · 안전점검표(공식 문구) · 주간보육일지(이번 주 교사의 기대) · 업무분장(환경정리 구역·비상 시 업무·대피요령) · 관찰·평가 및 개별면담(월별 관찰·발달평가) · 사고보고서(장소·활동·설비·상해유형·부위·보험·진료) · 감염병 보고서(질병 14종×연령·상태·조치) · 개인정보 동의서(민감·제3자·위탁·책임자) · 교직원 명부(관리번호·퇴임일) · 임면보고(Ⅲ-6 임면사항 보고 표) · 상(하)위반편성(공식 안내·어린이집·서명) · 기존 저장 키·localStorage·구글 동기화 그대로 · 공개 코드 개인정보 0건 -->
 <!-- v28 보완㊷ (2026-12-28): 🕗 교사출퇴근부 — 원장 권한 해제(🔓) 시 출석 카드(#attMePanel) 안에서 바로 수정·저장·삭제(선택 선생님 st.me · 선택 날짜 st.date 기준 · 오늘이 아니면 「오늘 아님 · 선택 날짜」 표시 · 잠김이면 종전 찍기 카드만) · 일별 보기(dayListHTML)는 ≤640px screen 에서 표 대신 카드형(.att-daytable · 가로 스크롤 0 · data-label) · 출퇴근 시각·상태·비고·저장·삭제 2열(높이 44px) · PC 표·인쇄·한글문서 그대로 -->
 <!-- v28 보완㊶ (2026-12-28): 📄 한글문서 버튼 맨 위 노출 — 맨 위 🖨️ A4 인쇄 옆에 📄 한글문서(좁은 줄은 📄 한글) · 체크리스트·법정 서식 창(저장 옆) · CCTV 간단 머리 · 서류 상세 머리 · 🧾 교사 임면 서류(표지+체크리스트 2장) · 📮 공문서 도우미 · 🎓 필수교육 현황(이름별·과목별) · 🗓️ 근무표(월별 완성본) · 📚 참고자료(자존감·동물 도안 5장) · 식단표 창 · 교사출퇴근부·근무현황부·휴가신청서 · 모든 .a4-prevbar 미리보기 도구줄에 한글문서 · 한글에서 [파일 → 열기]로 열어 편집·인쇄 · 교사출퇴근부 PIN 잊음 🔄 초기화 버튼(#attPinResetBtn — PIN 해시만 지우고 출퇴근·연차 기록은 그대로) · 공개 코드 개인정보 0건 -->
@@ -4249,9 +4250,9 @@ html[data-mode="real"] .v9-mode,html[data-mode="real"] .org-badge.soft{display:n
 .v26-card[data-tone="sky"] .v26-card-ico,
 .v26-cat[data-tone="sky"] .v26-c-ico,
 .v26-item[data-tone="sky"] .v26-ico{background:#E4EFF7;color:#3D6788}
-#sec-ref-plan,#sec-ref-self,#sec-ref-animal{padding:24px 26px 26px;scroll-margin-top:150px}
-@media(min-width:760px){#sec-ref-plan,#sec-ref-self,#sec-ref-animal{scroll-margin-top:120px}}
-#sec-ref-plan [hidden],#sec-ref-self [hidden],#sec-ref-animal [hidden]{display:none!important}
+#sec-ref-plan,#sec-ref-self,#sec-ref-animal,#sec-ref-thermo{padding:24px 26px 26px;scroll-margin-top:150px}
+@media(min-width:760px){#sec-ref-plan,#sec-ref-self,#sec-ref-animal,#sec-ref-thermo{scroll-margin-top:120px}}
+#sec-ref-plan [hidden],#sec-ref-self [hidden],#sec-ref-animal [hidden],#sec-ref-thermo [hidden]{display:none!important}
 .refs-bar{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:0 0 8px}
 .refs-close{appearance:none;border:1px solid #E1D7C4;background:#fff;color:#5C5B52;border-radius:999px;padding:7px 14px;min-height:36px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;box-shadow:var(--shadow)}
 .refs-close:hover{border-color:#D0C4AC;background:#FDFBF6}
@@ -4365,6 +4366,40 @@ table.refself-tbl{border-collapse:collapse;width:100%;min-width:680px;table-layo
 .refs-method-b p,.refs-method-b li{font-size:12.5px;line-height:1.65;color:#4A4942;font-weight:600;margin:0}
 .refs-method-b ol,.refs-method-b ul{margin:0;padding-left:19px;display:flex;flex-direction:column;gap:4px}
 .refs-method-b .warn{color:#9A5A3A;font-weight:800}
+/* v28 보완㊹ — 🌡️ 거실·각방 온도조절기 사용설명서 (2026-12-29) */
+.refthermo-quick{border:1px solid #DCE7D4;border-radius:14px;background:#F6FAF2;padding:10px 12px 11px;margin:0 0 10px}
+.refthermo-quick h4{font-size:11.5px;font-weight:800;color:#3F6240;margin:0 0 6px;letter-spacing:-.01em}
+.refthermo-keys{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.refthermo-keys li{display:flex;align-items:baseline;gap:8px;font-size:12px;line-height:1.5;color:#4A4942;font-weight:600;word-break:keep-all}
+.refthermo-keys li b{flex:none;min-width:76px;font-size:12px;font-weight:800;color:#2F4A32;white-space:nowrap}
+.refthermo-sec{border:1px solid #E3DCCB;border-radius:14px;background:#FCFAF4;padding:10px 12px 11px;margin:0 0 8px}
+.refthermo-sec h3{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:800;color:#2D2C28;margin:0 0 6px;letter-spacing:-.02em;word-break:keep-all}
+.refthermo-sec h3 .rt-n{flex:none;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:999px;background:#E4EFF7;color:#3D6788;font-size:10.5px;font-weight:800}
+.refthermo-sec h3 em{font-style:normal;font-size:11px;font-weight:800;color:#7C7668;margin-left:auto;white-space:nowrap}
+.refthermo-sec ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.refthermo-sec li{position:relative;padding-left:13px;font-size:12.3px;line-height:1.62;color:#4A4942;font-weight:600;word-break:keep-all;overflow-wrap:anywhere}
+.refthermo-sec li:before{content:'';position:absolute;left:2px;top:8px;width:5px;height:5px;border-radius:999px;background:#A9BCA2}
+.refthermo-sec li b{font-weight:800;color:#2F4A32}
+.refthermo-sec li .rt-warn{color:#9A5A3A;font-weight:800}
+.refthermo-sec li.rt-sub{padding-left:13px;font-size:11.5px;color:#6C675C}
+.refthermo-cap{font-size:11.5px;font-weight:800;color:#7C7668;margin:12px 0 6px}
+.refthermo-photo{position:relative;display:block;width:100%;margin:0;padding:0;border:1px solid #E3DCCB;border-radius:16px;overflow:hidden;background:#fff;cursor:zoom-in;box-shadow:var(--shadow);font:inherit;-webkit-appearance:none;appearance:none}
+.refthermo-photo img{display:block;width:100%;height:auto}
+.refthermo-photo:hover{border-color:#C9D9C2}
+.refthermo-zoomtag{position:absolute;right:10px;bottom:10px;background:rgba(32,37,31,.84);color:#fff;font-size:11.5px;font-weight:800;padding:6px 11px;border-radius:999px;letter-spacing:-.01em}
+/* 크게 보기 창 */
+.refthermo-view{position:fixed;inset:0;z-index:340;display:none;flex-direction:column;background:#20251F}
+.refthermo-view.show{display:flex}
+.rtv-bar{flex:none;display:flex;align-items:center;gap:6px;padding:10px 10px 8px;padding-top:calc(10px + env(safe-area-inset-top));background:#20251F;color:#fff}
+.rtv-bar b{flex:1;min-width:0;font-size:12.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rtv-btn{appearance:none;flex:none;min-height:38px;border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:7px 12px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+.rtv-btn:hover{background:rgba(255,255,255,.16)}
+.rtv-btn[aria-pressed="true"]{background:#fff;color:#20251F}
+.rtv-scroll{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;padding:8px 8px 10px;background:#20251F}
+.rtv-scroll img{display:block;width:100%;height:auto;margin:0 auto;border-radius:10px;background:#fff}
+.rtv-scroll.is-large img{width:1000px;max-width:none}
+.rtv-hint{flex:none;padding:6px 12px calc(10px + env(safe-area-inset-bottom));text-align:center;font-size:11px;line-height:1.5;color:#D5DBD2;font-weight:700;background:#20251F}
+@media(min-width:760px){.refthermo-keys{display:grid;grid-template-columns:1fr 1fr;gap:5px 14px}}
 /* A4 — 자존감 */
 .refself-a4 h1{font-size:13.5pt!important;letter-spacing:.02em!important}
 .refself-a4-tbl td{font-size:8pt;line-height:1.4;vertical-align:middle}
@@ -4408,7 +4443,7 @@ table.refself-tbl{border-collapse:collapse;width:100%;min-width:680px;table-layo
   .refanimal-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media(max-width:520px){
-  #sec-ref-plan,#sec-ref-self,#sec-ref-animal{padding:18px 14px 18px}
+  #sec-ref-plan,#sec-ref-self,#sec-ref-animal,#sec-ref-thermo{padding:18px 14px 18px}
   .refplan-wmid b{font-size:12.5px}
   .refplan-wmid span{font-size:11.5px}
   .refplan-wmid em{font-size:10px}
@@ -6027,6 +6062,21 @@ table.edu-tbl{border-collapse:separate;border-spacing:0;width:100%;min-width:520
               <div id="refAnimalBody"></div>
             </section>
 
+
+            <!-- ============ v28 보완㊹: 📚 참고자료 — 🌡️ 거실·각방 온도조절기 사용설명서 ============ -->
+            <section class="card tsection scroll-target" id="sec-ref-thermo">
+              <div class="refs-bar" role="navigation" aria-label="참고자료 닫기">
+                <button type="button" class="refs-close" data-refs-close="1" id="refThermoCloseBtn" aria-label="참고자료 목록으로 닫기">✕ 닫기</button>
+              </div>
+              <div class="tsection-head">
+                <div>
+                  <span class="eyebrow">📚 참고자료 · 생활안내</span>
+                  <h2>🌡️ 거실·각방 온도조절기 사용설명서</h2>
+                  <p>거실 · 각방 온도조절기의 <b>난방 · 외출 · 예약 · 취침 · 방선택</b> 사용법입니다. 휴대폰에서 확대하지 않아도 바로 읽을 수 있도록 핵심을 요약해 두었고, 아래 <b>원문 설명서 사진</b>을 누르면 크게 볼 수 있습니다.</p>
+                </div>
+              </div>
+              <div id="refThermoBody"></div>
+            </section>
 
             <!-- ============ v28 보완㊲: 📮 공문서 도우미 (포항시청 공문 작성 · A4 인쇄 · 텍스트 복사) ============ -->
             <section class="card tsection scroll-target" id="sec-letter">
@@ -28833,6 +28883,10 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     items.push(v20Item({ name:'입 벌린 동물 도안 4종 + 놀이방법', sub:'📚 참고자료 · 강아지 · 고양이 · 돼지 · 햄스터 · 인쇄용', ico:'🦁', badge:'참고자료', group:'menu', pri:76,
       aliases:['참고자료','동물 도안','입 벌린 동물','입벌린동물','도안','놀이도안','인쇄용','놀이방법','폼폼이','집게','강아지','고양이','돼지','햄스터'],
       act:{ k:'goto', v:'teacher:sec-ref-animal' } }));
+    /* 4e-2) v28 보완㊹ — 🌡️ 거실·각방 온도조절기 사용설명서 (참고자료) */
+    items.push(v20Item({ name:'거실·각방 온도조절기 사용설명서', sub:'📚 참고자료 · 난방 · 외출 · 예약 · 취침 · 방선택', ico:'🌡️', badge:'참고자료', group:'menu', pri:76,
+      aliases:['참고자료','온도조절기','온도 조절기','난방','난방모드','보일러','외출모드','예약모드','취침모드','방선택','방선택설정','실내온도','적정온도','밸브','온도조절기 사용설명서','사용설명서'],
+      act:{ k:'goto', v:'teacher:sec-ref-thermo' } }));
     /* 4f) v28 보완㊲ — 📮 공문서 도우미 (포항시청 공문 작성 · A4 인쇄 · 텍스트 복사) */
     items.push(v20Item({ name:'공문서 도우미', sub:'운영관리 · 포항시청 공문 작성 · 임면사항보고 · A4 인쇄', ico:'📮', badge:'운영관리', group:'menu', pri:76,
       aliases:['공문','공문서','공문서도우미','공문 작성','공문서 작성','공문양식','공문서양식','임면보고','임면사항보고','임면 보고','보육교직원 임면','아이행복도우미','시청','포항시','포항시청','보고공문','협조요청','질의','결과보고','발신명의','직인'],
@@ -29412,11 +29466,12 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         { id:'parentorient', name:'신입원아 부모 오리엔테이션', ico:'🎈', act:{k:'docs', name:'신입원아 부모 오리엔테이션'}, covers:[] }
       ]},
     /* 2026-12-27 — v28 보완㊱: 📚 참고자료 저장소 (내용이 앱 안에 · 인쇄용 · 수정 가능) */
-    { id:'refs', name:'📚 참고자료', tone:'sky', ico:'refs', desc:'2027 반별 보육계획 · 자존감 12개월 계획 · 입 벌린 동물 도안',
+    { id:'refs', name:'📚 참고자료', tone:'sky', ico:'refs', desc:'2027 반별 보육계획 · 자존감 12개월 계획 · 입 벌린 동물 도안 · 온도조절기 사용설명서',
       items:[
         { id:'refplan',   name:'2027 반별 보육계획', ico:'📅', act:{k:'goto', sec:'sec-ref-plan'}, covers:[] },
         { id:'refself',   name:'자존감 쑥쑥대회 12개월 계획', ico:'🌱', act:{k:'goto', sec:'sec-ref-self'}, covers:[] },
-        { id:'refanimal', name:'입 벌린 동물 도안 4종 + 놀이방법', ico:'🦁', act:{k:'goto', sec:'sec-ref-animal'}, covers:[] }
+        { id:'refanimal', name:'입 벌린 동물 도안 4종 + 놀이방법', ico:'🦁', act:{k:'goto', sec:'sec-ref-animal'}, covers:[] },
+        { id:'refthermo', name:'거실·각방 온도조절기 사용설명서', ico:'🌡️', act:{k:'goto', sec:'sec-ref-thermo'}, covers:[] }
       ]}
   ];
   /* 메모 39 — 일지기록은 원장님 결정으로 진입 경로 확인 목록에서도 뺐다(누락 아님) */
@@ -29428,7 +29483,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     'sec-check':'일일 안전 · 위생 점검', 'sec-log':'운영일지 · 교직원 회의록', 'sec-att':'교사출퇴근부 · 근무현황부',
     'sec-docs':'📚 서류·기록', 'sec-ops':'운영관리 서류',
     'sec-doclinks':'📂 서류 바로 열기', 'sec-duty':'🗓️ 근무표', 'sec-letter':'📮 공문서 도우미', 'sec-edu':'🎓 필수교육 현황', 'sec-appoint':'🧾 교사 임면 서류',
-    'sec-ref-plan':'📅 2027 반별 보육계획', 'sec-ref-self':'🌱 자존감 쑥쑥대회 12개월 계획', 'sec-ref-animal':'🦁 입 벌린 동물 도안'
+    'sec-ref-plan':'📅 2027 반별 보육계획', 'sec-ref-self':'🌱 자존감 쑥쑥대회 12개월 계획', 'sec-ref-animal':'🦁 입 벌린 동물 도안', 'sec-ref-thermo':'🌡️ 거실·각방 온도조절기 사용설명서'
   };
   var V26_ALL = {};
   var v26State = 'home', v26Sel = '', v26Fav = [], v26Built = false;
@@ -37301,6 +37356,9 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
               selfesteem:{ edits:{ "self|0|0|2":"고친 글" } } }
        원문과 같은 글은 키를 지우고, 고친 칸만 남긴다.
      · 외부 통신 0건 — 사진은 기존 photoSrc()의 구글 이미지 주소만 쓴다.
+     · v28 보완㊹ — 🌡️ 거실·각방 온도조절기 사용설명서 카드: THERMO.gd(gd:…) → photoSrc() ·
+         난방(☀️) · 외출(🛒) · 예약(⏰ 1회/2회) · 취침(🌙) · 방선택 요약 글(휴대폰에서 바로 읽기) ·
+         원문 사진 누르면 크게 보기(#refThermoView · 🔍 크게 보기 1000px ↔ ↩ 전체 보기 · ESC 닫기)
    ============================================================ */
 (function(){
   'use strict';
@@ -37321,6 +37379,9 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     { id:'ham',  name:'햄스터', gd:'gd:1Z2YZ1sOuIUMpjuf5Vq9cI4aqbxE5u09R',
       tip:'햄스터 볼주머니에 하나씩 쏙쏙 — 손으로 집어 넣다가 집게로 옮겨 보며 동물 이름도 같이 말해요.' }
   ];
+  /* v28 보완㊹ — 거실·각방 온도조절기 사용설명서 원문 사진
+     구글 드라이브 초곡샬레_앱_사진(링크 가진 사람 보기) · 상단 잘린 흔적 16px 정리 · 992×1280 JPEG q82(261,952 bytes) */
+  var THERMO = { gd:'gd:1a32z2qfy_bVCOMMjHeiD3pW5yo_vxWPp', name:'거실 및 각방 온도조절기 사용설명서' };
 
   var PLANS = {}, PLAN = {}, SELF = [], E = { v:1, plan2027:{edits:{}}, selfesteem:{edits:{}} };
   var D = { plan:{ pid:'age0', tab:'week', mi:0, sel:0 }, self:{ ci:0 } };
@@ -37695,6 +37756,107 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     return animalCoverHTML() + ANIMALS.map(animalPageHTML).join('');
   }
 
+  /* ---------------- v28 보완㊹: 거실·각방 온도조절기 사용설명서 ---------------- */
+  var THERMO_SRC_NOTE = '원문: 거실 및 각방 온도조절기 사용설명서 안내판 (2026-12-29 사진)';
+  function renderThermo(){
+    var host = document.getElementById('refThermoBody');
+    if(!host) return;
+    var src = '';
+    try{ src = window.photoSrc ? window.photoSrc(THERMO.gd) : ''; }catch(e){ src = ''; }
+    var h = '<div class="refanimal-lead">거실 · 각방 온도조절기 사용설명서예요. 휴대폰에서 확대하지 않아도 바로 읽을 수 있게 <b>난방(☀️) · 외출(🛒) · 예약(⏰) · 취침(🌙) · 방선택</b> 사용법을 옮겨 적었어요. 맨 아래 <b>원문 설명서 사진</b>을 누르면 크게 볼 수 있습니다.</div>';
+    /* 한눈에 보기 */
+    h += '<div class="refthermo-quick" id="refThermoQuick"><h4>한눈에 보기</h4><ul class="refthermo-keys">'
+      + '<li><b>☀️ 난방</b><span>5℃ ~ 40℃ (0.5℃ 단위) · 적정 23℃ ~ 25℃</span></li>'
+      + '<li><b>🛒 외출</b><span>5℃ ~ 15℃ (0.5℃ 단위) · 거실에서 전체 외출</span></li>'
+      + '<li><b>⏰ 예약 1회</b><span>1 ~ 24시간 (1시간 단위) · 한 번만</span></li>'
+      + '<li><b>⏰ 예약 2회</b><span>1 ~ 6 (10분 단위) · 60분마다 반복</span></li>'
+      + '<li><b>🌙 취침</b><span>아침 06:00까지 → 외출모드로 자동 전환</span></li>'
+      + '<li><b>🚪 방선택</b><span>방1 → 방2 → 방3 → 거실 순서</span></li>'
+      + '</ul></div>';
+    /* 1. 난방모드 */
+    h += '<div class="refthermo-sec" data-thermo="heat"><h3><span class="rt-n">1</span>☀️ 난방모드<em>5℃ ~ 40℃</em></h3><ul>'
+      + '<li><b>켜기</b> 난방버튼이나 온도버튼을 눌러 표시창에 ☀️가 나오게 해요. 외출 · 예약 · 취침 상태에서 난방모드로 바꿀 때는 ☀️가 나올 때까지 같은 버튼을 반복해서 눌러요.</li>'
+      + '<li><b>온도 맞추기</b> ▲ ▼ 버튼으로 원하는 온도를 설정해요. 설정 범위는 5℃ ~ 40℃ (0.5℃ 단위), 난방 적정온도는 23℃ ~ 25℃예요.</li>'
+      + '<li><b>가동 · 정지</b> 현재온도가 설정온도 이하이면 난방이 가동돼요(밸브 표시). 현재온도가 설정온도 이상이면 난방이 정지돼요(밸브 표시 사라짐).</li>'
+      + '<li><b>빨간 램프</b> <span class="rt-warn">ON</span> = 난방을 위한 밸브 개방 중 · <span class="rt-warn">OFF</span> = 난방을 위한 밸브 차단 중</li>'
+      + '<li><b>난방 줄이기</b> 실내 온도가 높아 난방을 줄일 때는 설정온도를 현재온도보다 낮게 바꾸면 난방이 정지돼요.</li>'
+      + '<li><b>난방 끄기</b> 해당 방의 난방을 원하지 않거나 비난방철(여름철)에는 난방버튼을 눌러 전원을 OFF 해요. 거실 조절기에서 표시가 꺼질 때까지 난방버튼을 길게 누르면 거실 · 침실 온도조절기가 모두 OFF 돼요.</li>'
+      + '</ul></div>';
+    /* 2. 외출모드 */
+    h += '<div class="refthermo-sec" data-thermo="away"><h3><span class="rt-n">2</span>🛒 외출모드<em>5℃ ~ 15℃</em></h3><ul>'
+      + '<li><b>외출 켜기</b> 거실 온도조절기의 외출버튼을 눌러 표시창에 🛒가 나오게 해요. 거실 · 침실이 모두 🛒 표시로 바뀌면서 외출모드 온도로 설정돼요. (거실에서만 전체 외출)</li>'
+      + '<li><b>설정 범위</b> 외출모드 온도는 5℃ ~ 15℃ (0.5℃ 단위)예요.</li>'
+      + '<li><b>외출 풀기</b> 거실 온도조절기의 외출버튼을 다시 눌러 🛒 표시가 사라지게 하면 거실 · 침실 모두 이전 설정상태로 돌아가요.</li>'
+      + '<li><b>방마다 따로</b> 각 침실에서도 외출과 외출 해제를 따로 할 수 있어요. (거실 온도조절기와 같은 방법)</li>'
+      + '</ul></div>';
+    /* 3. 예약모드 */
+    h += '<div class="refthermo-sec" data-thermo="reserve"><h3><span class="rt-n">3</span>⏰ 예약모드<em>1회 누름 · 2회 누름</em></h3><ul>'
+      + '<li><b>1회 누름 · 예약난방</b> 예약버튼을 1번 눌러 표시창에 ⏰가 나오게 해요. 기존에 설정된 시간이 깜빡이면 ▲ ▼ 버튼으로 1~24시간(1시간 단위)을 고르고, 5초 뒤 자동 저장되면 그 시간이 지난 때부터 난방모드의 온도로 난방이 시작돼요. (한 번만 · 반복 없음)</li>'
+      + '<li class="rt-sub">해제: 작동 중 예약버튼 3회 또는 다른 버튼을 눌러요.</li>'
+      + '<li><b>2회 누름 · 반복난방</b> 예약버튼을 2번 누르고 ▲ ▼ 버튼으로 1~6(10분 단위)을 고르면 5초 뒤 자동 저장되어 반복난방이 시작돼요. 설정온도와 상관없이 60분 기준으로 고른 시간만큼 난방이 돌아요 — 1 = 10분 난방 · 50분 정지 / 3 = 30분 난방 · 30분 정지 / 5 = 50분 난방 · 10분 정지.</li>'
+      + '<li class="rt-sub">해제: 예약버튼 2회 또는 다른 버튼을 눌러요.</li>'
+      + '<li><span class="rt-warn">주의</span> 반복난방은 해제할 때까지 계속 반복되고, 시간을 길게 잡을수록 난방비가 많이 나와요.</li>'
+      + '</ul></div>';
+    /* 4. 취침모드 */
+    h += '<div class="refthermo-sec" data-thermo="sleep"><h3><span class="rt-n">4</span>🌙 취침모드<em>아침 06:00까지</em></h3><ul>'
+      + '<li><b>켜기</b> 온도조절기의 취침버튼을 눌러 표시창에 🌙 표시가 나오게 하고, ▲ ▼ 버튼으로 원하는 온도를 설정해요.</li>'
+      + '<li><b>아침 06:00</b> 버튼을 누른 때부터 아침 06:00까지 설정온도로 난방하고, 06:00에 외출모드로 자동 전환돼요. (난방 종료 시각은 바꿀 수 없음)</li>'
+      + '<li class="rt-sub">예) 취침 28℃ · 외출 10℃ → 06:00까지 28℃로 작동, 그 뒤 10℃로 작동</li>'
+      + '<li>시간 설정 없이 버튼 한 번으로 켜는 기능이에요. (직장인 기상시간에 맞춘 원터치)</li>'
+      + '</ul></div>';
+    /* 5. 방선택설정 */
+    h += '<div class="refthermo-sec" data-thermo="room"><h3><span class="rt-n">5</span>🚪 방선택설정<em>거실에서 각방 제어</em></h3><ul>'
+      + '<li><b>방 고르기</b> 거실 온도조절기의 방선택 버튼을 눌러 난방하고 싶은 방을 골라요. 거실 조절기 표시 화면에 방1 → 방2 → 방3 순으로 표시돼요.</li>'
+      + '<li><b>설정하기</b> 고른 방의 온도와 모든 설정은 거실 설정과 같은 방법으로 하면 돼요.</li>'
+      + '</ul></div>';
+    /* 원문 사진 */
+    h += '<div class="refthermo-cap">📷 원문 설명서 사진 — 눌러서 크게 보기</div>'
+      + '<button type="button" class="refthermo-photo" data-refthermo-zoom="1" id="refThermoPhotoBtn" aria-label="거실 및 각방 온도조절기 사용설명서 사진 크게 보기">'
+      + '<img src="' + esc(src) + '" alt="거실 및 각방 온도조절기 사용설명서" loading="lazy">'
+      + '<span class="refthermo-zoomtag">🔍 사진 크게 보기</span></button>';
+    h += '<div class="refs-src">' + esc(THERMO_SRC_NOTE) + '</div>';
+    host.innerHTML = h;
+  }
+  var thermoView = null;
+  function ensureThermoView(){
+    if(thermoView) return thermoView;
+    var src = '';
+    try{ src = window.photoSrc ? window.photoSrc(THERMO.gd) : ''; }catch(e){ src = ''; }
+    thermoView = document.createElement('div');
+    thermoView.className = 'refthermo-view';
+    thermoView.id = 'refThermoView';
+    thermoView.setAttribute('role', 'dialog');
+    thermoView.setAttribute('aria-modal', 'true');
+    thermoView.setAttribute('aria-label', '거실·각방 온도조절기 사용설명서 크게 보기');
+    thermoView.innerHTML = '<div class="rtv-bar"><b>🌡️ 거실·각방 온도조절기 사용설명서</b>'
+      + '<button type="button" class="rtv-btn" data-refthermo-size="1" id="refThermoSizeBtn" aria-pressed="false">🔍 크게 보기</button>'
+      + '<button type="button" class="rtv-btn" data-refthermo-zoomclose="1" id="refThermoZoomCloseBtn">✕ 닫기</button></div>'
+      + '<div class="rtv-scroll" id="refThermoScroll"><img src="' + esc(src) + '" alt="거실 및 각방 온도조절기 사용설명서"></div>'
+      + '<div class="rtv-hint" id="refThermoHint">화면에 맞춰 보여요 · 「🔍 크게 보기」를 누르면 글씨가 커집니다</div>';
+    document.body.appendChild(thermoView);
+    return thermoView;
+  }
+  function thermoSizeSet(on){
+    var el = ensureThermoView(), sc = el.querySelector('.rtv-scroll'), bt = el.querySelector('#refThermoSizeBtn'), hint = el.querySelector('#refThermoHint');
+    if(sc) sc.classList.toggle('is-large', !!on);
+    if(bt){ bt.setAttribute('aria-pressed', on ? 'true' : 'false'); bt.textContent = on ? '↩ 전체 보기' : '🔍 크게 보기'; }
+    if(hint) hint.textContent = on ? '손가락으로 옮겨 보며 읽어요 · 「↩ 전체 보기」를 누르면 화면에 맞춰져요' : '화면에 맞춰 보여요 · 「🔍 크게 보기」를 누르면 글씨가 커집니다';
+    if(sc) sc.scrollTop = 0;
+  }
+  function thermoZoomOpen(){
+    var el = ensureThermoView();
+    thermoSizeSet(false);
+    document.body.style.overflow = 'hidden';
+    el.classList.add('show');
+    return true;
+  }
+  function thermoZoomClose(){
+    if(!thermoView) return false;
+    thermoView.classList.remove('show');
+    document.body.style.overflow = '';
+    return true;
+  }
+
   /* ---------------- A4 미리보기 ---------------- */
   function a4El(){
     var a = document.getElementById('a4Print');
@@ -37871,16 +38033,16 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var a = document.activeElement;
     if(!a || !a.getAttribute) return false;
     if(!(a.getAttribute('data-rk') || a.getAttribute('data-sk'))) return false;
-    var ids = ['refPlanBody', 'refSelfBody', 'refAnimalBody'];
+    var ids = ['refPlanBody', 'refSelfBody', 'refAnimalBody', 'refThermoBody'];
     for(var i = 0; i < ids.length; i++){ var h = document.getElementById(ids[i]); if(h && h.contains(a)) return true; }
     return false;
   }
-  function renderAll(){ renderPlan(); renderSelf(); renderAnimal(); }
+  function renderAll(){ renderPlan(); renderSelf(); renderAnimal(); renderThermo(); }
 
   function onClick(e){
     var t = e.target && e.target.closest ? e.target.closest(
       '[data-refplan-pid],[data-refplan-tab],[data-refplan-month],[data-refplan-mnav],[data-refplan-week],'
-      + '[data-refplan-wshift],[data-refplan-copy],[data-refplan-revert],[data-refself-ci],[data-refself-print],[data-refself-hwp],[data-refanimal-print],[data-refanimal-hwp]') : null;
+      + '[data-refplan-wshift],[data-refplan-copy],[data-refplan-revert],[data-refself-ci],[data-refself-print],[data-refself-hwp],[data-refanimal-print],[data-refanimal-hwp],[data-refthermo-zoom]') : null;
     if(!t) return;
     e.preventDefault();
     if(t.hasAttribute('data-refplan-pid')){ switchPlan(t.getAttribute('data-refplan-pid')); return; }
@@ -37899,18 +38061,22 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(t.hasAttribute('data-refself-hwp')){ hwpSelf(); return; }
     if(t.hasAttribute('data-refanimal-print')){ openAnimalA4(); return; }
     if(t.hasAttribute('data-refanimal-hwp')){ hwpAnimal(); return; }
+    if(t.hasAttribute('data-refthermo-zoom')){ thermoZoomOpen(); return; }
   }
   function onDocClick(e){
-    var t = e.target && e.target.closest ? e.target.closest('[data-refs-print],[data-refs-hwp],[data-refs-a4close],[data-refs-close]') : null;
+    var t = e.target && e.target.closest ? e.target.closest('[data-refs-print],[data-refs-hwp],[data-refs-a4close],[data-refs-close],[data-refthermo-zoomclose],[data-refthermo-size]') : null;
     if(!t) return;
     e.preventDefault();
     if(t.hasAttribute('data-refs-print')){ try{ window.print(); }catch(err){} return; }
     if(t.hasAttribute('data-refs-hwp')){ if(D.a4Kind === 'animal') hwpAnimal(); else hwpSelf(); return; }
     if(t.hasAttribute('data-refs-a4close')){ a4Close(); return; }
     if(t.hasAttribute('data-refs-close')){ refsClose(); return; }
+    if(t.hasAttribute('data-refthermo-zoomclose')){ thermoZoomClose(); return; }
+    if(t.hasAttribute('data-refthermo-size')){ var sc = document.getElementById('refThermoScroll'); thermoSizeSet(!(sc && sc.classList.contains('is-large'))); return; }
   }
   function onDocKey(e){
     if(e.key !== 'Escape') return;
+    if(thermoView && thermoView.classList.contains('show')){ thermoZoomClose(); return; }
     if(!document.body.classList.contains('a4-preview')) return;
     if(document.querySelector('#modal.show')) return;
     a4Close();
@@ -37928,7 +38094,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if(!PLAN[D.plan.pid] && PLAN[PLAN_ORDER[0]]) D.plan.pid = PLAN_ORDER[0];
     E = normStore();
 
-    var hosts = [document.getElementById('refPlanBody'), document.getElementById('refSelfBody'), document.getElementById('refAnimalBody')];
+    var hosts = [document.getElementById('refPlanBody'), document.getElementById('refSelfBody'), document.getElementById('refAnimalBody'), document.getElementById('refThermoBody')];
     hosts.forEach(function(h){
       if(!h) return;
       h.addEventListener('click', onClick);
@@ -37975,6 +38141,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     animalA4HTML: animalA4HTML,
     hwpSelf: hwpSelf, hwpAnimal: hwpAnimal,
     animals: ANIMALS,
+    thermo: THERMO,
+    thermoZoomOpen: thermoZoomOpen, thermoZoomClose: thermoZoomClose,
     err: function(){ return loadErr; },
     closeA4: a4Close
   };
