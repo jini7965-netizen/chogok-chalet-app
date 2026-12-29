@@ -25,6 +25,8 @@
 
 스크린샷: `work/v28_49_thermostat_ref.png` (아이폰 카드 첫 화면) · `work/v28_49_thermostat_photo.png` (원문 사진) · `work/v28_49_thermostat_zoom.png` (🔍 크게 보기) · `work/v28_49_thermostat_pc.png` (PC)
 
+**배포** — main `60af8d9` · gh-pages `99ea109` · GitHub Pages HTTP 200 · 2,770,206 bytes · MD5 `9ddd322073da87d91cc7f75123801788` 일치 · 실서비스 브라우저 **v28an 31/31**(정적 9 · 아이폰 390×844 16 · PC 1280×900 2 · http 검색 1 · 실서비스 3) 오류 0 · Google Drive `초곡샬레_자체플랫폼_공개용.html`(ID `159E30tN51LAq0MugmMtfhgYtpvTFOb_p`) 기존 파일 ID 유지 교체(`replaced:true`) · 2,770,206 bytes · 다운로드 MD5 일치 · 권한 1개(소유자 본인) 유지 · 수정시각 2026-12-29T11:38:11Z · 참고자료 사진 `거실각방_온도조절기_사용설명서.jpg`(ID `1a32z2qfy_bVCOMMjHeiD3pW5yo_vxWPp` · 261,952 bytes · 링크 가진 사람 보기)
+
 ## v28 보완㊸ — 📑 2026 보육사업안내 부록 공식 서식 47종 대조 반영 (2026-12-29)
 
 원장님 승인: `"아.. 지금 해줘. 달라지는것이 크게 없어서 지금 히면 돼"` → 2026년도 보육사업안내 부록 「서식」 편 공식 서식 **47종(하위 번호 6종 포함 53건)**을 플랫폼 기본 서식(`window.LAW_SPECS`)과 전수 대조하고, 신설 11종·보완 14종을 반영했습니다. 대조 보고서: **`work/보육사업안내_2026_서식_대조.md`** (2027년도판 나오면 그 문서로 바로 비교).
