@@ -34,6 +34,8 @@
 
 스크린샷: `work/v28_50_absmgmt_form.png` (무단결석 관리대장) · `work/v28_50_absmgmt_preview.png` (A4 미리보기) · `work/v28_50_absmgmt_pc.png` (PC) · `work/v28_50_evalref_list_prompt.png` (평가제 자료 목록 카드) · `work/v28_50_evalref_prompt_detail.png` (프롬프트 상세 · 복사)
 
+**배포** — main `184d323` · gh-pages `8f727cd` · GitHub Pages HTTP 200 · 2,782,017 bytes · MD5 `c25a021a48b339237faa717951fe1959` 일치 · Google Drive `초곡샬레_자체플랫폼_공개용.html`(ID `159E30tN51LAq0MugmMtfhgYtpvTFOb_p`) 기존 파일 ID 유지 교체(`replaced:true`) · 2,782,017 bytes · 다운로드 MD5 일치 · 권한 1개(소유자 본인) 유지 · 수정시각 2026-12-31T01:37:33Z
+
 ## v28 보완㊹ — 📚 참고자료 「🌡️ 거실·각방 온도조절기 사용설명서」 카드 (2026-12-29)
 
 원장님 요청: 거실·각방 온도조절기 사용설명서 안내판 사진(2026-12-29 첨부)을 **7번째 분류 「📚 참고자료」**에 카드로 추가.
