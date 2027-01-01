@@ -28,6 +28,8 @@
 
 스크린샷: `work/v28_52_home_docchk.png` (홈 바로 쓰는 서류) · `work/v28_52_docchk_mobile.png` (체크판) · `work/v28_52_docchk_a4.png` (A4 미리보기) · `work/v28_52_docchk_pc.png` (PC)
 
+**배포** — main `ebd6ac0` · gh-pages `4424552` · GitHub Pages HTTP 200 · 2,870,979 bytes · MD5 `2cac62da943bd34e4315291029d1b83e` 일치 · 실서비스 브라우저 **v28aq 74/74** 오류 0 · Google Drive `초곡샬레_자체플랫폼_공개용.html`(ID `159E30tN51LAq0MugmMtfhgYtpvTFOb_p`) 기존 파일 ID 유지 교체(`replaced:true`) · 2,870,979 bytes · 다운로드 MD5 일치 · 권한 1개(소유자 본인) 유지 · 수정시각 2027-01-01T07:59:19.791Z
+
 ## v28 보완㊻ — 📚 참고자료 「📘 2027 보육료·급간식비·지원 단가 안내」 카드 (2026-12-31)
 
 원장님 승인: `"27년으로 다 바꿔줘"` → 2027년도 보육사업안내 확정 단가를 참고자료 카드로 추가.
