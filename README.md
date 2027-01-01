@@ -28,6 +28,8 @@
 
 스크린샷: `work/v28_53_sensory_mobile.png` (아이폰 첫 화면) · `work/v28_53_sensory_open.png` (펼친 카드) · `work/v28_53_sensory_open3.png` (안전·사진 링크) · `work/v28_53_sensory_a4.png` (A4 미리보기) · `work/v28_53_sensory_pc.png` (PC)
 
+**배포** — main `60f01f0` · gh-pages `a996f80` · GitHub Pages HTTP 200 · 2,989,137 bytes · MD5 `60cc2f6ba686e6f63eeec3c397dcb5f5` 일치 · 실서비스 브라우저 **v28ar 50/50** 오류 0 · Google Drive `초곡샬레_자체플랫폼_공개용.html`(ID `159E30tN51LAq0MugmMtfhgYtpvTFOb_p`) 기존 파일 ID 유지 교체(`replaced:true`) · 2,989,137 bytes · 다운로드 MD5 일치 · 권한 1개(소유자 본인) 유지 · 수정시각 2027-01-01T08:36:52.327Z · 참고 사진 19장 Google Drive `초곡샬레_식재료오감_참고사진(원내용)`(폴더 ID `1LWPCbEeLTZuTJl5PQyUi0QVmxPew-EdD` · 19장 업로드·크기 일치 · 권한 1개 소유자 전용)
+
 ## v28 보완㊼ — 📑 재원·입소 서류 체크판 + 홈 「⚡ 바로 쓰는 서류」 (2027-01-01)
 
 원장님 선택: `"1.2 해줘"` (2027-01-01 릴스 비교 제안 1번·2번 선택 — 참고한 외부 릴스의 문구·레이아웃·배지는 복제하지 않고 초곡샬레 독자 구성으로 만듦).
