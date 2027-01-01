@@ -35,7 +35,7 @@ PC·아이패드에서도 쓰기 편하도록 **넓은 화면용 대시보드**�
 
 스크린샷: `work/v28_54_pc_dashboard.png` (1440×900 홈 한눈 대시보드) · `work/v28_54_ipad_landscape.png` (1024×768 아이패드 가로) · `work/v28_54_pc_section.png` (1440×900 사이드바 + 재원·입소 서류 체크판) · `work/v28_54_mobile_unchanged.png` (390×844 아이폰 기존 화면)
 
-**배포** — (아래 「배포 기록」 참고)
+**배포** — main `d9b7cf8` · gh-pages `d984703` · GitHub Pages HTTP 200 · 3,030,003 bytes · MD5 `505064ed12b95c7d0d3a6d8dbe06f89b` 일치 · 실서비스 브라우저 **v28as 81/81** 오류 0 (파일 검증 79/79 + 실서비스 1440×900 와이드·390 모바일 2건) · Google Drive `초곡샬레_자체플랫폼_공개용.html`(ID `159E30tN51LAq0MugmMtfhgYtpvTFOb_p`) 기존 파일 ID 유지 교체(`replaced:true` · `preservedFileId:true`) · 3,030,003 bytes · 다운로드 MD5 일치 · 권한 1개(소유자 본인) 유지 · 수정시각 2027-01-01T21:28:45.669Z · 로컬 `work/chogok-chalet-app-git/index.html` = GitHub Pages = Drive MD5 동일
 
 ## v28 보완㊽ — 📚 참고자료 「🥦 식재료 오감 수업 계획안 36선」 + 참고 사진 19장 드라이브 연결 (2027-01-01)
 
