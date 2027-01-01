@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FAF7F0">
 <title>초곡샬레어린이집 · 원 운영 플랫폼 (공개 샘플)</title>
+<!-- v28 보완㊼ (2027-01-01): 📑 재원·입소 서류 체크판 + 홈 「⚡ 바로 쓰는 서류」 — ① 아동별 재원·입소 필수 서류 8종 체크판(docchk · 원아관리 · sec-docchk · 교사 7명 공용): 상단 요약(전체 아동 · 전체 완료 · 미제출 있음 · 제출률%) · 필터(전체/반별/미제출만/이름 검색) · 아동 추가·수정·삭제(이름·반·구분 재원/신입·입소일·메모) · 여러 명 한 번에 추가 · 원탭 체크(미제출 → 제출완료 ✓ → 해당없음 —) · 아동별 ✓전체 일괄 완료 · 서류 항목 이름 수정·추가·삭제·순서 · 🖨️ A4 인쇄·📄 한글문서(지금 보이는 목록) · 저장 키 chogok.docchk.v1(personal · object · 구글 실시간 연동 · 전체 백업) · 공개 샘플은 가상 아동 3명(실사용 모드에서는 빈 목록) · ② 홈 상단 「⚡ 바로 쓰는 서류」 8개(보육일지 · 운영일지 · 무단결석 관리대장(Ⅱ-14) · 아동출석체크 · 식단표 · 서류 체크판 · 교사출퇴근부 · 일일통합안전) · 원아관리 10 → 11개 메뉴(전체 62 → 63개 메뉴) · 기존 id·저장 키·동기화·버튼 규칙 그대로 · 개인정보 0건 -->
 <!-- v28 보완㊻ (2026-12-31): 📚 참고자료 — 📘 2027 보육료·급간식비·지원 단가 안내 카드 추가 · 기본보육료 월 수납액(0세 619,000 · 1세 546,000 · 2세 452,000 · 3~5세 280,000 · 장애아·누리 672,000원 · ’27.1~12월 · 인쇄 p.92) · 3~5세 급·간식 재료비 지원 신설(월 72,000원 = 3,600원×20일 · 출석 11일 이상 100% 72,000 / 6~10일 50% 36,000 / 1~5일 25% 18,000 / 0일 미지원 · 중식·간식 2회 식재료만 · 차월 1~5일 보육통합정보시스템 신청 · 인쇄 p.452) · 교사 대 아동비율 개선 지원(인건비 지원 80% + 국공립 인센티브 0세 400,000 · 1세 100,000 / 보육료 지원 추가보육료 0세 488,000 · 1세 150,000 · 반당 최대 0세 948,000 · 1세 600,000 · ’27.1월 이용현황 기준 2월 지급분부터 · 인쇄 p.380~381) · 차량운영비 연 240만 → 360만 원(월 20만 → 30만 · 인쇄 p.393) · A4 인쇄·미리보기 + 한글문서 + 통합 검색 · 참고자료 분류 5개 메뉴(전체 62개 메뉴) · 기존 id·저장 키·KEY_TYPES·구글 동기화·개인정보 0건 그대로 -->
 <!-- v28 보완㊺ (2026-12-31): 📘 2027년도 보육사업안내 기준 — 2026 보육사업안내 → 2027 보육사업안내 일괄 교체(119곳) · 부록 「서식」 2026년도판 53건 ↔ 2027년도판 58건 전수 대조(신설 5: Ⅱ-14 무단결석 아동에 대한 조치 결과 관리대장 · Ⅱ-15 위반사실의 공표 현황 통보 서식 · Ⅸ-17~19 민간보육시설 환경개선 이차보전사업, 변경 6: Ⅱ-1 ʼ24년 1·2월생 · Ⅱ-5 전기안전관리법 · Ⅳ-3 · Ⅳ-5 · Ⅳ-6 경력증명서 · Ⅸ-5-3, 표기 8) · 신설 Ⅱ-14 무단결석 아동에 대한 조치 결과 관리대장(absmgmt · D 아동관리 · newMenu · 2027 본문 p.127 대응요령 notice) · updown notice 2027 Ⅱ-1 안내 추가 · LAW_SPECS 135 → 136종 · 6개 대분류 170 → 171메뉴 · 📋 평가제 자료 「일지-보육과정평가 프롬프트」 카드(복사 버튼 · clipboard+execCommand 폴백 · 기록 eval-journal-prompt) · 보육료 단가는 플랫폼에 원래 0건 · id·저장 키·동기화·버튼 규칙 그대로 · 공개 코드 개인정보 0건 -->
 <!-- v28 보완㊹ (2026-12-29): 📚 참고자료 — 🌡️ 거실·각방 온도조절기 사용설명서 카드 추가 · 난방(☀️)·외출(🛒)·예약(⏰ 1회/2회)·취침(🌙)·방선택 요약 · 원문 사진(gd:1a32z2qfy_bVCOMMjHeiD3pW5yo_vxWPp · 상단 16px 정리 · 992×1280 JPEG q82 · 261,952 bytes → 구글 드라이브 초곡샬레_앱_사진) · 사진 크게 보기 창(#refThermoView · 🔍 크게 보기 ↔ ↩ 전체 보기) · 참고자료 분류 4개 메뉴(전체 61개 메뉴) · 저장 키·동기화·LAW_SPECS 그대로 -->
@@ -4890,6 +4891,142 @@ table.edu-tbl{border-collapse:separate;border-spacing:0;width:100%;min-width:520
   .apt-doc-f{grid-template-columns:minmax(0,118px) minmax(0,1fr)}
   .apt-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* ================= 2027-01-01 — v28 보완㊼: 홈 「⚡ 바로 쓰는 서류」 + 📑 재원·입소 서류 체크판 ================= */
+/* 홈 상단 「⚡ 바로 쓰는 서류」 — 기존 9개 아이콘(3×3) 위에 붙는 컴팩트 8칸 */
+.qdocs-card{margin:14px 0 0;border-radius:22px;border:1px solid var(--line);background:linear-gradient(180deg,#FFFFFF 0%,#FDFBF5 100%);box-shadow:var(--shadow);padding:12px 12px 11px}
+#view-home .qdocs-card + .dock-card{margin-top:8px}
+.qdocs-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:0 6px 7px}
+.qdocs-head h2{font-size:14.5px;display:flex;align-items:center;gap:6px;letter-spacing:-.02em}
+.qdocs-head .hint{font-size:11px;color:var(--muted-2);font-weight:700}
+.qdocs-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.qdocs-btn{appearance:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;padding:7px 3px 6px;border:1px solid #E4DBC9;border-radius:13px;background:#fff;color:var(--navy);font:inherit;cursor:pointer;box-shadow:0 8px 16px -22px rgba(36,48,60,.8);transition:border-color .15s ease,background .15s ease,transform .12s ease}
+.qdocs-btn:hover{border-color:#CFC3AC;background:#FDFBF6}
+.qdocs-btn:active{transform:scale(.97)}
+.qdocs-ico{font-size:16px;line-height:1}
+.qdocs-lab{font-size:10.6px;font-weight:800;letter-spacing:-.03em;line-height:1.22;text-align:center;word-break:keep-all}
+@media(min-width:760px){.qdocs-grid{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media(max-width:360px){.qdocs-lab{font-size:9.8px}}
+/* 재원·입소 서류 체크판 */
+#sec-docchk{padding:24px 26px 26px;scroll-margin-top:150px}
+@media(min-width:760px){#sec-docchk{scroll-margin-top:120px}}
+#sec-docchk [hidden]{display:none!important}
+.dck-bar{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:0 0 6px}
+.dck-topacts{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:0 0 10px}
+.dck-topacts .a4top-hint{font-size:10.8px;font-weight:700;color:#7C7668;line-height:1.45}
+.dck-print{appearance:none;border:1px solid #445C46;background:#445C46;color:#fff;border-radius:11px;min-height:42px;padding:8px 14px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+.dck-hwp{appearance:none;border:1px solid #D9CFBB;background:#F6F2E8;color:#3F4A3C;border-radius:11px;min-height:42px;padding:8px 13px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+.dck-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 10px}
+.dck-sum-i{border:1px solid #E3DCCB;border-radius:13px;background:#FCFAF4;padding:8px 5px 7px;text-align:center;min-width:0}
+.dck-sum-i b{display:block;font-size:19px;font-weight:800;letter-spacing:-.03em;color:#2D2C28;line-height:1.15;font-variant-numeric:tabular-nums}
+.dck-sum-i b small{font-size:10.5px;font-weight:800;color:#7C7668;margin-left:1px}
+.dck-sum-i span{display:block;font-size:10.2px;font-weight:800;color:#6C675C;margin-top:2px;line-height:1.25;word-break:keep-all}
+.dck-sum-i em{display:block;font-style:normal;font-size:9.4px;font-weight:700;color:#8A8577;margin-top:1px;line-height:1.25;word-break:keep-all}
+.dck-sum-i[data-k="done"] b{color:#2F5A34}
+.dck-sum-i[data-k="miss"] b{color:#A9552F}
+.dck-sum-i[data-k="rate"] b{color:#3D5062}
+.dck-sum-i.is-clear{border-color:#CFE0C6;background:#F4F9EF}
+.dck-ctl{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 8px}
+.dck-add{appearance:none;border:1px solid #445C46;background:#445C46;color:#fff;border-radius:12px;min-height:42px;padding:8px 14px;font:inherit;font-size:12.8px;font-weight:800;cursor:pointer}
+.dck-ctl-hint{font-size:10.8px;font-weight:700;color:#7C7668;line-height:1.45}
+.dck-filters{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:0 0 8px}
+.dck-chips{display:contents}
+.dck-chip{appearance:none;display:inline-flex;align-items:center;gap:4px;min-height:38px;padding:6px 11px;border:1px solid #E1D9C8;border-radius:999px;background:#fff;color:#5C5B52;font:inherit;font-size:11.8px;font-weight:800;cursor:pointer;white-space:nowrap}
+.dck-chip .n{font-size:10px;font-weight:800;color:#8A8577}
+.dck-chip[aria-pressed="true"]{background:#445C46;border-color:#445C46;color:#fff}
+.dck-chip[aria-pressed="true"] .n{color:#DCE7D4}
+.dck-chip.dck-chip-miss[aria-pressed="true"]{background:#B4623F;border-color:#B4623F;color:#fff}
+.dck-search{display:flex;align-items:center;gap:4px;flex:1 1 140px;min-width:120px;border:1px solid #E1D9C8;border-radius:999px;background:#fff;padding:0 3px 0 10px;min-height:38px;font-size:12px;color:#8A8577}
+.dck-search input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:12px;font-weight:700;color:#3A3933;outline:none;padding:0;height:36px;-webkit-appearance:none;appearance:none}
+.dck-search button{appearance:none;border:0;background:transparent;color:#8A8577;font-size:14px;font-weight:800;cursor:pointer;width:30px;height:34px;padding:0}
+.dck-empty{border:1px dashed #D9CFBB;border-radius:13px;background:#FCFAF4;padding:14px 13px;font-size:12.2px;font-weight:700;color:#5C6157;line-height:1.65;margin:0 0 8px}
+.dck-empty b{color:#2F4A32}
+.dck-sample{font-size:10.8px;font-weight:700;color:#8A7A5C;background:#FBF5E6;border:1px solid #EDE0BF;border-radius:10px;padding:6px 10px;margin:0 0 8px;line-height:1.55}
+.dck-sample b{color:#6E5B33}
+.dck-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #E3DCCB;border-radius:14px;background:#fff}
+table.dck-tbl{border-collapse:separate;border-spacing:0}
+.dck-tbl th,.dck-tbl td{border-bottom:1px solid #EFE9DB;border-right:1px solid #F1ECDF;padding:0}
+.dck-tbl tr:last-child td{border-bottom:0}
+.dck-tbl th:last-child,.dck-tbl td:last-child{border-right:0}
+.dck-tbl th.dck-who,.dck-tbl td.dck-who{position:sticky;left:0;z-index:2;width:118px;min-width:118px;max-width:118px;background:#FCFAF4;border-right:1px solid #E1D9C8;text-align:left;vertical-align:middle}
+.dck-tbl thead th{background:#F4F0E6;color:#4A4942;font-size:10.3px;font-weight:800;text-align:center;vertical-align:bottom;padding:6px 2px;line-height:1.25;letter-spacing:-.02em}
+.dck-tbl thead th.dck-who{background:#F4F0E6;font-size:11px;padding:6px 6px;color:#3F4A3C}
+.dck-tbl thead th .dck-dno{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:999px;background:#E4EFF7;color:#3D6788;font-size:9.4px;font-weight:800;margin-bottom:2px}
+.dck-tbl thead th .dck-dnm{display:block;word-break:keep-all;overflow-wrap:anywhere}
+.dck-tbl th.dck-col,.dck-tbl td.dck-dc{width:62px;min-width:62px;max-width:62px}
+.dck-who-in{padding:6px 6px 5px}
+.dck-who-in b{display:block;font-size:12.2px;font-weight:800;color:#2D2C28;line-height:1.3;letter-spacing:-.02em;word-break:keep-all;overflow-wrap:anywhere}
+.dck-who-m{display:flex;flex-wrap:wrap;gap:3px;align-items:center;margin-top:2px}
+.dck-kd{display:inline-block;font-size:9.4px;font-weight:800;border-radius:999px;padding:1px 5px;line-height:1.35;background:#EEF3E9;color:#2F4A32;border:1px solid #D9E4D2}
+.dck-kd.is-new{background:#FDF1DE;color:#8A5A22;border-color:#EFD8B0}
+.dck-cls{font-size:10px;font-weight:800;color:#6C675C;word-break:keep-all}
+.dck-pg{font-size:9.6px;font-weight:800;color:#7C7668;display:inline-block;white-space:nowrap}
+.dck-pg.is-done{color:#2F5A34}
+.dck-pg.is-miss{color:#A9552F}
+.dck-mini{display:flex;gap:3px;margin-top:4px}
+.dck-mini button{appearance:none;border:1px solid #E1D9C8;background:#fff;color:#5C5B52;border-radius:8px;min-height:28px;padding:3px 6px;font:inherit;font-size:10px;font-weight:800;cursor:pointer;white-space:nowrap}
+.dck-mini button:active{transform:scale(.97)}
+.dck-mini .dck-all{border-color:#D3E0CB;background:#F4F9EF;color:#2F5A34}
+.dck-mini .dck-all[disabled]{opacity:.45}
+.dck-cell{appearance:none;display:grid;place-items:center;width:100%;min-height:48px;padding:3px 2px;border:0;background:#fff;cursor:pointer;font:inherit;color:#9AA091}
+.dck-cell .bx{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;border:1.5px dashed #D5CEBE;font-size:14px;font-weight:800;line-height:1;color:#B9B3A4;background:#FDFCF9}
+.dck-cell[data-st="1"]{background:#F3F9EE}
+.dck-cell[data-st="1"] .bx{border:1.5px solid #8FB483;background:#DDEFD2;color:#2F5A34;font-size:16px}
+.dck-cell[data-st="2"]{background:#F6F5F1}
+.dck-cell[data-st="2"] .bx{border:1.5px solid #D8D5CC;background:#EFEDE6;color:#7C7668;font-size:11.5px}
+.dck-cell:active .bx{transform:scale(.93)}
+.dck-row.is-miss td.dck-who{background:#FDF7F1}
+.dck-row.is-ok td.dck-who{background:#F6FAF2}
+.dck-form{border:1px solid #D9E2CE;border-radius:14px;background:#F8FBF4;padding:11px 12px 12px;margin:0 0 9px}
+.dck-form-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}
+.dck-form-h b{font-size:12.8px;font-weight:800;color:#2F4A32}
+.dck-x{appearance:none;border:1px solid #DDD4C2;background:#fff;border-radius:999px;min-height:34px;padding:5px 11px;font:inherit;font-size:11px;font-weight:800;color:#5C5B52;cursor:pointer}
+.dck-form-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dck-form label{display:flex;flex-direction:column;gap:3px;font-size:10.8px;font-weight:800;color:#5C6157}
+.dck-form label em{font-style:normal;color:#B4623F}
+.dck-form input,.dck-form select{font:inherit;font-size:13px;font-weight:700;color:#2D2C28;border:1px solid #D9D1BF;border-radius:10px;padding:8px 9px;min-height:42px;background:#fff;width:100%;box-sizing:border-box}
+.dck-form .dck-fw{grid-column:1/-1}
+.dck-form-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.dck-primary{appearance:none;border:1px solid #445C46;background:#445C46;color:#fff;border-radius:11px;min-height:42px;padding:8px 14px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+.dck-danger{appearance:none;border:1px solid #EDD3C7;background:#FCF3EE;color:#A9552F;border-radius:11px;min-height:42px;padding:8px 12px;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.dck-bulk{margin-top:8px;border-top:1px dashed #DCE3D2;padding-top:8px}
+.dck-bulk summary{font-size:11.5px;font-weight:800;color:#3F4A3C;cursor:pointer}
+.dck-bulk textarea{width:100%;box-sizing:border-box;min-height:84px;margin-top:6px;border:1px solid #D9D1BF;border-radius:10px;padding:8px 9px;font:inherit;font-size:12.5px;font-weight:600;line-height:1.55;color:#2D2C28;background:#fff}
+.dck-fold{border:1px solid #E3DCCB;border-radius:13px;background:#FCFAF4;margin:9px 0 0}
+.dck-fold>summary{padding:11px 12px;font-size:12.2px;font-weight:800;color:#3F4A3C;cursor:pointer;line-height:1.45}
+.dck-fold>summary .hint{font-size:10.6px;font-weight:700;color:#8A8577;margin-left:4px}
+.dck-fold-b{padding:0 12px 12px}
+.dck-docrow{display:flex;align-items:center;gap:5px;margin:0 0 5px}
+.dck-docrow .no{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:999px;background:#E4EFF7;color:#3D6788;font-size:10px;font-weight:800}
+.dck-docrow input{flex:1;min-width:0;border:1px solid #D9D1BF;border-radius:9px;padding:7px 8px;min-height:38px;font:inherit;font-size:12.2px;font-weight:700;color:#2D2C28;background:#fff;box-sizing:border-box}
+.dck-docrow button{appearance:none;flex:none;width:34px;height:36px;border:1px solid #E1D9C8;background:#fff;border-radius:9px;color:#5C5B52;font-size:12px;font-weight:800;cursor:pointer;padding:0}
+.dck-docrow button[disabled]{opacity:.35}
+.dck-docadd{display:flex;gap:5px;margin-top:7px}
+.dck-docadd input{flex:1;min-width:0;border:1px solid #D9D1BF;border-radius:9px;padding:7px 8px;min-height:38px;font:inherit;font-size:12.2px;font-weight:700;color:#2D2C28;background:#fff;box-sizing:border-box}
+.dck-docadd button{flex:none;appearance:none;border:1px solid #445C46;background:#445C46;color:#fff;border-radius:10px;padding:8px 11px;font:inherit;font-size:11.8px;font-weight:800;cursor:pointer;white-space:nowrap}
+.dck-guide{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
+.dck-guide li{position:relative;padding-left:12px;font-size:11.6px;line-height:1.6;color:#4A4942;font-weight:600;word-break:keep-all}
+.dck-guide li:before{content:'';position:absolute;left:2px;top:7px;width:4px;height:4px;border-radius:999px;background:#A9BCA2}
+.dck-guide li b{font-weight:800;color:#2F4A32}
+.dck-src{font-size:10.6px;font-weight:700;color:#8A8577;line-height:1.55;margin:9px 0 0}
+/* A4 — 재원·입소 서류 제출 현황 */
+.dck-a4 .a4-titles h1{font-size:14.5pt!important;letter-spacing:.08em!important}
+.dck-a4-sum{font-size:8.6pt;font-weight:800;color:#111;border:.5pt solid #222;border-radius:2mm;background:#F4F6F2;padding:2mm 2.6mm;margin:0 0 2.6mm;line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.dck-a4-tbl th,.dck-a4-tbl td{font-size:7pt;padding:.8mm .4mm;text-align:center;line-height:1.25}
+.dck-a4-tbl td.nm{text-align:left;padding-left:1mm;font-weight:700}
+.dck-a4-tbl th.dck-dhead{font-size:6.2pt;line-height:1.18;word-break:keep-all;padding:.6mm .3mm}
+.dck-a4-tbl td.ok{font-weight:800}
+.dck-a4-tbl tr.is-complete td{background:#F1F6EC;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.dck-a4 .a4-note{font-size:7.2pt;line-height:1.5}
+.dck-a4-sign{display:flex;justify-content:flex-end;gap:8mm;margin:5mm 2mm 0;font-size:8.6pt;font-weight:700;color:#111}
+.dck-a4-sign i{display:inline-block;width:11mm;height:11mm;border-radius:50%;border:.8pt dashed #B03A2E}
+@media(max-width:520px){
+  #sec-docchk{padding:18px 14px 18px}
+  .dck-form-g{grid-template-columns:1fr}
+  .dck-sum-i b{font-size:17px}
+  .dck-sum-i span{font-size:9.6px}
+  .dck-sum-i em{font-size:8.8px}
+}
 </style>
 <body>
 <script id="v16-kw">
@@ -5379,6 +5516,7 @@ table.edu-tbl{border-collapse:separate;border-spacing:0;width:100%;min-width:520
     'chogok.staff.v1': 'personal', 'chogok.duty.v1': 'personal',
     'chogok.refs.v1': 'normal',
     'chogok.letter.v1': 'personal', 'chogok.edu.v1': 'normal', 'chogok.appoint.v1': 'normal',
+    'chogok.docchk.v1': 'personal',
     'chogok.v28.archive.added.v1': 'normal',
     'chogok.v28.archive.hidden.v1': 'normal'
   };
@@ -5582,6 +5720,15 @@ table.edu-tbl{border-collapse:separate;border-spacing:0;width:100%;min-width:520
     <!-- ============================================================ HOME -->
     <section class="view is-active" id="view-home" role="tabpanel" aria-labelledby="tab-home">
       <div id="v20SearchHost"></div>
+
+      <!-- v28 보완㊼: 홈 「⚡ 바로 쓰는 서류」 — 매일·매주 쓰는 8개 바로 열기 (기존 9개 아이콘 위) -->
+      <div class="qdocs-card" id="qdocsCard" role="region" aria-label="바로 쓰는 서류">
+        <div class="qdocs-head">
+          <h2><span class="emo" aria-hidden="true">⚡</span> 바로 쓰는 서류</h2>
+          <span class="hint">매일·매주 쓰는 8개 · 눌러서 바로 열기</span>
+        </div>
+        <div class="qdocs-grid" id="qdocsGrid"></div>
+      </div>
 
       <div class="dock-card">
         <div class="dock-head">
@@ -6236,6 +6383,60 @@ table.edu-tbl{border-collapse:separate;border-spacing:0;width:100%;min-width:520
               <p class="apt-src" id="aptSrc">임면 건은 이 기기에 저장되고(chogok.appoint.v1), 구글 실시간 연동이 된 기기는 선생님 기기와 함께 맞춰집니다. 공개 주소 코드에는 실명 · 연락처 · 실제 기록이 들어가지 않습니다.</p>
             </section>
 
+
+<!-- ============ v28 보완㊼: 📑 재원·입소 서류 체크판 (아동별 필수 서류 제출 · 교사 7명 공용) ============ -->
+<section class="card tsection scroll-target" id="sec-docchk">
+  <div class="dck-bar" role="navigation" aria-label="재원·입소 서류 체크판 닫기">
+    <button type="button" class="refs-close" data-dck-close="1" id="dckCloseBtn" aria-label="원아관리 목록으로 닫기">✕ 닫기</button>
+  </div>
+  <div class="tsection-head">
+    <div>
+      <span class="eyebrow">원아관리 · 재원·입소 서류</span>
+      <h2>📑 재원·입소 서류 체크판</h2>
+      <details class="sec-desc-toggle"><summary><span class="sdt-label sdt-closed">📖 안내 보기 ▾</span><span class="sdt-label sdt-open">📖 안내 접기 ▴</span></summary>
+      <p>2027 새학기 <b>재원·신입 아동별 필수 서류 8종</b>을 선생님 7명이 함께 보고 <b>한눈에 · 원탭으로</b> 체크하는 원내 공용 대장입니다. 맨 위에 <b>전체 아동 · 전체 완료 · 미제출 있음 · 제출률</b>이 바로 보이고, 칸을 누를 때마다 <b>미제출 → 제출완료(✓) → 해당없음(—)</b>으로 바뀌어 바로 저장돼요. 아동 정보(이름 · 반 · 구분 재원/신입 · 입소일 · 메모)와 <b>서류 항목 이름·추가·삭제</b>도 화면에서 고칠 수 있고, <b>🖨️ A4 인쇄 · 📄 한글문서</b>로 지금 보이는 목록을 그대로 뽑을 수 있습니다. 기록은 이 기기에 저장되고 구글 실시간 연동이 된 기기는 선생님 기기와 함께 맞춰집니다.</p>
+      </details>
+    </div>
+  </div>
+  <div id="dckBody">
+    <div class="dck-topacts a4topbar" id="dckTopActs" role="group" aria-label="재원·입소 서류 체크판 A4 인쇄 · 한글문서">
+      <button type="button" class="dck-print" data-dck-print="1" id="dckTopPrintBtn">🖨️ A4 인쇄</button>
+      <button type="button" class="dck-hwp" data-dck-hwp="1" id="dckTopHwpBtn">📄 한글문서</button>
+      <span class="a4top-hint">지금 보이는 목록(필터 그대로)을 A4로 · 한글문서(.html)로도</span>
+    </div>
+    <div class="dck-sum" id="dckSummary" aria-live="polite"></div>
+    <div class="dck-ctl">
+      <button type="button" class="dck-add" data-dck-new="1" id="dckAddBtn">＋ 아동 추가</button>
+      <span class="dck-ctl-hint" id="dckCtlHint"></span>
+    </div>
+    <div id="dckFormHost"></div>
+    <div class="dck-filters" role="group" aria-label="아동 필터 — 반별 · 미제출만 · 이름 검색">
+      <span class="dck-chips" id="dckChips"></span>
+      <label class="dck-search" for="dckQ">🔎<input type="text" id="dckQ" placeholder="이름 검색" autocomplete="off" inputmode="search" enterkeyhint="search" aria-label="아동 이름 검색"><button type="button" id="dckQClear" data-dck-qclear="1" aria-label="검색어 지우기" hidden>✕</button></label>
+    </div>
+    <div class="dck-sample" id="dckSampleNote" hidden></div>
+    <div class="dck-empty" id="dckEmpty" hidden></div>
+    <div class="dck-wrap" id="dckMatrix" hidden></div>
+    <details class="dck-fold" id="dckDocsFold">
+      <summary>⚙️ 서류 항목 편집 <span class="hint" id="dckDocsHint">8종 · 이름 수정 · 추가 · 삭제</span></summary>
+      <div class="dck-fold-b" id="dckDocsBody"></div>
+    </details>
+    <details class="dck-fold" id="dckGuideFold">
+      <summary>📌 사용법 · 2027 새학기 서류 안내 <span class="hint">칸 사용법 · 제출률 계산 · 저장</span></summary>
+      <div class="dck-fold-b">
+        <ul class="dck-guide">
+          <li><b>칸 누르기</b> — 아동과 서류가 만나는 칸을 누를 때마다 <b>미제출(☐) → 제출완료(✓) → 해당없음(—)</b> 순서로 바뀌고 바로 저장돼요.</li>
+          <li><b>✓전체</b> — 아동 이름 아래 「✓전체」는 그 아동의 <b>남은 미제출 서류를 한 번에 제출완료</b>로 표시해요. 이미 「해당없음」인 칸은 그대로 둡니다.</li>
+          <li><b>제출률</b> — 완료 칸(제출완료 + 해당없음) ÷ 전체 칸(아동 수 × 서류 수)으로 계산해요. 「전체 완료」는 미제출 서류가 하나도 없는 아동 수예요.</li>
+          <li><b>서류 항목</b> — 아래 <b>⚙️ 서류 항목 편집</b>에서 이름을 바꾸거나 추가·삭제·순서 변경을 할 수 있어요. 항목을 지우면 그 서류의 체크 표시도 함께 지워져요.</li>
+          <li><b>기본 8종</b> — ① 입소신청서 / 재원서류 ② 개인정보 수집·이용·제공 동의서 ③ 응급처치 및 진료·귀가 동의서 ④ 영유아 건강검진 결과통보서 ⑤ 예방접종증명서 ⑥ 주민등록등본(가족관계 확인) ⑦ 초상권·사진 활용 동의서 ⑧ 식이·알레르기 조사서 (필요 시) — 2027 보육사업안내 기준으로 챙기는 입소·재원 서류이며, 원 운영에 맞게 고쳐 쓰면 돼요.</li>
+          <li><b>함께 쓰기</b> — 저장한 내용은 이 기기의 <b>chogok.docchk.v1</b>에 남고, ☁️ 구글 실시간 연동이 된 기기는 선생님 기기와 함께 맞춰집니다. 공개 주소에는 실제 아동 이름이 한 건도 들어가지 않아요.</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+  <p class="dck-src" id="dckSrc">재원·입소 서류 체크판은 이 기기에 저장되고(chogok.docchk.v1), 구글 실시간 연동이 된 기기는 선생님 기기와 함께 맞춰집니다. 공개 주소 코드에는 실명·실제 기록이 들어가지 않으며, 공개 샘플에는 가상 아동만 들어 있습니다. 기본 8종 항목은 2027 보육사업안내 기준으로 챙기는 입소·재원 서류로 구성했으니 원 운영에 맞게 고쳐 쓰세요.</p>
+</section>
 
 <!-- ============================================================ v27 서류 바로 열기 -->
 <section class="card tsection scroll-target" id="sec-doclinks">
@@ -25624,6 +25825,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     'chogok.v27.eventphotos.v1': 'object',
     'chogok.eventTools.v1': 'object',
     'chogok.staff.v1': 'object', 'chogok.duty.v1': 'object', 'chogok.refs.v1': 'object', 'chogok.letter.v1': 'object', 'chogok.edu.v1': 'object', 'chogok.appoint.v1': 'object',
+    'chogok.docchk.v1': 'object',
     'chogok.v28.archive.added.v1': 'object',
     'chogok.v28.archive.hidden.v1': 'object'
   };
@@ -29087,6 +29289,10 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     items.push(v20Item({ name:'교사 임면 서류', sub:'교직원 · 임면 건 · 시청 제출서류 9종 · 인사기록카드 · 4대보험', ico:'🧾', badge:'교직원', group:'menu', pri:76,
       aliases:['임면','임용','임면 서류','임면서류','인사기록카드','신규 교사','신규교사','채용 서류','채용서류','4대보험','성범죄 경력','성범죄경력','아동학대 범죄전력','채용신체검사서','임면 공문','임면사항보고','보육교직원 관리대장','개인정보 동의서','보수교육 수료증','임용 승인','임면 건','교사 임면'],
       act:{ k:'goto', v:'teacher:sec-appoint' } }));
+    /* 4i) v28 보완㊼ — 📑 재원·입소 서류 체크판 (아동별 필수 서류 8종 제출 · 교사 7명 공용) */
+    items.push(v20Item({ name:'재원·입소 서류 체크판', sub:'원아관리 · 아동별 필수 서류 8종 · 제출률 · 미제출만 보기', ico:'📑', badge:'원아관리', group:'menu', pri:76,
+      aliases:['서류 체크판','서류체크판','재원 서류','입소 서류','입소서류','아동 서류','아동서류','서류 제출','서류제출','제출 체크','제출체크','미제출','제출률','입소신청서','재원서류','개인정보 동의서','개인정보 수집','응급처치','귀가 동의서','건강검진 결과통보서','예방접종증명서','주민등록등본','초상권','사진 활용 동의서','식이','알레르기 조사서','새학기 서류','체크판'],
+      act:{ k:'goto', v:'teacher:sec-docchk' } }));
     /* 5) 평가제 참고자료 — 제목·영역·본문 질문 */
     var recs = [];
     try{ recs = (window.V19 && window.V19.records) ? window.V19.records() : []; }catch(e){ recs = []; }
@@ -29609,9 +29815,11 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         { id:'eduplan',  name:'교육계획안',      ico:'eduplan',  act:{k:'docs', name:'보육계획안', cat:'D'},     covers:['eduplan'] },
         { id:'daily',    name:'하루 일과표',     ico:'🕖',       act:{k:'modal', key:'daily'},    covers:[] }
       ]},
-    { id:'children', name:'원아관리', tone:'rose', ico:'attend', desc:'출석 · 반 현황 · 입소 · 관찰·발달 · 적응 · 귀가 · 투약',
+    { id:'children', name:'원아관리', tone:'rose', ico:'attend', desc:'출석 · 서류 체크판 · 반 현황 · 입소 · 관찰·발달 · 적응 · 귀가 · 투약',
       items:[
         { id:'attend',   name:'아동 출석체크',   ico:'attend',   act:{k:'modal', key:'attend'},   covers:['attend'] },
+        /* 2027-01-01 — v28 보완㊼: 📑 재원·입소 서류 체크판 (아동별 필수 서류 8종 제출 · 교사 7명 공용) */
+        { id:'docchk',   name:'재원·입소 서류 체크판', ico:'📑', act:{k:'goto', sec:'sec-docchk'}, covers:[] },
         { id:'status',   name:'반·원아 현황',    ico:'🏫',       act:{k:'modal', key:'status'},   covers:[] },
         { id:'adm',      name:'입소서류',        ico:'📁',       act:{k:'v25', key:'adm'},        covers:['v25:adm'] },
         { id:'pickup',   name:'귀가동의서',      ico:'pickup',   act:{k:'modal', key:'pickup'},   covers:['pickup'] },
@@ -29671,7 +29879,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   var V26_SEC_LABEL = {
     'sec-check':'일일 안전 · 위생 점검', 'sec-log':'운영일지 · 교직원 회의록', 'sec-att':'교사출퇴근부 · 근무현황부',
     'sec-docs':'📚 서류·기록', 'sec-ops':'운영관리 서류',
-    'sec-doclinks':'📂 서류 바로 열기', 'sec-duty':'🗓️ 근무표', 'sec-letter':'📮 공문서 도우미', 'sec-edu':'🎓 필수교육 현황', 'sec-appoint':'🧾 교사 임면 서류',
+    'sec-doclinks':'📂 서류 바로 열기', 'sec-duty':'🗓️ 근무표', 'sec-letter':'📮 공문서 도우미', 'sec-edu':'🎓 필수교육 현황', 'sec-appoint':'🧾 교사 임면 서류', 'sec-docchk':'📑 재원·입소 서류 체크판',
     'sec-ref-plan':'📅 2027 반별 보육계획', 'sec-ref-self':'🌱 자존감 쑥쑥대회 12개월 계획', 'sec-ref-animal':'🦁 입 벌린 동물 도안', 'sec-ref-thermo':'🌡️ 거실·각방 온도조절기 사용설명서', 'sec-ref-rates':'📘 2027 보육료·급간식비·지원 단가 안내'
   };
   var V26_ALL = {};
@@ -40884,6 +41092,773 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     save: saveA, reload: function(){ loadA(); render(); },
     doPrint: doPrint, hwp: doHwp, closeA4: a4Close, render: render,
     close: aptClose
+  };
+})();
+</script>
+
+<script id="docchk-app">
+/* ============================================================
+   v28 보완㊼ — 📑 재원·입소 서류 체크판 + 홈 「⚡ 바로 쓰는 서류」 (2027-01-01)
+     · ① 재원·입소 서류 체크판 (#sec-docchk · 원아관리 docchk · 교사 7명 공용 대장)
+       - 상단 요약: 전체 아동 · 전체 완료 · 미제출 있음 · 제출률(%)
+       - 필터: 전체 / 반별 / 미제출만 보기 / 이름 검색
+       - 아동 추가·수정·삭제(이름 · 반 · 구분 재원/신입 · 입소일 · 메모) · 여러 명 한 번에 추가
+       - 원탭 체크: 미제출 → 제출완료(✓) → 해당없음(—) · 아동별 ✓전체(남은 미제출 일괄 완료)
+       - 서류 항목: 이름 수정 · 추가 · 삭제 · 순서 (기본 8종 · 2027 보육사업안내 기준)
+       - 🖨️ A4 인쇄(지금 보이는 목록 · 필터 그대로) · 📄 한글문서(.html) · #a4Print 미리보기
+       - 저장 키: chogok.docchk.v1
+           { v:1, docs:[ {id,name} ], children:[ {id,name,cls,kind,admit,memo,st:{docId:0|1|2},updatedAt} ] }
+         (META personal · KEY_TYPES object → 구글 실시간 연동 push·pull · 전체 백업·복원 대상)
+       - 공개 index.html 에 실명·실제 기록 0건: 샘플은 가상 아동(샘플아동 N(가상))뿐이고,
+         실사용 모드(구글 연동 기기)에서는 빈 목록으로 시작한다.
+     · ② 홈 「⚡ 바로 쓰는 서류」 (#qdocsCard · 기존 9개 아이콘 위 컴팩트 8칸)
+       - 보육일지 · 운영일지 · 무단결석 관리대장(Ⅱ-14 absmgmt) · 아동출석체크 · 식단표 ·
+         서류 체크판 · 교사출퇴근부 · 일일통합안전 — 각각 기존 메뉴 그대로 연다
+   ============================================================ */
+(function(){
+  'use strict';
+  var KEY = 'chogok.docchk.v1';
+  var ABS_NAME = '무단결석 아동에 대한 조치 결과 관리대장';
+  var DEF_DOCS = [
+    { id:'d1', name:'입소신청서 / 재원서류' },
+    { id:'d2', name:'개인정보 수집·이용·제공 동의서' },
+    { id:'d3', name:'응급처치 및 진료·귀가 동의서' },
+    { id:'d4', name:'영유아 건강검진 결과통보서' },
+    { id:'d5', name:'예방접종증명서' },
+    { id:'d6', name:'주민등록등본(가족관계 확인)' },
+    { id:'d7', name:'초상권·사진 활용 동의서' },
+    { id:'d8', name:'식이·알레르기 조사서 (필요 시)' }
+  ];
+  var SHORT = { d1:'입소신청', d2:'개인정보', d3:'응급·귀가', d4:'건강검진', d5:'예방접종', d6:'등본', d7:'초상권', d8:'알레르기' };
+  var QUICK = [
+    { id:'daylog',   label:'보육일지',        ico:'📝', kind:'modal', key:'daylog',  title:'보육일지 · 기본보육일지' },
+    { id:'opslog',   label:'운영일지',        ico:'🗓️', kind:'opslog', key:'',       title:'오늘 운영일지 작성' },
+    { id:'absmgmt',  label:'무단결석 관리대장', ico:'📋', kind:'abs',    key:'',       title:'무단결석 아동에 대한 조치 결과 관리대장 (2027 Ⅱ-14)' },
+    { id:'attend',   label:'아동출석체크',     ico:'✅', kind:'modal',  key:'attend',  title:'아동 출석체크' },
+    { id:'menu',     label:'식단표',          ico:'🍱', kind:'modal',  key:'menu',    title:'식단표' },
+    { id:'docchk',   label:'서류 체크판',      ico:'📑', kind:'goto',   target:'teacher:sec-docchk', title:'재원·입소 서류 체크판' },
+    { id:'attstaff', label:'교사출퇴근부',     ico:'🕗', kind:'goto',   target:'teacher:sec-att',    title:'교사출퇴근부 · 근무현황부' },
+    { id:'safety',   label:'일일통합안전',     ico:'🛡️', kind:'v25',    key:'checklist', title:'일일 안전 · 위생 · 미세먼지 점검' }
+  ];
+
+  var STORE = window.Store || null;
+  var A = { v:1, docs:DEF_DOCS.slice(), children:[] };
+  var UI = { cls:'', miss:false, q:'', form:null, editId:'', seeded:false };
+  var D = { a4Own:false };
+  var bound = false, lastSelf = 0, saveT = null;
+
+  /* ---------------- 공통 도우미 ---------------- */
+  function esc(s){ return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function trim(s){ return String(s == null ? '' : s).replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function todayDate(){ var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function ymdDash(d){ return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function ymdDot(d){ return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()); }
+  function todayDash(){ return ymdDash(todayDate()); }
+  function todayDot(){ return ymdDot(todayDate()); }
+  function parseYmd(s){
+    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(String(s == null ? '' : s).trim());
+    if(!m) return null;
+    var y = +m[1], mo = +m[2], d = +m[3];
+    if(mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+    var dt = new Date(y, mo - 1, d);
+    if(dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) return null;
+    return dt;
+  }
+  function dotOf(s){ var d = parseYmd(s); return d ? ymdDot(d) : ''; }
+  function uid(p){ return (p || 'ck_') + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function toast(m){
+    var t = document.getElementById('toast');
+    if(!t) return;
+    t.textContent = m; t.classList.add('show');
+    if(toast._t) clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ t.classList.remove('show'); }, 2500);
+  }
+  function isRealMode(){
+    try{ if(window.V28 && typeof window.V28.isRealMode === 'function') return !!window.V28.isRealMode(); }catch(e){}
+    return false;
+  }
+  function teacherOn(){
+    try{ var v = document.getElementById('view-teacher'); return !!(v && v.classList.contains('is-active')); }catch(e){}
+    return false;
+  }
+  function val(id){ var el = document.getElementById(id); return el ? String(el.value == null ? '' : el.value) : ''; }
+
+  /* ---------------- 저장 (chogok.docchk.v1) ---------------- */
+  function normDocs(arr){
+    var out = [], seen = {};
+    if(Array.isArray(arr)){
+      arr.forEach(function(d){
+        if(!d || typeof d !== 'object') return;
+        var nm = trim(d.name).slice(0, 40); if(!nm) return;
+        var id = trim(d.id).replace(/[^a-zA-Z0-9_-]/g, '');
+        if(!id || seen[id]) id = uid('dx');
+        if(seen[id]) return;
+        seen[id] = 1; out.push({ id:id, name:nm });
+      });
+    }
+    if(!out.length) out = DEF_DOCS.map(function(d){ return { id:d.id, name:d.name }; });
+    return out;
+  }
+  function normSt(st, ids){
+    var out = {};
+    if(!st || typeof st !== 'object') return out;
+    ids.forEach(function(id){
+      var v = st[id];
+      var n = (v === 1 || v === '1' || v === 'ok' || v === true) ? 1 : ((v === 2 || v === '2' || v === 'na') ? 2 : 0);
+      if(n) out[id] = n;
+    });
+    return out;
+  }
+  function sampleKids(ids){
+    function st(arr){ var o = {}; ids.forEach(function(id, i){ var v = arr[i] || 0; if(v) o[id] = v; }); return o; }
+    return [
+      { id:'sc1', name:'샘플아동 1(가상)', cls:'새싹반', kind:'재원', admit:'2026-03-02', memo:'가상 샘플입니다', st:st([1,1,1,1,1,1,1,2]), updatedAt:0 },
+      { id:'sc2', name:'샘플아동 2(가상)', cls:'풀잎반', kind:'재원', admit:'2026-03-02', memo:'가상 샘플입니다', st:st([1,1,1,1,1,0,1,2]), updatedAt:0 },
+      { id:'sc3', name:'샘플아동 3(가상)', cls:'잎새반', kind:'신입', admit:'2027-03-02', memo:'가상 샘플입니다', st:st([1,1,0,0,0,0,0,0]), updatedAt:0 }
+    ];
+  }
+  function loadA(){
+    var o = null, has = false;
+    try{ o = STORE ? STORE.load(KEY, null) : null; }catch(e){ o = null; }
+    if(o && typeof o === 'object' && !Array.isArray(o)) has = true;
+    var docs = normDocs(has ? o.docs : null);
+    var ids = docs.map(function(d){ return d.id; });
+    var kids = [];
+    if(has && Array.isArray(o.children)){
+      o.children.forEach(function(x){
+        if(!x || typeof x !== 'object') return;
+        var nm = trim(x.name); if(!nm) return;
+        var ad = String(x.admit == null ? '' : x.admit).trim();
+        if(!parseYmd(ad)) ad = '';
+        kids.push({ id:String(x.id || uid('ck_')), name:nm.slice(0, 20), cls:trim(x.cls).slice(0, 20),
+                    kind:(trim(x.kind) === '신입') ? '신입' : '재원', admit:ad,
+                    memo:String(x.memo == null ? '' : x.memo).slice(0, 300),
+                    st:normSt(x.st, ids), updatedAt:Number(x.updatedAt) || 0 });
+      });
+    }
+    UI.seeded = false;
+    if(!has){
+      if(isRealMode()){ kids = []; }
+      else { kids = sampleKids(ids); UI.seeded = true; }
+    }
+    A = { v:1, docs:docs, children:kids };
+  }
+  function buildA(){
+    return { v:1,
+      docs: A.docs.map(function(d){ return { id:d.id, name:trim(d.name).slice(0, 40) }; }),
+      children: A.children.map(function(c){
+        return { id:c.id, name:trim(c.name), cls:trim(c.cls), kind:(c.kind === '신입' ? '신입' : '재원'),
+                 admit:c.admit || '', memo:String(c.memo == null ? '' : c.memo).slice(0, 300),
+                 st:normSt(c.st, A.docs.map(function(d){ return d.id; })), updatedAt:c.updatedAt || Date.now() };
+      }) };
+  }
+  function saveA(){
+    lastSelf = Date.now();
+    if(!STORE) return false;
+    try{ return STORE.save(KEY, buildA()) === true; }catch(e){ return false; }
+  }
+  function saveSoon(){
+    if(saveT) clearTimeout(saveT);
+    saveT = setTimeout(function(){ saveT = null; saveA(); }, 350);
+  }
+
+  /* ---------------- 모델 ---------------- */
+  function docById(id){
+    for(var i = 0; i < A.docs.length; i++){ if(A.docs[i].id === id) return A.docs[i]; }
+    return null;
+  }
+  function childById(id){
+    for(var i = 0; i < A.children.length; i++){ if(A.children[i].id === id) return A.children[i]; }
+    return null;
+  }
+  function shortOf(d){
+    if(SHORT[d.id]) return SHORT[d.id];
+    var s = String(d.name || '').replace(/\([^)]*\)/g, '').replace(/\/.*$/, '').replace(/\s+/g, '').trim();
+    return s.length > 5 ? s.slice(0, 5) : (s || '서류');
+  }
+  function stats(list){
+    var docs = A.docs, totalCells = list.length * docs.length, doneCells = 0, complete = 0, miss = 0;
+    list.forEach(function(c){
+      var m = 0;
+      docs.forEach(function(d){ var s = c.st[d.id] || 0; if(s === 1 || s === 2) doneCells++; if(s === 0) m++; });
+      if(docs.length && m === 0) complete++; else if(m > 0) miss++;
+    });
+    return { n:list.length, complete:complete, miss:miss, doneCells:doneCells, totalCells:totalCells,
+             rate:(totalCells ? Math.round(doneCells / totalCells * 100) : 0) };
+  }
+  function clsOrder(){
+    try{ if(window.V24 && typeof window.V24.classNames === 'function') return window.V24.classNames() || []; }catch(e){}
+    return [];
+  }
+  function sorted(list){
+    var ord = clsOrder();
+    function idx(c){ return c.cls ? (ord.indexOf(c.cls) >= 0 ? ord.indexOf(c.cls) : 50) : 99; }
+    return list.slice().sort(function(a, b){
+      var ia = idx(a), ib = idx(b);
+      if(ia !== ib) return ia - ib;
+      if((a.cls || '') !== (b.cls || '')) return (a.cls || '') < (b.cls || '') ? -1 : 1;
+      return String(a.name).localeCompare(String(b.name), 'ko');
+    });
+  }
+  function matchesFilter(c){
+    if(UI.cls === '__none__'){ if(c.cls) return false; }
+    else if(UI.cls && c.cls !== UI.cls) return false;
+    var q = UI.q.trim().toLowerCase();
+    if(q && String(c.name).toLowerCase().indexOf(q) < 0 && String(c.cls || '').toLowerCase().indexOf(q) < 0) return false;
+    if(UI.miss){
+      var m = false;
+      for(var i = 0; i < A.docs.length; i++){ if(!(c.st[A.docs[i].id] || 0)){ m = true; break; } }
+      if(!m) return false;
+    }
+    return true;
+  }
+  function visible(){ return sorted(A.children.filter(matchesFilter)); }
+
+  /* ---------------- 그리기 ---------------- */
+  function paintSummary(){
+    var host = document.getElementById('dckSummary'); if(!host) return;
+    var s = stats(A.children);
+    var jae = 0, sin = 0;
+    A.children.forEach(function(c){ if(c.kind === '신입') sin++; else jae++; });
+    var h = '';
+    h += '<div class="dck-sum-i" data-k="total"><b>' + s.n + '<small>명</small></b><span>전체 아동</span><em>재원 ' + jae + ' · 신입 ' + sin + '</em></div>';
+    h += '<div class="dck-sum-i' + (s.n > 0 && s.complete === s.n ? ' is-clear' : '') + '" data-k="done"><b>' + s.complete + '<small>명</small></b><span>전체 완료</span><em>' + (s.n ? '미제출 0명' : '아동을 추가하세요') + '</em></div>';
+    h += '<div class="dck-sum-i" data-k="miss"><b>' + s.miss + '<small>명</small></b><span>미제출 있음</span><em>' + (s.miss ? '서류 확인 필요' : '모두 완료') + '</em></div>';
+    h += '<div class="dck-sum-i" data-k="rate"><b>' + s.rate + '<small>%</small></b><span>제출률</span><em>' + s.doneCells + '/' + s.totalCells + '칸</em></div>';
+    host.innerHTML = h;
+  }
+  function paintChips(){
+    var host = document.getElementById('dckChips'); if(!host) return;
+    var ord = clsOrder(), names = [], cnt = {}, none = 0;
+    A.children.forEach(function(c){
+      var k = c.cls || '__none__';
+      if(names.indexOf(k) < 0) names.push(k);
+      cnt[k] = (cnt[k] || 0) + 1;
+      if(!c.cls) none++;
+    });
+    names.sort(function(a, b){
+      if(a === '__none__') return 1; if(b === '__none__') return -1;
+      var ia = ord.indexOf(a), ib = ord.indexOf(b);
+      if(ia < 0) ia = 50; if(ib < 0) ib = 50;
+      return ia - ib || (a < b ? -1 : 1);
+    });
+    if(UI.cls && UI.cls !== '__none__' && names.indexOf(UI.cls) < 0) UI.cls = '';
+    if(UI.cls === '__none__' && !none) UI.cls = '';
+    var h = '<button type="button" class="dck-chip" data-dck-chip="" aria-pressed="' + (UI.cls === '' ? 'true' : 'false') + '">전체 <span class="n">' + A.children.length + '</span></button>';
+    names.forEach(function(k){
+      var lab = k === '__none__' ? '반 미정' : k;
+      h += '<button type="button" class="dck-chip" data-dck-chip="' + esc(k) + '" aria-pressed="' + (UI.cls === k ? 'true' : 'false') + '">' + esc(lab) + ' <span class="n">' + cnt[k] + '</span></button>';
+    });
+    h += '<button type="button" class="dck-chip dck-chip-miss" data-dck-miss="1" aria-pressed="' + (UI.miss ? 'true' : 'false') + '">미제출만</button>';
+    host.innerHTML = h;
+  }
+  function paintMatrix(){
+    var host = document.getElementById('dckMatrix');
+    var empty = document.getElementById('dckEmpty');
+    var note = document.getElementById('dckSampleNote');
+    var hint = document.getElementById('dckCtlHint');
+    if(!host) return;
+    var list = visible();
+    if(hint) hint.textContent = '보이는 아동 ' + list.length + '명 / 전체 ' + A.children.length + '명';
+    if(note){
+      if(UI.seeded){
+        note.hidden = false;
+        note.innerHTML = '지금은 <b>가상 샘플 아동 ' + A.children.length + '명</b>이 보여요 — 실제 사용 때는 ✏️로 고치거나 🗑 지우고 「＋ 아동 추가」로 우리 원 아동을 넣으세요. 한 번 저장하면 이 안내는 사라져요.';
+      } else { note.hidden = true; note.innerHTML = ''; }
+    }
+    if(!A.children.length){
+      host.hidden = true; host.innerHTML = '';
+      if(empty){ empty.hidden = false; empty.innerHTML = '<b>아직 등록한 아동이 없어요.</b> 「＋ 아동 추가」를 눌러 이름 · 반을 넣어 시작하세요. 여러 명은 「＋ 아동 추가」 안의 <b>📋 여러 명 한 번에 추가</b>로 한 줄에 한 명씩 넣을 수 있어요.'; }
+      return;
+    }
+    if(!list.length){
+      host.hidden = true; host.innerHTML = '';
+      if(empty){ empty.hidden = false; empty.innerHTML = '조건에 맞는 아동이 없어요 — 반 필터를 「전체」로 바꾸거나 「미제출만」을 끄고, 검색어를 지워 보세요.'; }
+      return;
+    }
+    if(empty){ empty.hidden = true; empty.innerHTML = ''; }
+    host.hidden = false;
+    var keepLeft = host.scrollLeft || 0;
+    var docs = A.docs;
+    var h = '<table class="dck-tbl" id="dckTbl"><thead><tr><th class="dck-who" scope="col">아동 · 완료</th>';
+    docs.forEach(function(d, i){
+      h += '<th class="dck-col" scope="col" title="' + esc((i + 1) + '. ' + d.name) + '"><span class="dck-dno">' + (i + 1) + '</span><span class="dck-dnm">' + esc(shortOf(d)) + '</span></th>';
+    });
+    h += '</tr></thead><tbody>';
+    list.forEach(function(c){
+      var doneC = 0, missC = 0;
+      docs.forEach(function(d){ var s = c.st[d.id] || 0; if(s) doneC++; else missC++; });
+      var rowCls = missC ? ' is-miss' : (docs.length ? ' is-ok' : '');
+      h += '<tr class="dck-row' + rowCls + '" data-dck-row="' + esc(c.id) + '">';
+      h += '<td class="dck-who"><div class="dck-who-in"><b>' + esc(c.name) + '</b>'
+        + '<span class="dck-who-m"><span class="dck-kd' + (c.kind === '신입' ? ' is-new' : '') + '">' + esc(c.kind || '재원') + '</span><span class="dck-cls">' + esc(c.cls || '반 미정') + '</span><span class="dck-pg' + (missC ? ' is-miss' : (docs.length ? ' is-done' : '')) + '">' + (missC ? doneC + '/' + docs.length + ' · 남 ' + missC : '✓ ' + doneC + '/' + docs.length) + '</span></span>'
+        + '<span class="dck-mini"><button type="button" class="dck-all" data-dck-all="' + esc(c.id) + '"' + (missC ? '' : ' disabled') + ' title="남은 미제출 서류를 모두 제출완료로">✓전체</button>'
+        + '<button type="button" data-dck-edit="' + esc(c.id) + '" title="아동 정보 수정 · 삭제" aria-label="' + esc(c.name + ' 정보 수정') + '">✏️</button></span>'
+        + '</div></td>';
+      docs.forEach(function(d){
+        var s = c.st[d.id] || 0;
+        var lab = s === 1 ? '제출완료' : (s === 2 ? '해당없음' : '미제출');
+        var mark = s === 1 ? '✓' : (s === 2 ? '—' : '');
+        h += '<td class="dck-dc"><button type="button" class="dck-cell" data-dck-cell="1" data-dck-child="' + esc(c.id) + '" data-dck-doc="' + esc(d.id) + '" data-st="' + s + '" aria-label="' + esc(c.name + ' · ' + d.name + ' — ' + lab + ' (눌러서 바꾸기)') + '"><span class="bx" aria-hidden="true">' + mark + '</span></button></td>';
+      });
+      h += '</tr>';
+    });
+    h += '</tbody></table>';
+    host.innerHTML = h;
+    if(keepLeft){ try{ host.scrollLeft = keepLeft; }catch(e){ } }
+  }
+  function paintForm(){
+    var host = document.getElementById('dckFormHost'); if(!host) return;
+    if(!UI.form){ host.innerHTML = ''; return; }
+    var isNew = UI.form === 'new';
+    var c = isNew ? null : childById(UI.editId);
+    if(!isNew && !c){ UI.form = null; UI.editId = ''; host.innerHTML = ''; return; }
+    var clsList = clsOrder().slice();
+    A.children.forEach(function(x){ if(x.cls && clsList.indexOf(x.cls) < 0) clsList.push(x.cls); });
+    var dl = '<datalist id="dckClsList">' + clsList.map(function(n){ return '<option value="' + esc(n) + '"></option>'; }).join('') + '</datalist>';
+    var v = c ? { name:c.name, cls:c.cls, kind:c.kind, admit:c.admit, memo:c.memo }
+              : { name:'', cls:(UI.cls && UI.cls !== '__none__' ? UI.cls : ''), kind:'재원', admit:todayDash(), memo:'' };
+    var h = '<div class="dck-form" id="dckForm">'
+      + '<div class="dck-form-h"><b>' + (isNew ? '＋ 새 아동 추가' : '✏️ 아동 정보 수정') + '</b><button type="button" class="dck-x" data-dck-cancel="1" id="dckCancelBtn">✕ 취소</button></div>'
+      + '<div class="dck-form-g">'
+      + '<label for="dckFName">이름 <em>*</em><input type="text" id="dckFName" maxlength="20" autocomplete="off" value="' + esc(v.name) + '" placeholder="예: 아동 이름"></label>'
+      + '<label for="dckFCls">반<input type="text" id="dckFCls" list="dckClsList" maxlength="20" autocomplete="off" value="' + esc(v.cls) + '" placeholder="예: 새싹반">' + dl + '</label>'
+      + '<label for="dckFKind">구분<select id="dckFKind"><option value="재원"' + (v.kind !== '신입' ? ' selected' : '') + '>재원</option><option value="신입"' + (v.kind === '신입' ? ' selected' : '') + '>신입</option></select></label>'
+      + '<label for="dckFAdmit">입소일<input type="date" id="dckFAdmit" value="' + esc(v.admit || '') + '"></label>'
+      + '<label class="dck-fw" for="dckFMemo">메모 (선택)<input type="text" id="dckFMemo" maxlength="200" autocomplete="off" value="' + esc(v.memo || '') + '" placeholder="예: 3/2 입소 · 형제 재원"></label>'
+      + '</div>'
+      + '<div class="dck-form-acts"><button type="button" class="dck-primary" data-dck-save="1" id="dckSaveBtn">💾 ' + (isNew ? '아동 추가' : '저장') + '</button>'
+      + (isNew ? '' : '<button type="button" class="dck-danger" data-dck-del="1" id="dckDelBtn">🗑 아동 삭제</button>')
+      + '</div>';
+    if(isNew){
+      h += '<details class="dck-bulk" id="dckBulkFold"><summary>📋 여러 명 한 번에 추가 — 한 줄에 한 명 (이름, 반 · 반은 비워도 돼요)</summary>'
+        + '<textarea id="dckBulk" placeholder="예)&#10;아동1, 새싹반&#10;아동2, 풀잎반&#10;아동3" aria-label="여러 명 한 번에 추가할 명단"></textarea>'
+        + '<div class="dck-form-acts" style="margin-top:6px"><button type="button" class="dck-primary" data-dck-bulkadd="1" id="dckBulkBtn">＋ 적은 아동 모두 추가</button></div></details>';
+    }
+    h += '</div>';
+    host.innerHTML = h;
+  }
+  function paintDocs(){
+    var host = document.getElementById('dckDocsBody'); if(!host) return;
+    var h = '';
+    A.docs.forEach(function(d, i){
+      h += '<div class="dck-docrow" data-dck-docrow="' + esc(d.id) + '">'
+        + '<span class="no">' + (i + 1) + '</span>'
+        + '<input type="text" value="' + esc(d.name) + '" maxlength="40" data-dck-docname="' + esc(d.id) + '" aria-label="서류 ' + (i + 1) + ' 이름">'
+        + '<button type="button" data-dck-docup="' + esc(d.id) + '" aria-label="위로"' + (i === 0 ? ' disabled' : '') + '>↑</button>'
+        + '<button type="button" data-dck-docdown="' + esc(d.id) + '" aria-label="아래로"' + (i === A.docs.length - 1 ? ' disabled' : '') + '>↓</button>'
+        + '<button type="button" data-dck-docdel="' + esc(d.id) + '" aria-label="삭제">✕</button>'
+        + '</div>';
+    });
+    if(!A.docs.length) h += '<div class="dck-empty" style="margin:0 0 7px">등록된 서류 항목이 없어요 — 아래에서 추가하세요.</div>';
+    h += '<div class="dck-docadd"><input type="text" id="dckNewDocName" maxlength="40" placeholder="새 서류 이름 (예: 영유아 발달검사 결과)" autocomplete="off" aria-label="새 서류 이름"><button type="button" data-dck-docadd="1" id="dckDocAddBtn">＋ 추가</button></div>';
+    host.innerHTML = h;
+    var hint = document.getElementById('dckDocsHint');
+    if(hint) hint.textContent = A.docs.length + '종 · 이름 수정 · 추가 · 삭제';
+  }
+  function paintAll(){ paintSummary(); paintChips(); paintForm(); paintDocs(); paintMatrix(); }
+
+  /* ---------------- 동작 ---------------- */
+  function cycleCell(cid, did){
+    var c = childById(cid); if(!c) return;
+    if(!docById(did)) return;
+    var cur = c.st[did] || 0;
+    var nxt = cur === 0 ? 1 : (cur === 1 ? 2 : 0);
+    if(nxt) c.st[did] = nxt; else delete c.st[did];
+    c.updatedAt = Date.now();
+    UI.seeded = false;
+    if(!saveA()) toast('저장하지 못했습니다 · 잠시 뒤 다시 시도해 주세요');
+    paintSummary(); paintMatrix();
+  }
+  function allDone(cid){
+    var c = childById(cid); if(!c) return;
+    var n = 0;
+    A.docs.forEach(function(d){ if(!(c.st[d.id] || 0)){ c.st[d.id] = 1; n++; } });
+    if(!n){ toast('이미 미제출 서류가 없어요'); return; }
+    c.updatedAt = Date.now(); UI.seeded = false;
+    if(!saveA()) toast('저장하지 못했습니다 · 잠시 뒤 다시 시도해 주세요');
+    paintSummary(); paintMatrix();
+    toast(c.name + ' — 미제출 ' + n + '종을 제출완료로 표시했어요');
+  }
+  function openForm(kind, id){
+    UI.form = kind; UI.editId = id || '';
+    paintForm();
+    var f = document.getElementById('dckFName');
+    if(f){ try{ f.focus({ preventScroll:true }); }catch(e){ try{ f.focus(); }catch(e2){} } }
+    var el = document.getElementById('dckForm');
+    if(el){ try{ el.scrollIntoView({ block:'nearest' }); }catch(e3){} }
+    if(kind === 'edit'){
+      var c = childById(id);
+      if(c) toast('「' + c.name + '」 정보를 고친 뒤 💾 저장을 눌러 주세요');
+    }
+  }
+  function saveForm(){
+    var isNew = UI.form === 'new';
+    var nm = trim(val('dckFName'));
+    if(!nm){ toast('아동 이름을 넣어 주세요'); var f = document.getElementById('dckFName'); if(f){ try{ f.focus(); }catch(e){} } return; }
+    var cls = trim(val('dckFCls')).slice(0, 20);
+    var kind = val('dckFKind') === '신입' ? '신입' : '재원';
+    var ad = val('dckFAdmit');
+    var admit = parseYmd(ad) ? ad : '';
+    var memo = String(val('dckFMemo') || '').slice(0, 300);
+    UI.seeded = false;
+    if(isNew){
+      var dup = false;
+      A.children.forEach(function(x){ if(x.name === nm && (x.cls || '') === cls) dup = true; });
+      if(dup){ toast('같은 이름·반의 아동이 이미 있어요'); return; }
+      var rec = { id:uid('ck_'), name:nm.slice(0, 20), cls:cls, kind:kind, admit:admit, memo:memo, st:{}, updatedAt:Date.now() };
+      A.children.unshift(rec);
+      if(!saveA()) toast('저장하지 못했습니다 · 잠시 뒤 다시 시도해 주세요');
+      UI.form = null; UI.editId = '';
+      UI.cls = ''; UI.miss = false; UI.q = '';
+      var q = document.getElementById('dckQ'); if(q) q.value = '';
+      var qc = document.getElementById('dckQClear'); if(qc) qc.hidden = true;
+      paintAll();
+      toast('「' + rec.name + '」 아동을 추가했어요 — 칸을 눌러 서류를 체크해 보세요');
+      return;
+    }
+    var c = childById(UI.editId); if(!c) return;
+    var dupE = false;
+    A.children.forEach(function(x){ if(x.id !== c.id && x.name === nm && (x.cls || '') === cls) dupE = true; });
+    if(dupE){ toast('같은 이름·반의 아동이 이미 있어요'); return; }
+    c.name = nm.slice(0, 20); c.cls = cls; c.kind = kind; c.admit = admit; c.memo = memo; c.updatedAt = Date.now();
+    if(!saveA()) toast('저장하지 못했습니다 · 잠시 뒤 다시 시도해 주세요');
+    UI.form = null; UI.editId = '';
+    paintAll();
+    toast('아동 정보를 저장했어요');
+  }
+  function delChild(id){
+    var c = childById(id); if(!c) return;
+    var ok = false;
+    try{ ok = window.confirm('「' + c.name + '」 아동을 삭제할까요?\n\n체크한 서류 현황도 함께 지워지고 되돌릴 수 없습니다.'); }catch(e){ ok = false; }
+    if(!ok) return;
+    A.children = A.children.filter(function(x){ return x.id !== id; });
+    UI.form = null; UI.editId = ''; UI.seeded = false;
+    if(!saveA()) toast('저장하지 못했습니다 · 잠시 뒤 다시 시도해 주세요');
+    paintAll();
+    toast('아동을 삭제했어요');
+  }
+  function bulkAdd(){
+    var ta = document.getElementById('dckBulk');
+    var txt = ta ? String(ta.value || '') : '';
+    var lines = txt.split(/\r?\n/), added = 0, skipped = 0;
+    var defCls = (UI.cls && UI.cls !== '__none__') ? UI.cls : '';
+    lines.forEach(function(line){
+      var s = trim(line); if(!s) return;
+      var parts = s.split(/[,\t、]/);
+      var nm = trim(parts[0]).slice(0, 20); if(!nm){ skipped++; return; }
+      var cls = trim(parts[1] || '').slice(0, 20) || defCls;
+      var kd = (trim(parts[2] || '') === '신입') ? '신입' : '재원';
+      var ad = parts[3] && parseYmd(trim(parts[3])) ? trim(parts[3]) : '';
+      var dup = false;
+      A.children.forEach(function(x){ if(x.name === nm && (x.cls || '') === cls) dup = true; });
+      if(dup){ skipped++; return; }
+      A.children.push({ id:uid('ck_'), name:nm, cls:cls, kind:kd, admit:ad, memo:'', st:{}, updatedAt:Date.now() });
+      added++;
+    });
+    if(!added){ toast('추가한 아동이 없어요 — 이미 있는 이름이거나 빈 목록입니다'); return; }
+    UI.seeded = false;
+    if(!saveA()) toast('저장하지 못했습니다 · 잠시 뒤 다시 시도해 주세요');
+    UI.form = null; UI.editId = '';
+    UI.cls = ''; UI.miss = false; UI.q = '';
+    var q = document.getElementById('dckQ'); if(q) q.value = '';
+    var qc = document.getElementById('dckQClear'); if(qc) qc.hidden = true;
+    paintAll();
+    toast(added + '명을 추가했어요' + (skipped ? ' (이미 있거나 빈 줄 ' + skipped + '건 건너뜀)' : ''));
+  }
+  function renameDoc(id, inp){
+    var d = docById(id); if(!d || !inp) return;
+    var nm = trim(inp.value).slice(0, 40);
+    if(!nm){ toast('서류 이름을 넣어 주세요'); inp.value = d.name; return; }
+    if(nm === d.name){ inp.value = d.name; return; }
+    d.name = nm; UI.seeded = false;
+    if(!saveA()) toast('저장하지 못했습니다 · 잠시 뒤 다시 시도해 주세요');
+    paintMatrix();
+    toast('서류 이름을 바꿨어요');
+  }
+  function moveDoc(id, dir){
+    var i = -1; A.docs.forEach(function(d, k){ if(d.id === id) i = k; });
+    var j = i + dir;
+    if(i < 0 || j < 0 || j >= A.docs.length) return;
+    var t = A.docs[i]; A.docs[i] = A.docs[j]; A.docs[j] = t;
+    UI.seeded = false;
+    if(!saveA()) toast('저장하지 못했습니다 · 잠시 뒤 다시 시도해 주세요');
+    paintDocs(); paintMatrix();
+  }
+  function delDoc(id){
+    var d = docById(id); if(!d) return;
+    if(A.docs.length <= 1){ toast('서류 항목은 최소 1개는 남겨 두세요'); return; }
+    var ok = false;
+    try{ ok = window.confirm('「' + d.name + '」 서류 항목을 삭제할까요?\n\n아동별로 체크해 둔 이 서류의 표시도 함께 지워집니다.'); }catch(e){ ok = false; }
+    if(!ok) return;
+    A.docs = A.docs.filter(function(x){ return x.id !== id; });
+    A.children.forEach(function(c){ delete c.st[id]; });
+    UI.seeded = false;
+    if(!saveA()) toast('저장하지 못했습니다 · 잠시 뒤 다시 시도해 주세요');
+    paintDocs(); paintSummary(); paintMatrix();
+    toast('서류 항목을 삭제했어요');
+  }
+  function addDoc(){
+    var inp = document.getElementById('dckNewDocName');
+    var nm = inp ? trim(inp.value).slice(0, 40) : '';
+    if(!nm){ toast('새 서류 이름을 넣어 주세요'); if(inp){ try{ inp.focus(); }catch(e){} } return; }
+    if(A.docs.length >= 20){ toast('서류 항목은 20종까지 넣을 수 있어요'); return; }
+    A.docs.push({ id:uid('dx'), name:nm });
+    UI.seeded = false;
+    if(!saveA()) toast('저장하지 못했습니다 · 잠시 뒤 다시 시도해 주세요');
+    paintDocs(); paintSummary(); paintMatrix();
+    toast('「' + nm + '」 서류 항목을 추가했어요');
+    var n2 = document.getElementById('dckNewDocName'); if(n2){ try{ n2.focus(); }catch(e2){} }
+  }
+  function clearQ(){
+    UI.q = '';
+    var q = document.getElementById('dckQ'); if(q){ q.value = ''; try{ q.focus(); }catch(e){} }
+    var qc = document.getElementById('dckQClear'); if(qc) qc.hidden = true;
+    paintMatrix();
+  }
+  function dckClose(){
+    UI.form = null; UI.editId = '';
+    try{ paintForm(); }catch(e0){}
+    try{
+      if(window.V26 && typeof V26.goCat === 'function'){ V26.goCat('children'); return true; }
+      if(window.V26 && typeof V26.backMenu === 'function'){ V26.backMenu(); return true; }
+    }catch(e){}
+    return false;
+  }
+  function inFormFocus(){
+    var ae = document.activeElement;
+    var body = document.getElementById('dckFormHost');
+    if(!ae || !body || !ae.tagName) return false;
+    if(!body.contains(ae)) return false;
+    return /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName);
+  }
+
+  /* ---------------- A4 인쇄 · 한글문서 ---------------- */
+  function sheetHTML(){
+    var list = visible();
+    if(!list.length) return '';
+    var st = stats(list);
+    var docs = A.docs;
+    var filt = (UI.cls ? (UI.cls === '__none__' ? '반 미정' : UI.cls) : '전체')
+      + (UI.miss ? ' · 미제출만' : '') + (UI.q.trim() ? ' · 검색 "' + UI.q.trim() + '"' : '');
+    var docW = docs.length ? ((100 - 38) / docs.length) : 0;
+    var h = '<div class="a4-sheet dck-a4" id="dckA4Sheet">';
+    h += '<div class="a4-head"><div class="a4-titles"><h1>재원·입소 아동 서류 제출 현황</h1>'
+      + '<div class="sub">초곡샬레어린이집 · 기준일 ' + todayDot() + ' · ' + esc(filt) + ' ' + list.length + '명</div></div></div>';
+    h += '<div class="a4-body">';
+    h += '<div class="dck-a4-sum">전체 ' + st.n + '명 · 전체 완료 ' + st.complete + '명 · 미제출 있음 ' + st.miss + '명 · 제출률 ' + st.rate + '% (' + st.doneCells + '/' + st.totalCells + '칸)</div>';
+    h += '<table class="a4-tbl dck-a4-tbl" id="dckA4Tbl"><colgroup><col style="width:4%"><col style="width:11%"><col style="width:9%"><col style="width:6%">';
+    docs.forEach(function(){ h += '<col style="width:' + docW.toFixed(2) + '%">'; });
+    h += '<col style="width:8%"></colgroup><thead><tr><th>연번</th><th>이름</th><th>반</th><th>구분</th>';
+    docs.forEach(function(d, i){ h += '<th class="dck-dhead">' + (i + 1) + '<br>' + esc(shortOf(d)) + '</th>'; });
+    h += '<th>완료</th></tr></thead><tbody>';
+    list.forEach(function(c, i){
+      var missC = 0, doneC = 0;
+      docs.forEach(function(d){ var s = c.st[d.id] || 0; if(s) doneC++; else missC++; });
+      h += '<tr' + (missC === 0 ? ' class="is-complete"' : '') + '><td class="c">' + (i + 1) + '</td><td class="nm">' + esc(c.name) + '</td><td class="c">' + esc(c.cls || '-') + '</td><td class="c">' + esc(c.kind) + '</td>';
+      docs.forEach(function(d){
+        var s = c.st[d.id] || 0;
+        h += '<td class="c' + (s === 1 ? ' ok' : '') + '">' + (s === 1 ? '✓' : (s === 2 ? '—' : '☐')) + '</td>';
+      });
+      h += '<td class="c">' + doneC + '/' + docs.length + '</td></tr>';
+    });
+    h += '</tbody></table>';
+    h += '<div class="a4-note">· ✓ 제출완료 · — 해당없음 · ☐ 미제출 (완료 = 제출완료 + 해당없음)<br>· 서류: '
+      + docs.map(function(d, i){ return (i + 1) + '. ' + esc(d.name); }).join(' · ') + '</div>';
+    h += '<div class="dck-a4-sign"><span>확인(원장) <i></i></span></div>';
+    h += '</div><div class="a4-foot">초곡샬레어린이집</div></div>';
+    return h;
+  }
+  function a4El(){
+    var a = document.getElementById('a4Print');
+    if(!a){ a = document.createElement('div'); a.id = 'a4Print'; document.body.appendChild(a); }
+    return a;
+  }
+  function a4Open(html){
+    var a = a4El();
+    a.innerHTML = html + '<div class="a4-prevbar" role="toolbar" aria-label="A4 미리보기 도구줄"><b>A4 미리보기 · 재원·입소 서류 체크판</b>'
+      + '<button type="button" class="primary" data-dck-printnow="1" id="dckA4PrintBtn">🖨️ 인쇄</button>'
+      + '<button type="button" class="hwp" data-dck-hwpnow="1" id="dckA4HwpBtn">📄 한글문서</button>'
+      + '<button type="button" class="ghost" data-dck-a4close="1" id="dckA4CloseBtn">✕ 닫기</button></div>';
+    document.body.classList.add('print-a4');
+    document.body.classList.add('a4-preview');
+    D.a4Own = true;
+    try{ window.scrollTo(0, 0); }catch(e){}
+  }
+  function a4Close(){
+    document.body.classList.remove('print-a4');
+    document.body.classList.remove('a4-preview');
+    var a = document.getElementById('a4Print');
+    if(a) a.innerHTML = '';
+    D.a4Own = false;
+  }
+  function doPrint(){
+    var list = visible();
+    if(!list.length){ toast('인쇄할 아동이 없어요 — 아동을 추가하거나 필터를 전체로 바꿔 주세요'); return false; }
+    var html = sheetHTML();
+    if(!html){ toast('인쇄할 내용이 없습니다'); return false; }
+    a4Open(html);
+    var fired = false;
+    function go(){ if(fired) return; fired = true; setTimeout(function(){ try{ window.print(); }catch(e){} }, 40); }
+    setTimeout(go, 60);
+    return true;
+  }
+  function doHwp(){
+    var html = sheetHTML();
+    if(!html){ toast('한글문서로 내려받을 내용이 없어요 — 아동을 추가하거나 필터를 전체로 바꿔 주세요'); return null; }
+    if(!(window.DOCS_A4 && window.DOCS_A4.hwpDownload)){ toast('한글문서를 만들지 못했습니다'); return null; }
+    return window.DOCS_A4.hwpDownload(html, '재원·입소 서류 제출 현황 ' + todayDash(), { multi:false });
+  }
+
+  /* ---------------- 이벤트 ---------------- */
+  function onClick(e){
+    var t = e.target && e.target.closest ? e.target.closest('[data-dck-close],[data-dck-new],[data-dck-edit],[data-dck-cancel],[data-dck-save],[data-dck-del],[data-dck-bulkadd],[data-dck-cell],[data-dck-all],[data-dck-chip],[data-dck-miss],[data-dck-qclear],[data-dck-print],[data-dck-hwp],[data-dck-docup],[data-dck-docdown],[data-dck-docdel],[data-dck-docadd]') : null;
+    if(!t) return;
+    if(t.hasAttribute('data-dck-cell')){ e.preventDefault(); cycleCell(t.getAttribute('data-dck-child'), t.getAttribute('data-dck-doc')); return; }
+    if(t.hasAttribute('data-dck-chip')){ e.preventDefault(); UI.cls = t.getAttribute('data-dck-chip') || ''; paintChips(); paintMatrix(); return; }
+    if(t.hasAttribute('data-dck-miss')){ e.preventDefault(); UI.miss = !UI.miss; paintChips(); paintMatrix(); return; }
+    if(t.hasAttribute('data-dck-qclear')){ e.preventDefault(); clearQ(); return; }
+    if(t.hasAttribute('data-dck-close')){ e.preventDefault(); dckClose(); return; }
+    if(t.hasAttribute('data-dck-print')){ e.preventDefault(); doPrint(); return; }
+    if(t.hasAttribute('data-dck-hwp')){ e.preventDefault(); doHwp(); return; }
+    if(t.hasAttribute('data-dck-new')){ e.preventDefault(); openForm('new', ''); return; }
+    if(t.hasAttribute('data-dck-edit')){ e.preventDefault(); openForm('edit', t.getAttribute('data-dck-edit')); return; }
+    if(t.hasAttribute('data-dck-cancel')){ e.preventDefault(); UI.form = null; UI.editId = ''; paintForm(); return; }
+    if(t.hasAttribute('data-dck-save')){ e.preventDefault(); saveForm(); return; }
+    if(t.hasAttribute('data-dck-del')){ e.preventDefault(); delChild(UI.editId); return; }
+    if(t.hasAttribute('data-dck-bulkadd')){ e.preventDefault(); bulkAdd(); return; }
+    if(t.hasAttribute('data-dck-all')){ e.preventDefault(); allDone(t.getAttribute('data-dck-all')); return; }
+    if(t.hasAttribute('data-dck-docup')){ e.preventDefault(); moveDoc(t.getAttribute('data-dck-docup'), -1); return; }
+    if(t.hasAttribute('data-dck-docdown')){ e.preventDefault(); moveDoc(t.getAttribute('data-dck-docdown'), 1); return; }
+    if(t.hasAttribute('data-dck-docdel')){ e.preventDefault(); delDoc(t.getAttribute('data-dck-docdel')); return; }
+    if(t.hasAttribute('data-dck-docadd')){ e.preventDefault(); addDoc(); return; }
+  }
+  function onInput(e){
+    var t = e.target; if(!t || !t.getAttribute) return;
+    if(t.id === 'dckQ'){
+      UI.q = String(t.value || '');
+      var c = document.getElementById('dckQClear'); if(c) c.hidden = !UI.q;
+      paintMatrix();
+    }
+  }
+  function onChange(e){
+    var t = e.target; if(!t || !t.getAttribute) return;
+    var id = t.getAttribute('data-dck-docname');
+    if(id){ renameDoc(id, t); return; }
+  }
+  function onDocClick(e){
+    var t = e.target && e.target.closest ? e.target.closest('[data-dck-printnow],[data-dck-hwpnow],[data-dck-a4close]') : null;
+    if(!t) return;
+    if(!D.a4Own) return;
+    e.preventDefault();
+    if(t.hasAttribute('data-dck-printnow')){ try{ window.print(); }catch(err){} return; }
+    if(t.hasAttribute('data-dck-hwpnow')){ doHwp(); return; }
+    if(t.hasAttribute('data-dck-a4close')){ a4Close(); return; }
+  }
+  function onDocKey(e){
+    if(e.key !== 'Escape') return;
+    if(!D.a4Own) return;
+    if(!document.body.classList.contains('a4-preview')) return;
+    if(document.querySelector('#modal.show')) return;
+    a4Close();
+  }
+
+  /* ---------------- 홈 「⚡ 바로 쓰는 서류」 ---------------- */
+  function runQuick(id){
+    var q = null;
+    QUICK.forEach(function(x){ if(x.id === id) q = x; });
+    if(!q) return false;
+    if(q.kind === 'modal'){ if(typeof window.__openModal === 'function') window.__openModal(q.key); return true; }
+    if(q.kind === 'opslog'){ if(typeof window.__openOplogToday === 'function') window.__openOplogToday(); return true; }
+    if(q.kind === 'v25'){ if(window.V25 && window.V25.open) window.V25.open(q.key); return true; }
+    if(q.kind === 'goto'){ if(typeof window.__goto === 'function') window.__goto(q.target); return true; }
+    if(q.kind === 'abs'){ return openAbs(); }
+    return false;
+  }
+  function openAbs(){
+    /* 무단결석 관리대장(2027 Ⅱ-14 · absmgmt) — 홈 바로가기에서 한 번에 열고 「← 이전」 한 번으로 메인 홈에 돌아오도록
+       goto 와 같은 방식(pushView + reveal)으로 연다. 안쪽 서류 탭 전환은 V26.openDoc 처럼 조용히(스택 추가 없이) */
+    var inT = teacherOn();
+    if(!inT){
+      try{ if(window.V26 && V26.nav && V26.nav.pushView) V26.nav.pushView(); }catch(e){}
+      try{ if(typeof window.__setView === 'function') window.__setView('teacher', { keepV26:true, keepScroll:true }); }catch(e2){}
+    } else {
+      try{ if(window.V26 && V26.nav && V26.nav.push) V26.nav.push(); }catch(e1){}
+    }
+    if(window.V26 && typeof V26.reveal === 'function') V26.reveal('sec-docs', { noScroll:true });
+    setTimeout(function(){
+      var ok = false;
+      try{ ok = !!(window.DOCS_A4 && DOCS_A4.openName && DOCS_A4.openName(ABS_NAME, true)); }catch(eB){ ok = false; }
+      if(ok){ var dd = document.getElementById('sec-docs'); if(dd) dd.classList.add('doc-focus'); }
+      if(ok && window.DOCS_A4 && DOCS_A4.clStart){ try{ DOCS_A4.clStart(null, '무단결석 관리대장'); }catch(eC){} }
+      if(ok && window.DOCS_CL && DOCS_CL.cctvAfter){ try{ DOCS_CL.cctvAfter(); }catch(eCv){} }
+      if(!ok){ var q = document.getElementById('docsQ'); if(q){ q.value = ABS_NAME; try{ q.dispatchEvent(new Event('input', { bubbles:true })); }catch(eD){} } }
+      var el = document.getElementById('sec-docs'); if(el){ try{ el.scrollIntoView({behavior:'smooth', block:'start'}); }catch(eE){} }
+    }, 120);
+    return true;
+  }
+  function bindQuick(){
+    var card = document.getElementById('qdocsCard'), grid = document.getElementById('qdocsGrid');
+    if(!card || !grid) return;
+    grid.innerHTML = QUICK.map(function(q){
+      return '<button type="button" class="qdocs-btn" data-qdoc="' + q.id + '" title="' + esc(q.title) + '" aria-label="' + esc(q.title) + ' 바로 열기">'
+        + '<span class="qdocs-ico" aria-hidden="true">' + q.ico + '</span><span class="qdocs-lab">' + esc(q.label) + '</span></button>';
+    }).join('');
+    if(card.getAttribute('data-qdoc-bound') === '1') return;
+    card.setAttribute('data-qdoc-bound', '1');
+    card.addEventListener('click', function(e){
+      var b = e.target && e.target.closest ? e.target.closest('[data-qdoc]') : null;
+      if(!b) return;
+      e.preventDefault();
+      runQuick(b.getAttribute('data-qdoc'));
+    });
+  }
+
+  /* ---------------- 초기화 ---------------- */
+  function init(){
+    if(bound) return;
+    bound = true;
+    bindQuick();
+    var host = document.getElementById('sec-docchk');
+    if(!host) return;
+    loadA();
+    paintAll();
+    host.addEventListener('click', onClick);
+    host.addEventListener('input', onInput);
+    host.addEventListener('change', onChange);
+    document.addEventListener('click', onDocClick);
+    document.addEventListener('keydown', onDocKey);
+    try{
+      if(STORE && STORE.onWrite){
+        STORE.onWrite(function(k){
+          if(k !== KEY) return;
+          if(Date.now() - lastSelf < 900) return;
+          if(UI.form || inFormFocus()) return;
+          loadA(); paintAll();
+        });
+      }
+    }catch(e){}
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+
+  /* 검증·외부 호출용 */
+  window.DOCCHK_API = {
+    key: KEY, absName: ABS_NAME,
+    docs: function(){ return A.docs.map(function(d){ return { id:d.id, name:d.name, short:shortOf(d) }; }); },
+    list: function(){ return A.children; },
+    state: function(){ return A; },
+    ui: function(){ return UI; },
+    stats: function(){ return stats(A.children); },
+    visible: function(){ return visible().map(function(c){ return c.id; }); },
+    cycle: cycleCell, allDone: allDone,
+    sheet: sheetHTML, doPrint: doPrint, hwp: doHwp, closeA4: a4Close,
+    render: function(){ paintAll(); },
+    reload: function(){ loadA(); paintAll(); },
+    close: dckClose,
+    quick: function(){ return QUICK.map(function(q){ return { id:q.id, label:q.label, kind:q.kind, key:q.key || q.target || '' }; }); },
+    runQuick: runQuick, openAbs: openAbs, clearQ: clearQ
   };
 })();
 </script>
