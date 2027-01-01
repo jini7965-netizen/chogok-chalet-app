@@ -37,7 +37,7 @@
 
 스크린샷: `work/v28_55_mobile_merged.png` (390×844 아이폰 홈 — 단일 카드) · `work/v28_55_pc_merged.png` (1440×900 PC 홈 대시보드) · `work/v28_55_ipad_merged.png` (1024×768 아이패드 가로 5+4)
 
-**배포** — (아래 「배포 기록」 참고)
+**배포** — main `3935875` · gh-pages `129263a` · GitHub Pages HTTP 200 · 3,027,640 bytes · MD5 `44f46f2acfabec0bb39df4f8410aa4de` 일치 · 실서비스 브라우저 **v28at 47/47** 오류 0 (파일 검증 42/42 + 실서비스 5건: 390 모바일 · 무단결석 관리대장 · 서류 체크판 · 「← 이전」 · 1440 PC) · v28as 실서비스 포함 **80/80** · v28aq 실서비스 포함 **74/74** · Google Drive `초곡샬레_자체플랫폼_공개용.html`(ID `159E30tN51LAq0MugmMtfhgYtpvTFOb_p`) 기존 파일 ID 유지 교체(`replaced:true` · `preservedFileId:true`) · 3,027,640 bytes · 다운로드 MD5 일치 · 권한 1개(소유자 본인) 유지 · 수정시각 2027-01-01T23:19:26.773Z · 로컬 `work/chogok-chalet-app-git/index.html` = GitHub Pages = Drive MD5 동일
 
 ## v28 보완㊾ — 💻 PC·아이패드 와이드 대시보드 (2027-01-02)
 
