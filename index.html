@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FAF7F0">
 <title>초곡샬레어린이집 · 원 운영 플랫폼 (공개 샘플)</title>
+<!-- v28 보완㊿ (2027-01-02): 🔁 홈 중복 카드 통합 — 「⚡ 바로 쓰는 서류」 8칸 카드 제거 · 「⚡ 자주 쓰는 문서 · 업무」 동그라미 라인 아이콘 카드 하나로 통합(9개: 보육일지 · 운영일지 · 식단표 · 아동출석체크 · 교사출퇴근부 · 일일통합안전 · 무단결석 관리대장(2027 Ⅱ-14 absmgmt) · 서류 체크판(docchk → #sec-docchk) · 교육계획안) · 390 3×3 / 아이패드 가로 1024 5+4 / PC 1440 9×1 · 새 라인 아이콘 2종(absmgmt · docchk · stroke 1.6) · 64개 메뉴 그대로(교구대장·월행사 등은 사이드바·전체 메뉴·검색에서 그대로) · qdocs CSS·JS 정리 · 기존 id·저장 키·구글 실시간 연동 그대로 · 공개 코드 개인정보 0건 -->
 <!-- v28 보완㊾ (2027-01-02): 💻 PC·아이패드 와이드 대시보드 — 왼쪽 고정 사이드바(7개 분류 · 64개 메뉴를 V26_CATS 에서 동적으로 그림 · 홈(대시보드) 바로가기 · 빠른 검색: V26 메뉴 + 기존 통합 검색(V20) 연동 · 7개 분류 아코디언 · 현재 메뉴 분류 자동 펼침 + 활성 강조 · 독립 스크롤) · 홈 한눈 대시보드(와이드 전용: ⚡ 바로 쓰는 서류 8×1 · 9개 아이콘 가로 9열/5열 · 7개 분류 64개 메뉴 전체 2~3열 그리드 · 메인 최대 1440px) · 보기 모드 토글(#v28ViewMode · 자동 / PC·아이패드 넓게 / 모바일 · 960px 이상 자동 넓게 · 선택값 chogok.viewMode.v1 기기별 저장 — 구글 실시간 연동·전체 백업에서 제외) · 본문 섹션 확장(참고자료 오감 2열 · 근무표 2열 · 서류 목록 300px) · 모바일(기존 화면) 그대로 · 인쇄 시 사이드바·토글 숨김 · 기존 id·저장 키·동기화 그대로 · 공개 코드 개인정보 0건 -->
 <!-- v28 보완㊽ (2027-01-01): 📚 참고자료 — 🥦 식재료 오감 수업 계획안 36선 카드 추가 · 36개 계획안 텍스트만(봄 8 · 봄→여름 2 · 여름 8 · 여름→가을 2 · 가을 8 · 가을→겨울 2 · 겨울 6) · 계절 필터(전체 36 · 봄 10 · 여름 12 · 가을 12 · 겨울 8 · 전환 주제는 양쪽 계절) · 검색(주제·준비물·놀이) · 접힌 카드 → 목표 · 준비물 · 5단계 놀이 방법 · 연령별 팁 · 교사 상호작용 말걸기 · 안전·알레르기 유의 · 🖨️ A4 인쇄 · 📄 한글문서(계절/전체 = 표지 목차 1장 + 계획안 한 편씩 · 펼친 주제 = 그 한 편만) · 🖼️ 참고 사진 모음(19장) = Google 드라이브 폴더 초곡샬레_식재료오감_참고사진(원내용)(ID 1LWPCbEeLTZuTJl5PQyUi0QVmxPew-EdD) 링크 버튼만 · 각 주제 펼침 아래 「🖼️ 이 주제 참고 사진 보기」 드라이브 파일 링크(새 창 · target=_blank rel=noopener) · 공개 HTML에 사진 파일·이미지 태그 0(로컬 사진 경로 0) · 외부 계정명 0 · 참고자료 5 → 6개 메뉴(전체 63 → 64개 메뉴) · 통합 검색(오감 · 식재료 · 수업계획안 · 마카로니 · 김장채소 · 귤 등) · 기존 id·저장 키·동기화 그대로 -->
 <!-- v28 보완㊼ (2027-01-01): 📑 재원·입소 서류 체크판 + 홈 「⚡ 바로 쓰는 서류」 — ① 아동별 재원·입소 필수 서류 8종 체크판(docchk · 원아관리 · sec-docchk · 교사 7명 공용): 상단 요약(전체 아동 · 전체 완료 · 미제출 있음 · 제출률%) · 필터(전체/반별/미제출만/이름 검색) · 아동 추가·수정·삭제(이름·반·구분 재원/신입·입소일·메모) · 여러 명 한 번에 추가 · 원탭 체크(미제출 → 제출완료 ✓ → 해당없음 —) · 아동별 ✓전체 일괄 완료 · 서류 항목 이름 수정·추가·삭제·순서 · 🖨️ A4 인쇄·📄 한글문서(지금 보이는 목록) · 저장 키 chogok.docchk.v1(personal · object · 구글 실시간 연동 · 전체 백업) · 공개 샘플은 가상 아동 3명(실사용 모드에서는 빈 목록) · ② 홈 상단 「⚡ 바로 쓰는 서류」 8개(보육일지 · 운영일지 · 무단결석 관리대장(Ⅱ-14) · 아동출석체크 · 식단표 · 서류 체크판 · 교사출퇴근부 · 일일통합안전) · 원아관리 10 → 11개 메뉴(전체 62 → 63개 메뉴) · 기존 id·저장 키·동기화·버튼 규칙 그대로 · 개인정보 0건 -->
@@ -4956,21 +4957,7 @@ table.edu-tbl{border-collapse:separate;border-spacing:0;width:100%;min-width:520
   .apt-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
-/* ================= 2027-01-01 — v28 보완㊼: 홈 「⚡ 바로 쓰는 서류」 + 📑 재원·입소 서류 체크판 ================= */
-/* 홈 상단 「⚡ 바로 쓰는 서류」 — 기존 9개 아이콘(3×3) 위에 붙는 컴팩트 8칸 */
-.qdocs-card{margin:14px 0 0;border-radius:22px;border:1px solid var(--line);background:linear-gradient(180deg,#FFFFFF 0%,#FDFBF5 100%);box-shadow:var(--shadow);padding:12px 12px 11px}
-#view-home .qdocs-card + .dock-card{margin-top:8px}
-.qdocs-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:0 6px 7px}
-.qdocs-head h2{font-size:14.5px;display:flex;align-items:center;gap:6px;letter-spacing:-.02em}
-.qdocs-head .hint{font-size:11px;color:var(--muted-2);font-weight:700}
-.qdocs-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.qdocs-btn{appearance:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;padding:7px 3px 6px;border:1px solid #E4DBC9;border-radius:13px;background:#fff;color:var(--navy);font:inherit;cursor:pointer;box-shadow:0 8px 16px -22px rgba(36,48,60,.8);transition:border-color .15s ease,background .15s ease,transform .12s ease}
-.qdocs-btn:hover{border-color:#CFC3AC;background:#FDFBF6}
-.qdocs-btn:active{transform:scale(.97)}
-.qdocs-ico{font-size:16px;line-height:1}
-.qdocs-lab{font-size:10.6px;font-weight:800;letter-spacing:-.03em;line-height:1.22;text-align:center;word-break:keep-all}
-@media(min-width:760px){.qdocs-grid{grid-template-columns:repeat(8,minmax(0,1fr))}}
-@media(max-width:360px){.qdocs-lab{font-size:9.8px}}
+/* ================= 2027-01-01 — v28 보완㊼: 📑 재원·입소 서류 체크판 (홈 「바로 쓰는 서류」 카드는 v28 보완㊿ 에서 「자주 쓰는 문서 · 업무」 로 통합) ================= */
 /* 재원·입소 서류 체크판 */
 #sec-docchk{padding:24px 26px 26px;scroll-margin-top:150px}
 @media(min-width:760px){#sec-docchk{scroll-margin-top:120px}}
@@ -5831,16 +5818,12 @@ html.v28-wide .app-main{max-width:1440px;padding:24px 24px 64px}
 html.v28-wide #view-home.is-active{display:flex;flex-direction:column;gap:12px}
 html.v28-wide #view-home > *{margin-top:0!important;margin-bottom:0!important}
 html.v28-wide #v20SearchHost{order:1}
-html.v28-wide #qdocsCard{order:2}
-html.v28-wide #view-home > .dock-card{order:3}
-html.v28-wide #v28AllMenu{order:4}
-html.v28-wide #v25Shortcut{order:5}
-html.v28-wide #view-home > .org-card{order:6}
-html.v28-wide #v9HomeTop{order:7}
+html.v28-wide #view-home > .dock-card{order:2}
+html.v28-wide #v28AllMenu{order:3}
+html.v28-wide #v25Shortcut{order:4}
+html.v28-wide #view-home > .org-card{order:5}
+html.v28-wide #v9HomeTop{order:6}
 html.v28-wide #v9HomeTop > .v9-card:first-child{margin-top:0}
-html.v28-wide .qdocs-card{padding:14px 16px 14px}
-html.v28-wide .qdocs-grid{grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
-html.v28-wide .qdocs-btn{min-height:64px}
 html.v28-wide .dock-card{padding:16px 18px 14px}
 html.v28-wide .dock{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px 4px;max-width:none}
 html.v28-wide .dock-label{font-size:12px}
@@ -5909,7 +5892,6 @@ html.v28-wide .duty-posts{display:grid;grid-template-columns:repeat(2,minmax(0,1
   html.v28-wide .v9-mode .v9-mode-full{display:none}
   html.v28-wide .v9-mode .v9-mode-short{display:inline}
   html.v28-wide .app-main{padding:18px 16px 56px}
-  html.v28-wide .qdocs-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
   html.v28-wide .dock{grid-template-columns:repeat(5,minmax(0,1fr))}
   html.v28-wide .v28-all-grid{grid-template-columns:1fr}
 }
@@ -5920,7 +5902,6 @@ html.v28-wide .duty-posts{display:grid;grid-template-columns:repeat(2,minmax(0,1
   html.v28-wide .app{padding-left:0!important}
   html.v28-wide .appbar-inner{padding-left:16px;padding-right:16px}
   html.v28-wide .app-main{max-width:none;padding-left:16px;padding-right:16px}
-  html.v28-wide .qdocs-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
   html.v28-wide .dock{grid-template-columns:repeat(3,minmax(0,1fr));max-width:520px}
   html.v28-wide #v28AllMenu{display:none}
 }
@@ -5936,7 +5917,6 @@ html.v28-mobile .modes{margin-left:0;width:100%;padding:4px;border-radius:14px}
 html.v28-mobile .mode{flex:1;justify-content:center;padding:9px 4px;font-size:12.5px;gap:5px}
 html.v28-mobile .mode .lbl-full{display:none}
 html.v28-mobile .mode .lbl-short{display:inline}
-html.v28-mobile .qdocs-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 html.v28-mobile .dock{grid-template-columns:repeat(3,minmax(0,1fr));max-width:520px}
 html.v28-mobile .v28-side,html.v28-mobile #v28AllMenu{display:none!important}
 
@@ -6044,15 +6024,7 @@ body.print-a4 .v28-side,body.print-a4 .v28vm{display:none!important}
     <section class="view is-active" id="view-home" role="tabpanel" aria-labelledby="tab-home">
       <div id="v20SearchHost"></div>
 
-      <!-- v28 보완㊼: 홈 「⚡ 바로 쓰는 서류」 — 매일·매주 쓰는 8개 바로 열기 (기존 9개 아이콘 위) -->
-      <div class="qdocs-card" id="qdocsCard" role="region" aria-label="바로 쓰는 서류">
-        <div class="qdocs-head">
-          <h2><span class="emo" aria-hidden="true">⚡</span> 바로 쓰는 서류</h2>
-          <span class="hint">매일·매주 쓰는 8개 · 눌러서 바로 열기</span>
-        </div>
-        <div class="qdocs-grid" id="qdocsGrid"></div>
-      </div>
-
+      <!-- v28 보완㊿: 「⚡ 바로 쓰는 서류」 8칸 카드는 아래 「⚡ 자주 쓰는 문서 · 업무」 아이콘 카드 하나로 통합(중복 제거) -->
       <div class="dock-card">
         <div class="dock-head">
           <h2><span class="emo" aria-hidden="true">⚡</span> 자주 쓰는 문서 · 업무</h2>
@@ -7692,24 +7664,29 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     safety:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4.6" width="14" height="16.2" rx="2.2"/><rect x="9" y="3" width="6" height="3.2" rx="1.2"/><path d="M8.4 10.4l1.3 1.3 2.2-2.4"/><path d="M8.4 15.4l1.3 1.3 2.2-2.4"/><path d="M13.8 11h3.2"/><path d="M13.8 16h3.2"/></svg>',
     attstaff:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11.2" cy="11.8" r="8"/><path d="M11.2 7.4v4.4l2.9 1.7"/><path d="M4.4 5.2 6.7 3"/><path d="M18 5.2 15.7 3"/><circle cx="18.4" cy="18.2" r="3.4" fill="#fff"/><path d="M16.9 18.2l1.1 1.1 1.9-2.1"/></svg>',
     evalref:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4.4" width="14" height="16.2" rx="2.2"/><path d="M9 3.2h6v2.6H9z"/><path d="M8.2 10.2h6.2"/><path d="M8.2 13.4h6.2"/><path d="M8.2 16.6h3.6"/><path d="M15.4 17.4l1.5 1.5 2.4-2.9"/></svg>',
-    eduplan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.2C10.4 4.9 8.2 4 5.4 4c-.8 0-1.4.6-1.4 1.4v11.4c0 .8.6 1.4 1.4 1.4 2.8 0 5 .9 6.6 2.2 1.6-1.3 3.8-2.2 6.6-2.2.8 0 1.4-.6 1.4-1.4V5.4c0-.8-.6-1.4-1.4-1.4-2.8 0-5 .9-6.6 2.2Z"/><path d="M12 6.2v12.8"/><path d="M7.6 8.4h2"/><path d="M7.6 11.4h2"/><circle cx="18" cy="18" r="3.6" fill="#fff"/><path d="M18 16.4v3.2"/><path d="M16.4 18h3.2"/></svg>'
+    eduplan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.2C10.4 4.9 8.2 4 5.4 4c-.8 0-1.4.6-1.4 1.4v11.4c0 .8.6 1.4 1.4 1.4 2.8 0 5 .9 6.6 2.2 1.6-1.3 3.8-2.2 6.6-2.2.8 0 1.4-.6 1.4-1.4V5.4c0-.8-.6-1.4-1.4-1.4-2.8 0-5 .9-6.6 2.2Z"/><path d="M12 6.2v12.8"/><path d="M7.6 8.4h2"/><path d="M7.6 11.4h2"/><circle cx="18" cy="18" r="3.6" fill="#fff"/><path d="M18 16.4v3.2"/><path d="M16.4 18h3.2"/></svg>',
+    absmgmt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4.2" y="4.2" width="14.4" height="16.6" rx="2.2"/><rect x="8.2" y="2.8" width="6.4" height="3" rx="1.2"/><path d="M7.8 9.6h6.2"/><path d="M7.8 12.8h4.6"/><circle cx="17.2" cy="17.2" r="3.5" fill="#fff"/><path d="M17.2 15.4v2.1"/><circle cx="17.2" cy="19.2" r=".55" fill="currentColor" stroke="none"/></svg>',
+    docchk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="4.4" width="17.2" height="15.4" rx="2.6"/><path d="M3.4 8.7h17.2"/><path d="M7.5 12.3l1.4 1.4 2.4-2.6"/><path d="M7.5 16.5h6.1"/><path d="M15.3 12.8h2.4"/><path d="M15.3 16.5h2.4"/></svg>'
   };
 
-  /* 2026-12-25 — v28 보완㉚: 홈 화면 「⚡ 자주 쓰는 문서 · 업무」에 남기는 아이콘은 원장님이 고른 9개뿐입니다
-     (보육일지 · 교육계획안 · 식단표 · 운영일지 · 아동출석체크 · 교사출퇴근부 · 교구대장 · 월행사 · 일일통합안전)
-     · 홈에서 뺀 아이콘(알림장·사진앨범·공지사항·투약의뢰서·귀가동의서·학부모 상담예약·차량 탑승체크·식자재 검수일지·
-       교직원 문서·평가제 참고자료)도 기능은 그대로다 — 교사용 포털 6개 분류·서류 바로 열기·통합 검색에서 종전처럼 열린다.
+  /* 2026-12-25 — v28 보완㉚ / 2027-01-02 — v28 보완㊿: 홈 「⚡ 자주 쓰는 문서 · 업무」 9개 아이콘 = 원장님이 고른 통합 9개
+     (보육일지 · 운영일지 · 식단표 · 아동출석체크 · 교사출퇴근부 · 일일통합안전 · 무단결석 관리대장 · 서류 체크판 · 교육계획안)
+     · v28 보완㊼ 의 「⚡ 바로 쓰는 서류」 8칸 카드는 이 카드로 통합(중복 제거) — 화면이 겹치던 8개 바로가기가 모두 이 안에 있다.
+       무단결석 관리대장은 2027 Ⅱ-14 법정 서식(absmgmt) · 서류 체크판은 재원·입소 서류 체크판(docchk → #sec-docchk).
+     · 홈에서 뺀 아이콘(교구대장 · 월행사 · 알림장 · 사진앨범 · 공지사항 · 투약의뢰서 · 귀가동의서 · 학부모 상담예약 ·
+       차량 탑승체크 · 식자재 검수일지 · 교직원 문서 · 평가제 참고자료)도 기능은 그대로다 — 교사용 포털 6개 분류 ·
+       서류 바로 열기 · 통합 검색에서 종전처럼 열린다(64개 메뉴 삭제 0).
        포털 메뉴·분류 아이콘 그림은 window.V9_DOCK_ICONS 에 남겨 그대로 쓴다(공개 샘플 그림 · 개인정보 0건). */
   var FEATURES = [
-    {id:'daylog',   label:'보육일지',      tone:'navy',  ico:ICONS.daylog},
-    {id:'eduplan',  label:'교육계획안',    tone:'sage',  ico:ICONS.eduplan, act:'eduplan'},
-    {id:'menu',     label:'식단표',        tone:'terra', ico:ICONS.menu},
-    {id:'opslog',   label:'운영일지',      tone:'navy',  ico:ICONS.journal},
-    {id:'attend',   label:'아동출석체크',  tone:'sage',  ico:ICONS.attend},
-    {id:'attstaff', label:'교사출퇴근부',  tone:'sage',  ico:ICONS.attstaff, act:'goto', target:'teacher:sec-att'},
-    {id:'ledger',   label:'교구대장',      tone:'navy',  ico:ICONS.ledger},
-    {id:'eventphotos', label:'월행사',     tone:'terra', ico:ICONS.album},
-    {id:'safety',   label:'일일통합안전',  tone:'terra', ico:ICONS.safety, act:'v25', v:'checklist'}
+    {id:'daylog',   label:'보육일지',        tone:'navy',  ico:ICONS.daylog},
+    {id:'opslog',   label:'운영일지',        tone:'navy',  ico:ICONS.journal},
+    {id:'menu',     label:'식단표',          tone:'terra', ico:ICONS.menu},
+    {id:'attend',   label:'아동출석체크',    tone:'sage',  ico:ICONS.attend},
+    {id:'attstaff', label:'교사출퇴근부',    tone:'sage',  ico:ICONS.attstaff, act:'goto', target:'teacher:sec-att'},
+    {id:'safety',   label:'일일통합안전',    tone:'terra', ico:ICONS.safety, act:'v25', v:'checklist'},
+    {id:'absmgmt',  label:'무단결석 관리대장', tone:'terra', ico:ICONS.absmgmt, act:'abs'},
+    {id:'docchk',   label:'서류 체크판',     tone:'navy',  ico:ICONS.docchk, act:'goto', target:'teacher:sec-docchk'},
+    {id:'eduplan',  label:'교육계획안',      tone:'sage',  ico:ICONS.eduplan, act:'eduplan'}
   ];
   window.V9_DOCK_ICONS = { notebook:ICONS.notebook, album:ICONS.album, notice:ICONS.notice, eduplan:ICONS.eduplan,
     menu:ICONS.menu, med:ICONS.med, attend:ICONS.attend, pickup:ICONS.pickup, journal:ICONS.journal,
@@ -7720,10 +7697,12 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     var wrap = $('#homeDock');
     if(!wrap) return;
     wrap.innerHTML = FEATURES.map(function(f){
-      var attr = f.act === 'goto' ? ' data-goto="'+f.target+'"'
-        : (f.act === 'evalref' ? ' data-evalref="1"'
-        : (f.act === 'eduplan' ? ' data-eduplan="1"'
-        : (f.act === 'v25' ? ' data-v25open="'+f.v+'"' : ' data-feature="'+f.id+'"')));
+      var attr = ' data-feature="'+f.id+'"';
+      if(f.act === 'goto') attr = ' data-goto="'+f.target+'"';
+      else if(f.act === 'evalref') attr = ' data-evalref="1"';
+      else if(f.act === 'eduplan') attr = ' data-eduplan="1"';
+      else if(f.act === 'v25') attr = ' data-v25open="'+f.v+'"';
+      else if(f.act === 'abs') attr = ' data-absmgmt="1"';
       return '<button class="dock-item" type="button"'+attr+' data-tone="'+f.tone+'" title="'+f.label+'">'
         + '<span class="dock-ico" aria-hidden="true">'+f.ico+'</span>'
         + '<span class="dock-label">'+f.label+'</span>'
@@ -7732,6 +7711,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     $$('#homeDock .dock-item').forEach(function(b){
       b.addEventListener('click', function(){
         if(b.dataset.goto) goto(b.dataset.goto);
+        else if(b.dataset.absmgmt){ if(window.DOCCHK_API && typeof DOCCHK_API.openAbs === 'function') DOCCHK_API.openAbs(); }
         else if(b.dataset.evalref){ if(typeof window.__openEvalRef === 'function') window.__openEvalRef(); }
         else if(b.dataset.eduplan){ if(typeof window.__openEduPlan === 'function') window.__openEduPlan(); }
         else if(b.dataset.v25open){ if(window.V25) window.V25.open(b.dataset.v25open); }
@@ -41692,9 +41672,9 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
          (META personal · KEY_TYPES object → 구글 실시간 연동 push·pull · 전체 백업·복원 대상)
        - 공개 index.html 에 실명·실제 기록 0건: 샘플은 가상 아동(샘플아동 N(가상))뿐이고,
          실사용 모드(구글 연동 기기)에서는 빈 목록으로 시작한다.
-     · ② 홈 「⚡ 바로 쓰는 서류」 (#qdocsCard · 기존 9개 아이콘 위 컴팩트 8칸)
-       - 보육일지 · 운영일지 · 무단결석 관리대장(Ⅱ-14 absmgmt) · 아동출석체크 · 식단표 ·
-         서류 체크판 · 교사출퇴근부 · 일일통합안전 — 각각 기존 메뉴 그대로 연다
+     · ② (v28 보완㊿ 에서 통합) 홈 「⚡ 바로 쓰는 서류」 8칸 카드는 「⚡ 자주 쓰는 문서 · 업무」 9개 아이콘 카드 하나로 합쳤다.
+       무단결석 관리대장(Ⅱ-14 absmgmt) 바로 열기 openAbs() 라우팅은 이 스크립트가 그대로 맡는다
+       (통합 카드의 7번째 아이콘 data-absmgmt → DOCCHK_API.openAbs()).
    ============================================================ */
 (function(){
   'use strict';
@@ -41711,17 +41691,6 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     { id:'d8', name:'식이·알레르기 조사서 (필요 시)' }
   ];
   var SHORT = { d1:'입소신청', d2:'개인정보', d3:'응급·귀가', d4:'건강검진', d5:'예방접종', d6:'등본', d7:'초상권', d8:'알레르기' };
-  var QUICK = [
-    { id:'daylog',   label:'보육일지',        ico:'📝', kind:'modal', key:'daylog',  title:'보육일지 · 기본보육일지' },
-    { id:'opslog',   label:'운영일지',        ico:'🗓️', kind:'opslog', key:'',       title:'오늘 운영일지 작성' },
-    { id:'absmgmt',  label:'무단결석 관리대장', ico:'📋', kind:'abs',    key:'',       title:'무단결석 아동에 대한 조치 결과 관리대장 (2027 Ⅱ-14)' },
-    { id:'attend',   label:'아동출석체크',     ico:'✅', kind:'modal',  key:'attend',  title:'아동 출석체크' },
-    { id:'menu',     label:'식단표',          ico:'🍱', kind:'modal',  key:'menu',    title:'식단표' },
-    { id:'docchk',   label:'서류 체크판',      ico:'📑', kind:'goto',   target:'teacher:sec-docchk', title:'재원·입소 서류 체크판' },
-    { id:'attstaff', label:'교사출퇴근부',     ico:'🕗', kind:'goto',   target:'teacher:sec-att',    title:'교사출퇴근부 · 근무현황부' },
-    { id:'safety',   label:'일일통합안전',     ico:'🛡️', kind:'v25',    key:'checklist', title:'일일 안전 · 위생 · 미세먼지 점검' }
-  ];
-
   var STORE = window.Store || null;
   var A = { v:1, docs:DEF_DOCS.slice(), children:[] };
   var UI = { cls:'', miss:false, q:'', form:null, editId:'', seeded:false };
@@ -42345,18 +42314,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     a4Close();
   }
 
-  /* ---------------- 홈 「⚡ 바로 쓰는 서류」 ---------------- */
-  function runQuick(id){
-    var q = null;
-    QUICK.forEach(function(x){ if(x.id === id) q = x; });
-    if(!q) return false;
-    if(q.kind === 'modal'){ if(typeof window.__openModal === 'function') window.__openModal(q.key); return true; }
-    if(q.kind === 'opslog'){ if(typeof window.__openOplogToday === 'function') window.__openOplogToday(); return true; }
-    if(q.kind === 'v25'){ if(window.V25 && window.V25.open) window.V25.open(q.key); return true; }
-    if(q.kind === 'goto'){ if(typeof window.__goto === 'function') window.__goto(q.target); return true; }
-    if(q.kind === 'abs'){ return openAbs(); }
-    return false;
-  }
+  /* ---------------- 홈 「무단결석 관리대장」 바로 열기 ----------------
+     v28 보완㊿ — 구 「⚡ 바로 쓰는 서류」 8칸 카드에서 「⚡ 자주 쓰는 문서 · 업무」 통합 카드(7번째 아이콘)로 옮김 */
   function openAbs(){
     /* 무단결석 관리대장(2027 Ⅱ-14 · absmgmt) — 홈 바로가기에서 한 번에 열고 「← 이전」 한 번으로 메인 홈에 돌아오도록
        goto 와 같은 방식(pushView + reveal)으로 연다. 안쪽 서류 탭 전환은 V26.openDoc 처럼 조용히(스택 추가 없이) */
@@ -42379,28 +42338,10 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     }, 120);
     return true;
   }
-  function bindQuick(){
-    var card = document.getElementById('qdocsCard'), grid = document.getElementById('qdocsGrid');
-    if(!card || !grid) return;
-    grid.innerHTML = QUICK.map(function(q){
-      return '<button type="button" class="qdocs-btn" data-qdoc="' + q.id + '" title="' + esc(q.title) + '" aria-label="' + esc(q.title) + ' 바로 열기">'
-        + '<span class="qdocs-ico" aria-hidden="true">' + q.ico + '</span><span class="qdocs-lab">' + esc(q.label) + '</span></button>';
-    }).join('');
-    if(card.getAttribute('data-qdoc-bound') === '1') return;
-    card.setAttribute('data-qdoc-bound', '1');
-    card.addEventListener('click', function(e){
-      var b = e.target && e.target.closest ? e.target.closest('[data-qdoc]') : null;
-      if(!b) return;
-      e.preventDefault();
-      runQuick(b.getAttribute('data-qdoc'));
-    });
-  }
-
   /* ---------------- 초기화 ---------------- */
   function init(){
     if(bound) return;
     bound = true;
-    bindQuick();
     var host = document.getElementById('sec-docchk');
     if(!host) return;
     loadA();
@@ -42438,8 +42379,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     render: function(){ paintAll(); },
     reload: function(){ loadA(); paintAll(); },
     close: dckClose,
-    quick: function(){ return QUICK.map(function(q){ return { id:q.id, label:q.label, kind:q.kind, key:q.key || q.target || '' }; }); },
-    runQuick: runQuick, openAbs: openAbs, clearQ: clearQ
+    openAbs: openAbs, clearQ: clearQ
   };
 })();
 </script>
@@ -42448,7 +42388,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
 /* ============================================================
    v28 보완㊾ (2027-01-02) — 💻 PC·아이패드 와이드 대시보드
      · 왼쪽 고정 사이드바: window.V26.cats(7개 분류 · 64개 메뉴)에서 동적으로 그린다(메뉴 중복 하드코딩 없음)
-     · 홈 한눈 대시보드: 바로 쓰는 서류 8×1 · 9개 아이콘 가로 · 7개 분류 64개 메뉴 전체 그리드
+     · 홈 한눈 대시보드: 통합 9개 아이콘 카드(3×3 · 5+4 · 9×1) · 7개 분류 64개 메뉴 전체 그리드
+       (v28 보완㊿ — 「바로 쓰는 서류」 8칸 카드는 이 9개 아이콘 카드로 통합)
      · 보기 모드 auto(기본 · 960px 이상 넓게) / wide(PC·아이패드 강제) / mobile(모바일 강제)
        선택값은 chogok.viewMode.v1 — 이 기기에만 저장(구글 실시간 연동·전체 백업에서 제외)
      · 아이폰(모바일) 기존 화면은 그대로 — 새 요소는 html.v28-wide 에서만 보인다
