@@ -34,6 +34,8 @@
 
 **그대로 둔 것** — 기존 `id`(추가 0 · 제거 0) · `chogok.newhb.v1` 저장 키 · HB 데이터(JSON) · A4 인쇄·한글문서 · 공식 연락처 3개 · 아동 실명·사진 0건 · base64 `data:image` 0건.
 
+**배포 기록 (2027-01-02)** — `main` `9af8bd1`(기능 + README) → README 배포 기록 커밋 · `gh-pages` `5791c83`(두 브랜치 `index.html` · `assets/staff-notices/` 16장 · README 트리 동일) · **GitHub Pages** `https://jini7965-netizen.github.io/chogok-chalet-app/` → **3,369,734 bytes · MD5 `60a2ae75649d395b66525dae6b2175f9`** · `assets/staff-notices/notice_01..16.jpg` HTTP 200 16/16 · MD5 일치 16/16 · 실서비스 포함 `_v28az_inline_imgs_test.py` **42/42 PASS** · **Google Drive** `초곡샬레_자체플랫폼_공개용.html`(ID `159E30tN51LAq0MugmMtfhgYtpvTFOb_p` — 끝 소문자 `b`) `--replace` → `replaced:true · preservedFileId:true · size 3369734` · `permissionCount: 1`(소유자 jini7965@hanmail.net 유지) · 내려받기 MD5 `60a2ae75…` → **로컬 · GitHub Pages · Drive 3자 일치** · 증빙 `work/v28az_parts/deploy/`(`drv_replace.json` · `drv_after.json` · `drv_perms_after.json` · `drv_after.html` · `pages_index_after.html`) · 렌더 원본 `work/notice_render_out/notice_01..16.jpg` · 테스트 로그 `work/v28az_parts/test_live.log`.
+
 ## v28 보완55 — 📌 부모님께 전달할 사항 · 꼭 기억해 둘 것 (운영안내 사진 카드 13장) (2027-01-02)
 
 원장님 지시 **`#43602`** — `"이 내용 글만 놓었던데 사진캡쳐해서 부모님들께 전달사항 기억해둘것이라고 강조해서 넣어줘"` — 대로, `초곡샬레_운영안내_최종.mp4` 운영안내 영상의 슬라이드 13장을 캡처해 플랫폼에 그대로 탑재했습니다.
