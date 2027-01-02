@@ -27,9 +27,11 @@
 
 **그대로 둔 것** — 기존 `id`(제거 0 · 새 id 107개) · 기존 `chogok.*` 키(새 키 3개만 추가) · 홈 통합 9개 아이콘(3×3) · PC/아이패드 와이드 대시보드(왼쪽 고정 사이드바 + `자동|넓게|모바일`) · `← 이전`/`← 처음으로`/`✕ 닫기` · 「🥦 식재료 오감 36선」 · 「📑 재원·입소 서류 체크판」 · `@media print` · 공개 코드 개인정보 0건.
 
-**검증** — 신규 **`work/_v28au_garden_apt_test.py` 93/93 PASS** (정적 21 · 아이폰 390×844 59 · PC 1440×900 9 · http 로컬 서버 3 · 대기 중 실서비스 검증). 갱신 회귀 **`work/_v28at_merge_test.py` 42/42 PASS** · **`work/_v28as_wide_test.py` 78/78 PASS** · **`work/_v28ar_sensory_test.py` 49/49 PASS** · **`work/_v28aq_docchk_test.py` 73/73 PASS** · 함께 돌린 회귀 `_v28ai_appoint_test.py` 62/62 · `_v28_menu6_test.py` 34/34 · `_v28af_refs_test.py` 64/64 · `_v28an_thermo_test.py` 29/29 · `_v28ap_rates_test.py` 35/35 · `_v28l_cctv_abuse_hub_test.py` 42/42 · `_v28ag_letter_test.py` 65/68(기존 실패 3건 그대로 · 보완51 과 무관).
+**검증** — 신규 **`work/_v28au_garden_apt_test.py` 93/93 PASS** (정적 21 · 아이폰 390×844 59 · PC 1440×900 9 · http 로컬 서버 3) · 실서비스 포함 **95/95 PASS**. 갱신 회귀 **`work/_v28at_merge_test.py` 42/42 PASS** · **`work/_v28as_wide_test.py` 78/78 PASS** · **`work/_v28ar_sensory_test.py` 49/49 PASS** · **`work/_v28aq_docchk_test.py` 73/73 PASS** · 함께 돌린 회귀 `_v28ai_appoint_test.py` 62/62 · `_v28_menu6_test.py` 34/34 · `_v28af_refs_test.py` 64/64 · `_v28an_thermo_test.py` 29/29 · `_v28ap_rates_test.py` 35/35 · `_v28l_cctv_abuse_hub_test.py` 42/42 · `_v28ag_letter_test.py` 65/68(기존 실패 3건 그대로 · 보완51 과 무관).
 
 스크린샷: `work/v28_56_garden_mobile.png` (390×844 사계절 텃밭 아틀리에) · `work/v28_56_appoint_pc.png` (1440×900 면직(퇴사) 보고 고도화 화면) · `work/v28_56_appoint_chk_mobile.png` (390×844 교직원 9종 서류 체크판)
+
+**배포** — main `2680f9f` · gh-pages `cf5d740` · GitHub Pages HTTP 200 · 3,192,877 bytes · MD5 `9cf9fe10993925857f1e030835acafa7` 일치 · 실서비스 브라우저 **v28au 95/95** 오류 0 (파일 검증 93/93 + 실서비스 2건: 390 모바일 텃밭 아틀리에 12+8·사진 링크 6개·`<img>` 0 / 교사 임면 서류 탭 4개) · Google Drive `초곡샬레_자체플랫폼_공개용.html`(ID `159E30tN51LAq0MugmMtfhgYtpvTFOb_p`) 기존 파일 ID 유지 교체(`replaced:true` · `preservedFileId:true`) · 3,192,877 bytes · MD5 일치 · 권한 소유자 1개(jini7965@hanmail.net) 그대로.
 
 ## v28 보완㊿ — 🔁 홈 중복 카드 통합 「⚡ 자주 쓰는 문서 · 업무」 9개 (2027-01-02)
 
