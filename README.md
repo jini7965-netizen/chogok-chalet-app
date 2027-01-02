@@ -34,6 +34,8 @@
 
 **④ 스크린샷** — `work/v28_62_parentpack_mobile.png`(390×844 첫 화면) · `work/v28_62_parentpack_pc.png`(1440×900 · ① 펼친 화면) · `work/v28_62_parentpack_pdf_p1.png`(PDF 1쪽 렌더).
 
+**배포 기록 (2027-01-02)** — `main` `40d9738`(기능 + README) → README 배포 기록 커밋 · `gh-pages` `a48f2a5`(두 브랜치 `index.html` · README 트리 동일) · **GitHub Pages** `https://jini7965-netizen.github.io/chogok-chalet-app/` → **3,429,695 bytes · MD5 `7927a3cf622022a21bf9f540cce1f301`** · 실서비스 포함 `_v28ba_parentpack_test.py` **51/51 PASS**(실서비스 E 5항목 — 해시 바로 열림 · 같은 흐름 PDF 3쪽 다운로드 · 외부 도메인 요청 0 · 68개 메뉴) · **Google Drive** `초곡샬레_자체플랫폼_공개용.html`(ID `159E30tN51LAq0MugmMtfhgYtpvTFOb_p` — 끝 소문자 `b`) `--replace` → `replaced:true · preservedFileId:true · size 3429695` · `permissionCount: 1`(소유자 jini7965@hanmail.net 유지) · 내려받기 MD5 `7927a3cf…` → **로컬 · GitHub Pages · Drive 3자 일치** · 증빙 `work/v28ba_parts/deploy/`(`drv_replace.json` · `drv_after.json` · `drv_perms_after.json` · `drv_after.html` · `pages_index.html`) · 테스트 로그 `work/v28ba_parts/test_local.log` · `work/v28ba_parts/test_live.log`.
+
 ## v28 보완56 — 🖼️ 핸드북·운영안내 카드 안에 원본 그림 넣기 (교사 전달사항 16장 + 운영안내 13장) (2027-01-02)
 
 원장님 선택 **`#43857`** — **`"3. 둘 다 (전달사항 16장 + 운영안내 13장 모두 해당 카드 안에 넣기)"`** — 대로, 교사 전달사항 카드뉴스 16장과 운영안내 사진 카드 13장을 **각 카드 펼친 본문 안**에 직접 넣었습니다.
