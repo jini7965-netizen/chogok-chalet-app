@@ -35,6 +35,8 @@
 
 **검증** — 신규 **`work/_v28av_handbook_test.py` 79/79 PASS**(정적 18 · 아이폰 390×844 47 · PC 1440×900 9 · http 로컬 서버 3 · LIVE 지정 시 4 추가) · 스크린샷 `work/v28_57_handbook_mobile.png` · `work/v28_57_handbook_pc.png` · `work/v28_57_parent_guide_mobile.png`. 갱신 회귀 — `_v28au` 93/93 · `_v28at` 42/42 · `_v28as` 78/78 · `_v28ar` 49/49 · `_v28aq` 73/73 · `_v28_menu6` 34/34 · `_v28af_refs` 64/64 · `_v28ah_edu` 89/89 · `_v28ai_appoint` 62/62 · `_v28am_forms47` 21/21 · `_v28an_thermo` 29/29 · `_v28ao_forms2027` 35/35 · `_v28ap_rates` 35/35 · `_v28l_cctv_abuse_hub` 42/42 (ㆍ`_v28ag_letter` 65/68 · `_v28aj_print_unify` 70/74 · `_v28ak_hwp_btn` 97/98 — 보완52 이전부터 있던 날짜·첫 화면 기준 실패 3·4·1건, 백업 HTML 에서도 같은 실패 확인).
 
+**배포 기록 (2027-01-02)** — `main` `5e5d2f9` · `gh-pages` `6dd1905`(두 브랜치 index.html·README 블롭 동일) · GitHub Pages `https://jini7965-netizen.github.io/chogok-chalet-app/` 에서 index.html **3,308,050 bytes · MD5 `b769b1a0890c78e5fd184ff83576f237`** 확인 · Google Drive `초곡샬레_자체플랫폼_공개용.html`(ID `159E30tN51LAq0MugmMtfhgYtpvTFOB_p`) **`--replace` 교체 확인**(`replaced:true · preservedFileId:true · size 3308050` · 증빙 `work/v28av_parts/deploy/`) · 권한 **소유자 1개**(jini7965@hanmail.net · anyoneWithLink 없음 · 소유자 전용) · 드라이브에서 다시 내려받은 파일 MD5 `b769b1a0890c78e5fd184ff83576f237` → **로컬 · GitHub Pages · Drive 3자 일치** · 신규 `_v28av_handbook_test.py` 79/79(실서비스 포함 82/82).
+
 ## v28 보완51 — 🌱 사계절 텃밭 아틀리에 12+8선 + 🧾 교사 임면 서류 「임면·면직 보고 5종」 고도화 (2027-01-02)
 
 **① 📚 참고자료 → 🌱 사계절 텃밭 아틀리에 12+8선 (`refgarden` · `#sec-ref-garden`)**
