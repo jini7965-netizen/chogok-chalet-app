@@ -30,6 +30,8 @@
 
 **④ 스크린샷** — `work/v28_63_cropped_parent_mobile.png`(390×844) · `work/v28_63_cropped_parent_pc.png`(1440×900).
 
+**배포 기록 (2027-01-02)** — `main` `9e4657f`(기능 + assets 13장 + README) → README 배포 기록 커밋 · `gh-pages` `45d4554`(같은 `index.html` · `README.md` · `assets/parent-guide` 13장 · 두 브랜치 트리 동일) · **GitHub Pages** `https://jini7965-netizen.github.io/chogok-chalet-app/` → **3,430,735 bytes · MD5 `d8388878774c926a1be312290154b97e`** · 실서비스 포함 `_v28bb_crop_test.py` **23/23 PASS**(실서비스 E 6항목 — 보완58 머리말·`aspect-ratio:1/1`·`object-fit:contain` 내려받음 · `assets/parent-guide/slide_01..13.jpg` HTTP 200 13/13 · 내려받은 MD5 13/13 일치 · 실서비스 갤러리·라이트박스 · 실서비스 스크린샷 2장) · `_v28ay_slides_test.py` **41/41** · `_v28az_inline_imgs_test.py` **42/42**(둘 다 실서비스 포함) · `_v28ba_parentpack_test.py` **46/46**(로컬) · **Google Drive** `초곡샬레_자체플랫폼_공개용.html`(ID `159E30tN51LAq0MugmMtfhgYtpvTFOb_p` — 끝 소문자 `b`) `--replace` → `replaced:true · preservedFileId:true · size 3430735` · `permissionCount: 1`(소유자 jini7965@hanmail.net 유지) · 내려받기 MD5 `d8388878…` → **로컬 · GitHub Pages · Drive 3자 일치** · 증빙 `work/v28bb_parts/deploy/`(`drv_replace.json` · `drv_after.json` · `drv_perms_after.json` · `drv_after.html` · `pages_index.html`) · 테스트 로그 `work/v28bb_parts/test_local.log` · `work/v28bb_parts/test_live.log`.
+
 ## v28 보완57 — 📦 입소·새학기 한눈 준비 (학부모용 #sec-parentpack · 서버 전송 0건 · 휴대폰 안에서만 PDF 1개) (2027-01-02)
 
 원장님 요청 **`#44011`** — **`"1번 할수 있도록 샬레 플랫폼에 부모용안에 만들어줄수 있어?"`** — 대로, **`학부모용` 화면 안**에 **`📦 입소·새학기 한눈 준비`** 섹션(`#sec-parentpack`)을 붙였습니다. 입력한 원아명·연락처·서명·첨부 사진은 **외부 서버·Google Drive·Apps Script·localStorage 어디에도 보내거나 저장하지 않고** 브라우저 메모리 안에서만 처리되며, 새로고침·닫기와 함께 사라집니다. 만드신 PDF는 **키즈노트 또는 원 카톡으로 보호자가 직접** 보내 주세요.
