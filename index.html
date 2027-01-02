@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FAF7F0">
 <title>초곡샬레어린이집 · 원 운영 플랫폼 (공개 샘플)</title>
+<!-- v28 보완56 (2027-01-02): 🖼️ 핸드북·운영안내 카드 안에 원본 그림 넣기 — 교사 전달사항 16장 + 운영안내 13장 (원장님 선택 #43857 "3. 둘 다") · assets/staff-notices/notice_01.jpg~notice_16.jpg (900×1125 · 4:5 · 1,151,003 B · 교사전달사항_카드뉴스.pptx 16장을 슬라이드 XML 그대로 재구성해 렌더 · GitHub Pages 상대경로 ./assets/staff-notices/) · A. 📘 신입교사 핸드북 → 1번 🧭 업무 매뉴얼 → 교사 전달사항 02~14 카드 펼친 본문 안 notice_02..14 (📎 원본 카드뉴스 (눌러서 크게 보기)) + 섹션 헤더 아래 notice_01 표지 썸네일 · B. 🧾 교사 임면 사항 → 임면 ① 카드 안 notice_15 · 임면 ② 카드 안 notice_16 · C. 학부모용 #sec-parentguide 12카드 + 교사용 핸드북 운영안내 12카드 본문 안 「📌 부모님께 전달할 사항 · 꼭 기억해 둘 것」 배지 + slide_02..13 (01 등·하원→slide_02 … 12 출석인정→slide_13 · slide_01 표지는 섹션 상단 갤러리) · 라이트박스 #pgsLb 확장: 운영안내 13장(guide) / 교사 전달사항 16장(notice) 두 세트 · PGS.open(i) 그대로 + PGS.openNotice(i) · 새 id 0개 · HB JSON·저장 키·인쇄 그대로 -->
 <!-- v28 보완55 (2027-01-02): 📌 부모님께 전달할 사항 · 꼭 기억해 둘 것 — 운영안내 사진 카드 13장 (원장님 지시 #43602) · 운영안내 영상(초곡샬레_운영안내_최종.mp4) 슬라이드 13장을 캡처해 플랫폼에 직접 탑재 · assets/parent-guide/slide_01.jpg~slide_13.jpg (540×810 · 100% 벡터 일러스트 · 아동 사진 0건 · 합계 1,204,353 B · GitHub Pages 상대경로 ./assets/parent-guide/) · slide_02.jpg = 등원 8:00 이후 · 정규반 하원 4:00 · 연장반 7:30 수정본 · ① 학부모용 #sec-parentguide 맨 위(#pgSlidesHost): 강조 배너 「📌 부모님께 전달할 사항 · 꼭 기억해 둘 것 (한눈에 보는 사진 카드 13장)」 + 부제 + 2열(PC 3~4열) 썸네일 갤러리(번호 배지 1~13 + 짧은 제목 캡션) · ② 교사용 #sec-ref-handbook → 1번 🧭 업무 매뉴얼 탭 → 📋 초곡샬레 운영안내 구역: 같은 배너 「(사진 카드 13장)」 + 같은 갤러리 · ③ 전체화면 라이트박스 #pgsLb: 큰 사진 + ‹ 이전 / 다음 › 버튼 + 키보드 ← → Esc + 터치 스와이프 + 「1 / 13」 표시 + ● 점 이동 + ✕ 닫기 · window.PGS API(open/close/next/prev/show/current/isOpen) · 기존 메뉴·저장 키·동기화·A4 인쇄 그대로 · 아동 실명·사진 0건 -->
 <!-- v28 보완54 (2027-01-02): 📘 신입교사 핸드북 3곳 수정 — 원장님 지시(#43571) · ① 10 서류·계획안 및 소식지: 전자문서 두 줄 → 한 줄 「전자문서 - 키즈노트·초곡샬레 플랫폼에 소식지, 식단, 계획안 업로드 담당 및 전송 후 한 번 더 확인(사진, 오타, 이름)」 · ② 12 당직: 「퇴근 당직(9시 출근 시) - 퇴근 보고 하고 갈 것. 10분 전 출근」 · 꼭 기억 「퇴근 당직(9시 출근 시)은 꼭 퇴근 보고」 · ③ 보12 현장학습·차량 안전 📍 초곡샬레 기준 4줄 → 차량 관련 3줄(차량 무관 특별수업·견학 안내 2줄 삭제 · 25인승 대여차량: 출발 전 안전벨트를 설치합니다 · 샬레아파트 차량 출입 등록(타 아파트 거주 부모님 개인차량)) · ④ (원장님 추가 지시 #43621·#43630·#43669) 등·하원 시간 안내 통일 — 등원 8:00 이후 · 정규반 하원 16:00(오후 4시) · 연장반 하원 19:30(오후 7시 30분): 학부모용 운영안내 한눈 요약·1 등·하원 시간 안내 · 보충 카드 보01 등·하원 지도 · #sec-guide 보육시간 안내 · 책자 PDF·HWP 동일 재생성 · 한그루 0건 -->
 <!-- v28 보완53 (2027-01-02): 🧭 샬레 업무 매뉴얼을 젤 앞으로 + 🧾 교사 임면 사항을 2번으로 — 📘 신입교사 핸드북(#sec-ref-handbook) 탭 5개 · 탭 순서: 🧭 업무 매뉴얼(기본) | 🧾 교사 임면 사항 | ☀️ 첫날 시작 | 💬 상호작용 사전 | 📝 보육일지 비교 · 🧭 업무 매뉴얼 = 교사 전달사항 카드뉴스 02~14장 13개 주제(2027-01-02 원장님 자료 · 10분 전 출근·단체톡·월/수/금 식품배달 박스·CCTV 모니터·에듀케어아카데미·도로교통공단 동승자교육·보수교육 3년 미이수 취소·연차대체 합의서·포항육종 054-256-2580·경북육종 054-655-9939·휴게시간 포함 9시간(원내 30분/외부 1시간)·통합보육 08:00~09:30/16:00~18:30·연장 18:40 하원 후 소독·매월 말일 비상약통·출결태그 반납·식판업체 해제·이든문구/양덕알파·2주마다 교구 세팅·매달 3주차 금요일 계획안/소식지·동승자 자석스티커·금요일 안전벨트 꼬임·당직 4교대(8:00/8:30/9:00/9:30)+보조 14:30~19:00·키즈노트 3일 이상 1회/금요일 필수·울 때 달랜 후 사진·사적 연락 금지) + 보충 카드 16(기존 업무 매뉴얼 16종) + 운영안내 12항목 · 10장 「한그루」→「키즈노트 · 초곡샬레 플랫폼」 · 공식 기관 번호(포항육종·경북육종) 그대로 · 🧾 교사 임면 사항 = 교사 전달사항 15·16장(임면 ① 절차·서류 가~자 9종 · 임면 ② 면직·휴직·복직·육아기 단축근무·전산 입력=휴게시간 뺀 순수 근로시간·즉시 등록+14일 이내 보고·시정명령) + 「🧾 교사 임면 서류 바로 열기」 버튼(#sec-appoint) · 🧾 교사 임면 서류(#sec-appoint): 라 자격증(조리사·운전기사) · 아 장기미종사자교육(교육 신청 증빙서류) · 자 4대보험(가입일자 모두 확인·신청서 X) · 오타(임면보고 표 나번 「관련대장」→「관리대장」) · 새 접힘 카드 「📌 임면 ② 면직·휴직·복직·육아기 단축근무 · 보고 기한」(#aptxGuide56 · 제출서류 · 전산 입력 · 즉시 등록+14일 이내 보고 · 시정명령) · 쪽 안 검색·통합검색 별칭 최신화(이든문구·양덕알파·육아단축·휴게시간·당직·비상약통·출결태그·식판업체·자석스티커·시정명령·3주차 금요일) · 기존 chogok.newhb.v1 저장 키·체크리스트·인쇄·한글문서 그대로 -->
@@ -3970,6 +3971,26 @@ html.pgs-lock,html.pgs-lock body{overflow:hidden!important}
   .pgs-lb-box{padding:16px 22px 18px}
   .pgs-lb-cap{font-size:14px}
 }
+</style>
+<style data-v28az-style="notice">
+/* ================= v28 보완56 — 카드 안 원본 그림 (교사 전달사항 16장 · 운영안내 13장) (2027-01-02) ================= */
+.pgs-zbtn{appearance:none;-webkit-appearance:none;display:block;width:100%;max-width:460px;margin:0 auto;padding:0;border:0;background:none;cursor:zoom-in;border-radius:12px;-webkit-tap-highlight-color:transparent}
+.pgs-zbtn img{display:block;width:100%;max-width:100%;height:auto;border-radius:12px;cursor:zoom-in;border:1px solid #E1E8DC;background:#fff;box-shadow:0 12px 26px -20px rgba(20,60,40,.6)}
+.pgs-zbtn:hover img{border-color:#B9CFC1}
+.pgs-zbtn:focus-visible{outline:3px solid #1F7A5C;outline-offset:3px}
+.pgs-nimg{margin:2px 0 0;display:flex;flex-direction:column;gap:6px}
+.pgs-ncap{text-align:center;font-size:12px;line-height:1.4;font-weight:800;color:#5E6E60;letter-spacing:-.01em;word-break:keep-all}
+.pgs-gwrap{margin:0 0 10px;display:flex;flex-direction:column;gap:8px}
+.hb-body > .pgs-gwrap{margin:0}
+.pgs-gbadge{display:flex;align-items:center;gap:6px;padding:8px 10px;border:1.5px solid #E5A93C;border-radius:12px;background:linear-gradient(135deg,#FFF7DE 0%,#FFE9B5 60%,#FFDDA0 100%);color:#7A3505;font-size:12.8px;line-height:1.35;font-weight:900;letter-spacing:-.02em;word-break:keep-all}
+.pgs-gpin{flex:none;font-size:15px;line-height:1}
+.pgs-ncover{display:flex;align-items:center;gap:12px;margin:2px 0 10px;padding:10px 12px;border:1px solid #DCE7D8;border-radius:16px;background:linear-gradient(135deg,#F7FBF4 0%,#EEF6EA 100%)}
+.pgs-coverbtn{flex:none;width:70px;margin:0;padding:0;border:0;background:none;cursor:zoom-in;border-radius:10px;-webkit-tap-highlight-color:transparent}
+.pgs-coverbtn img{display:block;width:70px;height:auto;border-radius:10px;cursor:zoom-in;border:1px solid #D6E2D2;box-shadow:0 8px 18px -14px rgba(20,60,40,.6)}
+.pgs-coverbtn:focus-visible{outline:3px solid #1F7A5C;outline-offset:2px}
+.pgs-covertxt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.pgs-covertxt b{font-size:13.2px;line-height:1.35;font-weight:900;color:#1F5A45;letter-spacing:-.02em;word-break:keep-all}
+.pgs-covertxt span{font-size:11.8px;line-height:1.5;font-weight:700;color:#54685A;word-break:keep-all;overflow-wrap:anywhere}
 </style>
 </head>
 <style id="vault-style">
@@ -45108,7 +45129,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       + '<span class="hb-no">' + esc(p.slide) + '</span>'
       + '<span class="hb-tt"><span class="hb-tline"><span class="hb-em">' + esc(p.emoji) + '</span><b>' + esc(p.title) + '</b><span class="hb-tag">' + esc(p.group) + '</span></span>'
       + '<span class="hb-sit">' + esc(p.lead) + '</span></span><span class="hb-chev" aria-hidden="true">▾</span></button>'
-      + (open ? ('<div class="hb-body" id="' + pre + 'B' + p.n + '">' + blockBody(p) + '</div>') : '')
+      + (open ? ('<div class="hb-body" id="' + pre + 'B' + p.n + '">' + blockBody(p)
+        + ((window.PGS && window.PGS.noticeHTML) ? window.PGS.noticeHTML(p.slide) : '') + '</div>') : '')
       + '</article>';
   }
   function manCard(p, open){ return blockCard(p, open, 'manual', 'hbMan'); }
@@ -45134,7 +45156,9 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       + '<span class="hb-no">' + (p.n < 10 ? '0' : '') + p.n + '</span>'
       + '<span class="hb-tt"><span class="hb-tline"><span class="hb-em">' + esc(p.emoji) + '</span><b>' + esc(p.title) + '</b></span></span>'
       + '<span class="hb-chev" aria-hidden="true">▾</span></button>'
-      + (open ? ('<div class="hb-body" id="' + pre + 'B' + p.n + '"><div class="hb-sec"><ul class="hb-std-ul hb-gul">' + (p.lines || []).map(function(s){ return '<li>' + esc(s) + '</li>'; }).join('') + '</ul></div></div>') : '')
+      + (open ? ('<div class="hb-body" id="' + pre + 'B' + p.n + '">'
+        + ((window.PGS && window.PGS.guideImgHTML) ? window.PGS.guideImgHTML(p.n) : '')
+        + '<div class="hb-sec"><ul class="hb-std-ul hb-gul">' + (p.lines || []).map(function(s){ return '<li>' + esc(s) + '</li>'; }).join('') + '</ul></div></div>') : '')
       + '</article>';
   }
   function emptyHTML(msg){
@@ -45173,6 +45197,7 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     h += '<div class="hb-note" style="margin-bottom:8px">' + esc(HB.p3.intro) + '</div>';
     if(mans.length){
       h += sub('1', '교사 전달사항 — 초곡샬레 업무 매뉴얼 13장', '카드뉴스 02~14장 그대로 · ' + (HB.p3.src || ''));
+      if(window.PGS && window.PGS.noticeCoverHTML){ h += window.PGS.noticeCoverHTML(); }
       h += '<div class="hb-list" id="hbManList">' + mans.map(function(p){ return manCard(p, q ? true : UI.open.manual === p.n); }).join('') + '</div>';
     }
     if(exs.length){
@@ -45507,7 +45532,9 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       + '<span class="pg-no">' + (p.n < 10 ? '0' : '') + p.n + '</span>'
       + '<span class="pg-t"><span class="em">' + esc(p.emoji) + '</span>' + esc(p.title) + '</span>'
       + '<span class="hb-chev" aria-hidden="true">▾</span></button>'
-      + (open ? ('<div class="pg-body" id="pgB' + p.n + '"><ul>' + (p.lines || []).map(function(s){ return '<li>' + hl(s) + '</li>'; }).join('') + '</ul></div>') : '')
+      + (open ? ('<div class="pg-body" id="pgB' + p.n + '">'
+        + ((window.PGS && window.PGS.guideImgHTML) ? window.PGS.guideImgHTML(p.n) : '')
+        + '<ul>' + (p.lines || []).map(function(s){ return '<li>' + hl(s) + '</li>'; }).join('') + '</ul></div>') : '')
       + '</article>';
   }
   function pgPaneHTML(){
@@ -45674,11 +45701,15 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
 </div>
 <script id="v28ay-slides-js">
 /* v28 보완55 — 📌 부모님께 전달할 사항 · 꼭 기억해 둘 것 (운영안내 사진 카드 13장 · 2027-01-02)
-   · 상대경로 ./assets/parent-guide/slide_01.jpg ~ slide_13.jpg (GitHub Pages)
-   · 갤러리 렌더: PGS.galleryHTML('pg' | 'hb')  ·  라이트박스: PGS.open(i) / close() / next() / prev() / show(i) / current() / isOpen() */
+   v28 보완56 확장 — 카드 안 원본 그림 (교사 전달사항 16장 notice_01..16 · 운영안내 13장 slide_01..13)
+   · 상대경로 ./assets/parent-guide/slide_01.jpg ~ slide_13.jpg  ·  ./assets/staff-notices/notice_01.jpg ~ notice_16.jpg (GitHub Pages)
+   · 갤러리 렌더: PGS.galleryHTML('pg' | 'hb')
+   · 카드 안 그림: PGS.noticeHTML(p.slide) · PGS.guideImgHTML(n) · PGS.noticeCoverHTML()
+   · 라이트박스: PGS.open(i)[운영안내] / PGS.openNotice(i)[교사 전달사항] / close() / next() / prev() / show(i) / current() / isOpen() / set() */
 (function(){
   'use strict';
   var BASE = './assets/parent-guide/';
+  var NBASE = './assets/staff-notices/';
   var SLIDES = [
     { n: 1,  f: 'slide_01.jpg', t: '2026 초곡샬레어린이집 운영안내' },
     { n: 2,  f: 'slide_02.jpg', t: '등·하원 시간 안내' },
@@ -45694,9 +45725,30 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     { n: 12, f: 'slide_12.jpg', t: '견학 시 안내' },
     { n: 13, f: 'slide_13.jpg', t: '출석인정 안내' }
   ];
+  var NOTICES = [
+    { n: 1,  f: 'notice_01.jpg', t: '운영 오리엔테이션 · 교사 전달사항 카드뉴스 (표지)' },
+    { n: 2,  f: 'notice_02.jpg', t: '출근시' },
+    { n: 3,  f: 'notice_03.jpg', t: '퇴근시' },
+    { n: 4,  f: 'notice_04.jpg', t: '교사 입사·퇴사' },
+    { n: 5,  f: 'notice_05.jpg', t: '휴가 · 연차 · 휴게시간' },
+    { n: 6,  f: 'notice_06.jpg', t: '근무시 주의사항 ①' },
+    { n: 7,  f: 'notice_07.jpg', t: '근무시 주의사항 ②' },
+    { n: 8,  f: 'notice_08.jpg', t: '아동 입·퇴소' },
+    { n: 9,  f: 'notice_09.jpg', t: '수업진행' },
+    { n: 10, f: 'notice_10.jpg', t: '서류 · 계획안 및 소식지' },
+    { n: 11, f: 'notice_11.jpg', t: '차량운행시' },
+    { n: 12, f: 'notice_12.jpg', t: '당직' },
+    { n: 13, f: 'notice_13.jpg', t: '키즈노트' },
+    { n: 14, f: 'notice_14.jpg', t: '아동관리 · 학부모 관리' },
+    { n: 15, f: 'notice_15.jpg', t: '임면 ① 절차·서류' },
+    { n: 16, f: 'notice_16.jpg', t: '임면 ② 면직·단축·기한' }
+  ];
   var TITLE = '부모님께 전달할 사항 · 꼭 기억해 둘 것';
   var SUB = '초곡샬레어린이집 운영안내 영상의 핵심 장면을 그대로 담았어요. 눌러서 크게 보거나 옆으로 넘겨 보세요!';
+  var GBADGE = '부모님께 전달할 사항 · 꼭 기억해 둘 것';
+  var NCAP = '📎 원본 카드뉴스 (눌러서 크게 보기)';
   function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function pad2(n){ return n < 10 ? '0' + n : '' + n; }
   function galleryHTML(place){
     var hb = place === 'hb';
     var badge = hb ? '(사진 카드 13장)' : '(한눈에 보는 사진 카드 13장)';
@@ -45715,22 +45767,66 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     h += '</div><div class="pgs-hint">사진을 누르면 크게 보기 · 옆 사진으로 넘기기(← →) · 닫기(Esc)</div></div>';
     return h;
   }
+  /* 교사 전달사항 카드뉴스(notice_01..16) — 카드 펼친 본문 안 그림 + 캡션 */
+  function noticeHTML(slide){
+    var nn = parseInt(slide, 10) || 0;
+    if(nn < 1 || nn > NOTICES.length) return '';
+    var s = NOTICES[nn - 1], idxn = nn - 1;
+    return '<div class="pgs-nimg" data-pgs-nimg="' + pad2(nn) + '">'
+      + '<button type="button" class="pgs-zbtn" data-pgs-nopen="' + idxn + '" aria-label="' + esc('교사 전달사항 카드뉴스 ' + pad2(nn) + ' ' + s.t + ' 크게 보기') + '">'
+      + '<img src="' + NBASE + s.f + '" alt="' + esc('교사 전달사항 카드뉴스 ' + pad2(nn) + ' — ' + s.t) + '" loading="lazy" decoding="async">'
+      + '</button><div class="pgs-ncap">' + NCAP + '</div></div>';
+  }
+  /* 운영안내 카드 01..12 → slide_02..13 (SLIDES[1..12]) — 강조 배지 + 카드 안 그림 */
+  function guideImgHTML(n){
+    var gi = parseInt(n, 10) || 0;
+    if(gi < 1 || gi >= SLIDES.length) return '';
+    var s = SLIDES[gi];
+    return '<div class="pgs-gwrap" data-pgs-gimg="' + pad2(gi) + '">'
+      + '<div class="pgs-gbadge"><span class="pgs-gpin" aria-hidden="true">📌</span> <span>' + GBADGE + '</span></div>'
+      + '<button type="button" class="pgs-zbtn" data-pgs-open="' + gi + '" aria-label="' + esc(s.t + ' 사진 카드 크게 보기') + '">'
+      + '<img src="' + BASE + s.f + '" alt="' + esc((gi + 1) + '. ' + s.t) + '" loading="lazy" decoding="async">'
+      + '</button><div class="pgs-ncap">👆 사진을 누르면 크게 보기</div></div>';
+  }
+  /* 교사 전달사항 섹션 헤더 아래 — notice_01 표지 썸네일 */
+  function noticeCoverHTML(){
+    var s = NOTICES[0];
+    return '<div class="pgs-ncover" data-pgs-ncover="1">'
+      + '<button type="button" class="pgs-coverbtn" data-pgs-nopen="0" aria-label="교사 전달사항 카드뉴스 표지 크게 보기">'
+      + '<img src="' + NBASE + s.f + '" alt="교사 전달사항 카드뉴스 표지" loading="lazy" decoding="async">'
+      + '</button>'
+      + '<div class="pgs-covertxt"><b>교사 전달사항 카드뉴스 · 운영 오리엔테이션 16장</b>'
+      + '<span>표지(01)와 02~16장 원본을 그대로 옮겼어요. 각 카드를 펼치면 그 카드의 원본 그림이 들어 있고, 그림을 누르면 크게 볼 수 있어요.</span></div></div>';
+  }
   var idx = 0, opened = false, lastFocus = null;
+  var SETS = { guide: SLIDES, notice: NOTICES };
+  var curSet = 'guide';
   function $(id){ return document.getElementById(id); }
+  function curList(){ return SETS[curSet] || SLIDES; }
+  function curBase(){ return curSet === 'notice' ? NBASE : BASE; }
+  function capOf(i, s){ return curSet === 'notice' ? (pad2(i + 1) + '. ' + s.t) : ((i + 1) + '. ' + s.t); }
   function show(i){
-    var total = SLIDES.length;
+    var arr = curList();
+    var total = arr.length;
     idx = ((i % total) + total) % total;
-    var s = SLIDES[idx];
+    var s = arr[idx];
     var img = $('pgsLbImg');
-    if(img){ img.src = BASE + s.f; img.alt = (idx + 1) + '. ' + s.t; }
+    if(img){ img.src = curBase() + s.f; img.alt = capOf(idx, s); }
     var c = $('pgsLbCount'); if(c) c.textContent = (idx + 1) + ' / ' + total;
-    var cp = $('pgsLbCap'); if(cp) cp.textContent = (idx + 1) + '. ' + s.t;
+    var cp = $('pgsLbCap'); if(cp) cp.textContent = capOf(idx, s);
     var dots = $('pgsLbDots');
-    if(dots){ for(var k = 0; k < dots.children.length; k++){ var d = dots.children[k]; d.className = 'pgs-lb-dot' + (k === idx ? ' on' : ''); d.setAttribute('aria-current', k === idx ? 'true' : 'false'); } }
-    try{ var p1 = new Image(), p2 = new Image(); p1.src = BASE + SLIDES[(idx + 1) % total].f; p2.src = BASE + SLIDES[(idx - 1 + total) % total].f; }catch(e){}
+    if(dots){
+      if(dots.children.length !== total){
+        var dd0 = '';
+        for(var j0 = 0; j0 < total; j0++){ dd0 += '<button type="button" class="pgs-lb-dot" data-pgs-lbdot="' + j0 + '" aria-label="' + (j0 + 1) + '번 사진으로 이동"></button>'; }
+        dots.innerHTML = dd0;
+      }
+      for(var k = 0; k < dots.children.length; k++){ var d = dots.children[k]; d.className = 'pgs-lb-dot' + (k === idx ? ' on' : ''); d.setAttribute('aria-current', k === idx ? 'true' : 'false'); }
+    }
+    try{ var p1 = new Image(), p2 = new Image(); p1.src = curBase() + arr[(idx + 1) % total].f; p2.src = curBase() + arr[(idx - 1 + total) % total].f; }catch(e){}
     return idx;
   }
-  function open(i){
+  function openCur(i){
     var el = $('pgsLb'); if(!el) return false;
     if(!opened){ lastFocus = document.activeElement; }
     opened = true;
@@ -45741,6 +45837,8 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     try{ var x = $('pgsLbClose'); if(x && x.focus) x.focus(); }catch(e){}
     return true;
   }
+  function open(i){ curSet = 'guide'; return openCur(i || 0); }
+  function openNotice(i){ curSet = 'notice'; return openCur(i || 0); }
   function close(){
     var el = $('pgsLb'); if(!el) return false;
     el.hidden = true; opened = false;
@@ -45777,9 +45875,10 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     }
   }
   document.addEventListener('click', function(e){
-    var t = e.target && e.target.closest ? e.target.closest('[data-pgs-open]') : null;
+    var t = e.target && e.target.closest ? e.target.closest('[data-pgs-open],[data-pgs-nopen]') : null;
     if(!t) return;
     e.preventDefault();
+    if(t.hasAttribute('data-pgs-nopen')){ openNotice(+t.getAttribute('data-pgs-nopen') || 0); return; }
     open(+t.getAttribute('data-pgs-open') || 0);
   });
   document.addEventListener('keydown', function(e){
@@ -45800,9 +45899,11 @@ window.LEDGER_PHOTOS={"bp1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     bind();
   }
   window.PGS = {
-    slides: SLIDES, title: TITLE, galleryHTML: galleryHTML,
-    open: open, close: close, next: next, prev: prev, show: show,
-    isOpen: function(){ return opened; }, current: function(){ return idx; }
+    slides: SLIDES, notices: NOTICES, title: TITLE, galleryHTML: galleryHTML,
+    noticeHTML: noticeHTML, guideImgHTML: guideImgHTML, noticeCoverHTML: noticeCoverHTML,
+    open: open, openNotice: openNotice, close: close, next: next, prev: prev, show: show,
+    isOpen: function(){ return opened; }, current: function(){ return idx; },
+    set: function(){ return curSet; }
   };
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
