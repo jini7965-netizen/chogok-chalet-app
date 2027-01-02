@@ -34,7 +34,7 @@
 
 **그대로 둔 것** — 기존 `id`(제거 0 · 새 id 0) · `chogok.newhb.v1` 저장 키 · 학부모용 운영안내 2~12항목 · 공식 연락처 3개 · 공개 HTML 개인정보 0건.
 
-**배포 기록 (2027-01-02)** — @@DEPLOY@@
+**배포 기록 (2027-01-02)** — `main` `b16949b`(기능 + README) → README 배포 기록 커밋 · `gh-pages` `88249b1`(두 브랜치 `index.html` 블롭 동일 `49ed73a…` · `README` 동일) · **GitHub Pages** `https://jini7965-netizen.github.io/chogok-chalet-app/` → **3,345,223 bytes · MD5 `a9c85d50cb4664cf4cf17da70ba404fb`** 확인 · 실서비스 포함 `_v28ax_v54_test.py` **31/31 PASS** · **Google Drive** `초곡샬레_자체플랫폼_공개용.html`(ID `159E30tN51LAq0MugmMtfhgYtpvTFOb_p`) `--replace` 교체 → 3,345,223 bytes · 다운로드 MD5 3자 일치(`a9c85d50…`) · `permissionCount: 1`(소유자 1명) 유지 · **책자** `downloads/초곡샬레_신입교사_핸드북_다정한시작.pdf` 1,462,969 bytes MD5 `d7a12025c4c8b37d042f40392f4630e6`(33쪽) · `.hwp` 41,984 bytes MD5 `3a881d03c1ca4f8dda3e26e2d80e152d`(21쪽 · 무손실 검증).
 
 ## v28 보완53 — 🧭 샬레 업무 매뉴얼을 맨 앞으로 + 🧾 교사 임면 사항 2번 탭 · 교사 전달사항 카드뉴스 16장 전면 반영 (2027-01-02)
 
