@@ -30,6 +30,8 @@
 
 **그대로 둔 것** — 기존 `id`(제거 0 · 새 id 13) · `chogok.newhb.v1` 저장 키 · 학부모용 운영안내 12항목 · 핸드북 데이터(HB JSON) · 공식 연락처 3개 · 아동 실명·사진 0건.
 
+**배포 기록 (2027-01-02)** — `main` `1401c62`(기능 + README) → README 배포 기록 커밋 · `gh-pages` `6bbccd0`(두 브랜치 `index.html` · `assets/parent-guide/` 13장 · README 트리 동일) · **GitHub Pages** `https://jini7965-netizen.github.io/chogok-chalet-app/` → **3,360,801 bytes · MD5 `6fc08ced210f95eef5df7df88764d043`** · `assets/parent-guide/slide_01..13.jpg` HTTP 200 13/13 · MD5 일치 13/13 · 실서비스 포함 `_v28ay_slides_test.py` **41/41 PASS** · **Google Drive** `초곡샬레_자체플랫폼_공개용.html`(ID `159E30tN51LAq0MugmMtfhgYtpvTFOb_p` — 끝 소문자 `b`) `--replace` → `replaced:true · preservedFileId:true · size 3360801` · `permissionCount: 1`(소유자 jini7965@hanmail.net 유지) · 내려받기 MD5 `6fc08ced…` → **로컬 · GitHub Pages · Drive 3자 일치** · 증빙 `work/v28ay_parts/deploy/`(`drv_replace.json` · `drv_after.json` · `drv_perms_after.json` · `drv_after.html` · `pages_index.html`).
+
 ## v28 보완54 — 📘 신입교사 핸드북 3곳 수정 · 등·하원 시간 안내 통일 (2027-01-02)
 
 원장님 지시 **`#43571`**(핸드북 3곳)과 추가 지시 **`#43621` → `#43630` → `#43669`**(등·하원 시간 안내)를 플랫폼(📘 신입교사 핸드북 · 📋 학부모용 운영안내 · `#sec-guide`)과 책자(PDF · HWP)에 똑같이 반영했습니다.
