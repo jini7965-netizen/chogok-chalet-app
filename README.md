@@ -33,7 +33,7 @@
 
 **그대로 둔 것** — 기존 `id`(제거 0 · 새 id 157개 = 보완51 107 + 보완52 45 + 보완53 5) · 전체 67개 메뉴 · `chogok.newhb.v1` 저장 키 · 공식 연락처(공용전화 054-261-9070·010-8628-9070 · 원장님 010-3584-9742 · 포항육종 054-256-2580 · 경북육종 054-655-9939) · 공개 HTML 개인정보 0건.
 
-**배포 기록 (2027-01-02)** — @@DEPLOY@@
+**배포 기록 (2027-01-02)** — `main` `a441683`(기능 + README) → README 배포 기록 커밋 · `gh-pages` `1f56d84`(두 브랜치 `index.html` 블롭 동일 `152ff8a…` · `README` 동일) · **GitHub Pages** `https://jini7965-netizen.github.io/chogok-chalet-app/` → **3,344,146 bytes · MD5 `f166c233d243feb01f542e57f6c7aeaf`** 확인 · 실서비스 포함 `_v28aw_v53_test.py` **50/50 PASS** · **Google Drive** `초곡샬레_자체플랫폼_공개용.html`(ID `159E30tN51LAq0MugmMtfhgYtpvTFOb_p` — 끝 소문자 `b`) `--replace` → `replaced:true · preservedFileId:true · size 3344146` · 권한 소유자 1개(jini7965@hanmail.net, 그대로) · 내려받기 파일 MD5 `f166c233…` → **로컬 · GitHub Pages · Drive 3자 일치** · 증빙 `work/v28aw_parts/deploy/`(`drv_replace.json`·`drv_after.json`·`drv_perms_after.json`·`drv_after.html`·`pages_index.html`)
 
 ## v28 보완52 — 📘 신입교사 핸드북 「초곡샬레 선생님의 다정한 시작」 + 📋 학부모용 초곡샬레 운영안내 (2027-01-02)
 
